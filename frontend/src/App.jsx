@@ -9,6 +9,7 @@ import { RiskDashboard } from './pages/RiskDashboard';
 import { RecommendationsPage } from './pages/RecommendationsPage';
 import { MarketplacePage } from './pages/MarketplacePage';
 import { ExpertConnectPage } from './pages/ExpertConnectPage';
+import { HomePage } from './pages/HomePage';
 import { DesignSystemShowcasePage } from './pages/DesignSystemShowcasePage';
 import { NoiseOverlay } from './components/NoiseOverlay';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
@@ -18,6 +19,8 @@ const MainLayout = () => {
 
   const renderActivePage = () => {
     switch (activeTab) {
+      case 'home':
+        return <HomePage />;
       case 'design-system':
         return <DesignSystemShowcasePage />;
       case 'diagnosis':
@@ -31,7 +34,7 @@ const MainLayout = () => {
       case 'experts':
         return <ExpertConnectPage />;
       default:
-        return <DesignSystemShowcasePage />;
+        return <HomePage />;
     }
   };
 

@@ -10,7 +10,7 @@ export const AppProvider = ({ children }) => {
     if (['diagnosis', 'risk', 'recommendations', 'marketplace', 'experts', 'about', 'modules', 'knowledge', 'contact', 'home'].includes(path)) {
       return path;
     }
-    return 'design-system'; // During Phase 1 showcase, default to design-system or diagnosis
+    return 'home';
   };
 
   const [activeTab, setActiveTabState] = useState(getInitialTab);
