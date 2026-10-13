@@ -1,0 +1,74 @@
+import React from 'react';
+import { AppProvider, useApp } from './context/AppContext';
+import { Navbar } from './components/Navbar';
+import { Footer } from './components/Footer';
+import { CartDrawer } from './components/CartDrawer';
+import { AuthModal } from './components/AuthModal';
+import { DiagnosisPage } from './pages/DiagnosisPage';
+import { RiskDashboard } from './pages/RiskDashboard';
+import { RecommendationsPage } from './pages/RecommendationsPage';
+import { MarketplacePage } from './pages/MarketplacePage';
+import { ExpertConnectPage } from './pages/ExpertConnectPage';
+import { DesignSystemShowcasePage } from './pages/DesignSystemShowcasePage';
+import { NoiseOverlay } from './components/NoiseOverlay';
+import { CheckCircle2, AlertCircle } from 'lucide-react';
+
+const MainLayout = () => {
+  const { activeTab, toast } = useApp();
+
+  const renderActivePage = () => {
+    switch (activeTab) {
+      case 'design-system':
+        return <DesignSystemShowcasePage />;
+      case 'diagnosis':
+        return <DiagnosisPage />;
+      case 'risk':
+        return <RiskDashboard />;
+      case 'recommendations':
+        return <RecommendationsPage />;
+      case 'marketplace':
+        return <MarketplacePage />;
+      case 'experts':
+        return <ExpertConnectPage />;
+      default:
+        return <DesignSystemShowcasePage />;
+    }
+  };
+
+  return (
+    <div className="app-container">
+      <NoiseOverlay />
+      <Navbar />
+
+      <main className="main-content">
+        {renderActivePage()}
+      </main>
+
+      <Footer />
+      <CartDrawer />
+      <AuthModal />
+
+      {/* Real-time Feedback Toast */}
+      {toast && (
+        <div className="toast-container">
+          <div className="toast">
+            {toast.type === 'error' ? (
+              <AlertCircle size={18} color="#ef4444" />
+            ) : (
+              <CheckCircle2 size={18} color="#10b981" />
+            )}
+            <span>{toast.message}</span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default function App() {
+  return (
+    <AppProvider>
+      <MainLayout />
+    </AppProvider>
+  );
+}

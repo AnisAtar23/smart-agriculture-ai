@@ -1,0 +1,14 @@
+*.pt
+*.pth
+*.joblib
+*.onnx
+__pycache__/
+*.pyc
+.env
+.venv/
+node_modules/
+dist/
+build/
+data/
+*.db
+references/

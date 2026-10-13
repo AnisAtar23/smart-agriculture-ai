@@ -1,0 +1,709 @@
+/* ==========================================================================
+   AgriVision AI — "Forest and Sage" Design System
+   Source of Truth for Colors, Typography, Corners, Texture, and Motion
+   ========================================================================== */
+
+/* 1. Offline Fonts (@fontsource) */
+@import '@fontsource/anton';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+
+/* 2. Design Tokens */
+:root {
+  /* Core Brand Colors */
+  --color-forest: #01472e;        /* Dark text, primary buttons, dark blocks */
+  --color-sage: #ccd5ae;          /* Hero background, soft pills, accent borders */
+  --color-olive: #e9edc9;         /* Section blocks, secondary surfaces */
+  --color-cream: #fefae0;         /* Primary page background, light cards */
+  --color-moss: #a3b18a;          /* Card borders, numbers, tertiary accents */
+
+  /* Status Colors */
+  --color-clay: #b5532f;          /* Severe / High risk, danger states */
+  --color-amber: #c98a1b;         /* Moderate risk, warnings, simulated badges */
+  --color-success: #01472e;       /* Healthy crops & low risk always use Forest */
+
+  /* Text Colors (RULE: Never use pure black text) */
+  --text-primary: #01472e;
+  --text-secondary: rgba(1, 71, 46, 0.78);
+  --text-muted: rgba(1, 71, 46, 0.60);
+  --text-inverse: #fefae0;
+  --text-inverse-muted: rgba(254, 250, 224, 0.75);
+
+  /* Backgrounds & Surfaces */
+  --bg-canvas: #fefae0;
+  --surface-card: #ffffff;
+  --surface-cream: #fefae0;
+  --surface-olive: #e9edc9;
+  --surface-sage: #ccd5ae;
+  --surface-forest: #01472e;
+
+  /* Typography Tokens */
+  --font-display: 'Anton', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Display Font Sizes */
+  --font-hero: clamp(4.5rem, 23vw, 22rem);
+  --font-section-title: clamp(3rem, 15vw, 14rem);
+  --font-page-title: clamp(2.5rem, 7vw, 5.5rem);
+
+  /* Corner Radii (RULE: No sharp corners) */
+  --radius-section: clamp(2rem, 6vw, 5rem);
+  --radius-card: 2.5rem;
+  --radius-image: 2.5rem;
+  --radius-floating: 3rem;
+  --radius-pill: 9999px;
+  --radius-button: 9999px;
+  --radius-input: 1.25rem;
+
+  /* Tinted Shadows */
+  --shadow-sm: 0 4px 12px rgba(1, 71, 46, 0.08);
+  --shadow-card: 0 16px 36px -8px rgba(1, 71, 46, 0.16), 0 4px 12px rgba(1, 71, 46, 0.08);
+  --shadow-deep: 0 24px 48px -12px rgba(1, 71, 46, 0.22);
+  --shadow-floating: 0 28px 56px -12px rgba(1, 71, 46, 0.26);
+
+  /* Borders */
+  --border-moss: 1px solid var(--color-moss);
+  --border-forest: 1px solid var(--color-forest);
+  --border-dashed-moss: 2px dashed var(--color-moss);
+
+  /* Motion & Timing */
+  --ease-primary: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-reveal: 1.2s;
+  --duration-transition: 0.35s;
+}
+
+/* 3. Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 4. Display & Headings */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.text-hero {
+  font-family: var(--font-display);
+  font-size: var(--font-hero);
+  line-height: 0.75;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: var(--color-forest);
+}
+
+.text-section-title {
+  font-family: var(--font-display);
+  font-size: var(--font-section-title);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--color-forest);
+}
+
+.text-page-title {
+  font-family: var(--font-display);
+  font-size: var(--font-page-title);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--color-forest);
+}
+
+/* Tracked Labels & Microcopy */
+.label-tracked {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--text-muted);
+}
+
+.label-tracked-light {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--color-sage);
+}
+
+/* 5. Fixed Full-Viewport SVG Fractal Noise Texture */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+}
+
+/* 6. Layout Shell */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Standard Page Container */
+.page-container {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 8rem 1.5rem 5rem;
+}
+
+/* 7. Section Blocks (Sections with clamp(2rem, 6vw, 5rem) corners) */
+.section-block {
+  width: 100%;
+  padding: clamp(3rem, 7vw, 7rem) 1.5rem;
+  position: relative;
+}
+
+.section-olive {
+  background-color: var(--color-olive);
+  border-top-left-radius: var(--radius-section);
+  border-top-right-radius: var(--radius-section);
+}
+
+.section-sage {
+  background-color: var(--color-sage);
+}
+
+.section-cream {
+  background-color: var(--color-cream);
+}
+
+.section-forest {
+  background-color: var(--color-forest);
+  color: var(--color-cream);
+}
+
+.section-forest h1,
+.section-forest h2,
+.section-forest h3,
+.section-forest h4,
+.section-forest h5,
+.section-forest h6 {
+  color: var(--color-cream);
+}
+
+/* 8. Cards & Surfaces (2.5rem radius with 1px Moss border) */
+.fs-card {
+  background-color: var(--surface-card);
+  border: var(--border-moss);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 2.25rem;
+  transition: transform var(--duration-transition) var(--ease-primary),
+              box-shadow var(--duration-transition) var(--ease-primary),
+              border-color var(--duration-transition) var(--ease-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.fs-card-interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-deep);
+  border-color: var(--color-forest);
+}
+
+.fs-card-cream {
+  background-color: var(--surface-cream);
+}
+
+.fs-card-olive {
+  background-color: var(--surface-olive);
+}
+
+.fs-card-forest {
+  background-color: var(--color-forest);
+  color: var(--color-cream);
+  border-color: rgba(163, 177, 138, 0.35);
+}
+
+/* 9. Buttons (Uppercase, letter-spacing 0.2em - 0.4em, Pill Radius) */
+.btn-fs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  padding: 0.875rem 1.75rem;
+  min-height: 44px; /* Accessibility target size */
+  border-radius: var(--radius-button);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--duration-transition) var(--ease-primary);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.btn-fs:focus-visible {
+  outline: 3px solid var(--color-moss);
+  outline-offset: 3px;
+}
+
+.btn-fs-primary {
+  background-color: var(--color-forest);
+  color: var(--color-cream);
+  box-shadow: 0 4px 14px rgba(1, 71, 46, 0.25);
+}
+
+.btn-fs-primary:hover {
+  background-color: #023824;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(1, 71, 46, 0.35);
+}
+
+.btn-fs-secondary {
+  background-color: var(--color-cream);
+  color: var(--color-forest);
+  border: 1px solid var(--color-moss);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-fs-secondary:hover {
+  background-color: #f7f0ce;
+  border-color: var(--color-forest);
+  transform: translateY(-2px);
+}
+
+.btn-fs-outline {
+  background-color: transparent;
+  color: var(--color-forest);
+  border: 1px solid var(--color-forest);
+}
+
+.btn-fs-outline:hover {
+  background-color: var(--color-forest);
+  color: var(--color-cream);
+}
+
+.btn-fs-danger {
+  background-color: var(--color-clay);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(181, 83, 47, 0.3);
+}
+
+.btn-fs-danger:hover {
+  background-color: #9d4424;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(181, 83, 47, 0.4);
+}
+
+.btn-fs-sm {
+  padding: 0.5rem 1.15rem;
+  font-size: 0.725rem;
+  letter-spacing: 0.2em;
+  min-height: 38px;
+}
+
+.btn-fs:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Circular Action Button */
+.btn-circle-cta {
+  width: clamp(6.5rem, 10vw, 9rem);
+  height: clamp(6.5rem, 10vw, 9rem);
+  border-radius: 50%;
+  background-color: var(--color-forest);
+  color: var(--color-cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1rem;
+  cursor: pointer;
+  border: none;
+  box-shadow: var(--shadow-deep);
+  transition: transform var(--duration-transition) var(--ease-primary),
+              box-shadow var(--duration-transition) var(--ease-primary);
+}
+
+.btn-circle-cta:hover {
+  transform: scale(1.08) rotate(4deg);
+  box-shadow: 0 20px 40px rgba(1, 71, 46, 0.35);
+}
+
+/* 10. Badges & Chips */
+.badge-fs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge-forest {
+  background-color: rgba(1, 71, 46, 0.12);
+  color: var(--color-forest);
+  border: 1px solid rgba(1, 71, 46, 0.3);
+}
+
+.badge-sage {
+  background-color: var(--color-sage);
+  color: var(--color-forest);
+  border: 1px solid var(--color-moss);
+}
+
+.badge-clay {
+  background-color: rgba(181, 83, 47, 0.15);
+  color: var(--color-clay);
+  border: 1px solid rgba(181, 83, 47, 0.4);
+}
+
+.badge-amber {
+  background-color: rgba(201, 138, 27, 0.15);
+  color: var(--color-amber);
+  border: 1px solid rgba(201, 138, 27, 0.4);
+}
+
+/* Visible "Simulated" Badge */
+.badge-simulated {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.2);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  padding: 0.3rem 0.75rem;
+}
+
+/* 11. Form Controls */
+.fs-input, .fs-select, .fs-textarea {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  background-color: #ffffff;
+  border: 1px solid var(--color-moss);
+  border-radius: var(--radius-input);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-forest);
+  transition: border-color var(--duration-transition), box-shadow var(--duration-transition);
+}
+
+.fs-input:focus, .fs-select:focus, .fs-textarea:focus {
+  outline: none;
+  border-color: var(--color-forest);
+  box-shadow: 0 0 0 3px rgba(1, 71, 46, 0.18);
+}
+
+/* Underline Only Input (for Seasonal Alerts & Footer) */
+.fs-input-underline {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--color-sage);
+  border-radius: 0;
+  padding: 0.85rem 0;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  color: var(--color-cream);
+  transition: border-color 0.2s ease;
+}
+
+.fs-input-underline:focus {
+  outline: none;
+  border-bottom-color: var(--color-cream);
+}
+
+.fs-input-underline:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 12. Fixed Navbar */
+.navbar-fixed {
+  position: fixed;
+  top: 1.25rem;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 0 1.5rem;
+  pointer-events: none;
+}
+
+.navbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: auto;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  color: var(--color-forest);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  cursor: pointer;
+}
+
+.nav-pill-center {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(163, 177, 138, 0.4);
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-link-btn {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--color-forest);
+  background: transparent;
+  border: none;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--duration-transition) var(--ease-primary);
+  white-space: nowrap;
+}
+
+.nav-link-btn:hover {
+  background: rgba(1, 71, 46, 0.08);
+}
+
+.nav-link-btn.active {
+  background: var(--color-forest);
+  color: var(--color-cream);
+}
+
+.nav-cart-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #ffffff;
+  border: 1px solid var(--color-moss);
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-forest);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-transition) var(--ease-primary),
+              border-color var(--duration-transition) var(--ease-primary);
+}
+
+.nav-cart-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-forest);
+}
+
+.cart-count-badge {
+  background-color: var(--color-forest);
+  color: var(--color-cream);
+  font-size: 0.7rem;
+  font-weight: 800;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 13. Product Card (Aspect 4/5, 2.5rem radius, rising Quick Add) */
+.product-card {
+  aspect-ratio: 4/5;
+  border-radius: var(--radius-card);
+  border: var(--border-moss);
+  background-color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+
+.product-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-primary);
+}
+
+.product-card:hover .product-card-image {
+  transform: scale(1.1);
+}
+
+.product-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(1, 71, 46, 0.3);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.75rem;
+}
+
+.product-card:hover .product-card-overlay {
+  opacity: 1;
+}
+
+.product-card-quickadd {
+  transform: translateY(32px);
+  opacity: 0;
+  transition: transform 0.4s var(--ease-primary), opacity 0.4s var(--ease-primary);
+}
+
+.product-card:hover .product-card-quickadd {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* 14. Motion & Keyframe Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+.animate-float {
+  animation: float 7s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 8.5s ease-in-out infinite;
+  animation-delay: -3.5s;
+}
+
+/* Reveal transition */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(100px);
+  transition: opacity var(--duration-reveal) var(--ease-primary),
+              transform var(--duration-reveal) var(--ease-primary);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 15. Accessibility & Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-float, .animate-float-delayed {
+    animation: none !important;
+  }
+  .reveal-init {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Responsive Grids */
+.grid-cols-1 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+.grid-cols-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+.grid-cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.grid-cols-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.grid-cols-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; }
+
+@media (max-width: 1024px) {
+  .grid-cols-5 { grid-template-columns: repeat(3, 1fr); }
+  .grid-cols-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-cols-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .grid-cols-5, .grid-cols-4, .grid-cols-3, .grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+  .nav-pill-center {
+    display: none; /* Managed via mobile dropdown drawer */
+  }
+}
