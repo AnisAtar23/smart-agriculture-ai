@@ -13,6 +13,7 @@ import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ModulesPage } from './pages/ModulesPage';
 import { KnowledgePage } from './pages/KnowledgePage';
+import { ContactPage } from './pages/ContactPage';
 import { DesignSystemShowcasePage } from './pages/DesignSystemShowcasePage';
 import { NoiseOverlay } from './components/NoiseOverlay';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
@@ -30,6 +31,8 @@ const MainLayout = () => {
         return <ModulesPage />;
       case 'knowledge':
         return <KnowledgePage />;
+      case 'contact':
+        return <ContactPage />;
       case 'design-system':
         return <DesignSystemShowcasePage />;
       case 'diagnosis':
