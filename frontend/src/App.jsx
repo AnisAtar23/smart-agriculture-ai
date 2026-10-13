@@ -11,6 +11,7 @@ import { MarketplacePage } from './pages/MarketplacePage';
 import { ExpertConnectPage } from './pages/ExpertConnectPage';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
+import { ModulesPage } from './pages/ModulesPage';
 import { DesignSystemShowcasePage } from './pages/DesignSystemShowcasePage';
 import { NoiseOverlay } from './components/NoiseOverlay';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
@@ -24,6 +25,8 @@ const MainLayout = () => {
         return <HomePage />;
       case 'about':
         return <AboutPage />;
+      case 'modules':
+        return <ModulesPage />;
       case 'design-system':
         return <DesignSystemShowcasePage />;
       case 'diagnosis':
