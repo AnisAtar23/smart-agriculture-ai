@@ -12,6 +12,7 @@ import { ExpertConnectPage } from './pages/ExpertConnectPage';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ModulesPage } from './pages/ModulesPage';
+import { KnowledgePage } from './pages/KnowledgePage';
 import { DesignSystemShowcasePage } from './pages/DesignSystemShowcasePage';
 import { NoiseOverlay } from './components/NoiseOverlay';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
@@ -27,6 +28,8 @@ const MainLayout = () => {
         return <AboutPage />;
       case 'modules':
         return <ModulesPage />;
+      case 'knowledge':
+        return <KnowledgePage />;
       case 'design-system':
         return <DesignSystemShowcasePage />;
       case 'diagnosis':
