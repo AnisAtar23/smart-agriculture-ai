@@ -8,6 +8,7 @@ import { DiagnosisPage } from './pages/DiagnosisPage';
 import { RiskDashboard } from './pages/RiskDashboard';
 import { RecommendationsPage } from './pages/RecommendationsPage';
 import { MarketplacePage } from './pages/MarketplacePage';
+import { OrdersPage } from './pages/OrdersPage';
 import { ExpertConnectPage } from './pages/ExpertConnectPage';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -43,6 +44,8 @@ const MainLayout = () => {
         return <RecommendationsPage />;
       case 'marketplace':
         return <MarketplacePage />;
+      case 'orders':
+        return <OrdersPage />;
       case 'experts':
         return <ExpertConnectPage />;
       default:
