@@ -24,6 +24,7 @@ export const Navbar = () => {
     { id: 'home', label: 'Home' },
     { id: 'modules', label: 'Modules' },
     { id: 'diagnosis', label: 'Diagnose' },
+    { id: 'insights', label: 'Insights' },
     { id: 'marketplace', label: 'Marketplace' },
     { id: 'knowledge', label: 'Knowledge' },
     { id: 'experts', label: 'Experts' },

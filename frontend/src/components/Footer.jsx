@@ -120,7 +120,9 @@ export const Footer = () => {
                   { label: 'CNN Crop Diagnosis', tab: 'diagnosis' },
                   { label: 'NASA POWER Risk Engine', tab: 'risk' },
                   { label: 'Scientific Guidance', tab: 'recommendations' },
+                  { label: 'Regional Field Insights', tab: 'insights' },
                   { label: 'Local Agri-Marketplace', tab: 'marketplace' },
+                  { label: 'RFQ Orders Timeline', tab: 'orders' },
                   { label: 'Agronomist Consultation', tab: 'experts' },
                 ].map((item, idx) => (
                   <li key={idx}>

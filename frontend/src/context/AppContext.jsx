@@ -7,7 +7,7 @@ export const AppProvider = ({ children }) => {
   const getInitialTab = () => {
     const path = typeof window !== 'undefined' ? window.location.pathname.replace(/^\//, '') : '';
     if (path === 'design-system') return 'design-system';
-    if (['diagnosis', 'risk', 'recommendations', 'marketplace', 'experts', 'about', 'modules', 'knowledge', 'contact', 'home'].includes(path)) {
+    if (['diagnosis', 'risk', 'recommendations', 'marketplace', 'orders', 'experts', 'about', 'modules', 'knowledge', 'contact', 'insights', 'home'].includes(path)) {
       return path;
     }
     return 'home';
