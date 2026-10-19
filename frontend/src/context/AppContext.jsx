@@ -106,6 +106,7 @@ export const AppProvider = ({ children }) => {
         login,
         logout,
         cart,
+        setCart,
         refreshCart: loadCart,
         isCartOpen,
         setIsCartOpen,

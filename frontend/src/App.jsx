@@ -20,6 +20,8 @@ import { DesignSystemShowcasePage } from './pages/DesignSystemShowcasePage';
 import { NoiseOverlay } from './components/NoiseOverlay';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
 
+import { ErrorBoundary } from './components/ErrorBoundary';
+
 const MainLayout = () => {
   const { activeTab, toast } = useApp();
 
@@ -62,7 +64,9 @@ const MainLayout = () => {
       <Navbar />
 
       <main className="main-content">
-        {renderActivePage()}
+        <ErrorBoundary>
+          {renderActivePage()}
+        </ErrorBoundary>
       </main>
 
       <Footer />

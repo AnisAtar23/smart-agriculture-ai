@@ -29,6 +29,27 @@ export const RiskDashboard = () => {
 
   const [activeView, setActiveView] = useState('risk'); // 'risk' or 'soil'
 
+  // Outbreak Risk State
+  const [selectedCrop, setSelectedCrop] = useState('Tomato');
+  const [selectedRegion, setSelectedRegion] = useState('Maharashtra');
+  const [selectedSeason, setSelectedSeason] = useState('Kharif 2026');
+  const [loading, setLoading] = useState(false);
+  const [riskPercent, setRiskPercent] = useState(35);
+  const [riskLabel, setRiskLabel] = useState('Medium');
+
+  const handleAnalyze = () => {
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      showToast(`Risk recalculated for ${selectedCrop} in ${selectedRegion}`);
+    }, 400);
+  };
+
+  // Semi-circle gauge calculation (radius 60, circumference ~188.5)
+  const radius = 60;
+  const circumference = Math.PI * radius;
+  const strokeDashoffset = circumference - (riskPercent / 100) * circumference;
+
   // Soil Recommender State
   const [soilDistrict, setSoilDistrict] = useState('Kolhapur');
   const [soilColor, setSoilColor] = useState('Black');
