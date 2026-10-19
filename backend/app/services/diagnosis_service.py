@@ -111,29 +111,46 @@ def evaluate_foliar_botanical_health(image: Image.Image) -> Optional[Dict[str, A
         return None
 
 
+from app.services.botanical_api_service import botanical_api_service
+
+
 class DiagnosisService:
     """
-    Coordinates CNN disease classification, botanical heuristics, and YOLO infected-region localization.
+    Coordinates PlantNet AI botanical identification, CNN disease classification,
+    botanical heuristics, Perenual disease/treatment knowledge base, and YOLO infected-region localization.
     If diagnosis confidence is below the threshold, flags needs_expert_review=True.
     """
 
     def process_image(self, image_bytes: bytes, mock_scenario: str = None, db: Any = None) -> DiagnosisResponse:
         image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
 
-        # Botanical heuristic inspection first to avoid false Early Blight on clean or chewed leaves
+        # 1. Botanical plant species identification via PlantNet API
+        plantnet_species = botanical_api_service.identify_species(image_bytes)
+        identified_crop = plantnet_species.get("common_name") if plantnet_species else None
+
+        # 2. Pixel-level botanical foliar health validation
         botanical = evaluate_foliar_botanical_health(image)
 
         if botanical:
             confidence = botanical["confidence"]
             is_healthy = botanical["is_healthy"]
             disease_display = botanical["disease_name"]
-            crop_display = botanical["crop_name"]
+            crop_display = identified_crop or botanical["crop_name"]
             pathogen = botanical["pathogen"]
             severity = botanical["severity_level"]
             severity_pct = botanical["severity_percentage"]
             status_type = botanical["status_type"]
             direct_ans = botanical["direct_answer"]
             treatment_ans = botanical["treatment"]
+
+            # Enrich treatment with Perenual API if disease/pest
+            if not is_healthy:
+                perenual_data = botanical_api_service.query_disease_treatment(disease_display, crop_display)
+                if perenual_data and perenual_data.get("treatment"):
+                    treatment_ans = f"{botanical['treatment']} [Perenual Clinical Guideline: {perenual_data['treatment']}]"
+                    if perenual_data.get("scientific_name"):
+                        pathogen = f"{pathogen} ({perenual_data['scientific_name']})"
+
             boxes = []
             top3_preds = [TopPrediction(label=disease_display, confidence=confidence)]
             needs_expert = False
@@ -147,7 +164,7 @@ class DiagnosisService:
 
             confidence = cnn_result["confidence"]
             is_healthy = "healthy" in cnn_result["disease_name"].lower()
-            crop_display = cnn_result["crop_name"]
+            crop_display = identified_crop or cnn_result["crop_name"]
             disease_display = "Healthy Leaf (No Pathogen Detected)" if is_healthy else cnn_result["disease_name"]
             pathogen = "Normal Vegetative Tissue" if is_healthy else cnn_result["disease_name"]
             severity = "None" if is_healthy else yolo_result.get("severity_level", "Moderate")
@@ -163,7 +180,7 @@ class DiagnosisService:
             )
 
             direct_ans = (
-                "Crop foliage is completely healthy with optimal chlorophyll density. Zero fungal or bacterial lesions detected."
+                f"{crop_display} foliage is completely healthy with optimal chlorophyll density. Zero fungal or bacterial lesions detected."
                 if is_healthy
                 else f"Active {disease_display} infection identified on {crop_display}. Diagnosed with {round(confidence * 100)}% certainty."
             )
@@ -172,6 +189,15 @@ class DiagnosisService:
                 if is_healthy
                 else "Apply recommended biological or approved chemical treatment as per ICAR Package of Practices."
             )
+
+            # Query Perenual API for verified disease solution
+            if not is_healthy:
+                perenual_data = botanical_api_service.query_disease_treatment(disease_display, crop_display)
+                if perenual_data and perenual_data.get("treatment"):
+                    treatment_ans = f"{perenual_data['treatment']} Apply as per ICAR safety protocols."
+                    if perenual_data.get("scientific_name"):
+                        pathogen = f"{pathogen} ({perenual_data['scientific_name']})"
+
 
             boxes = [
                 BoundingBox(
