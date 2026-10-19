@@ -101,6 +101,40 @@ export const KnowledgePage = () => {
       causes: 'Soil microbiome depletion caused by decades of synthetic fertilizers; rebuilding humus requires 2 to 3 cropping cycles.',
       management: 'Plant leguminous cover crops (sunn hemp, dhaincha) and inoculate soil with Trichoderma and Rhizobium bio-cultures.',
     },
+    {
+      id: 5,
+      title: 'ICAR Package of Practices: Organic Bio-Formulations',
+      crop: 'Organic Care',
+      category: 'Organic Farming',
+      date: 'Oct 15, 2026',
+      readTime: '6 min read',
+      image: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=600&q=80',
+      intro: 'Official ICAR Package of Practices (PoP) for organic vegetable production. Learn precise preparations for Jeevamrut (200 L/acre), Neem Seed Kernel Extract (NSKE 5%), Trichoderma viride, and Panchagavya.',
+      symptoms: [
+        'Soil biological exhaustion and lack of active humus micro-flora.',
+        'Early sucking pest outbreaks (thrips, aphids, whiteflies) on tender foliage.',
+        'Damping-off and Fusarium seedling collar rot in nurseries.',
+      ],
+      causes: 'Lack of beneficial mycorrhizae and predator insects. Excessive nitrogenous fertilizer makes tender foliage succulent and attractive to sucking pests.',
+      management: 'Apply 200 L/acre fermented Jeevamrut with drip irrigation every 15 days. Spray NSKE 5% at dusk for sucking pests, and apply Trichoderma viride (1% WP @ 5g/L) for fungal control.',
+    },
+    {
+      id: 6,
+      title: 'Bharat GAP Standards: Export Quality & Residue Safety',
+      crop: 'GAP Standards',
+      category: 'Farming Tips',
+      date: 'Oct 18, 2026',
+      readTime: '9 min read',
+      image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80',
+      intro: 'National Horticulture Board (NHB) Good Agricultural Practices guidelines. Master Pre-Harvest Intervals (PHI), water heavy-metal testing, and certified digital spray logs to access export market premiums.',
+      symptoms: [
+        'Consignment rejections at APMC export terminals due to MRL (Maximum Residue Limit) violations.',
+        'Groundwater contamination with heavy metals and coliforms.',
+        'Post-harvest fruit fungal rotting in cold storage transit.',
+      ],
+      causes: 'Spraying synthetic systemic fungicides too close to harvest date and using untested open drain water for crop irrigation.',
+      management: 'Strictly follow 7 to 14-day Pre-Harvest Intervals (PHI) before picking. Maintain certified pesticide purchase and spray logs. Switch to closed drip systems for vegetable clusters.',
+    },
   ];
 
   const filteredArticles = articles.filter((a) => {
