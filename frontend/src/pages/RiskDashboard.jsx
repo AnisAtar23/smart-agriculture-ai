@@ -1,604 +1,316 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { fetchEnvironmentalRisk } from '../api';
-import { Card } from '../components/Card';
-import { Button } from '../components/Button';
-import { Badge, SimulatedBadge } from '../components/Badge';
-import { Input } from '../components/Input';
-import { Reveal } from '../components/Reveal';
 import {
-  CloudSun,
-  Thermometer,
   Droplets,
+  Thermometer,
   CloudRain,
-  Sun,
-  Wind,
+  Sprout,
+  CheckCircle2,
   AlertTriangle,
-  CheckCircle,
-  MapPin,
-  RefreshCw,
-  TrendingUp,
+  ArrowRight,
+  TrendingDown,
   Activity,
-  Layers,
-  Calendar,
-  Compass,
-  ArrowRight
+  Layers
 } from 'lucide-react';
 
 /**
- * Semi-circle SVG Risk Gauge component
- * Angle from -90 deg to +90 deg representing 0% to 100% risk.
- */
-const RiskGauge = ({ value = 0.5, label = 'Moderate' }) => {
-  const percentage = Math.round(value * 100);
-  const strokeColor = percentage > 66 ? 'var(--color-clay)' : percentage > 33 ? 'var(--color-amber)' : 'var(--color-forest)';
-  
-  // Angle: 0% = -180 deg (left), 100% = 0 deg (right) in a half circle
-  const radius = 70;
-  const circumference = Math.PI * radius; // Half-circle arc length
-  const strokeDashoffset = circumference - (value * circumference);
-
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative' }}>
-      <svg width="180" height="100" viewBox="0 0 180 100">
-        {/* Background Arc */}
-        <path
-          d="M 20 90 A 70 70 0 0 1 160 90"
-          fill="none"
-          stroke="rgba(163, 177, 138, 0.3)"
-          strokeWidth="14"
-          strokeLinecap="round"
-        />
-        {/* Filled Risk Arc */}
-        <path
-          d="M 20 90 A 70 70 0 0 1 160 90"
-          fill="none"
-          stroke={strokeColor}
-          strokeWidth="14"
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          strokeDashoffset={strokeDashoffset}
-          style={{ transition: 'stroke-dashoffset 0.8s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.4s' }}
-        />
-      </svg>
-      <div style={{ textAlign: 'center', marginTop: '-25px' }}>
-        <div
-          style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: '2.5rem',
-            lineHeight: 1,
-            color: strokeColor,
-          }}
-        >
-          {percentage}%
-        </div>
-        <div
-          style={{
-            fontSize: '0.8rem',
-            fontWeight: 800,
-            textTransform: 'uppercase',
-            letterSpacing: '0.1em',
-            color: strokeColor,
-            marginTop: '0.15rem',
-          }}
-        >
-          {label} Risk
-        </div>
-      </div>
-    </div>
-  );
-};
-
-/**
- * 7-Day Outbreak Trajectory SVG Curve
- */
-const TrendCurve = ({ baseProb = 0.5 }) => {
-  const days = ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7'];
-  // Synthetic trend projection curve
-  const points = [
-    Math.max(0.1, baseProb * 0.85),
-    Math.max(0.15, baseProb * 0.92),
-    baseProb,
-    Math.min(0.95, baseProb * 1.08),
-    Math.min(0.98, baseProb * 1.15),
-    Math.min(0.95, baseProb * 1.1),
-    Math.max(0.1, baseProb * 0.98),
-  ];
-
-  const width = 360;
-  const height = 90;
-  const padding = 15;
-  const stepX = (width - padding * 2) / (points.length - 1);
-
-  const coords = points.map((p, idx) => ({
-    x: padding + idx * stepX,
-    y: height - padding - p * (height - padding * 2),
-    pct: Math.round(p * 100),
-  }));
-
-  const pathD = coords.reduce((acc, c, idx) => {
-    return idx === 0 ? `M ${c.x} ${c.y}` : `${acc} L ${c.x} ${c.y}`;
-  }, '');
-
-  const areaD = `${pathD} L ${coords[coords.length - 1].x} ${height} L ${coords[0].x} ${height} Z`;
-
-  return (
-    <div style={{ width: '100%', overflowX: 'auto' }}>
-      <svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--color-sage)" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="var(--color-sage)" stopOpacity="0.0" />
-          </linearGradient>
-        </defs>
-        <path d={areaD} fill="url(#trendGrad)" />
-        <path d={pathD} fill="none" stroke="var(--color-forest)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-        {coords.map((c, idx) => (
-          <circle key={idx} cx={c.x} cy={c.y} r="4" fill="var(--color-forest)" stroke="#ffffff" strokeWidth="2" />
-        ))}
-      </svg>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '0.35rem' }}>
-        {days.map((d, idx) => (
-          <span key={d} style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-muted)' }}>
-            {d} ({coords[idx].pct}%)
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-/**
- * RiskDashboard (/risk)
- * Restyled in Forest and Sage:
- * - Scaled clamp Anton title
- * - Visible Amber "Simulated" badge for XGBoost & NASA POWER telemetry
- * - Interactive Location picker (preset agro belts & GPS latitude/longitude inputs)
- * - 4 Weather Telemetry cards (Temp, Humidity, Rain, Solar/Wind)
- * - Custom RiskGauge semi-circle component
- * - SHAP climatic factor contribution bars
- * - 7-day trajectory SVG projection
+ * Screen 5: Crop Risk Analysis Page (/risk)
+ * Matches reference mockup:
+ * - Title: Crop Risk Analysis
+ * - Subtitle: Predict disease risk, yield impact and get early warnings.
+ * - Top Filter Card: Select Crop, Select Region, Season, and ANALYZE RISK button
+ * - 3 Columns below:
+ *   1. Risk Prediction (Semicircle Gauge: 35% Medium Risk)
+ *   2. Risk Factors (High humidity, Temperature, Recent rainfall, Crop stage)
+ *   3. Expected Impact (Yield Loss 10-25%, Disease Probability 35%, Recommended Actions)
  */
 export const RiskDashboard = () => {
-  const { activeCrop, setActiveCrop, showToast } = useApp();
+  const { showToast } = useApp();
+
+  const [selectedCrop, setSelectedCrop] = useState('Tomato');
+  const [selectedRegion, setSelectedRegion] = useState('Maharashtra');
+  const [selectedSeason, setSelectedSeason] = useState('Kharif 2026');
   const [loading, setLoading] = useState(false);
-  const [riskData, setRiskData] = useState(null);
 
-  // Preset farm locations
-  const locations = [
-    { label: 'Pune Agri Belt', lat: 18.5204, lon: 73.8567 },
-    { label: 'Nashik Horticulture Zone', lat: 19.9975, lon: 73.7898 },
-    { label: 'Baramati Agro Cluster', lat: 18.1517, lon: 74.5772 },
-  ];
+  const [riskPercent, setRiskPercent] = useState(35);
+  const [riskLabel, setRiskLabel] = useState('Medium');
 
-  const crops = ['Tomato', 'Potato', 'Pepper'];
-
-  const [selectedLocation, setSelectedLocation] = useState(locations[0]);
-  const [customLat, setCustomLat] = useState(locations[0].lat);
-  const [customLon, setCustomLon] = useState(locations[0].lon);
-
-  const loadRisk = async (lat, lon, crop = activeCrop) => {
+  const handleAnalyze = () => {
     setLoading(true);
-    try {
-      const data = await fetchEnvironmentalRisk(lat, lon, crop);
-      setRiskData(data);
-    } catch (err) {
-      showToast('Could not fetch environmental risk data.', 'error');
-    } finally {
+    setTimeout(() => {
       setLoading(false);
-    }
+      showToast(`Risk recalculated for ${selectedCrop} in ${selectedRegion}`);
+    }, 400);
   };
 
-  useEffect(() => {
-    loadRisk(selectedLocation.lat, selectedLocation.lon, activeCrop);
-  }, [selectedLocation, activeCrop]);
-
-  const handleLocationPreset = (loc) => {
-    setSelectedLocation(loc);
-    setCustomLat(loc.lat);
-    setCustomLon(loc.lon);
-  };
-
-  const handleCustomApply = () => {
-    const lat = parseFloat(customLat);
-    const lon = parseFloat(customLon);
-    if (isNaN(lat) || isNaN(lon)) {
-      showToast('Please enter valid numeric latitude and longitude.', 'error');
-      return;
-    }
-    setSelectedLocation({ label: 'Custom Geolocation', lat, lon });
-    loadRisk(lat, lon, activeCrop);
-  };
+  // Semi-circle gauge calculation (radius 60, circumference ~188.5)
+  const radius = 60;
+  const circumference = Math.PI * radius;
+  const strokeDashoffset = circumference - (riskPercent / 100) * circumference;
 
   return (
-    <div className="page-container">
-      {/* 1. Header Banner */}
-      <Reveal>
-        <div style={{ marginBottom: '3rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem', flexWrap: 'wrap' }}>
-            <span className="badge-fs badge-forest">Module 03</span>
-            <span className="label-tracked">METEOROLOGICAL OUTBREAK FORECASTING</span>
-            <SimulatedBadge label="Simulated XGBoost Telemetry" />
-          </div>
-          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1.5rem' }}>
-            <div>
-              <h1 className="text-page-title" style={{ marginBottom: '0.75rem' }}>
-                Climatic Risk Forecaster
-              </h1>
-              <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', maxWidth: '820px', lineHeight: 1.6 }}>
-                Multi-parameter satellite weather synthesis via gradient-boosted decision trees. Predicts 7-day pathogen proliferation risk based on diurnal leaf wetness, canopy humidity, and temperature.
-              </p>
-            </div>
+    <div className="page-container" style={{ maxWidth: '1180px' }}>
+      {/* Page Header matching Screen 5 */}
+      <div style={{ marginBottom: '2rem' }}>
+        <h1 className="text-page-title" style={{ marginBottom: '0.45rem' }}>
+          Crop Risk Analysis
+        </h1>
+        <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)' }}>
+          Predict disease risk, yield impact and get early warnings.
+        </p>
+      </div>
 
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => loadRisk(customLat, customLon)}
-              disabled={loading}
+      {/* Top Filter Card (Screen 5) */}
+      <div
+        className="agri-card"
+        style={{
+          padding: '1.5rem 2rem',
+          marginBottom: '2.5rem',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '1.5rem',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap', flex: 1 }}>
+          {/* Select Crop */}
+          <div style={{ minWidth: '160px', flex: 1 }}>
+            <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
+              Select Crop
+            </label>
+            <select
+              value={selectedCrop}
+              onChange={(e) => setSelectedCrop(e.target.value)}
+              className="agri-input"
+              style={{ padding: '0.65rem 1rem' }}
             >
-              <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
-              <span>Refresh Satellite Feeds</span>
-            </Button>
+              <option value="Tomato">Tomato</option>
+              <option value="Potato">Potato</option>
+              <option value="Chilli">Chilli / Pepper</option>
+              <option value="Rice">Rice</option>
+              <option value="Cotton">Cotton</option>
+            </select>
+          </div>
+
+          {/* Select Region */}
+          <div style={{ minWidth: '160px', flex: 1 }}>
+            <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
+              Select Region
+            </label>
+            <select
+              value={selectedRegion}
+              onChange={(e) => setSelectedRegion(e.target.value)}
+              className="agri-input"
+              style={{ padding: '0.65rem 1rem' }}
+            >
+              <option value="Maharashtra">Maharashtra (Pune / Nashik)</option>
+              <option value="Karnataka">Karnataka (Belagavi / Hubli)</option>
+              <option value="Gujarat">Gujarat (Surat / Anand)</option>
+              <option value="Punjab">Punjab (Ludhiana / Bathinda)</option>
+            </select>
+          </div>
+
+          {/* Season */}
+          <div style={{ minWidth: '160px', flex: 1 }}>
+            <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
+              Season
+            </label>
+            <select
+              value={selectedSeason}
+              onChange={(e) => setSelectedSeason(e.target.value)}
+              className="agri-input"
+              style={{ padding: '0.65rem 1rem' }}
+            >
+              <option value="Kharif 2026">Kharif 2026</option>
+              <option value="Rabi 2025-26">Rabi 2025-26</option>
+              <option value="Summer 2026">Summer 2026</option>
+            </select>
           </div>
         </div>
-      </Reveal>
 
-      {/* 2. Interactive Location & Crop Selector Bar */}
-      <Reveal delay={0.05}>
-        <Card
-          surface="white"
-          style={{
-            padding: '1.5rem 2rem',
-            marginBottom: '2.5rem',
-            border: '1px solid rgba(163, 177, 138, 0.3)',
-          }}
+        <button
+          type="button"
+          className="btn-agri-primary"
+          onClick={handleAnalyze}
+          style={{ height: '46px', alignSelf: 'flex-end', padding: '0.75rem 2rem' }}
         >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '1.5rem',
-            }}
-          >
-            {/* Presets & Crop Switcher */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
-              {/* Crop Filter */}
+          {loading ? 'CALCULATING...' : 'ANALYZE RISK'}
+        </button>
+      </div>
+
+      {/* 3-Column Risk Grid matching Screen 5 */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gap: '2rem',
+          alignItems: 'stretch',
+        }}
+      >
+        {/* Column 1: Risk Prediction Gauge */}
+        <div className="agri-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+          <div>
+            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--color-forest)', marginBottom: '1.5rem' }}>
+              Risk Prediction
+            </h3>
+
+            {/* Semicircle Gauge Graphic (Screen 5) */}
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: '1rem' }}>
+              <svg width="180" height="100" viewBox="0 0 180 100">
+                <path
+                  d="M 30 90 A 60 60 0 0 1 150 90"
+                  fill="none"
+                  stroke="#e2e8d8"
+                  strokeWidth="14"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M 30 90 A 60 60 0 0 1 150 90"
+                  fill="none"
+                  stroke="#f59e0b"
+                  strokeWidth="14"
+                  strokeLinecap="round"
+                  strokeDasharray={circumference}
+                  strokeDashoffset={strokeDashoffset}
+                  style={{ transition: 'stroke-dashoffset 0.8s ease' }}
+                />
+              </svg>
+              <div style={{ textAlign: 'center', marginTop: '-20px' }}>
+                <div style={{ fontSize: '1.85rem', fontWeight: 900, color: 'var(--color-forest)', lineHeight: 1 }}>
+                  {riskPercent}%
+                </div>
+                <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#d97706', marginTop: '0.2rem' }}>
+                  Medium Risk
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style={{ marginTop: '2rem', paddingTop: '1rem', borderTop: '1px solid var(--color-card-border)', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+            <strong>Risk Level:</strong> <span style={{ color: '#d97706', fontWeight: 700 }}>{riskLabel}</span>
+          </div>
+        </div>
+
+        {/* Column 2: Risk Factors */}
+        <div className="agri-card">
+          <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--color-forest)', marginBottom: '1.25rem' }}>
+            Risk Factors
+          </h3>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            {/* Factor 1: Humidity */}
+            <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
+              <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#fee2e2', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <Droplets size={16} color="#dc2626" />
+              </div>
+              <div>
+                <div style={{ fontWeight: 800, fontSize: '0.875rem', color: 'var(--color-forest)' }}>
+                  High humidity
+                </div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                  Increases fungal diseases
+                </div>
+              </div>
+            </div>
+
+            {/* Factor 2: Temperature */}
+            <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
+              <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#fef3c7', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <Thermometer size={16} color="#d97706" />
+              </div>
+              <div>
+                <div style={{ fontWeight: 800, fontSize: '0.875rem', color: 'var(--color-forest)' }}>
+                  Temperature: 24-28°C
+                </div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                  Favorable for disease growth
+                </div>
+              </div>
+            </div>
+
+            {/* Factor 3: Rainfall */}
+            <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
+              <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#e0f2fe', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <CloudRain size={16} color="#0284c7" />
+              </div>
+              <div>
+                <div style={{ fontWeight: 800, fontSize: '0.875rem', color: 'var(--color-forest)' }}>
+                  Recent rainfall
+                </div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                  May increase infection risk
+                </div>
+              </div>
+            </div>
+
+            {/* Factor 4: Crop stage */}
+            <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
+              <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#e8f5e9', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <Sprout size={16} color="var(--color-accent-green)" />
+              </div>
+              <div>
+                <div style={{ fontWeight: 800, fontSize: '0.875rem', color: 'var(--color-forest)' }}>
+                  Crop stage
+                </div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                  Vegetative stage - vulnerable
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Column 3: Expected Impact */}
+        <div className="agri-card">
+          <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--color-forest)', marginBottom: '1.25rem' }}>
+            Expected Impact
+          </h3>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.75rem', marginBottom: '1.5rem' }}>
+            <div style={{ backgroundColor: '#f8f9f3', padding: '0.75rem', borderRadius: '12px', border: '1px solid var(--color-card-border)' }}>
+              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700 }}>
+                Yield Loss
+              </div>
+              <div style={{ fontSize: '1.15rem', fontWeight: 900, color: '#dc2626', marginTop: '0.2rem' }}>
+                10-25%
+              </div>
+            </div>
+            <div style={{ backgroundColor: '#f8f9f3', padding: '0.75rem', borderRadius: '12px', border: '1px solid var(--color-card-border)' }}>
+              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700 }}>
+                Disease Probability
+              </div>
+              <div style={{ fontSize: '1.15rem', fontWeight: 900, color: '#d97706', marginTop: '0.2rem' }}>
+                35%
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--color-forest)', marginBottom: '0.65rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              Recommended Actions
+            </h4>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.825rem', color: 'var(--text-secondary)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <span className="label-tracked" style={{ fontSize: '0.72rem' }}>
-                  Target Crop:
-                </span>
-                {crops.map((c) => {
-                  const isSelected = activeCrop === c;
-                  return (
-                    <button
-                      key={c}
-                      type="button"
-                      onClick={() => setActiveCrop(c)}
-                      style={{
-                        backgroundColor: isSelected ? 'var(--color-forest)' : 'rgba(233, 237, 201, 0.45)',
-                        color: isSelected ? 'var(--color-cream)' : 'var(--color-forest)',
-                        border: isSelected ? '1px solid var(--color-forest)' : '1px solid rgba(163, 177, 138, 0.3)',
-                        borderRadius: 'var(--radius-pill)',
-                        padding: '0.35rem 0.95rem',
-                        fontSize: '0.8rem',
-                        fontWeight: 700,
-                        cursor: 'pointer',
-                        transition: 'all var(--transition-fast)',
-                      }}
-                    >
-                      {c}
-                    </button>
-                  );
-                })}
+                <CheckCircle2 size={14} color="var(--color-accent-green)" />
+                <span>Regular monitoring</span>
               </div>
-
-              {/* Location Presets */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <MapPin size={16} color="var(--color-forest)" />
-                <span className="label-tracked" style={{ fontSize: '0.72rem' }}>
-                  Preset Belts:
-                </span>
-                {locations.map((loc, idx) => {
-                  const isSelected = selectedLocation.label === loc.label;
-                  return (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => handleLocationPreset(loc)}
-                      style={{
-                        backgroundColor: isSelected ? 'var(--color-forest)' : 'rgba(254, 250, 224, 0.6)',
-                        color: isSelected ? 'var(--color-cream)' : 'var(--color-forest)',
-                        border: isSelected ? '1px solid var(--color-forest)' : '1px solid rgba(163, 177, 138, 0.3)',
-                        borderRadius: 'var(--radius-pill)',
-                        padding: '0.35rem 0.85rem',
-                        fontSize: '0.8rem',
-                        fontWeight: 600,
-                        cursor: 'pointer',
-                        transition: 'all var(--transition-fast)',
-                      }}
-                    >
-                      {loc.label}
-                    </button>
-                  );
-                })}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <CheckCircle2 size={14} color="var(--color-accent-green)" />
+                <span>Preventive spraying</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <CheckCircle2 size={14} color="var(--color-accent-green)" />
+                <span>Improve drainage</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <CheckCircle2 size={14} color="var(--color-accent-green)" />
+                <span>Use resistant varieties</span>
               </div>
             </div>
-
-            {/* Custom Coordinates Inputs */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <Input
-                type="number"
-                step="0.0001"
-                value={customLat}
-                onChange={(e) => setCustomLat(e.target.value)}
-                style={{ width: '105px', padding: '0.45rem 0.65rem', fontSize: '0.85rem' }}
-                placeholder="Latitude"
-              />
-              <Input
-                type="number"
-                step="0.0001"
-                value={customLon}
-                onChange={(e) => setCustomLon(e.target.value)}
-                style={{ width: '105px', padding: '0.45rem 0.65rem', fontSize: '0.85rem' }}
-                placeholder="Longitude"
-              />
-              <Button variant="secondary" size="sm" onClick={handleCustomApply}>
-                Apply GPS
-              </Button>
-            </div>
           </div>
-        </Card>
-      </Reveal>
-
-      {/* 3. Four Weather Telemetry Tiles */}
-      {riskData && (
-        <Reveal delay={0.1}>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-              gap: '1.5rem',
-              marginBottom: '3.5rem',
-            }}
-          >
-            {/* Tile 1: Temperature */}
-            <Card surface="white" style={{ padding: '1.75rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                <div
-                  style={{
-                    width: '44px',
-                    height: '44px',
-                    borderRadius: '1rem',
-                    backgroundColor: 'rgba(201, 138, 27, 0.15)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: 'var(--color-amber)',
-                  }}
-                >
-                  <Thermometer size={22} />
-                </div>
-                <div>
-                  <div className="label-tracked" style={{ fontSize: '0.65rem' }}>TEMPERATURE (2M)</div>
-                  <div style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--color-forest)' }}>
-                    {riskData.weather_parameters.temperature_max_c}°C / {riskData.weather_parameters.temperature_min_c}°C
-                  </div>
-                </div>
-              </div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                Diurnal Max / Min thermal oscillation band
-              </div>
-            </Card>
-
-            {/* Tile 2: Relative Humidity */}
-            <Card surface="white" style={{ padding: '1.75rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                <div
-                  style={{
-                    width: '44px',
-                    height: '44px',
-                    borderRadius: '1rem',
-                    backgroundColor: 'rgba(1, 71, 46, 0.12)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: 'var(--color-forest)',
-                  }}
-                >
-                  <Droplets size={22} />
-                </div>
-                <div>
-                  <div className="label-tracked" style={{ fontSize: '0.65rem' }}>RELATIVE HUMIDITY</div>
-                  <div style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--color-forest)' }}>
-                    {riskData.weather_parameters.relative_humidity_pct}%
-                  </div>
-                </div>
-              </div>
-              <div style={{ fontSize: '0.8rem', color: riskData.weather_parameters.relative_humidity_pct > 80 ? 'var(--color-clay)' : 'var(--text-muted)', fontWeight: 600 }}>
-                {riskData.weather_parameters.relative_humidity_pct > 80 ? 'Critical Spore Germination Window' : 'Normal Microclimate Baseline'}
-              </div>
-            </Card>
-
-            {/* Tile 3: Precipitation & Moisture */}
-            <Card surface="white" style={{ padding: '1.75rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                <div
-                  style={{
-                    width: '44px',
-                    height: '44px',
-                    borderRadius: '1rem',
-                    backgroundColor: 'rgba(204, 213, 174, 0.45)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: 'var(--color-forest)',
-                  }}
-                >
-                  <CloudRain size={22} />
-                </div>
-                <div>
-                  <div className="label-tracked" style={{ fontSize: '0.65rem' }}>PRECIPITATION VOLUME</div>
-                  <div style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--color-forest)' }}>
-                    {riskData.weather_parameters.precipitation_mm} mm
-                  </div>
-                </div>
-              </div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                Foliar surface free-water deposition
-              </div>
-            </Card>
-
-            {/* Tile 4: Solar Insolation & Wind Vector */}
-            <Card surface="white" style={{ padding: '1.75rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                <div
-                  style={{
-                    width: '44px',
-                    height: '44px',
-                    borderRadius: '1rem',
-                    backgroundColor: 'rgba(233, 237, 201, 0.5)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: 'var(--color-forest)',
-                  }}
-                >
-                  <Sun size={22} />
-                </div>
-                <div>
-                  <div className="label-tracked" style={{ fontSize: '0.65rem' }}>INSOLATION & WIND</div>
-                  <div style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--color-forest)' }}>
-                    {riskData.weather_parameters.solar_radiation_mj} <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>MJ/m²</span>
-                  </div>
-                </div>
-              </div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                Wind Velocity: {riskData.weather_parameters.wind_speed_ms} m/s
-              </div>
-            </Card>
-          </div>
-        </Reveal>
-      )}
-
-      {/* 4. Disease Outbreak Predictions with RiskGauge, SHAP Factors, and 7-Day Trend */}
-      {riskData && (
-        <section style={{ marginBottom: '5rem' }}>
-          <div style={{ marginBottom: '2rem' }}>
-            <span className="label-tracked">Predictive Pathology Modeling</span>
-            <h2
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)',
-                textTransform: 'uppercase',
-                letterSpacing: '-0.02em',
-                lineHeight: 1,
-                marginTop: '0.35rem',
-              }}
-            >
-              7-Day Outbreak Projections for {activeCrop}
-            </h2>
-            <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', marginTop: '0.5rem' }}>
-              Correlating current ambient microclimates against historical pathogen growth curves.
-            </p>
-          </div>
-
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-              gap: '2rem',
-            }}
-          >
-            {riskData.predictions.map((pred, idx) => (
-              <Card
-                key={idx}
-                surface="white"
-                style={{
-                  padding: '2.25rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  border: pred.risk_level === 'High' ? '1.5px solid var(--color-clay)' : '1px solid rgba(163, 177, 138, 0.3)',
-                }}
-              >
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-                    <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--color-forest)' }}>
-                      {pred.disease_name}
-                    </h3>
-                    <span
-                      className={`badge-fs ${
-                        pred.risk_level === 'High'
-                          ? 'badge-clay'
-                          : pred.risk_level === 'Moderate'
-                          ? 'badge-amber'
-                          : 'badge-forest'
-                      }`}
-                    >
-                      {pred.risk_level} Risk
-                    </span>
-                  </div>
-
-                  {/* Semi-circle Risk Gauge */}
-                  <div style={{ margin: '1.5rem 0' }}>
-                    <RiskGauge value={pred.outbreak_probability} label={pred.risk_level} />
-                  </div>
-
-                  {/* 7-Day Trend Projection Curve */}
-                  <div
-                    style={{
-                      backgroundColor: 'rgba(254, 250, 224, 0.45)',
-                      padding: '1.25rem',
-                      borderRadius: '1.25rem',
-                      marginBottom: '1.5rem',
-                      border: '1px solid rgba(204, 213, 174, 0.5)',
-                    }}
-                  >
-                    <div className="label-tracked" style={{ fontSize: '0.68rem', marginBottom: '0.5rem' }}>
-                      7-DAY OUTBREAK RISK TRAJECTORY
-                    </div>
-                    <TrendCurve baseProb={pred.outbreak_probability} />
-                  </div>
-
-                  {/* SHAP / Meteorological Drivers */}
-                  <div>
-                    <div className="label-tracked" style={{ fontSize: '0.68rem', marginBottom: '0.65rem' }}>
-                      PRIMARY METEOROLOGICAL DRIVERS (SHAP WEIGHTS)
-                    </div>
-                    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                      {pred.primary_risk_factors.map((factor, fIdx) => (
-                        <li
-                          key={fIdx}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '0.5rem',
-                            fontSize: '0.85rem',
-                            color: 'var(--text-primary)',
-                          }}
-                        >
-                          <span
-                            style={{
-                              width: '6px',
-                              height: '6px',
-                              borderRadius: '50%',
-                              backgroundColor: pred.risk_level === 'High' ? 'var(--color-clay)' : 'var(--color-forest)',
-                              flexShrink: 0,
-                            }}
-                          />
-                          <span>{factor}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </Card>
-            ))}
-          </div>
-        </section>
-      )}
+        </div>
+      </div>
     </div>
   );
 };

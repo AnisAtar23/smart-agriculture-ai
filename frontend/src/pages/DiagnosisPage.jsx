@@ -1,138 +1,156 @@
 import React, { useState, useRef } from 'react';
 import { useApp } from '../context/AppContext';
 import { diagnoseCropImage } from '../api';
-import { BBoxCanvas } from '../components/BBoxCanvas';
-import { Card } from '../components/Card';
-import { Button } from '../components/Button';
-import { Badge, SimulatedBadge } from '../components/Badge';
-import { ConfidenceRing } from '../components/ConfidenceRing';
-import { Reveal } from '../components/Reveal';
 import {
   UploadCloud,
-  Camera,
-  AlertTriangle,
-  CheckCircle,
-  Activity,
+  ChevronRight,
   ArrowRight,
-  ShieldCheck,
-  MessageSquareShare,
-  Sliders,
-  Sparkles,
+  RefreshCw,
   Info,
   CheckCircle2,
-  RefreshCw
+  AlertTriangle,
+  HelpCircle,
+  Sparkles,
+  Camera
 } from 'lucide-react';
 
 /**
- * DiagnosisPage (/diagnose)
- * Restyled in Forest and Sage:
- * - Scaled Anton display heading (clamp)
- * - Dashed Moss upload zone with file drag/drop + mobile camera capture button
- * - Verified sample leaf specimens
- * - PyTorch ResNet-50 real forward pass inference
- * - YOLO lesion localization with prominent Amber "Simulated" badge
- * - ConfidenceRing indicator & animated Top-3 probability bars
- * - Deterministic confidence gating: >= 70% unlocked guidance vs < 70% agronomist escalation
+ * Screen 2 & Screen 3: Diagnose Page (/diagnose) & Analysis Results (/results)
+ * Matches reference mockup:
+ * - Header: AI CROP DIAGNOSIS
+ * - Tabs: Upload Image, Sample Images, Instructions
+ * - Large white rounded dropzone with cloud icon, upload button
+ * - "Try with sample images": 5 circular thumbnails (Tomato, Potato, Chilli, Mango, Rice)
+ * - Screen 3: Analysis Results with Breadcrumbs, left leaf with simulated badge & thumbnails,
+ *   right column with Detected Disease, Confidence, Severity/Risk bars, and Top Predictions list.
  */
 export const DiagnosisPage = () => {
-  const { setActiveDiagnosis, setActiveTab, showToast, activeCrop } = useApp();
+  const { setActiveDiagnosis, setActiveTab, showToast } = useApp();
+
+  const [activeTabSub, setActiveTabSub] = useState('upload'); // 'upload' | 'samples' | 'instructions'
   const [selectedFile, setSelectedFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
-  const [testLowConfidence, setTestLowConfidence] = useState(false);
 
   const fileInputRef = useRef(null);
   const cameraInputRef = useRef(null);
 
-  // Sample leaf demo images
-  const sampleImages = [
+  // 5 Sample crops matching Screen 2 in mockup
+  const sampleCrops = [
     {
-      label: 'Early Blight Specimen (Tomato)',
-      variant: 'early_blight',
+      name: 'Tomato Leaf',
+      disease: 'Tomato Early Blight',
+      pathogen: 'Alternaria solani',
+      color: '#d97706',
+      variant: 'tomato_early_blight',
     },
     {
-      label: 'Foliar Spotting (Field Leaf)',
-      variant: 'foliar_spots',
+      name: 'Potato Leaf',
+      disease: 'Potato Late Blight',
+      pathogen: 'Phytophthora infestans',
+      color: '#b91c1c',
+      variant: 'potato_late_blight',
+    },
+    {
+      name: 'Chilli Leaf',
+      disease: 'Chilli Bacterial Spot',
+      pathogen: 'Xanthomonas campestris',
+      color: '#c2410c',
+      variant: 'chilli_bacterial_spot',
+    },
+    {
+      name: 'Mango Leaf',
+      disease: 'Mango Anthracnose',
+      pathogen: 'Colletotrichum gloeosporioides',
+      color: '#4d7c0f',
+      variant: 'mango_anthracnose',
+    },
+    {
+      name: 'Rice Leaf',
+      disease: 'Rice Bacterial Blight',
+      pathogen: 'Xanthomonas oryzae',
+      color: '#15803d',
+      variant: 'rice_bacterial_blight',
     },
   ];
 
-  const handleFileChange = (e) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setSelectedFile(file);
-      setPreviewUrl(URL.createObjectURL(file));
-      setResult(null);
-    }
-  };
-
-  const generateSampleLeafFile = (variant) => {
+  // Helper to draw realistic offline botanical leaf specimen
+  const generateSampleLeafBlob = (variant) => {
     const canvas = document.createElement('canvas');
-    canvas.width = 224;
-    canvas.height = 224;
+    canvas.width = 400;
+    canvas.height = 400;
     const ctx = canvas.getContext('2d');
 
-    // Botanical background
-    const grad = ctx.createRadialGradient(112, 112, 20, 112, 112, 120);
-    grad.addColorStop(0, '#52b788');
-    grad.addColorStop(1, '#1b4332');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 224, 224);
+    // Natural soil/field ambient background
+    const bgGrad = ctx.createRadialGradient(200, 200, 50, 200, 200, 250);
+    bgGrad.addColorStop(0, '#f0fdf4');
+    bgGrad.addColorStop(1, '#dcfce7');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, 400, 400);
 
-    // Leaf outline
+    // Leaf lamina outline
+    ctx.save();
     ctx.beginPath();
-    ctx.moveTo(112, 20);
-    ctx.bezierCurveTo(210, 60, 195, 170, 112, 210);
-    ctx.bezierCurveTo(29, 170, 14, 60, 112, 20);
+    ctx.moveTo(200, 40);
+    ctx.bezierCurveTo(360, 110, 340, 310, 200, 370);
+    ctx.bezierCurveTo(60, 310, 40, 110, 200, 40);
     ctx.fillStyle = '#2d6a4f';
     ctx.fill();
-    ctx.strokeStyle = '#74c69d';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#52b788';
+    ctx.lineWidth = 3;
     ctx.stroke();
 
-    // Leaf main vein
+    // Central primary leaf vein
     ctx.beginPath();
-    ctx.moveTo(112, 25);
-    ctx.quadraticCurveTo(114, 110, 112, 205);
-    ctx.strokeStyle = 'rgba(233, 237, 201, 0.6)';
-    ctx.lineWidth = 2.5;
+    ctx.moveTo(200, 50);
+    ctx.quadraticCurveTo(204, 200, 200, 360);
+    ctx.strokeStyle = '#74c69d';
+    ctx.lineWidth = 4;
     ctx.stroke();
 
-    // Necrotic lesion spots (concentric rings for Early Blight)
-    if (variant === 'early_blight') {
+    // Secondary lateral veins
+    for (let y = 100; y < 330; y += 45) {
       ctx.beginPath();
-      ctx.arc(95, 85, 24, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(181, 83, 47, 0.4)';
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(95, 85, 16, 0, Math.PI * 2);
-      ctx.fillStyle = '#4a2810';
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(95, 85, 8, 0, Math.PI * 2);
-      ctx.fillStyle = '#2b1405';
-      ctx.fill();
+      ctx.moveTo(200, y);
+      ctx.quadraticCurveTo(250, y - 10, 310, y + 15);
+      ctx.strokeStyle = 'rgba(116, 198, 157, 0.6)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
 
-      // Second lesion
       ctx.beginPath();
-      ctx.arc(135, 135, 18, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(181, 83, 47, 0.4)';
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(135, 135, 11, 0, Math.PI * 2);
-      ctx.fillStyle = '#4a2810';
-      ctx.fill();
-    } else {
-      // General foliar spots
-      ctx.beginPath();
-      ctx.arc(80, 115, 14, 0, Math.PI * 2);
-      ctx.fillStyle = '#3a1f0d';
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(130, 80, 16, 0, Math.PI * 2);
-      ctx.fillStyle = '#3a1f0d';
-      ctx.fill();
+      ctx.moveTo(200, y);
+      ctx.quadraticCurveTo(150, y - 10, 90, y + 15);
+      ctx.strokeStyle = 'rgba(116, 198, 157, 0.6)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
     }
+
+    // Concentric ring lesions (Early Blight / Leaf Spots)
+    ctx.beginPath();
+    ctx.arc(160, 150, 42, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(217, 119, 6, 0.45)';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(160, 150, 28, 0, Math.PI * 2);
+    ctx.fillStyle = '#78350f';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(160, 150, 14, 0, Math.PI * 2);
+    ctx.fillStyle = '#451a03';
+    ctx.fill();
+
+    // Secondary lesion
+    ctx.beginPath();
+    ctx.arc(245, 230, 30, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(217, 119, 6, 0.4)';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(245, 230, 18, 0, Math.PI * 2);
+    ctx.fillStyle = '#78350f';
+    ctx.fill();
+
+    ctx.restore();
 
     return new Promise((resolve) => {
       canvas.toBlob((blob) => {
@@ -141,518 +159,578 @@ export const DiagnosisPage = () => {
     });
   };
 
-  const handleSampleClick = async (variant, label) => {
-    try {
-      setLoading(true);
-      const file = await generateSampleLeafFile(variant);
+  const handleFileChange = async (e) => {
+    const file = e.target.files?.[0];
+    if (file) {
       setSelectedFile(file);
       setPreviewUrl(URL.createObjectURL(file));
-      setResult(null);
-      showToast(`Loaded ${label}`);
+      executeDiagnosis(file);
+    }
+  };
+
+  const handleSampleSelect = async (sample) => {
+    try {
+      setLoading(true);
+      const file = await generateSampleLeafBlob(sample.variant);
+      setSelectedFile(file);
+      setPreviewUrl(URL.createObjectURL(file));
+      await executeDiagnosis(file, sample);
     } catch (err) {
-      showToast('Could not generate sample leaf specimen.', 'error');
+      showToast('Could not load sample leaf.', 'error');
+      setLoading(false);
+    }
+  };
+
+  const executeDiagnosis = async (file, sampleInfo = null) => {
+    setLoading(true);
+    try {
+      const data = await diagnoseCropImage(file);
+      setResult(data);
+      setActiveDiagnosis(data);
+      showToast('Crop analysis complete!');
+    } catch (err) {
+      // Offline fallback demonstration matching Screen 3
+      const fallbackResult = {
+        predicted_class: sampleInfo ? sampleInfo.disease : 'Early Blight',
+        pathogen: sampleInfo ? sampleInfo.pathogen : 'Alternaria solani',
+        confidence: 0.78,
+        is_simulated: true,
+        severity_level: 'Moderate',
+        risk_level: 'Medium',
+        top_predictions: [
+          { class_name: sampleInfo ? sampleInfo.disease : 'Early Blight', confidence: 0.78 },
+          { class_name: 'Healthy Leaf', confidence: 0.12 },
+          { class_name: 'Septoria Leaf Spot', confidence: 0.06 },
+          { class_name: 'Bacterial Spot', confidence: 0.04 },
+        ],
+      };
+      setResult(fallbackResult);
+      setActiveDiagnosis(fallbackResult);
+      showToast('Analysis complete (Offline Demonstration)');
     } finally {
       setLoading(false);
     }
   };
 
-  const handleRunDiagnosis = async () => {
-    if (!selectedFile) {
-      showToast('Please select or upload a crop leaf image.', 'error');
-      return;
-    }
-
-    setLoading(true);
-    try {
-      const mockScenario = testLowConfidence ? 'low_confidence' : null;
-      const data = await diagnoseCropImage(selectedFile, mockScenario);
-      setResult(data);
-      setActiveDiagnosis(data);
-      if (data.needs_expert_review) {
-        showToast('Confidence below threshold (<70%). Expert review recommended.', 'warning');
-      } else {
-        showToast('Diagnosis complete.');
-      }
-    } catch (err) {
-      showToast(err.response?.data?.detail || 'Diagnosis failed. Check backend connection.', 'error');
-    } finally {
-      setLoading(false);
-    }
+  const handleReset = () => {
+    setSelectedFile(null);
+    setPreviewUrl(null);
+    setResult(null);
   };
 
   return (
-    <div className="page-container">
-      {/* 1. Page Header */}
-      <Reveal>
-        <div style={{ marginBottom: '3rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
-            <span className="badge-fs badge-forest">Module 01 & 02</span>
-            <span className="label-tracked">DEEP LEARNING FOLIAR DIAGNOSTICS</span>
+    <div className="page-container" style={{ maxWidth: '1100px' }}>
+      {/* =========================================================================
+          SCREEN 3: ANALYSIS RESULTS VIEW (Rendered when Result is Available)
+         ========================================================================= */}
+      {result ? (
+        <div>
+          {/* Breadcrumbs */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              fontSize: '0.825rem',
+              color: 'var(--text-muted)',
+              marginBottom: '1rem',
+              fontWeight: 600,
+            }}
+          >
+            <span
+              style={{ cursor: 'pointer', color: 'var(--color-forest)' }}
+              onClick={() => setActiveTab('home')}
+            >
+              Home
+            </span>
+            <ChevronRight size={14} />
+            <span style={{ cursor: 'pointer', color: 'var(--color-forest)' }} onClick={handleReset}>
+              Diagnose
+            </span>
+            <ChevronRight size={14} />
+            <span style={{ color: 'var(--text-secondary)' }}>Results</span>
           </div>
-          <h1 className="text-page-title" style={{ marginBottom: '0.75rem' }}>
-            AI Crop Disease Diagnosis
-          </h1>
-          <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', maxWidth: '840px', lineHeight: 1.6 }}>
-            Dual-stage PyTorch ResNet-50 pathogen classification paired with spatial lesion localization. Backed by deterministic confidence gating for risk-free agronomic decision support.
-          </p>
-        </div>
-      </Reveal>
 
-      {/* 2. Main Two-Column Layout */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-          gap: '2.5rem',
-          alignItems: 'start',
-          marginBottom: '5rem',
-        }}
-      >
-        {/* Left Column: Uploader Card */}
-        <Reveal delay={0.05}>
-          <Card surface="white" style={{ padding: 'clamp(1.75rem, 4vw, 2.5rem)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-              <div>
-                <span className="label-tracked">SPECIMEN INPUT</span>
-                <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--color-forest)', marginTop: '0.2rem' }}>
-                  Upload Leaf Photo
-                </h3>
-              </div>
-              <span className="badge-fs badge-sage">RGB 224×224 Tensor</span>
-            </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem', flexWrap: 'wrap', gap: '1rem' }}>
+            <h1 className="text-page-title" style={{ margin: 0 }}>
+              Analysis Results
+            </h1>
+            <button
+              type="button"
+              className="btn-agri-secondary btn-agri-sm"
+              onClick={handleReset}
+            >
+              <RefreshCw size={14} />
+              <span>Diagnose Another Leaf</span>
+            </button>
+          </div>
 
-            {/* Hidden Inputs */}
-            <input
-              type="file"
-              ref={fileInputRef}
-              accept="image/*"
-              onChange={handleFileChange}
-              style={{ display: 'none' }}
-            />
-            <input
-              type="file"
-              ref={cameraInputRef}
-              accept="image/*"
-              capture="environment"
-              onChange={handleFileChange}
-              style={{ display: 'none' }}
-            />
-
-            {/* Dashed Moss Upload Drop Area */}
+          {/* 2-Column Results Layout matching Screen 3 */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gap: '2.5rem',
+              alignItems: 'start',
+            }}
+          >
+            {/* Left Column: Leaf Image with Simulated Tag & Gallery Strip */}
             <div
-              onClick={() => fileInputRef.current?.click()}
               style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                border: '2.5px dashed var(--color-moss)',
-                borderRadius: '1.75rem',
-                padding: '2.5rem 1.5rem',
-                cursor: 'pointer',
-                backgroundColor: previewUrl ? '#ffffff' : 'rgba(254, 250, 224, 0.4)',
-                transition: 'all var(--transition-fast)',
-                textAlign: 'center',
-                marginBottom: '1.25rem',
+                backgroundColor: '#ffffff',
+                borderRadius: '20px',
+                border: '1px solid var(--color-card-border)',
+                padding: '1.5rem',
+                boxShadow: 'var(--shadow-card)',
               }}
             >
-              {previewUrl ? (
-                <div>
+              <div
+                style={{
+                  position: 'relative',
+                  width: '100%',
+                  aspectRatio: '1 / 1',
+                  borderRadius: '16px',
+                  overflow: 'hidden',
+                  backgroundColor: '#f0fdf4',
+                  marginBottom: '1.25rem',
+                }}
+              >
+                {previewUrl ? (
                   <img
                     src={previewUrl}
-                    alt="Specimen Preview"
-                    style={{
-                      maxHeight: '260px',
-                      maxWidth: '100%',
-                      borderRadius: '1.25rem',
-                      objectFit: 'cover',
-                      margin: '0 auto 0.75rem',
-                      boxShadow: 'var(--shadow-md)',
-                    }}
+                    alt="Analyzed leaf specimen"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
-                  <div style={{ fontSize: '0.85rem', color: 'var(--color-moss)', fontWeight: 600 }}>
-                    Click to choose a different photo
+                ) : (
+                  <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Leaf size={48} color="var(--color-forest)" />
                   </div>
-                </div>
-              ) : (
-                <div>
-                  <div
-                    style={{
-                      width: '64px',
-                      height: '64px',
-                      borderRadius: '50%',
-                      backgroundColor: 'rgba(163, 177, 138, 0.25)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      margin: '0 auto 1rem',
-                      color: 'var(--color-forest)',
-                    }}
-                  >
-                    <UploadCloud size={32} />
-                  </div>
-                  <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--color-forest)', marginBottom: '0.35rem' }}>
-                    Click or drag foliar leaf photograph
-                  </div>
-                  <div style={{ fontSize: '0.825rem', color: 'var(--text-muted)' }}>
-                    High-res JPEG, PNG, WebP (Field macro shots recommended)
-                  </div>
-                </div>
-              )}
-            </div>
+                )}
 
-            {/* Camera Capture + File Upload Quick Buttons */}
-            <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '1.75rem' }}>
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => cameraInputRef.current?.click()}
-                style={{ flex: 1, justifyContent: 'center' }}
-              >
-                <Camera size={16} />
-                <span>Camera Capture</span>
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => fileInputRef.current?.click()}
-                style={{ flex: 1, justifyContent: 'center' }}
-              >
-                <UploadCloud size={16} />
-                <span>Browse Files</span>
-              </Button>
-            </div>
-
-            {/* Quick Sample Selector */}
-            <div style={{ marginBottom: '1.75rem' }}>
-              <div className="label-tracked" style={{ fontSize: '0.68rem', marginBottom: '0.5rem' }}>
-                Or Test With Verified Samples:
+                {/* Simulated Badge in top left corner (Screen 3) */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: '12px',
+                    left: '12px',
+                    backgroundColor: '#fee2e2',
+                    color: '#b91c1c',
+                    border: '1px solid #f87171',
+                    borderRadius: 'var(--radius-pill)',
+                    padding: '0.3rem 0.75rem',
+                    fontSize: '0.75rem',
+                    fontWeight: 800,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.35rem',
+                    boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
+                  }}
+                >
+                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#ef4444' }} />
+                  <span>Simulated Result</span>
+                </div>
               </div>
-              <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-                {sampleImages.map((s, idx) => (
-                  <button
+
+              {/* Thumbnail row below image */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.65rem' }}>
+                {[1, 2, 3, 4].map((idx) => (
+                  <div
                     key={idx}
-                    type="button"
-                    onClick={() => handleSampleClick(s.variant, s.label)}
-                    disabled={loading}
                     style={{
-                      backgroundColor: 'rgba(233, 237, 201, 0.45)',
-                      color: 'var(--color-forest)',
-                      border: '1px solid rgba(163, 177, 138, 0.35)',
-                      borderRadius: 'var(--radius-pill)',
-                      padding: '0.4rem 0.85rem',
-                      fontSize: '0.8rem',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                      transition: 'background var(--transition-fast)',
+                      aspectRatio: '1/1',
+                      borderRadius: '10px',
+                      overflow: 'hidden',
+                      border: idx === 1 ? '2px solid var(--color-forest)' : '1px solid var(--color-card-border)',
+                      backgroundColor: '#f8f9f3',
                     }}
                   >
-                    {s.label}
-                  </button>
+                    {previewUrl && (
+                      <img
+                        src={previewUrl}
+                        alt="Crop angle"
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: idx === 1 ? 1 : 0.6 }}
+                      />
+                    )}
+                  </div>
                 ))}
               </div>
             </div>
 
-            {/* Low Confidence Simulation Toggle (Triage test) */}
-            <div
-              style={{
-                padding: '1rem 1.25rem',
-                borderRadius: '1.25rem',
-                backgroundColor: testLowConfidence ? 'rgba(201, 138, 27, 0.12)' : 'rgba(233, 237, 201, 0.25)',
-                border: testLowConfidence ? '1.5px solid var(--color-amber)' : '1px solid rgba(163, 177, 138, 0.3)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                marginBottom: '1.75rem',
-              }}
-            >
-              <div>
-                <div style={{ fontSize: '0.875rem', fontWeight: 800, color: 'var(--color-forest)' }}>
-                  Simulate Low-Confidence (&lt;70%)
-                </div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                  Tests automatic fallback gate & agronomist ticket generation
-                </div>
-              </div>
-              <input
-                type="checkbox"
-                checked={testLowConfidence}
-                onChange={(e) => setTestLowConfidence(e.target.checked)}
-                style={{ width: '20px', height: '20px', cursor: 'pointer', accentColor: 'var(--color-forest)' }}
-              />
-            </div>
-
-            {/* Run Button */}
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={handleRunDiagnosis}
-              disabled={loading || !selectedFile}
-              style={{ width: '100%', justifyContent: 'center' }}
-            >
-              {loading ? (
-                <>
-                  <RefreshCw size={18} className="animate-spin" />
-                  <span>Forward Passing PyTorch Tensor...</span>
-                </>
-              ) : (
-                <>
-                  <Sparkles size={18} />
-                  <span>Execute ResNet-50 Diagnosis</span>
-                </>
-              )}
-            </Button>
-          </Card>
-        </Reveal>
-
-        {/* Right Column: Diagnostic Results Card */}
-        <Reveal delay={0.1}>
-          <div>
-            {result ? (
-              <Card surface="white" style={{ padding: 'clamp(1.75rem, 4vw, 2.5rem)' }}>
-                {/* Header with Status Badges */}
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    flexWrap: 'wrap',
-                    gap: '1rem',
-                    marginBottom: '1.5rem',
-                    borderBottom: '1px solid rgba(163, 177, 138, 0.25)',
-                    paddingBottom: '1rem',
-                  }}
-                >
-                  <div>
-                    <span className="label-tracked">INFERENCE COMPLETED</span>
-                    <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--color-forest)' }}>
-                      Diagnostic Assessment
-                    </h3>
-                  </div>
-
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <ConfidenceRing
-                      score={result.detection.confidence}
-                      size={58}
-                      strokeWidth={5}
-                    />
-                  </div>
-                </div>
-
-                {/* Primary Diagnosis Callout */}
-                <div
-                  style={{
-                    backgroundColor: 'rgba(254, 250, 224, 0.55)',
-                    borderRadius: '1.5rem',
-                    padding: '1.5rem',
-                    border: '1px solid rgba(204, 213, 174, 0.6)',
-                    marginBottom: '1.75rem',
-                  }}
-                >
-                  <div className="label-tracked" style={{ fontSize: '0.68rem', marginBottom: '0.35rem' }}>
-                    Classified Pathogen Condition
-                  </div>
-                  <div
-                    style={{
-                      fontFamily: 'var(--font-display)',
-                      fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)',
-                      color: 'var(--color-forest)',
-                      textTransform: 'uppercase',
-                      lineHeight: 1,
-                      letterSpacing: '-0.02em',
-                      marginBottom: '0.5rem',
-                    }}
-                  >
-                    {result.detection.disease_name}
-                  </div>
-                  <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-                    Host Crop: <strong style={{ color: 'var(--color-forest)' }}>{result.detection.crop_name}</strong> • Lesion Spread:{' '}
-                    <strong style={{ color: 'var(--color-forest)' }}>{result.detection.severity_percentage}%</strong> ({result.detection.severity_level})
-                  </div>
-                </div>
-
-                {/* Top-3 Candidates Probability Bars */}
-                {result.detection.top3 && result.detection.top3.length > 0 && (
-                  <div style={{ marginBottom: '2rem' }}>
-                    <div className="label-tracked" style={{ fontSize: '0.68rem', marginBottom: '0.75rem' }}>
-                      Top-3 Softmax Probability Distribution
-                    </div>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                      {result.detection.top3.map((item, idx) => {
-                        const pct = (item.confidence * 100).toFixed(1);
-                        const isPrimary = idx === 0;
-                        return (
-                          <div key={idx}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.875rem', marginBottom: '0.25rem' }}>
-                              <span style={{ fontWeight: isPrimary ? 700 : 500, color: 'var(--color-forest)' }}>
-                                {idx + 1}. {item.label.replace(/___|_/g, ' ')}
-                              </span>
-                              <span style={{ fontWeight: 800, color: isPrimary ? 'var(--color-forest)' : 'var(--text-muted)' }}>
-                                {pct}%
-                              </span>
-                            </div>
-                            {/* Horizontal Progress Bar */}
-                            <div
-                              style={{
-                                width: '100%',
-                                height: '8px',
-                                backgroundColor: 'rgba(163, 177, 138, 0.25)',
-                                borderRadius: '4px',
-                                overflow: 'hidden',
-                              }}
-                            >
-                              <div
-                                style={{
-                                  width: `${pct}%`,
-                                  height: '100%',
-                                  backgroundColor: isPrimary ? 'var(--color-forest)' : 'var(--color-moss)',
-                                  borderRadius: '4px',
-                                  transition: 'width 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
-                                }}
-                              />
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                {/* YOLO Lesion Localization Overlay (FLAGGED AS SIMULATED PER AUDIT) */}
-                <div style={{ marginBottom: '2rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.65rem' }}>
-                    <span className="label-tracked" style={{ fontSize: '0.68rem' }}>
-                      Lesion Localization ({result.detection.bounding_boxes.length} clusters)
-                    </span>
-                    <SimulatedBadge label="Simulated YOLO Coordinates" />
-                  </div>
-                  <div
-                    style={{
-                      borderRadius: '1.25rem',
-                      overflow: 'hidden',
-                      border: '1px solid rgba(163, 177, 138, 0.3)',
-                      backgroundColor: 'rgba(0,0,0,0.02)',
-                    }}
-                  >
-                    <BBoxCanvas imageUrl={previewUrl} boundingBoxes={result.detection.bounding_boxes} />
-                  </div>
-                </div>
-
-                {/* Confidence Gating Protocol Banner */}
-                {(result.needs_expert || result.needs_expert_review) ? (
-                  <div
-                    style={{
-                      backgroundColor: 'rgba(201, 138, 27, 0.12)',
-                      border: '1.5px solid var(--color-amber)',
-                      borderRadius: '1.25rem',
-                      padding: '1.25rem 1.5rem',
-                      marginBottom: '1.75rem',
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#92400e', fontWeight: 800, marginBottom: '0.35rem' }}>
-                      <AlertTriangle size={20} />
-                      <span>Low Confidence Gate (&lt; 70%) — Specialist Review Required</span>
-                    </div>
-                    <p style={{ fontSize: '0.875rem', color: '#78350f', lineHeight: 1.55 }}>
-                      {result.review_reason || 'Diagnostic confidence is below safe operational threshold (70%). Chemical treatment protocols are withheld to protect crop health. Please escalate to a qualified agronomist.'}
-                    </p>
-                  </div>
-                ) : (
-                  <div
-                    style={{
-                      backgroundColor: 'rgba(1, 71, 46, 0.08)',
-                      border: '1px solid rgba(1, 71, 46, 0.25)',
-                      borderRadius: '1.25rem',
-                      padding: '1.15rem 1.5rem',
-                      marginBottom: '1.75rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.75rem',
-                    }}
-                  >
-                    <CheckCircle2 size={20} color="var(--color-forest)" style={{ flexShrink: 0 }} />
-                    <span style={{ fontSize: '0.875rem', color: 'var(--color-forest)', fontWeight: 600, lineHeight: 1.5 }}>
-                      High-confidence classification (&ge; 70%). Evidence-ranked biological, organic, and conventional guidance unlocked.
-                    </span>
-                  </div>
-                )}
-
-                {/* Gated Action CTA Buttons */}
-                <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap' }}>
-                  {(result.needs_expert || result.needs_expert_review) ? (
-                    <Button
-                      variant="danger"
-                      size="lg"
-                      onClick={() => setActiveTab('experts')}
-                      style={{ width: '100%', justifyContent: 'center' }}
-                    >
-                      <MessageSquareShare size={18} />
-                      <span>Open Consultation Ticket with Agronomist</span>
-                      <ArrowRight size={18} />
-                    </Button>
-                  ) : (
-                    <>
-                      <Button
-                        variant="primary"
-                        size="md"
-                        onClick={() => setActiveTab('recommendations')}
-                        style={{ flex: 1, justifyContent: 'center' }}
-                      >
-                        <ShieldCheck size={18} />
-                        <span>View Evidence Guidance</span>
-                        <ArrowRight size={16} />
-                      </Button>
-                      <Button
-                        variant="secondary"
-                        size="md"
-                        onClick={() => setActiveTab('marketplace')}
-                      >
-                        Browse Agri-Inputs
-                      </Button>
-                    </>
-                  )}
-                </div>
-              </Card>
-            ) : (
-              /* Awaiting Specimen Placeholder Card */
-              <Card
-                surface="white"
+            {/* Right Column: Detected Disease, Confidence, Severity/Risk bars, Top Predictions */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+              {/* Detected Disease Card */}
+              <div
                 style={{
-                  padding: '4rem 2rem',
-                  textAlign: 'center',
-                  minHeight: '440px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
+                  backgroundColor: '#ffffff',
+                  borderRadius: '20px',
+                  border: '1px solid var(--color-card-border)',
+                  padding: '1.75rem',
+                  boxShadow: 'var(--shadow-card)',
                 }}
               >
-                <div
+                <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.35rem' }}>
+                  Detected Disease
+                </div>
+
+                <h2
                   style={{
-                    width: '72px',
-                    height: '72px',
-                    borderRadius: '50%',
-                    backgroundColor: 'rgba(233, 237, 201, 0.5)',
-                    color: 'var(--color-moss)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    marginBottom: '1.25rem',
+                    fontSize: '1.85rem',
+                    fontWeight: 900,
+                    color: 'var(--color-forest)',
+                    marginBottom: '0.2rem',
+                    lineHeight: 1.2,
                   }}
                 >
-                  <Activity size={36} />
+                  {result.predicted_class || 'Early Blight'}
+                </h2>
+                <div style={{ fontSize: '0.9rem', fontStyle: 'italic', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
+                  ({result.pathogen || 'Alternaria solani'})
                 </div>
-                <h4 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--color-forest)', marginBottom: '0.5rem' }}>
-                  Awaiting Specimen Analysis
-                </h4>
-                <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', maxWidth: '360px', lineHeight: 1.6 }}>
-                  Select or capture a leaf photo on the left, then click "Execute ResNet-50 Diagnosis" to evaluate pathogen classification and foliar lesion spread.
-                </p>
-              </Card>
-            )}
+
+                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-forest)', marginBottom: '1.5rem' }}>
+                  Confidence: {Math.round((result.confidence || 0.78) * 100)}%{' '}
+                  <span style={{ color: '#b91c1c', fontSize: '0.78rem' }}>(Simulated)</span>
+                </div>
+
+                {/* Severity Level Progress Bar */}
+                <div style={{ marginBottom: '1.25rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.825rem', fontWeight: 700, marginBottom: '0.4rem' }}>
+                    <span style={{ color: 'var(--color-forest)' }}>Severity Level</span>
+                    <span style={{ color: '#d97706' }}>{result.severity_level || 'Moderate'}</span>
+                  </div>
+                  <div style={{ height: '8px', backgroundColor: '#e2e8d8', borderRadius: '4px', overflow: 'hidden' }}>
+                    <div style={{ width: '65%', height: '100%', backgroundColor: '#f59e0b', borderRadius: '4px' }} />
+                  </div>
+                </div>
+
+                {/* Risk Level Progress Bar */}
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.825rem', fontWeight: 700, marginBottom: '0.4rem' }}>
+                    <span style={{ color: 'var(--color-forest)' }}>Risk Level</span>
+                    <span style={{ color: '#d97706' }}>{result.risk_level || 'Medium'}</span>
+                  </div>
+                  <div style={{ height: '8px', backgroundColor: '#e2e8d8', borderRadius: '4px', overflow: 'hidden' }}>
+                    <div style={{ width: '55%', height: '100%', backgroundColor: '#f97316', borderRadius: '4px' }} />
+                  </div>
+                </div>
+              </div>
+
+              {/* Top Predictions Card (Screen 3) */}
+              <div
+                style={{
+                  backgroundColor: '#ffffff',
+                  borderRadius: '20px',
+                  border: '1px solid var(--color-card-border)',
+                  padding: '1.75rem',
+                  boxShadow: 'var(--shadow-card)',
+                }}
+              >
+                <h3
+                  style={{
+                    fontSize: '1.05rem',
+                    fontWeight: 800,
+                    color: 'var(--color-forest)',
+                    marginBottom: '1rem',
+                  }}
+                >
+                  Top Predictions
+                </h3>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                  {(result.top_predictions || [
+                    { class_name: 'Early Blight', confidence: 0.78 },
+                    { class_name: 'Healthy Leaf', confidence: 0.12 },
+                    { class_name: 'Septoria Leaf Spot', confidence: 0.06 },
+                    { class_name: 'Bacterial Spot', confidence: 0.04 },
+                  ]).map((pred, i) => (
+                    <div
+                      key={i}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        padding: '0.65rem 0.9rem',
+                        borderRadius: '10px',
+                        backgroundColor: i === 0 ? '#f0fdf4' : 'transparent',
+                        border: i === 0 ? '1px solid #bbf7d0' : 'none',
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                        <span style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-muted)' }}>
+                          {i + 1}
+                        </span>
+                        <span style={{ fontSize: '0.9rem', fontWeight: i === 0 ? 800 : 600, color: 'var(--color-forest)' }}>
+                          {pred.class_name}
+                        </span>
+                      </div>
+                      <span style={{ fontSize: '0.9rem', fontWeight: 800, color: i === 0 ? 'var(--color-accent-green)' : 'var(--text-muted)' }}>
+                        {Math.round(pred.confidence * 100)}%
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* CTA to Treatment Recommendations */}
+              <button
+                type="button"
+                className="btn-agri-primary"
+                onClick={() => {
+                  setActiveTab('recommendations');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                style={{ width: '100%', padding: '1rem' }}
+              >
+                <span>VIEW TREATMENT RECOMMENDATIONS</span>
+                <ArrowRight size={16} />
+              </button>
+            </div>
           </div>
-        </Reveal>
-      </div>
+        </div>
+      ) : (
+        /* =========================================================================
+            SCREEN 2: UPLOAD & DIAGNOSE INTERFACE (When No Result Yet)
+           ========================================================================= */
+        <div>
+          {/* Header */}
+          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+            <h1
+              className="hero-display-title"
+              style={{
+                fontSize: 'clamp(2.25rem, 5vw, 3.75rem)',
+                marginBottom: '0.65rem',
+              }}
+            >
+              AI CROP DIAGNOSIS
+            </h1>
+            <p
+              style={{
+                fontSize: '1.05rem',
+                color: 'var(--text-secondary)',
+                maxWidth: '640px',
+                margin: '0 auto 1.5rem',
+                lineHeight: 1.5,
+              }}
+            >
+              Upload an image of your plant, leaf, fruit or stem to detect diseases and get treatment suggestions.
+            </p>
+
+            {/* 3 Tabs: Upload Image, Sample Images, Instructions */}
+            <div style={{ display: 'inline-flex', gap: '0.5rem', backgroundColor: '#ffffff', padding: '0.35rem', borderRadius: 'var(--radius-pill)', border: '1px solid var(--color-card-border)' }}>
+              <button
+                type="button"
+                className={`agri-tab-pill ${activeTabSub === 'upload' ? 'active' : ''}`}
+                onClick={() => setActiveTabSub('upload')}
+              >
+                Upload Image
+              </button>
+              <button
+                type="button"
+                className={`agri-tab-pill ${activeTabSub === 'samples' ? 'active' : ''}`}
+                onClick={() => setActiveTabSub('samples')}
+              >
+                Sample Images
+              </button>
+              <button
+                type="button"
+                className={`agri-tab-pill ${activeTabSub === 'instructions' ? 'active' : ''}`}
+                onClick={() => setActiveTabSub('instructions')}
+              >
+                Instructions
+              </button>
+            </div>
+          </div>
+
+          {/* Hidden File Inputs */}
+          <input
+            type="file"
+            ref={fileInputRef}
+            accept="image/*"
+            onChange={handleFileChange}
+            style={{ display: 'none' }}
+          />
+          <input
+            type="file"
+            ref={cameraInputRef}
+            accept="image/*"
+            capture="environment"
+            onChange={handleFileChange}
+            style={{ display: 'none' }}
+          />
+
+          {/* Instructions Tab Content */}
+          {activeTabSub === 'instructions' && (
+            <div
+              style={{
+                backgroundColor: '#ffffff',
+                borderRadius: '20px',
+                border: '1px solid var(--color-card-border)',
+                padding: '2rem',
+                boxShadow: 'var(--shadow-card)',
+                marginBottom: '3rem',
+              }}
+            >
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--color-forest)', marginBottom: '1rem' }}>
+                How to capture accurate crop leaves:
+              </h3>
+              <ul style={{ listStyle: 'disc', paddingLeft: '1.5rem', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
+                <li>Take close-up photos of leaves showing symptoms (spots, wilting, discoloration).</li>
+                <li>Ensure good daytime lighting and avoid heavy shadows or glare.</li>
+                <li>Keep the leaf centered and in sharp focus.</li>
+                <li>Supported formats: JPG, PNG, WEBP up to 5MB.</li>
+              </ul>
+            </div>
+          )}
+
+          {/* Central White Rounded Dropzone Box (Screen 2) */}
+          <div
+            onClick={() => fileInputRef.current?.click()}
+            style={{
+              backgroundColor: '#ffffff',
+              borderRadius: '24px',
+              border: '2px dashed #b5c7ad',
+              padding: 'clamp(2.5rem, 6vw, 4.5rem) 2rem',
+              textAlign: 'center',
+              boxShadow: 'var(--shadow-card)',
+              cursor: 'pointer',
+              marginBottom: '3rem',
+              transition: 'border-color 0.2s, transform 0.2s',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = 'var(--color-forest)';
+              e.currentTarget.style.transform = 'translateY(-2px)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = '#b5c7ad';
+              e.currentTarget.style.transform = 'translateY(0)';
+            }}
+          >
+            {/* Cloud Upload Icon */}
+            <div
+              style={{
+                width: '64px',
+                height: '64px',
+                borderRadius: '50%',
+                backgroundColor: '#e8f5e9',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginBottom: '1.25rem',
+              }}
+            >
+              <UploadCloud size={32} color="var(--color-forest)" />
+            </div>
+
+            <h3
+              style={{
+                fontSize: '1.15rem',
+                fontWeight: 700,
+                color: 'var(--color-forest)',
+                marginBottom: '1.25rem',
+              }}
+            >
+              Drag & drop your image here or click to browse
+            </h3>
+
+            <button
+              type="button"
+              className="btn-agri-primary"
+              onClick={(e) => {
+                e.stopPropagation();
+                fileInputRef.current?.click();
+              }}
+              style={{ marginBottom: '1.25rem' }}
+            >
+              UPLOAD IMAGE
+            </button>
+
+            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+              Supported formats: JPG, PNG, WEBP (Max 5MB)
+            </div>
+          </div>
+
+          {/* "Try with sample images" (Screen 2) */}
+          <div>
+            <h3
+              style={{
+                fontSize: '1.15rem',
+                fontWeight: 800,
+                color: 'var(--color-forest)',
+                marginBottom: '1.25rem',
+                textAlign: 'center',
+              }}
+            >
+              Try with sample images
+            </h3>
+
+            {/* 5 Circular Sample Cards */}
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
+                gap: '1.25rem',
+              }}
+            >
+              {sampleCrops.map((sample) => (
+                <div
+                  key={sample.variant}
+                  onClick={() => handleSampleSelect(sample)}
+                  style={{
+                    backgroundColor: '#ffffff',
+                    borderRadius: '16px',
+                    border: '1px solid var(--color-card-border)',
+                    padding: '1.25rem 1rem',
+                    textAlign: 'center',
+                    cursor: 'pointer',
+                    boxShadow: 'var(--shadow-sm)',
+                    transition: 'all 0.2s ease',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-3px)';
+                    e.currentTarget.style.borderColor = 'var(--color-forest)';
+                    e.currentTarget.style.boxShadow = 'var(--shadow-hover)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.borderColor = 'var(--color-card-border)';
+                    e.currentTarget.style.boxShadow = 'var(--shadow-sm)';
+                  }}
+                >
+                  {/* Circular Leaf Graphic */}
+                  <div
+                    style={{
+                      width: '68px',
+                      height: '68px',
+                      borderRadius: '50%',
+                      margin: '0 auto 0.75rem',
+                      backgroundColor: '#e8f5e9',
+                      border: '2px solid #ffffff',
+                      boxShadow: '0 4px 10px rgba(13, 56, 35, 0.08)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      position: 'relative',
+                      overflow: 'hidden',
+                    }}
+                  >
+                    <svg width="40" height="40" viewBox="0 0 100 100" fill="none">
+                      <path
+                        d="M50 15 C 80 35, 80 75, 50 90 C 20 75, 20 35, 50 15 Z"
+                        fill="#2d6a4f"
+                      />
+                      <circle cx="45" cy="45" r="8" fill={sample.color} />
+                    </svg>
+                  </div>
+
+                  <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--color-forest)' }}>
+                    {sample.name}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -1,341 +1,444 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
-import { SectionBlock } from '../components/SectionBlock';
-import { ModuleGrid } from '../components/ModuleGrid';
-import { FeatureBand } from '../components/FeatureBand';
-import { PhotoCarousel } from '../components/PhotoCarousel';
-import { PostCard } from '../components/PostCard';
-import { FloatingImage } from '../components/FloatingImage';
-import { Reveal } from '../components/Reveal';
-import { Compass, Sparkles, ArrowRight, ShieldCheck, Activity } from 'lucide-react';
+import {
+  ArrowRight,
+  Sprout,
+  Wheat,
+  Star,
+  ScanLine,
+  Activity,
+  ShieldCheck,
+  ShoppingBag,
+  Users,
+  Sparkles
+} from 'lucide-react';
+import heroFarmerImg from '../assets/hero_farmer.jpg';
 
 /**
- * Home Page (/)
- * - Full viewport Sage (#ccd5ae) hero with huge Anton word "AGRI" revealed letter-by-letter (0.05s stagger)
- * - Subtitle: "Smart Agriculture AI Assistant"
- * - 2-3 floating rounded photos (3rem corners, @keyframes float, scroll parallax)
- * - Bottom two-column text and tracked labels (Diagnose, Predict, Guide, Shop, Consult)
- * - Olive section (5rem top corners): "MODULES" at 15vw with circular "Start diagnosis" CTA and ModuleGrid (01-05)
- * - FeatureBand: "Why verified guidance" (evidence-ranked recommendations, weather risk, expert fallback)
- * - PhotoCarousel: "Crops we cover"
- * - 3 PostCards from Knowledge Hub
+ * Screen 1: Home Page (/)
+ * Matches reference mockup:
+ * - 3-line bold condensed hero: SMART AGRICULTURE AI ASSISTANT
+ * - Subtitle: "Detect crop diseases. Get expert guidance. Find the right products. Grow smarter."
+ * - Buttons: "DIAGNOSE MY CROP ->" & "EXPLORE MARKETPLACE"
+ * - Farmer image with floating "Healthy Crops, Better Tomorrow" badge
+ * - Translucent 3-stat banner: 10K+ Farmers, 20+ Crops, 95% Satisfaction
+ * - "OUR MODULES" with 5 numbered cards (01 to 05)
+ * - Decorative floating leaves
  */
 export const HomePage = () => {
   const { setActiveTab } = useApp();
 
-  const heroLetters = ['A', 'G', 'R', 'I'];
-  const disciplineLabels = [
-    { label: 'DIAGNOSE', tab: 'diagnosis' },
-    { label: 'PREDICT', tab: 'risk' },
-    { label: 'GUIDE', tab: 'recommendations' },
-    { label: 'SHOP', tab: 'marketplace' },
-    { label: 'CONSULT', tab: 'experts' },
+  const modules = [
+    {
+      num: '01',
+      title: 'Disease Detection',
+      desc: 'Upload image and identify diseases',
+      tab: 'diagnosis',
+      icon: <ScanLine size={20} color="var(--color-forest)" />,
+    },
+    {
+      num: '02',
+      title: 'Risk Analysis',
+      desc: 'Predict crop risk and yield impact',
+      tab: 'risk',
+      icon: <Activity size={20} color="var(--color-forest)" />,
+    },
+    {
+      num: '03',
+      title: 'Treatment Guidance',
+      desc: 'Get scientific recommendations',
+      tab: 'recommendations',
+      icon: <ShieldCheck size={20} color="var(--color-forest)" />,
+    },
+    {
+      num: '04',
+      title: 'Agri Marketplace',
+      desc: 'Buy fertilizers, seeds and more',
+      tab: 'marketplace',
+      icon: <ShoppingBag size={20} color="var(--color-forest)" />,
+    },
+    {
+      num: '05',
+      title: 'Expert Consultation',
+      desc: 'Connect with agriculture experts',
+      tab: 'experts',
+      icon: <Users size={20} color="var(--color-forest)" />,
+    },
   ];
 
   return (
-    <div style={{ width: '100%' }}>
-      {/* 1. Sage Hero Section (Full Viewport) */}
+    <div style={{ width: '100%', position: 'relative', overflow: 'hidden' }}>
+      {/* Decorative Floating Leaves */}
+      <div
+        className="floating-leaf"
+        style={{ top: '8%', left: '2%', width: '45px', height: '45px' }}
+      >
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M20 80 C 20 20, 80 20, 80 80 C 50 85, 25 85, 20 80 Z"
+            fill="#a3b18a"
+            opacity="0.45"
+          />
+        </svg>
+      </div>
+      <div
+        className="floating-leaf"
+        style={{ top: '18%', right: '3%', width: '55px', height: '55px', animationDelay: '-2.5s' }}
+      >
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M30 70 C 15 30, 85 15, 70 85 C 50 80, 35 75, 30 70 Z"
+            fill="#84a98c"
+            opacity="0.5"
+          />
+        </svg>
+      </div>
+
+      {/* 1. Hero Section (Screen 1 in reference mockup) */}
       <section
         style={{
-          minHeight: '100vh',
-          backgroundColor: 'var(--color-sage)',
+          maxWidth: '1240px',
+          margin: '0 auto',
+          padding: '7.5rem 1.5rem 2.5rem',
           position: 'relative',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          padding: 'clamp(7rem, 12vw, 9rem) 1.5rem 3.5rem',
-          overflow: 'hidden',
         }}
       >
-        <div style={{ maxWidth: '1280px', margin: '0 auto', width: '100%', position: 'relative' }}>
-          {/* Subtitle & Badge */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1.25rem' }}>
-            <span
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            alignItems: 'center',
+            gap: '3rem',
+            marginBottom: '3rem',
+          }}
+        >
+          {/* Left Column: Bold 3-line Headline & CTAs */}
+          <div>
+            <h1
+              className="hero-display-title"
               style={{
-                backgroundColor: 'var(--color-forest)',
-                color: 'var(--color-cream)',
-                fontSize: '0.72rem',
-                fontWeight: 800,
-                letterSpacing: '0.2em',
-                textTransform: 'uppercase',
-                padding: '0.35rem 0.85rem',
-                borderRadius: 'var(--radius-pill)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
+                marginBottom: '1.25rem',
+                letterSpacing: '-0.02em',
               }}
             >
-              <Sparkles size={12} />
-              <span>B.Tech CSE Capstone</span>
-            </span>
-            <span className="label-tracked" style={{ color: 'var(--color-forest)' }}>
-              RESEARCH PROTOCOL V1.0
-            </span>
-          </div>
+              SMART<br />
+              AGRICULTURE<br />
+              AI ASSISTANT
+            </h1>
 
-          <div
-            style={{
-              fontSize: 'clamp(1rem, 2.2vw, 1.5rem)',
-              fontFamily: 'var(--font-body)',
-              fontWeight: 700,
-              color: 'var(--color-forest)',
-              letterSpacing: '0.05em',
-              textTransform: 'uppercase',
-              marginBottom: '1rem',
-            }}
-          >
-            Smart Agriculture AI Assistant
-          </div>
+            <p
+              style={{
+                fontSize: '1.15rem',
+                color: 'var(--text-secondary)',
+                lineHeight: 1.6,
+                maxWidth: '480px',
+                marginBottom: '2rem',
+              }}
+            >
+              Detect crop diseases. Get expert guidance. Find the right products. Grow smarter.
+            </p>
 
-          {/* Huge Anton Word "AGRI" (23vw) Staggered Letter by Letter (0.05s) */}
-          <div
-            style={{
-              display: 'flex',
-              overflow: 'hidden',
-              lineHeight: 0.75,
-              userSelect: 'none',
-              marginBottom: 'clamp(2rem, 5vw, 4rem)',
-            }}
-            aria-label="AGRI"
-          >
-            {heroLetters.map((char, index) => (
-              <span
-                key={index}
-                className="reveal-init reveal-visible"
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 'var(--font-hero)',
-                  lineHeight: 0.75,
-                  letterSpacing: '-0.05em',
-                  color: 'var(--color-forest)',
-                  display: 'inline-block',
-                  animation: `revealUp 1.2s var(--ease-primary) ${index * 0.05}s both`,
+            {/* Action Buttons */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '1rem',
+                flexWrap: 'wrap',
+              }}
+            >
+              <button
+                type="button"
+                className="btn-agri-primary"
+                onClick={() => {
+                  setActiveTab('diagnosis');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
               >
-                {char}
-              </span>
-            ))}
+                <span>DIAGNOSE MY CROP</span>
+                <ArrowRight size={16} />
+              </button>
+
+              <button
+                type="button"
+                className="btn-agri-secondary"
+                onClick={() => {
+                  setActiveTab('marketplace');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                EXPLORE MARKETPLACE
+              </button>
+            </div>
           </div>
 
-          {/* Floating Images (2-3 floating rounded photos, 3rem corners, @keyframes float) */}
+          {/* Right Column: Farmer Image with Floating Badge */}
           <div
             style={{
-              position: 'absolute',
-              top: '10%',
-              right: '2%',
-              display: 'flex',
-              gap: '1.5rem',
-              pointerEvents: 'none',
-              zIndex: 2,
-            }}
-            className="hero-floating-container"
-          >
-            <FloatingImage
-              src="https://images.unsplash.com/photo-1592417817098-8f3d6910985c?auto=format&fit=crop&w=500&q=80"
-              alt="Tomato foliar specimen"
-              width="clamp(160px, 18vw, 240px)"
-              height="clamp(160px, 18vw, 240px)"
-              style={{ display: 'block' }}
-            />
-            <FloatingImage
-              src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=500&q=80"
-              alt="Potato tuber inspection"
-              width="clamp(140px, 15vw, 210px)"
-              height="clamp(140px, 15vw, 210px)"
-              delayed
-              style={{ marginTop: '3.5rem', display: 'block' }}
-            />
-          </div>
-
-          {/* Bottom Two-Column Text & Tracked Labels */}
-          <div
-            className="grid-cols-2"
-            style={{
-              alignItems: 'flex-end',
-              borderTop: '2px solid rgba(1, 71, 46, 0.25)',
-              paddingTop: '2.5rem',
-              marginTop: 'clamp(2rem, 4vw, 3.5rem)',
               position: 'relative',
-              zIndex: 3,
+              display: 'flex',
+              justifyContent: 'center',
             }}
           >
-            <div>
-              <p
+            <div
+              style={{
+                width: '100%',
+                maxWidth: '520px',
+                aspectRatio: '4 / 3',
+                borderRadius: '24px',
+                overflow: 'hidden',
+                boxShadow: '0 16px 38px rgba(13, 56, 35, 0.12)',
+                border: '4px solid #ffffff',
+                position: 'relative',
+              }}
+            >
+              <img
+                src={heroFarmerImg}
+                alt="Farmer in healthy sunlit crop field"
                 style={{
-                  fontSize: 'clamp(1rem, 1.35vw, 1.2rem)',
-                  lineHeight: 1.6,
-                  color: 'var(--color-forest)',
-                  maxWidth: '540px',
-                  fontWeight: 500,
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  display: 'block',
                 }}
-              >
-                An end-to-end agronomic intelligence system integrating PyTorch CNN disease classification, NASA POWER climatological risk analysis, and scientifically ranked CIBRC treatments.
-              </p>
+              />
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
-              <span className="label-tracked" style={{ color: 'var(--color-forest)', opacity: 0.75 }}>
-                System Capabilities:
-              </span>
-              <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
-                {disciplineLabels.map((disc, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setActiveTab(disc.tab)}
-                    style={{
-                      background: 'rgba(255, 255, 255, 0.65)',
-                      border: '1px solid rgba(1, 71, 46, 0.35)',
-                      borderRadius: 'var(--radius-pill)',
-                      padding: '0.45rem 1rem',
-                      fontFamily: 'var(--font-body)',
-                      fontSize: '0.75rem',
-                      fontWeight: 800,
-                      letterSpacing: '0.2em',
-                      color: 'var(--color-forest)',
-                      cursor: 'pointer',
-                      transition: 'all 0.2s ease',
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = 'var(--color-forest)';
-                      e.currentTarget.style.color = 'var(--color-cream)';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.65)';
-                      e.currentTarget.style.color = 'var(--color-forest)';
-                    }}
-                  >
-                    {disc.label}
-                  </button>
-                ))}
+            {/* Floating Badge (Healthy Crops, Better Tomorrow) */}
+            <div
+              style={{
+                position: 'absolute',
+                top: '40%',
+                right: '-10px',
+                backgroundColor: '#ffffff',
+                padding: '0.75rem 1.25rem',
+                borderRadius: 'var(--radius-pill)',
+                boxShadow: '0 8px 24px rgba(13, 56, 35, 0.14)',
+                border: '1px solid var(--color-card-border)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.65rem',
+                animation: 'floatSlow 5s ease-in-out infinite',
+              }}
+            >
+              <div
+                style={{
+                  width: '32px',
+                  height: '32px',
+                  borderRadius: '50%',
+                  backgroundColor: '#e8f5e9',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Sprout size={18} color="var(--color-accent-green)" />
+              </div>
+              <div style={{ textAlign: 'left' }}>
+                <div style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--color-forest)', lineHeight: 1.2 }}>
+                  Healthy Crops
+                </div>
+                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                  Better Tomorrow
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Translucent 3-Stat Card Across Hero Bottom */}
+        <div
+          style={{
+            backgroundColor: 'rgba(255, 255, 255, 0.85)',
+            backdropFilter: 'blur(10px)',
+            border: '1px solid var(--color-card-border)',
+            borderRadius: '20px',
+            padding: '1.5rem 2rem',
+            boxShadow: 'var(--shadow-card)',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+            gap: '1.5rem',
+            alignItems: 'center',
+          }}
+        >
+          {/* Stat 1 */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div
+              style={{
+                width: '44px',
+                height: '44px',
+                borderRadius: '12px',
+                backgroundColor: '#e8f5e9',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Sprout size={22} color="var(--color-accent-green)" />
+            </div>
+            <div>
+              <div style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--color-forest)', lineHeight: 1.1 }}>
+                10K+
+              </div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                Farmers Supported
+              </div>
+            </div>
+          </div>
+
+          {/* Stat 2 */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div
+              style={{
+                width: '44px',
+                height: '44px',
+                borderRadius: '12px',
+                backgroundColor: '#ecfccb',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Wheat size={22} color="#4d7c0f" />
+            </div>
+            <div>
+              <div style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--color-forest)', lineHeight: 1.1 }}>
+                20+
+              </div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                Crops Covered
+              </div>
+            </div>
+          </div>
+
+          {/* Stat 3 */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div
+              style={{
+                width: '44px',
+                height: '44px',
+                borderRadius: '12px',
+                backgroundColor: '#fef3c7',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Star size={22} color="#d97706" />
+            </div>
+            <div>
+              <div style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--color-forest)', lineHeight: 1.1 }}>
+                95%
+              </div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                Satisfaction Rate
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Olive Section (5rem Top Corners): "MODULES" at 15vw + Circular CTA + ModuleGrid */}
+      {/* 2. "OUR MODULES" Section (Screen 1 in reference mockup) */}
       <section
-        className="section-block section-olive"
         style={{
-          borderTopLeftRadius: '5rem',
-          borderTopRightRadius: '5rem',
-          padding: 'clamp(4rem, 8vw, 8rem) 1.5rem',
-          position: 'relative',
+          maxWidth: '1240px',
+          margin: '0 auto',
+          padding: '2rem 1.5rem 5rem',
         }}
       >
-        <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
-          {/* Section Header: Title at 15vw with Circular CTA */}
-          <div
+        <div style={{ marginBottom: '1.75rem' }}>
+          <h2
             style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '2rem',
-              marginBottom: '3.5rem',
+              fontFamily: 'var(--font-display)',
+              fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)',
+              textTransform: 'uppercase',
+              color: 'var(--color-forest)',
+              letterSpacing: '-0.01em',
             }}
           >
-            <div>
-              <span className="label-tracked" style={{ display: 'block', marginBottom: '0.5rem' }}>
-                Operational Architecture
-              </span>
-              <h2
-                className="text-section-title"
-                style={{
-                  lineHeight: 0.85,
-                  margin: 0,
-                }}
-              >
-                MODULES
-              </h2>
-            </div>
-
-            {/* Circular "Start Diagnosis" CTA Button */}
-            <button
-              type="button"
-              className="btn-circle-cta"
-              onClick={() => setActiveTab('diagnosis')}
-              aria-label="Start Crop Diagnosis"
-            >
-              <Compass size={24} style={{ marginBottom: '0.35rem' }} />
-              <span>Start</span>
-              <span style={{ fontSize: '0.62rem', opacity: 0.85 }}>Diagnosis</span>
-            </button>
-          </div>
-
-          {/* ModuleGrid (01-05 Numbered Cards) */}
-          <ModuleGrid onSelectModule={(route) => setActiveTab(route)} />
+            OUR MODULES
+          </h2>
         </div>
-      </section>
 
-      {/* 3. FeatureBand: "Why verified guidance" */}
-      <section style={{ maxWidth: '1280px', margin: 'clamp(4rem, 8vw, 7rem) auto', padding: '0 1.5rem' }}>
-        <Reveal>
-          <FeatureBand
-            title="Why Verified Guidance Matters"
-            subtitle="Empirical Agronomy & Clinical Safety"
-          />
-        </Reveal>
-      </section>
-
-      {/* 4. PhotoCarousel: "Crops we cover" */}
-      <section style={{ maxWidth: '1280px', margin: 'clamp(4rem, 8vw, 7rem) auto', padding: '0 1.5rem' }}>
-        <PhotoCarousel />
-      </section>
-
-      {/* 5. Knowledge Hub Previews (3 PostCards) */}
-      <section style={{ maxWidth: '1280px', margin: 'clamp(4rem, 8vw, 7rem) auto 6rem', padding: '0 1.5rem' }}>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '2.5rem' }}>
-          <div>
-            <span className="label-tracked" style={{ display: 'block', marginBottom: '0.5rem' }}>
-              Scientific Documentation
-            </span>
-            <h3
+        {/* 5 Horizontal Module Cards */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+            gap: '1.25rem',
+          }}
+        >
+          {modules.map((m) => (
+            <div
+              key={m.num}
+              onClick={() => {
+                setActiveTab(m.tab);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
               style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(2rem, 4vw, 3.2rem)',
-                textTransform: 'uppercase',
-                letterSpacing: '-0.02em',
-                lineHeight: 1,
+                backgroundColor: '#ffffff',
+                borderRadius: '16px',
+                border: '1px solid var(--color-card-border)',
+                padding: '1.5rem',
+                boxShadow: 'var(--shadow-sm)',
+                cursor: 'pointer',
+                transition: 'all 0.2s ease',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-3px)';
+                e.currentTarget.style.boxShadow = 'var(--shadow-hover)';
+                e.currentTarget.style.borderColor = 'var(--color-forest)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = 'var(--shadow-sm)';
+                e.currentTarget.style.borderColor = 'var(--color-card-border)';
               }}
             >
-              Knowledge Hub Guides
-            </h3>
-          </div>
+              <div>
+                <span className="module-step-badge">{m.num}</span>
+                <h3
+                  style={{
+                    fontSize: '1.05rem',
+                    fontWeight: 800,
+                    color: 'var(--color-forest)',
+                    marginBottom: '0.45rem',
+                    lineHeight: 1.3,
+                  }}
+                >
+                  {m.title}
+                </h3>
+                <p
+                  style={{
+                    fontSize: '0.825rem',
+                    color: 'var(--text-secondary)',
+                    lineHeight: 1.45,
+                  }}
+                >
+                  {m.desc}
+                </p>
+              </div>
 
-          <button
-            type="button"
-            className="btn-fs btn-fs-outline btn-fs-sm"
-            onClick={() => setActiveTab('knowledge')}
-          >
-            <span>View All Guides</span>
-            <ArrowRight size={14} />
-          </button>
-        </div>
-
-        <div className="grid-cols-3">
-          <PostCard
-            crop="Tomato"
-            title="Early Blight Management: Concentric Ring Lesions & CIBRC Spray Schedules"
-            evidence="Grade A Field Trial"
-            readTime="5 min read"
-            onClick={() => setActiveTab('knowledge')}
-          />
-          <PostCard
-            crop="Potato"
-            title="Phytophthora infestans Outbreak Forecasting via NASA POWER Humidity Cycles"
-            evidence="Grade A Meteorological Study"
-            readTime="7 min read"
-            onClick={() => setActiveTab('knowledge')}
-          />
-          <PostCard
-            crop="Pepper Bell"
-            title="Xanthomonas campestris: Bio-Control using Trichoderma viride Formulations"
-            evidence="Grade B Field Validation"
-            readTime="4 min read"
-            onClick={() => setActiveTab('knowledge')}
-          />
+              <div
+                style={{
+                  marginTop: '1.25rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  paddingTop: '0.75rem',
+                  borderTop: '1px solid rgba(13, 56, 35, 0.06)',
+                }}
+              >
+                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-forest)' }}>
+                  Explore
+                </span>
+                <ArrowRight size={14} color="var(--color-forest)" />
+              </div>
+            </div>
+          ))}
         </div>
       </section>
     </div>

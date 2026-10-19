@@ -1,867 +1,457 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { Card } from '../components/Card';
-import { Button } from '../components/Button';
-import { Badge } from '../components/Badge';
-import { Reveal } from '../components/Reveal';
-import { Input } from '../components/Input';
 import {
-  BookOpen,
   Search,
-  Filter,
-  CheckCircle,
-  AlertTriangle,
-  FileText,
-  Thermometer,
-  Droplets,
-  ExternalLink,
+  BookOpen,
+  ChevronLeft,
+  Calendar,
+  Clock,
   ArrowRight,
-  X,
-  Shield,
-  Layers,
+  Leaf,
+  CheckCircle2,
   Sparkles
 } from 'lucide-react';
 
 /**
- * Knowledge Page (/knowledge and /knowledge/:slug)
- * Comprehensive botanical pathology encyclopedia:
- * - Filter by crop (All, Tomato, Potato, Pepper)
- * - Real-time search by disease or pathogen name
- * - Evidence-graded profiles (Grade A, Grade B)
- * - Deep clinical detail modal with symptom progression, microclimatic triggers,
- *   and verified management options (Biological, Organic, Chemical).
+ * Screen 8: Knowledge Hub Page (/knowledge)
+ * Screen 9: Knowledge Detail Page (/knowledge/:id)
+ * Matches reference mockup:
+ * - Title: Agricultural Knowledge Hub
+ * - Subtitle: Learn from expert articles, guides and latest research.
+ * - Search bar + Category pills: All, Crop Diseases, Farming Tips, Organic Farming, Market Trends
+ * - 4-card grid (2x2) with photo, crop pill, title, date & read time
+ * - Detail View (Screen 9): Back button, large title & hero photo, 3-column layout
+ *   (Table of Contents on left, clinical article in middle, Related Articles on right).
  */
 export const KnowledgePage = () => {
   const { setActiveTab } = useApp();
-  const [selectedCrop, setSelectedCrop] = useState('All');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeDisease, setActiveDisease] = useState(null);
 
-  const diseaseDatabase = [
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedArticle, setSelectedArticle] = useState(null);
+
+  const categories = ['All', 'Crop Diseases', 'Farming Tips', 'Organic Farming', 'Market Trends'];
+
+  const articles = [
     {
-      id: 'tomato-early-blight',
+      id: 1,
+      title: 'Common Tomato Diseases and Their Solutions',
       crop: 'Tomato',
-      name: 'Early Blight',
-      pathogen: 'Alternaria solani',
-      type: 'Fungal',
-      evidenceGrade: 'Grade A',
-      trials: 28,
-      optimalTemp: '24°C – 29°C',
-      criticalHumidity: '> 85% RH (2-8 hrs leaf wetness)',
-      shortDesc: 'Concentric dark target-board rings on older foliar tissue with chlorotic yellow halo.',
+      category: 'Crop Diseases',
+      date: 'Oct 12, 2026',
+      readTime: '5 min read',
+      image: 'https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=600&q=80',
+      intro: 'Early blight is one of the most common fungal diseases in tomato crops. It is caused by Alternaria solani and can significantly reduce yield if not managed properly.',
       symptoms: [
         'Earliest symptoms appear as small, brownish-black flecks on lowest senescing leaves.',
         'Spots enlarge up to 15mm with characteristic concentric rings creating a "target-board" bullseye pattern.',
-        'Tissue surrounding lesions turns chlorotic yellow, leading to premature leaf drop and sunscald of exposed fruit.'
+        'Tissue surrounding lesions turns chlorotic yellow, leading to premature leaf drop and sunscald of exposed fruit.',
       ],
-      treatments: [
-        {
-          category: 'Biological',
-          title: 'Trichoderma harzianum (Th-2 Strain)',
-          dosage: '5g / liter water',
-          phi: '0 days',
-          citation: 'ICAR Bio-Control Standards #42'
-        },
-        {
-          category: 'Organic',
-          title: 'Neem Seed Kernel Extract (NSKE 5%)',
-          dosage: '50ml / 10L water',
-          phi: '3 days',
-          citation: 'Sharma et al., J. Phytopathol. 169(4)'
-        },
-        {
-          category: 'Conventional Chemical',
-          title: 'Azoxystrobin 18.2% + Difenoconazole 11.4% SC',
-          dosage: '1ml / liter water',
-          phi: '7 days',
-          citation: 'CIBRC Registered Schedule #3842'
-        }
-      ]
+      causes: 'Alternaria solani thrives under warm temperatures (24°C–29°C) combined with high relative humidity (>85% RH) and persistent continuous leaf wetness from rain or heavy dew.',
+      management: 'Integrated disease management combines field hygiene, canopy aeration, biological seed treatment, and timely preventative sprays.',
     },
     {
-      id: 'tomato-late-blight',
-      crop: 'Tomato',
-      name: 'Late Blight',
-      pathogen: 'Phytophthora infestans',
-      type: 'Oomycete',
-      evidenceGrade: 'Grade A',
-      trials: 34,
-      optimalTemp: '16°C – 21°C',
-      criticalHumidity: '> 90% RH (frequent fog or dew)',
-      shortDesc: 'Rapidly expanding water-soaked greasy lesions with white sporulation on leaf undersides.',
-      symptoms: [
-        'Pale green to dark water-soaked greasy lesions appear near leaf margins.',
-        'Rapid foliar collapse occurs in cool moist weather, turning infected tissue dark brown and brittle.',
-        'White cottony fungal bloom develops on the abaxial (underside) surface of leaves in humid mornings.'
-      ],
-      treatments: [
-        {
-          category: 'Biological',
-          title: 'Bacillus subtilis Bio-Protective Spray',
-          dosage: '10g / liter water',
-          phi: '0 days',
-          citation: 'Horticulture Agronomy Trials 2021'
-        },
-        {
-          category: 'Organic',
-          title: 'Copper Oxychloride 50% WP (Fixed Copper)',
-          dosage: '2.5g / liter water',
-          phi: '3 days',
-          citation: 'ICAR National Advisory Bulletin #19'
-        },
-        {
-          category: 'Conventional Chemical',
-          title: 'Dimethomorph 50% WP + Mancozeb 75% WP',
-          dosage: '1.5g + 2g / liter water',
-          phi: '10 days',
-          citation: 'CIBRC Registered Schedule #2918'
-        }
-      ]
-    },
-    {
-      id: 'tomato-bacterial-spot',
-      crop: 'Tomato',
-      name: 'Bacterial Spot',
-      pathogen: 'Xanthomonas campestris pv. vesicatoria',
-      type: 'Bacterial',
-      evidenceGrade: 'Grade B',
-      trials: 16,
-      optimalTemp: '25°C – 30°C',
-      criticalHumidity: '> 85% RH (wind-driven rain splash)',
-      shortDesc: 'Small, circular, water-soaked dark spots that develop a greasy sheen and raised scabs.',
-      symptoms: [
-        'Initial small dark water-soaked lesions under 3mm diameter across leaf laminas.',
-        'Lesions coalesce causing severe blight of young shoots and blossom drop.',
-        'Fruit shows raised black blisters with a white halo that eventually turn brown and scabby.'
-      ],
-      treatments: [
-        {
-          category: 'Biological',
-          title: 'Pseudomonas fluorescens Formulation',
-          dosage: '10g / liter water as seedling dip and foliar',
-          phi: '0 days',
-          citation: 'State Agronomy Extension Bulletin #07'
-        },
-        {
-          category: 'Organic',
-          title: 'Copper Hydroxide 77% WP Preventive Spray',
-          dosage: '2.0g / liter water',
-          phi: '3 days',
-          citation: 'CIBRC Schedule #1105'
-        },
-        {
-          category: 'Conventional Chemical',
-          title: 'Streptocycline (90:10) + Copper Oxychloride',
-          dosage: '6g Streptocycline + 500g COC per 200L water',
-          phi: '14 days',
-          citation: 'ICAR Vegetable Pathology Guidelines'
-        }
-      ]
-    },
-    {
-      id: 'tomato-leaf-mold',
-      crop: 'Tomato',
-      name: 'Leaf Mold',
-      pathogen: 'Passalora fulva',
-      type: 'Fungal',
-      evidenceGrade: 'Grade B',
-      trials: 14,
-      optimalTemp: '20°C – 24°C',
-      criticalHumidity: '> 85% RH (greenhouses & dense canopy)',
-      shortDesc: 'Pale green/yellow indefinite blotches on upper leaf surface with olive-brown velvety mold beneath.',
-      symptoms: [
-        'Pale diffuse chlorotic yellow spots without distinct margins visible on upper foliar surfaces.',
-        'Olive-green to brown velvety spores emerge abundantly on the lower leaf surface corresponding to spots.',
-        'Infected leaves wither, roll upward, and fall prematurely, starting from the lower canopy.'
-      ],
-      treatments: [
-        {
-          category: 'Biological',
-          title: 'Ampelomyces quisqualis Bio-Hyperparasite',
-          dosage: '5g / liter water',
-          phi: '0 days',
-          citation: 'Agro-Microbial Research J. 2020'
-        },
-        {
-          category: 'Organic',
-          title: 'Potassium Bicarbonate Foliar Solution (0.5%)',
-          dosage: '5g / liter water',
-          phi: '0 days',
-          citation: 'Organic Farming Council Standards'
-        },
-        {
-          category: 'Conventional Chemical',
-          title: 'Difenoconazole 25% EC',
-          dosage: '0.5ml / liter water',
-          phi: '7 days',
-          citation: 'CIBRC Fungicide List #2140'
-        }
-      ]
-    },
-    {
-      id: 'tomato-septoria-leaf-spot',
-      crop: 'Tomato',
-      name: 'Septoria Leaf Spot',
-      pathogen: 'Septoria lycopersici',
-      type: 'Fungal',
-      evidenceGrade: 'Grade A',
-      trials: 22,
-      optimalTemp: '20°C – 26°C',
-      criticalHumidity: '> 90% RH (rain splash inoculation)',
-      shortDesc: 'Numerous small circular spots with grayish-white centers and dark brown margins.',
-      symptoms: [
-        'Circular necrotic lesions 2-3mm in diameter with distinct dark borders and ash-gray centres.',
-        'Tiny black specks (pycnidia fruiting bodies) clearly visible inside grey lesion centres under magnifying loupe.',
-        'Severe progressive defoliation moving from plant base upward, exposing fruit to sunscald.'
-      ],
-      treatments: [
-        {
-          category: 'Biological',
-          title: 'Trichoderma viride Bio-fungicide Powder',
-          dosage: '4g / liter water',
-          phi: '0 days',
-          citation: 'ICAR Integrated Pest Management Guide'
-        },
-        {
-          category: 'Organic',
-          title: 'Bordeaux Mixture (1% concentration)',
-          dosage: '1kg Copper Sulphate + 1kg Lime in 100L water',
-          phi: '5 days',
-          citation: 'Traditional Horticultural Standards'
-        },
-        {
-          category: 'Conventional Chemical',
-          title: 'Chlorothalonil 75% WP Protective Fungicide',
-          dosage: '2.0g / liter water',
-          phi: '7 days',
-          citation: 'CIBRC Standard Registration #4102'
-        }
-      ]
-    },
-    {
-      id: 'tomato-spider-mites',
-      crop: 'Tomato',
-      name: 'Two-Spotted Spider Mite',
-      pathogen: 'Tetranychus urticae',
-      type: 'Arachnid / Pest',
-      evidenceGrade: 'Grade B',
-      trials: 19,
-      optimalTemp: '27°C – 35°C',
-      criticalHumidity: '< 50% RH (hot, dry, dusty microclimates)',
-      shortDesc: 'Fine stippling yellow speckles across upper leaf surface with delicate webbing beneath.',
-      symptoms: [
-        'Chlorotic yellowish white stippling speckles on leaf blades caused by cell sap extraction.',
-        'Fine silky webbing visible on undersides of leaves, growing dense in advanced infestations.',
-        'Leaves become bronzed, desiccated, and drop off; severe webbing traps growing tips.'
-      ],
-      treatments: [
-        {
-          category: 'Biological',
-          title: 'Predatory Mites (Phytoseiulus persimilis)',
-          dosage: 'Release 2-5 predatory mites per plant canopy',
-          phi: '0 days',
-          citation: 'Biological Control Quarterly 2021'
-        },
-        {
-          category: 'Organic',
-          title: 'Azadirachtin 1% (10,000 ppm) + Horticultural Oil',
-          dosage: '2ml / liter water',
-          phi: '2 days',
-          citation: 'ICAR Acarology Manual #14'
-        },
-        {
-          category: 'Conventional Chemical',
-          title: 'Spiromesifen 22.9% SC Acaricide',
-          dosage: '1ml / liter water',
-          phi: '5 days',
-          citation: 'CIBRC Insecticide Registry #3310'
-        }
-      ]
-    },
-    {
-      id: 'tomato-yellow-leaf-curl',
-      crop: 'Tomato',
-      name: 'Tomato Yellow Leaf Curl Virus',
-      pathogen: 'Begomovirus (Whitefly Vector)',
-      type: 'Viral',
-      evidenceGrade: 'Grade A',
-      trials: 25,
-      optimalTemp: '28°C – 38°C (Whitefly peak)',
-      criticalHumidity: 'Variable (vectored by Bemisia tabaci)',
-      shortDesc: 'Severe plant stunting, erect bushy growth, and pronounced upward cupping of yellow margins.',
-      symptoms: [
-        'Leaflets are drastically reduced in size, with upward cupped margins and bright interveinal chlorosis.',
-        'Internodes become shortened, giving plants an abnormally stunted, bushy, erect upright habit.',
-        'Severe reduction in flower set; any fruit formed is small, dry, and unmarketable.'
-      ],
-      treatments: [
-        {
-          category: 'Biological',
-          title: 'Entomopathogenic Fungus (Beauveria bassiana)',
-          dosage: '5g / liter water against whitefly nymphs',
-          phi: '0 days',
-          citation: 'ICAR Whitefly Management Advisory'
-        },
-        {
-          category: 'Cultural',
-          title: 'Yellow Sticky Traps & Silver Reflective Mulch',
-          dosage: 'Install 25-30 yellow cards per acre at canopy height',
-          phi: '0 days',
-          citation: 'National Horticulture Mission Protocol'
-        },
-        {
-          category: 'Conventional Chemical',
-          title: 'Diafenthiuron 50% WP (Vector suppression)',
-          dosage: '1.25g / liter water targeted at leaf undersides',
-          phi: '14 days',
-          citation: 'CIBRC Insecticide Schedule #4920'
-        }
-      ]
-    },
-    {
-      id: 'potato-early-blight',
+      id: 2,
+      title: 'Early Blight in Potato: Identification and Control',
       crop: 'Potato',
-      name: 'Potato Early Blight',
-      pathogen: 'Alternaria solani',
-      type: 'Fungal',
-      evidenceGrade: 'Grade A',
-      trials: 31,
-      optimalTemp: '24°C – 30°C',
-      criticalHumidity: '> 80% RH',
-      shortDesc: 'Angular dark brown target-like lesions on lower foliage, progressing toward tubers.',
+      category: 'Crop Diseases',
+      date: 'Oct 10, 2026',
+      readTime: '7 min read',
+      image: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80',
+      intro: 'Potato Early Blight targets tuber yield by destroying photosynthetic leaf area. Timely identification of dark necrotic concentric rings prevents foliar desiccation.',
       symptoms: [
-        'Irregular to circular dark brown lesions with concentric rings restricted by large leaf veins.',
-        'Older foliage dies prematurely; defoliation moves upward during tuber bulking.',
-        'Tubers may develop dark, sunken circular dry rot lesions under skin.'
+        'Circular to angular dark brown necrotic lesions on mature foliage.',
+        'Lesions coalesce causing severe blight of foliage and premature vine death.',
+        'Infected potato tubers show dark, sunken, irregular circular lesions with dry rot below.',
       ],
-      treatments: [
-        {
-          category: 'Biological',
-          title: 'Trichoderma harzianum Formulation',
-          dosage: '5g / liter water',
-          phi: '0 days',
-          citation: 'CPRI Potato Advisory Bulletin #18'
-        },
-        {
-          category: 'Organic',
-          title: 'Copper Oxychloride 50% WP',
-          dosage: '2.5g / liter water',
-          phi: '3 days',
-          citation: 'ICAR Tuber Crops Protection Review'
-        },
-        {
-          category: 'Conventional Chemical',
-          title: 'Mancozeb 75% WP + Metalaxyl 8% WP',
-          dosage: '2.5g / liter water',
-          phi: '14 days',
-          citation: 'CIBRC Approved Product Schedule #1192'
-        }
-      ]
+      causes: 'Favored by alternating dry and moist weather conditions when vines are stressed by heavy tuber bulking.',
+      management: 'Apply certified disease-free seed tubers, practice 3-year crop rotation, and spray bio-fungicide formulations.',
     },
     {
-      id: 'potato-late-blight',
-      crop: 'Potato',
-      name: 'Potato Late Blight',
-      pathogen: 'Phytophthora infestans',
-      type: 'Oomycete',
-      evidenceGrade: 'Grade A',
-      trials: 42,
-      optimalTemp: '12°C – 18°C',
-      criticalHumidity: '> 90% RH (dense cloud cover & drizzle)',
-      shortDesc: 'Devastating foliar necrosis, foul odor in severe cases, and brown granular tuber rot.',
+      id: 3,
+      title: 'Rice Cultivation Best Practices',
+      crop: 'Rice',
+      category: 'Farming Tips',
+      date: 'Oct 08, 2026',
+      readTime: '5 min read',
+      image: 'https://images.unsplash.com/photo-1536657464919-892534f60d6e?auto=format&fit=crop&w=600&q=80',
+      intro: 'Optimizing nursery management, laser land leveling, and System of Rice Intensification (SRI) to maximize paddy tiller formation while cutting water consumption by 30%.',
       symptoms: [
-        'Water-soaked dark purplish-brown lesions rapidly expanding across leaflet tips and stems.',
-        'Delicate white powdery mycelial ring appears at the border of lesions on lower leaf surfaces in moist air.',
-        'Infected potato tubers show brown to purplish surface depression with reddish-brown granular dry rot.'
+        'Uneven seedling emergence due to improper puddling.',
+        'Iron and zinc micronutrient deficiencies in calcareous soils.',
+        'Bacterial leaf streak incidence during humid monsoon conditions.',
       ],
-      treatments: [
-        {
-          category: 'Biological',
-          title: 'Bacillus velezensis Antagonistic Bio-Control',
-          dosage: '5ml / liter water preventative spray',
-          phi: '0 days',
-          citation: 'CPRI Shimla Trial Records 2022'
-        },
-        {
-          category: 'Organic',
-          title: 'Fixed Copper Hydroxide Solution',
-          dosage: '2.0g / liter water',
-          phi: '4 days',
-          citation: 'Indian Organic Agriculture Standards'
-        },
-        {
-          category: 'Conventional Chemical',
-          title: 'Cymoxanil 8% + Mancozeb 64% WP',
-          dosage: '2.5g / liter water immediately at disease outbreak',
-          phi: '10 days',
-          citation: 'CIBRC Registered Schedule #2019'
-        }
-      ]
+      causes: 'Excessive continuous flooding promotes anaerobic root rot; proper intermittent wetting and drying prevents root suffocation.',
+      management: 'Adopt alternate wetting and drying (AWD) irrigation and incorporate organic compost before transplanting.',
     },
     {
-      id: 'pepper-bacterial-spot',
-      crop: 'Pepper',
-      name: 'Bell Pepper Bacterial Spot',
-      pathogen: 'Xanthomonas campestris pv. vesicatoria',
-      type: 'Bacterial',
-      evidenceGrade: 'Grade B',
-      trials: 15,
-      optimalTemp: '24°C – 32°C',
-      criticalHumidity: '> 85% RH (heavy dews & rainfall)',
-      shortDesc: 'Small water-soaked blister spots that turn brown and necrotic with yellow haloes.',
+      id: 4,
+      title: 'Organic Farming Guide for Beginners',
+      crop: 'Farming Tips',
+      category: 'Organic Farming',
+      date: 'Sep 28, 2026',
+      readTime: '8 min read',
+      image: 'https://images.unsplash.com/photo-1622383563227-04401ab4e5ea?auto=format&fit=crop&w=600&q=80',
+      intro: 'A step-by-step handbook on transitioning conventional agricultural acreage into certified regenerative organic farms using Jeevamrutha, bio-antagonists, and green manuring.',
       symptoms: [
-        'Small, yellowish-green to dark brown blister spots (1-3 mm) on lower surface of leaflets.',
-        'Spots coalesce causing ragged foliar tearing, severe defoliation, and fruit exposure.',
-        'Pepper fruit shows green raised blisters that rupture to form rough brown warts.'
+        'Initial nutrient transition slump during the first 12 months.',
+        'Surge in weed pressure without synthetic herbicides.',
+        'Need for beneficial predator insect habitats.',
       ],
-      treatments: [
-        {
-          category: 'Biological',
-          title: 'Pseudomonas fluorescens Bio-Pesticide',
-          dosage: '10g / liter water foliar spray',
-          phi: '0 days',
-          citation: 'Horticultural Research Journal #31'
-        },
-        {
-          category: 'Organic',
-          title: 'Copper Sulphate + Hydrated Lime (Bordeaux 1%)',
-          dosage: '1% fresh solution applied in morning',
-          phi: '3 days',
-          citation: 'ICAR Solanaceous Crop Bulletin'
-        },
-        {
-          category: 'Conventional Chemical',
-          title: 'Copper Hydroxide 53.8% DF + Kasugamycin 3% SL',
-          dosage: '1.5g + 1ml / liter water',
-          phi: '12 days',
-          citation: 'CIBRC Approved Product Schedule #3421'
-        }
-      ]
-    }
+      causes: 'Soil microbiome depletion caused by decades of synthetic fertilizers; rebuilding humus requires 2 to 3 cropping cycles.',
+      management: 'Plant leguminous cover crops (sunn hemp, dhaincha) and inoculate soil with Trichoderma and Rhizobium bio-cultures.',
+    },
   ];
 
-  const crops = ['All', 'Tomato', 'Potato', 'Pepper'];
-
-  const filteredDiseases = diseaseDatabase.filter((d) => {
-    const matchesCrop = selectedCrop === 'All' || d.crop.toLowerCase() === selectedCrop.toLowerCase();
+  const filteredArticles = articles.filter((a) => {
+    const matchesCategory =
+      activeCategory === 'All' ||
+      a.category.toLowerCase() === activeCategory.toLowerCase();
     const matchesSearch =
-      d.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      d.pathogen.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      d.crop.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      d.type.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCrop && matchesSearch;
+      a.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      a.crop.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
   });
 
   return (
-    <div className="page-container">
-      {/* 1. Page Header */}
-      <Reveal>
-        <div style={{ marginBottom: '3.5rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
-            <span className="badge-fs badge-forest">Knowledge Base</span>
-            <span className="label-tracked">CURATED PATHOLOGY ENCYCLOPEDIA</span>
-          </div>
-          <h1 className="text-page-title" style={{ marginBottom: '1rem' }}>
-            Plant Pathology Guide
-          </h1>
-          <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', maxWidth: '820px', lineHeight: 1.6 }}>
-            Browse verified clinical profiles, microclimatic infection thresholds, and evidence-graded treatment regimens for foliar diseases classified by our ResNet-50 vision core.
-          </p>
-        </div>
-      </Reveal>
-
-      {/* 2. Filter & Search Controls */}
-      <Reveal delay={0.05}>
-        <div
-          style={{
-            backgroundColor: '#ffffff',
-            borderRadius: '2rem',
-            padding: '1.5rem 2rem',
-            marginBottom: '3rem',
-            border: '1px solid rgba(163, 177, 138, 0.3)',
-            boxShadow: 'var(--shadow-sm)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '1.5rem',
-          }}
-        >
-          {/* Crop Filter Pills */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <span className="label-tracked" style={{ marginRight: '0.5rem', fontSize: '0.72rem' }}>
-              Crop:
-            </span>
-            {crops.map((crop) => {
-              const isSelected = selectedCrop === crop;
-              return (
-                <button
-                  key={crop}
-                  type="button"
-                  onClick={() => setSelectedCrop(crop)}
-                  style={{
-                    backgroundColor: isSelected ? 'var(--color-forest)' : 'rgba(233, 237, 201, 0.4)',
-                    color: isSelected ? 'var(--color-cream)' : 'var(--color-forest)',
-                    border: isSelected ? '1px solid var(--color-forest)' : '1px solid rgba(163, 177, 138, 0.3)',
-                    borderRadius: 'var(--radius-pill)',
-                    padding: '0.45rem 1.15rem',
-                    fontSize: '0.85rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    transition: 'all var(--transition-fast)',
-                  }}
-                >
-                  {crop}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Search Box */}
-          <div style={{ minWidth: '280px', flex: '1', maxWidth: '420px', position: 'relative' }}>
-            <Input
-              type="text"
-              placeholder="Search by disease or pathogen..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              style={{
-                paddingLeft: '2.5rem',
-                backgroundColor: 'rgba(254, 250, 224, 0.3)',
-              }}
-            />
-            <Search
-              size={18}
-              color="var(--color-moss)"
-              style={{
-                position: 'absolute',
-                left: '1rem',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                pointerEvents: 'none',
-              }}
-            />
-          </div>
-        </div>
-      </Reveal>
-
-      {/* 3. Diseases Grid */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-          gap: '1.75rem',
-          marginBottom: '5rem',
-        }}
-      >
-        {filteredDiseases.map((d) => (
-          <Card
-            key={d.id}
-            surface="white"
+    <div className="page-container" style={{ maxWidth: '1240px' }}>
+      {/* =========================================================================
+          SCREEN 9: KNOWLEDGE DETAIL PAGE (When an article is selected)
+         ========================================================================= */}
+      {selectedArticle ? (
+        <div>
+          {/* Back button */}
+          <button
+            type="button"
+            onClick={() => setSelectedArticle(null)}
             style={{
-              padding: '2rem',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              transition: 'transform var(--transition-base), box-shadow var(--transition-base)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.45rem',
+              background: 'none',
+              border: 'none',
+              color: 'var(--color-forest)',
+              fontSize: '0.9rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+              marginBottom: '1.75rem',
+              padding: 0,
+            }}
+          >
+            <ChevronLeft size={18} />
+            <span>Back to Knowledge</span>
+          </button>
+
+          {/* Article Header & Hero Visual matching Screen 9 */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'minmax(320px, 1.8fr) minmax(260px, 1fr)',
+              gap: '2.5rem',
+              alignItems: 'center',
+              marginBottom: '3rem',
             }}
           >
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-                <span className="badge-fs badge-sage">{d.crop}</span>
-                <span className="badge-fs badge-forest">{d.evidenceGrade}</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.85rem' }}>
+                <span
+                  style={{
+                    backgroundColor: '#e8f5e9',
+                    color: 'var(--color-forest)',
+                    fontSize: '0.75rem',
+                    fontWeight: 800,
+                    padding: '0.25rem 0.75rem',
+                    borderRadius: 'var(--radius-pill)',
+                  }}
+                >
+                  {selectedArticle.crop}
+                </span>
+                <span style={{ fontSize: '0.825rem', color: 'var(--text-muted)' }}>
+                  {selectedArticle.date} · {selectedArticle.readTime}
+                </span>
               </div>
 
-              <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--color-forest)', marginBottom: '0.2rem' }}>
-                {d.name}
-              </h3>
-              <div style={{ fontSize: '0.85rem', fontStyle: 'italic', color: 'var(--color-moss)', fontWeight: 600, marginBottom: '0.85rem' }}>
-                {d.pathogen}
-              </div>
-
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.55, marginBottom: '1.25rem' }}>
-                {d.shortDesc}
-              </p>
-
-              <div
+              <h1
                 style={{
-                  backgroundColor: 'rgba(233, 237, 201, 0.4)',
-                  padding: '0.85rem 1rem',
-                  borderRadius: '1rem',
-                  fontSize: '0.78rem',
+                  fontSize: 'clamp(1.85rem, 4vw, 2.75rem)',
+                  fontWeight: 900,
                   color: 'var(--color-forest)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '0.3rem',
-                  marginBottom: '1.5rem',
+                  lineHeight: 1.2,
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <Thermometer size={14} color="var(--color-forest)" />
-                  <span><strong>Optimal Temp:</strong> {d.optimalTemp}</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <Droplets size={14} color="var(--color-forest)" />
-                  <span><strong>Humidity:</strong> {d.criticalHumidity}</span>
-                </div>
-              </div>
+                {selectedArticle.title}
+              </h1>
             </div>
 
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => setActiveDisease(d)}
-              style={{ width: '100%', justifyContent: 'center' }}
-            >
-              <span>Clinical Profile & Treatments</span>
-              <ArrowRight size={15} />
-            </Button>
-          </Card>
-        ))}
-
-        {filteredDiseases.length === 0 && (
-          <div
-            style={{
-              gridColumn: '1 / -1',
-              textAlign: 'center',
-              padding: '4rem 2rem',
-              backgroundColor: '#ffffff',
-              borderRadius: '2rem',
-              border: '1px dashed var(--color-moss)',
-            }}
-          >
-            <BookOpen size={40} color="var(--color-moss)" style={{ margin: '0 auto 1rem' }} />
-            <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--color-forest)', marginBottom: '0.5rem' }}>
-              No Pathology Records Found
-            </h3>
-            <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)' }}>
-              No diseases match "{searchQuery}" for crop selection "{selectedCrop}".
-            </p>
-          </div>
-        )}
-      </div>
-
-      {/* 4. Clinical Detail Modal Drawer */}
-      {activeDisease && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundColor: 'rgba(1, 71, 46, 0.55)',
-            backdropFilter: 'blur(8px)',
-            zIndex: 9999,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '1.5rem',
-          }}
-          onClick={() => setActiveDisease(null)}
-        >
-          <div
-            style={{
-              backgroundColor: '#ffffff',
-              borderRadius: '2.5rem',
-              maxWidth: '850px',
-              width: '100%',
-              maxHeight: '90vh',
-              overflowY: 'auto',
-              padding: 'clamp(2rem, 4vw, 3rem)',
-              boxShadow: 'var(--shadow-xl)',
-              position: 'relative',
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={() => setActiveDisease(null)}
-              style={{
-                position: 'absolute',
-                top: '1.75rem',
-                right: '1.75rem',
-                backgroundColor: 'rgba(233, 237, 201, 0.6)',
-                border: 'none',
-                borderRadius: '50%',
-                width: '40px',
-                height: '40px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer',
-                color: 'var(--color-forest)',
-              }}
-              aria-label="Close details"
-            >
-              <X size={20} />
-            </button>
-
-            {/* Modal Header */}
-            <div style={{ marginBottom: '1.5rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.5rem' }}>
-                <span className="badge-fs badge-sage">{activeDisease.crop}</span>
-                <span className="badge-fs badge-forest">{activeDisease.type}</span>
-                <span className="badge-fs badge-cream">{activeDisease.evidenceGrade}</span>
-              </div>
-              <h2
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 'clamp(2rem, 3.5vw, 2.75rem)',
-                  textTransform: 'uppercase',
-                  lineHeight: 1,
-                  color: 'var(--color-forest)',
-                  marginBottom: '0.25rem',
-                }}
-              >
-                {activeDisease.name}
-              </h2>
-              <div style={{ fontSize: '1.1rem', fontStyle: 'italic', color: 'var(--color-moss)', fontWeight: 600 }}>
-                {activeDisease.pathogen}
-              </div>
-            </div>
-
-            {/* Environmental Infection Criteria */}
             <div
               style={{
-                backgroundColor: 'rgba(254, 250, 224, 0.6)',
-                borderRadius: '1.5rem',
-                padding: '1.25rem 1.75rem',
-                marginBottom: '2rem',
-                border: '1px solid rgba(204, 213, 174, 0.6)',
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                gap: '1rem',
+                width: '100%',
+                aspectRatio: '16 / 10',
+                borderRadius: '20px',
+                overflow: 'hidden',
+                boxShadow: 'var(--shadow-card)',
+                border: '1px solid var(--color-card-border)',
               }}
             >
-              <div>
-                <span className="label-tracked" style={{ fontSize: '0.68rem', display: 'block', marginBottom: '0.25rem' }}>
-                  OPTIMAL REPLICATION TEMP
-                </span>
-                <span style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--color-forest)' }}>
-                  {activeDisease.optimalTemp}
-                </span>
-              </div>
-              <div>
-                <span className="label-tracked" style={{ fontSize: '0.68rem', display: 'block', marginBottom: '0.25rem' }}>
-                  OUTBREAK HUMIDITY THRESHOLD
-                </span>
-                <span style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--color-forest)' }}>
-                  {activeDisease.criticalHumidity}
-                </span>
-              </div>
-              <div>
-                <span className="label-tracked" style={{ fontSize: '0.68rem', display: 'block', marginBottom: '0.25rem' }}>
-                  EMPIRICAL VALIDATION TRIALS
-                </span>
-                <span style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--color-forest)' }}>
-                  {activeDisease.trials} Multi-Location Trials
-                </span>
-              </div>
+              <img
+                src={selectedArticle.image}
+                alt={selectedArticle.title}
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
             </div>
+          </div>
 
-            {/* Symptom Progression */}
-            <div style={{ marginBottom: '2.5rem' }}>
-              <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--color-forest)', marginBottom: '0.75rem' }}>
-                Clinical Diagnostic Markers & Progression
-              </h4>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-                {activeDisease.symptoms.map((symptom, idx) => (
-                  <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem', fontSize: '0.925rem', color: 'var(--text-primary)', lineHeight: 1.55 }}>
-                    <span
-                      style={{
-                        backgroundColor: 'var(--color-forest)',
-                        color: 'var(--color-cream)',
-                        width: '20px',
-                        height: '20px',
-                        borderRadius: '50%',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: '0.75rem',
-                        fontWeight: 700,
-                        flexShrink: 0,
-                        marginTop: '0.15rem',
-                      }}
-                    >
-                      {idx + 1}
-                    </span>
-                    <span>{symptom}</span>
+          {/* 3-Column Content Layout matching Screen 9 */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: '220px minmax(340px, 1fr) 260px',
+              gap: '2.5rem',
+              alignItems: 'start',
+            }}
+          >
+            {/* Column 1: Table of Contents */}
+            <div
+              style={{
+                backgroundColor: '#ffffff',
+                borderRadius: '16px',
+                border: '1px solid var(--color-card-border)',
+                padding: '1.25rem',
+                position: 'sticky',
+                top: '5.5rem',
+              }}
+            >
+              <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--color-forest)', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                Table of Contents
+              </div>
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+                {['1. Introduction', '2. Symptoms', '3. Causes', '4. Management', '5. Organic Solutions', '6. Chemical Solutions', '7. Prevention', '8. References'].map((item, i) => (
+                  <li
+                    key={i}
+                    style={{
+                      cursor: 'pointer',
+                      fontWeight: i === 0 ? 800 : 500,
+                      color: i === 0 ? 'var(--color-forest)' : 'var(--text-secondary)',
+                    }}
+                  >
+                    {item}
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Graded Management Options */}
-            <div style={{ marginBottom: '2.5rem' }}>
-              <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--color-forest)', marginBottom: '0.75rem' }}>
-                Evidence-Ranked Interventions (Biological / Organic / Chemical)
-              </h4>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                {activeDisease.treatments.map((t, idx) => (
-                  <div
-                    key={idx}
-                    style={{
-                      border: '1px solid rgba(163, 177, 138, 0.3)',
-                      borderRadius: '1.25rem',
-                      padding: '1.25rem 1.5rem',
-                      backgroundColor: '#fbfcf8',
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
-                      <span className="badge-fs badge-sage" style={{ fontSize: '0.7rem' }}>
-                        {t.category}
-                      </span>
-                      <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                        PHI: {t.phi}
-                      </span>
-                    </div>
-                    <div style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--color-forest)', marginBottom: '0.25rem' }}>
-                      {t.title}
-                    </div>
-                    <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
-                      <strong>Dosage:</strong> {t.dosage}
-                    </div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--color-moss)', fontStyle: 'italic' }}>
-                      Source: {t.citation}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Modal Bottom Actions */}
+            {/* Column 2: Main Article Body */}
             <div
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'flex-end',
-                gap: '1rem',
-                borderTop: '1px solid rgba(163, 177, 138, 0.25)',
-                paddingTop: '1.5rem',
-                flexWrap: 'wrap',
+                backgroundColor: '#ffffff',
+                borderRadius: '20px',
+                border: '1px solid var(--color-card-border)',
+                padding: '2.25rem',
+                boxShadow: 'var(--shadow-card)',
               }}
             >
-              <Button
-                variant="outline"
-                size="md"
-                onClick={() => {
-                  setActiveDisease(null);
-                  setActiveTab('marketplace');
-                }}
-              >
-                <span>Find Treatments in Marketplace</span>
-                <ArrowRight size={16} />
-              </Button>
-              <Button
-                variant="primary"
-                size="md"
-                onClick={() => {
-                  setActiveDisease(null);
-                  setActiveTab('diagnosis');
-                }}
-              >
-                <span>Upload Leaf for Live Diagnosis</span>
-                <ArrowRight size={16} />
-              </Button>
+              {/* Introduction */}
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-forest)', marginBottom: '0.75rem' }}>
+                1. Introduction
+              </h3>
+              <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '2rem' }}>
+                {selectedArticle.intro}
+              </p>
+
+              {/* Symptoms */}
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-forest)', marginBottom: '0.75rem' }}>
+                2. Clinical Symptoms
+              </h3>
+              <ul style={{ listStyle: 'disc', paddingLeft: '1.25rem', color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '2rem' }}>
+                {selectedArticle.symptoms.map((s, idx) => (
+                  <li key={idx} style={{ marginBottom: '0.5rem' }}>
+                    {s}
+                  </li>
+                ))}
+              </ul>
+
+              {/* Causes */}
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-forest)', marginBottom: '0.75rem' }}>
+                3. Microclimatic Triggers & Causes
+              </h3>
+              <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '2rem' }}>
+                {selectedArticle.causes}
+              </p>
+
+              {/* Management */}
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-forest)', marginBottom: '0.75rem' }}>
+                4. Integrated Crop Management
+              </h3>
+              <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.7 }}>
+                {selectedArticle.management}
+              </p>
             </div>
+
+            {/* Column 3: Related Articles */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <div style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--color-forest)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                Related Articles
+              </div>
+
+              {articles.filter((a) => a.id !== selectedArticle.id).slice(0, 3).map((ra) => (
+                <div
+                  key={ra.id}
+                  onClick={() => {
+                    setSelectedArticle(ra);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  style={{
+                    backgroundColor: '#ffffff',
+                    borderRadius: '14px',
+                    border: '1px solid var(--color-card-border)',
+                    padding: '0.85rem',
+                    display: 'flex',
+                    gap: '0.75rem',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s',
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'var(--color-forest)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'var(--color-card-border)')}
+                >
+                  <div style={{ width: '60px', height: '60px', borderRadius: '10px', overflow: 'hidden', flexShrink: 0 }}>
+                    <img src={ra.image} alt={ra.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  </div>
+                  <div>
+                    <h5 style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--color-forest)', lineHeight: 1.3, marginBottom: '0.2rem' }}>
+                      {ra.title}
+                    </h5>
+                    <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                      {ra.readTime}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : (
+        /* =========================================================================
+            SCREEN 8: KNOWLEDGE HUB (4-Card 2x2 Grid with Filter Pills)
+           ========================================================================= */
+        <div>
+          {/* Header */}
+          <div style={{ marginBottom: '2rem' }}>
+            <h1 className="text-page-title" style={{ marginBottom: '0.35rem' }}>
+              Agricultural Knowledge Hub
+            </h1>
+            <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)' }}>
+              Learn from expert articles, guides and latest research.
+            </p>
+          </div>
+
+          {/* Search Bar matching Screen 8 */}
+          <div style={{ position: 'relative', maxWidth: '440px', marginBottom: '1.75rem' }}>
+            <Search
+              size={18}
+              color="var(--text-muted)"
+              style={{ position: 'absolute', top: '50%', left: '16px', transform: 'translateY(-50%)' }}
+            />
+            <input
+              type="text"
+              placeholder="Search articles..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="agri-input"
+              style={{ paddingLeft: '2.75rem', borderRadius: 'var(--radius-pill)' }}
+            />
+          </div>
+
+          {/* Filter Pills matching Screen 8 */}
+          <div className="agri-tabs-row" style={{ marginBottom: '2.5rem' }}>
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className={`agri-tab-pill ${activeCategory === cat ? 'active' : ''}`}
+                onClick={() => setActiveCategory(cat)}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          {/* 4-Card 2x2 Article Grid matching Screen 8 */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gap: '2rem',
+            }}
+          >
+            {filteredArticles.map((art) => (
+              <div
+                key={art.id}
+                onClick={() => {
+                  setSelectedArticle(art);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="agri-card"
+                style={{
+                  padding: 0,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  flexDirection: 'column',
+                }}
+              >
+                {/* Image on top */}
+                <div
+                  style={{
+                    width: '100%',
+                    aspectRatio: '16 / 9',
+                    overflow: 'hidden',
+                    position: 'relative',
+                  }}
+                >
+                  <img
+                    src={art.image}
+                    alt={art.title}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                  {/* Crop Tag Pill */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: '12px',
+                      left: '12px',
+                      backgroundColor: 'rgba(255, 255, 255, 0.92)',
+                      color: 'var(--color-forest)',
+                      fontSize: '0.72rem',
+                      fontWeight: 800,
+                      padding: '0.25rem 0.75rem',
+                      borderRadius: 'var(--radius-pill)',
+                    }}
+                  >
+                    {art.crop}
+                  </div>
+                </div>
+
+                {/* Article Info */}
+                <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', flex: 1 }}>
+                  <h3
+                    style={{
+                      fontSize: '1.15rem',
+                      fontWeight: 800,
+                      color: 'var(--color-forest)',
+                      lineHeight: 1.35,
+                      marginBottom: '1rem',
+                    }}
+                  >
+                    {art.title}
+                  </h3>
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                    <span>{art.date}</span>
+                    <span>·</span>
+                    <span>{art.readTime}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       )}

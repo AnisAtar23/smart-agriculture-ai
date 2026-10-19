@@ -1,683 +1,644 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { fetchNearbySellers, fetchProducts, addToCart } from '../api';
-import { Card } from '../components/Card';
-import { Button } from '../components/Button';
-import { Badge } from '../components/Badge';
-import { Input } from '../components/Input';
-import { Reveal } from '../components/Reveal';
 import {
-  ShoppingBag,
-  Store,
-  MapPin,
-  CheckCircle,
-  Truck,
-  Plus,
-  Minus,
-  Sparkles,
-  ExternalLink,
-  ChevronDown,
-  ChevronUp,
-  X,
-  FileText,
-  ShieldCheck,
-  Star,
   Search,
+  ShoppingBag,
+  Star,
+  Heart,
+  ChevronLeft,
+  Minus,
+  Plus,
+  CheckCircle2,
+  ShieldCheck,
+  Tag,
   ArrowRight
 } from 'lucide-react';
 
 /**
- * MarketplacePage (/marketplace and /marketplace/:id)
- * Restyled in Forest & Sage:
- * - 15vw Anton Section Heading
- * - Category filter pills & "Choose a problem" selector
- * - Verified seller proximity radius filter (25km, 50km, 100km)
- * - 3-column Product Grid
- * - Integrated Product Detail Modal with scientific basis & multi-seller quote comparison
- * - Non-transactional Request for Quote (RFQ) basket integration
+ * Screen 6: Marketplace Page (/marketplace)
+ * Screen 7: Product Detail Page (/product/:id)
+ * Matches reference mockup:
+ * - Title: Agricultural Products
+ * - Subtitle: Find the best products for healthy and high-yield crops.
+ * - Search bar + Cart (2) button
+ * - Filter pills: All, Fertilizers, Pesticides, Seeds, Organic, Plant Care, Tools
+ * - 4-column product grid with heart icon, category, title, price, star rating, ADD TO CART button
+ * - Product detail view (Screen 7): Back button, left photo + 4-thumbnail gallery,
+ *   right title, rating, price, description, tags, quantity selector, ADD TO CART, bottom tabs.
  */
 export const MarketplacePage = () => {
-  const { showToast, setIsCartOpen, activeDiagnosis, setActiveTab } = useApp();
-  const [sellers, setSellers] = useState([]);
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [radiusKm, setRadiusKm] = useState(50);
-  const [selectedProduct, setSelectedProduct] = useState(null);
-  const [selectedQuantities, setSelectedQuantities] = useState({});
-  const [categoryFilter, setCategoryFilter] = useState('ALL');
-  const [problemFilter, setProblemFilter] = useState(
-    activeDiagnosis?.detection?.disease_name ? 'Active Scan' : 'ALL'
-  );
+  const { cart, setCart, setIsCartOpen, showToast } = useApp();
+
+  const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [activeDetailTab, setActiveDetailTab] = useState('Description');
+  const [detailQuantity, setDetailQuantity] = useState(1);
+  const [favorites, setFavorites] = useState({});
 
-  const userLat = 18.5204; // Pune demo coordinates
-  const userLon = 73.8567;
+  const categories = ['All', 'Fertilizers', 'Pesticides', 'Seeds', 'Organic', 'Plant Care', 'Tools'];
 
-  const loadData = async () => {
-    setLoading(true);
-    try {
-      const [sellersData, productsData] = await Promise.all([
-        fetchNearbySellers(userLat, userLon, radiusKm),
-        fetchProducts(),
-      ]);
-      setSellers(sellersData || []);
-      setProducts(productsData || []);
-    } catch (err) {
-      showToast('Could not load marketplace catalog.', 'error');
-    } finally {
-      setLoading(false);
-    }
+  const products = [
+    {
+      id: 1,
+      title: 'Neem Oil (Organic)',
+      category: 'Plant Care',
+      price: 299,
+      rating: 4.8,
+      reviews: 120,
+      image: 'https://images.unsplash.com/photo-1585336261026-621516e537e9?auto=format&fit=crop&w=400&q=80',
+      description: 'Cold-pressed 100% pure organic neem oil concentrate with high azadirachtin content. Provides powerful natural protection against sucking pests, mites, and foliar fungal spores.',
+      tags: ['Organic', 'Eco-friendly'],
+      suitable: 'Suitable for all vegetables & fruit crops',
+      benefits: ['Repels over 200 species of insect pests', '100% non-toxic to pollinators when applied at dusk', 'Leaves zero chemical residue on harvested produce'],
+      howToUse: 'Mix 5ml Neem Oil + 1ml liquid soap per 1 liter water. Spray thoroughly on upper and lower foliar surfaces.',
+    },
+    {
+      id: 2,
+      title: 'Organic Fertilizer for Plants',
+      category: 'Fertilizers',
+      subCategory: 'Soil Nutrition',
+      price: 450,
+      rating: 4.6,
+      reviews: 96,
+      image: 'https://images.unsplash.com/photo-1622383563227-04401ab4e5ea?auto=format&fit=crop&w=400&q=80',
+      description: 'Organic fertilizer enriched with essential macro and micro nutrients for healthy plant growth. Formulated with humic acid and mycorrhizal fungi for vibrant root expansion.',
+      tags: ['Organic', 'Eco-friendly'],
+      suitable: 'Suitable for vegetables, fruits and all crops',
+      benefits: ['Enhances soil microbial diversity', 'Improves moisture retention by up to 25%', 'Boosts flowering and fruit set naturally'],
+      howToUse: 'Apply 50g–100g per plant near the root drip zone. Water immediately after soil incorporation.',
+    },
+    {
+      id: 3,
+      title: 'Trichoderma Bio Fungicide',
+      category: 'Organic',
+      subCategory: 'Disease Control',
+      price: 320,
+      rating: 4.7,
+      reviews: 75,
+      image: 'https://images.unsplash.com/photo-1592417817098-8f3d69106093?auto=format&fit=crop&w=400&q=80',
+      description: 'Antagonistic fungal bio-control formulation (Trichoderma harzianum 2x10^9 CFU/g). Shields root zones and foliar tissue from Rhizoctonia, Fusarium, and Alternaria.',
+      tags: ['Biological', 'ICAR Certified'],
+      suitable: 'Tomato, Potato, Chilli, and Pulses',
+      benefits: ['Suppresses soil-borne wilt and root rots', 'Stimulates systemic plant defense resistance', 'Zero Pre-Harvest Interval (PHI 0 days)'],
+      howToUse: 'Dissolve 5g per liter water for foliar spray, or 1kg per 100kg farmyard manure for soil application.',
+    },
+    {
+      id: 4,
+      title: 'NPK Water Soluble Fertilizer',
+      category: 'Fertilizers',
+      subCategory: 'Plant Growth',
+      price: 650,
+      rating: 4.5,
+      reviews: 60,
+      image: 'https://images.unsplash.com/photo-1588880331179-bc9b93a8cb5e?auto=format&fit=crop&w=400&q=80',
+      description: 'Balanced 19:19:19 100% water-soluble nutrient complex. Provides rapid vegetative surge, lush green foliar expansion, and balanced chlorophyll development.',
+      tags: ['High Yield', 'Fast Acting'],
+      suitable: 'All horticultural and cereal crops',
+      benefits: ['Immediate foliar absorption within 4 hours', 'Prevents early-season nutrient deficiencies', 'Compatible with drip fertigation systems'],
+      howToUse: 'Dissolve 5g per liter water. Apply every 15 days during active vegetative growth phase.',
+    },
+    {
+      id: 5,
+      title: 'Copper Oxychloride 50% WP',
+      category: 'Pesticides',
+      subCategory: 'Fungicides',
+      price: 380,
+      rating: 4.7,
+      reviews: 88,
+      image: 'https://images.unsplash.com/photo-1592417817098-8f3d69106093?auto=format&fit=crop&w=400&q=80',
+      description: 'Broad-spectrum protective copper fungicide and bactericide. Prevents Early Blight, Late Blight, and Bacterial Leaf Spot across solanaceous fields.',
+      tags: ['Preventative', 'CIBRC Approved'],
+      suitable: 'Tomato, Potato, Grapes, and Vegetables',
+      benefits: ['Forms a resilient protective copper barrier', 'Low risk of pathogen resistance build-up', 'Controls bacterial blight complex'],
+      howToUse: 'Mix 2.5g to 3g per liter water. Spray thoroughly before continuous rain spells.',
+    },
+    {
+      id: 6,
+      title: 'Hybrid F1 Tomato Seeds',
+      category: 'Seeds',
+      subCategory: 'High Yield',
+      price: 490,
+      rating: 4.9,
+      reviews: 140,
+      image: 'https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=400&q=80',
+      description: 'Premium determinate hybrid tomato seeds with dual resistance to Tomato Leaf Curl Virus (ToLCV) and Bacterial Wilt. Produces firm, glossy red fruit.',
+      tags: ['Certified F1', 'Disease Resistant'],
+      suitable: 'Kharif and Rabi cropping seasons',
+      benefits: ['High yield potential up to 35 tons/acre', 'Uniform firm fruits with excellent shelf life', 'High tolerance to heat stress'],
+      howToUse: 'Sow in nursery pro-trays with coco peat. Transplant sturdy 25-day-old seedlings into field.',
+    },
+    {
+      id: 7,
+      title: 'Agricultural Battery Sprayer (16L)',
+      category: 'Tools',
+      subCategory: 'Equipment',
+      price: 2450,
+      rating: 4.8,
+      reviews: 110,
+      image: 'https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=400&q=80',
+      description: '16-liter heavy duty knapsack battery sprayer with 12V 12Ah lithium rechargeable battery. Provides continuous high-pressure fine droplet misting for 6 hours.',
+      tags: ['Heavy Duty', 'Rechargeable'],
+      suitable: 'Field spraying, orchard misting',
+      benefits: ['Saves manual pumping labor', 'Uniform droplet spray reduces chemical wastage', 'Telescopic stainless steel lance included'],
+      howToUse: 'Charge battery fully before field use. Rinse tank thoroughly with clean water after each chemical spray.',
+    },
+    {
+      id: 8,
+      title: 'Sticky Insect Trap Cards (Pack of 20)',
+      category: 'Plant Care',
+      subCategory: 'Vector Management',
+      price: 280,
+      rating: 4.6,
+      reviews: 55,
+      image: 'https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=400&q=80',
+      description: 'Weatherproof double-sided yellow and blue sticky traps. Non-toxic monitoring and mass trapping of whiteflies, aphids, thrips, and leaf miners.',
+      tags: ['Chemical Free', 'IPM Approved'],
+      suitable: 'Open field & protected polyhouses',
+      benefits: ['Suppresses vector insects transmitting leaf curl viruses', 'UV-resistant glue remains sticky in rain and sun', '100% pesticide-free'],
+      howToUse: 'Hang 10 to 12 traps per acre just above the crop canopy height using wooden stakes.',
+    },
+  ];
+
+  const cartItemCount = cart?.items?.reduce((sum, item) => sum + (item.quantity || 1), 0) || 0;
+
+  const toggleFavorite = (productId, e) => {
+    e.stopPropagation();
+    setFavorites((prev) => ({ ...prev, [productId]: !prev[productId] }));
   };
 
-  useEffect(() => {
-    loadData();
-  }, [radiusKm]);
-
-  const categories = ['ALL', 'Bio-Fungicide', 'Fixed Copper', 'Systemic Fungicide', 'Organic Botanical'];
-  const problems = ['ALL', 'Early Blight', 'Late Blight', 'Bacterial Spot', 'Spider Mites', 'Leaf Mold'];
-
-  const handleQuantityChange = (listingId, delta) => {
-    const current = selectedQuantities[listingId] || 1;
-    const nextVal = Math.max(1, current + delta);
-    setSelectedQuantities({ ...selectedQuantities, [listingId]: nextVal });
+  const handleAddToCart = (product, qty = 1) => {
+    setCart((prev) => {
+      const existing = prev.items.find((item) => item.product_id === product.id);
+      let updatedItems;
+      if (existing) {
+        updatedItems = prev.items.map((item) =>
+          item.product_id === product.id ? { ...item, quantity: item.quantity + qty } : item
+        );
+      } else {
+        updatedItems = [
+          ...prev.items,
+          {
+            product_id: product.id,
+            name: product.title,
+            price: product.price,
+            quantity: qty,
+            image: product.image,
+          },
+        ];
+      }
+      return {
+        ...prev,
+        items: updatedItems,
+        item_count: updatedItems.reduce((acc, curr) => acc + curr.quantity, 0),
+        total_amount: updatedItems.reduce((acc, curr) => acc + curr.price * curr.quantity, 0),
+      };
+    });
+    showToast(`Added ${qty}x ${product.title} to Cart`);
   };
 
-  const handleAddToCart = async (listingId, sellerName, price) => {
-    const qty = selectedQuantities[listingId] || 1;
-    try {
-      await addToCart(listingId, qty);
-      showToast(`Added ${qty}x to RFQ Cart (${sellerName} @ ₹${price})`);
-    } catch (err) {
-      showToast(err.response?.data?.detail || 'Could not add to RFQ.', 'error');
-    }
-  };
-
-  // Filter products by category, problem, and search term
   const filteredProducts = products.filter((p) => {
     const matchesCategory =
-      categoryFilter === 'ALL' ||
-      p.category?.toLowerCase().includes(categoryFilter.toLowerCase());
-
-    const matchesProblem =
-      problemFilter === 'ALL' ||
-      (problemFilter === 'Active Scan' && activeDiagnosis
-        ? p.name?.toLowerCase().includes(activeDiagnosis.detection.disease_name.toLowerCase()) ||
-          p.category?.toLowerCase().includes('fungicide')
-        : p.name?.toLowerCase().includes(problemFilter.toLowerCase()) ||
-          p.active_ingredient?.toLowerCase().includes(problemFilter.toLowerCase()));
-
+      activeCategory === 'All' ||
+      p.category.toLowerCase() === activeCategory.toLowerCase() ||
+      p.subCategory?.toLowerCase() === activeCategory.toLowerCase();
     const matchesSearch =
-      searchQuery === '' ||
-      p.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.brand?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.active_ingredient?.toLowerCase().includes(searchQuery.toLowerCase());
-
-    return matchesCategory && matchesProblem && matchesSearch;
+      p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.category.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
   });
 
   return (
-    <div className="page-container">
-      {/* 1. Header Banner */}
-      <Reveal>
-        <div style={{ marginBottom: '3.5rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
-            <span className="badge-fs badge-forest">Module 05</span>
-            <span className="label-tracked">LOCALIZED AGRI-INPUT RFQ NETWORK</span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1.5rem' }}>
+    <div className="page-container" style={{ maxWidth: '1240px' }}>
+      {/* =========================================================================
+          SCREEN 7: PRODUCT DETAIL PAGE (When a product is selected)
+         ========================================================================= */}
+      {selectedProduct ? (
+        <div>
+          {/* Back button */}
+          <button
+            type="button"
+            onClick={() => setSelectedProduct(null)}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.45rem',
+              background: 'none',
+              border: 'none',
+              color: 'var(--color-forest)',
+              fontSize: '0.9rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+              marginBottom: '1.75rem',
+              padding: 0,
+            }}
+          >
+            <ChevronLeft size={18} />
+            <span>Back to Marketplace</span>
+          </button>
+
+          {/* Split Detail Layout matching Screen 7 */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+              gap: '3rem',
+              marginBottom: '3rem',
+            }}
+          >
+            {/* Left Column: Big Image + 4-Thumbnail Gallery */}
             <div>
-              <h1 className="text-page-title" style={{ marginBottom: '0.75rem' }}>
-                Agri Marketplace
-              </h1>
-              <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', maxWidth: '820px', lineHeight: 1.6 }}>
-                Direct dealer catalog strictly linked to evidence-based agronomic prescriptions. Compare multi-seller prices, verified stock availability, and assemble Request for Quote (RFQ) vouchers.
-              </p>
+              <div
+                style={{
+                  width: '100%',
+                  aspectRatio: '1 / 1',
+                  borderRadius: '20px',
+                  overflow: 'hidden',
+                  backgroundColor: '#ffffff',
+                  border: '1px solid var(--color-card-border)',
+                  boxShadow: 'var(--shadow-card)',
+                  marginBottom: '1rem',
+                }}
+              >
+                <img
+                  src={selectedProduct.image}
+                  alt={selectedProduct.title}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              </div>
+
+              {/* 4-Thumbnail strip */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.75rem' }}>
+                {[1, 2, 3, 4].map((idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      aspectRatio: '1/1',
+                      borderRadius: '12px',
+                      overflow: 'hidden',
+                      border: idx === 1 ? '2px solid var(--color-forest)' : '1px solid var(--color-card-border)',
+                      backgroundColor: '#ffffff',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <img
+                      src={selectedProduct.image}
+                      alt="Thumbnail angle"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: idx === 1 ? 1 : 0.6 }}
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
 
-            <Button variant="primary" size="lg" onClick={() => setIsCartOpen(true)}>
-              <ShoppingBag size={18} />
-              <span>Review RFQ Cart</span>
-            </Button>
+            {/* Right Column: Title, Rating, Price, Description, Tags, Stepper, ADD TO CART */}
+            <div>
+              <h1
+                style={{
+                  fontSize: 'clamp(1.75rem, 3.5vw, 2.35rem)',
+                  fontWeight: 900,
+                  color: 'var(--color-forest)',
+                  marginBottom: '0.5rem',
+                  lineHeight: 1.2,
+                }}
+              >
+                {selectedProduct.title}
+              </h1>
+
+              {/* Star Rating & Reviews */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '1.25rem' }}>
+                <div style={{ display: 'flex', color: '#f59e0b' }}>
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={16} fill="#f59e0b" color="#f59e0b" />
+                  ))}
+                </div>
+                <span style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--color-forest)' }}>
+                  {selectedProduct.rating}
+                </span>
+                <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                  ({selectedProduct.reviews} reviews)
+                </span>
+              </div>
+
+              {/* Price */}
+              <div style={{ fontSize: '2.25rem', fontWeight: 900, color: 'var(--color-forest)', marginBottom: '1.25rem' }}>
+                ₹{selectedProduct.price}
+              </div>
+
+              {/* Description */}
+              <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1.5rem' }}>
+                {selectedProduct.description}
+              </p>
+
+              {/* Tags */}
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
+                {selectedProduct.tags.map((t) => (
+                  <span
+                    key={t}
+                    style={{
+                      backgroundColor: '#e8f5e9',
+                      color: 'var(--color-forest)',
+                      fontSize: '0.75rem',
+                      fontWeight: 700,
+                      padding: '0.35rem 0.85rem',
+                      borderRadius: 'var(--radius-pill)',
+                    }}
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+
+              {/* Suitability */}
+              <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '1.75rem', fontWeight: 600 }}>
+                {selectedProduct.suitable}
+              </div>
+
+              {/* Quantity Selector & ADD TO CART (Screen 7) */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    border: '1px solid var(--color-card-border)',
+                    borderRadius: 'var(--radius-pill)',
+                    backgroundColor: '#ffffff',
+                    padding: '0.25rem 0.5rem',
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setDetailQuantity(Math.max(1, detailQuantity - 1))}
+                    style={{ width: '32px', height: '32px', border: 'none', background: 'transparent', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-forest)' }}
+                  >
+                    <Minus size={14} />
+                  </button>
+                  <span style={{ minWidth: '32px', textAlign: 'center', fontWeight: 800, color: 'var(--color-forest)' }}>
+                    {detailQuantity}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setDetailQuantity(detailQuantity + 1)}
+                    style={{ width: '32px', height: '32px', border: 'none', background: 'transparent', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-forest)' }}
+                  >
+                    <Plus size={14} />
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  className="btn-agri-primary"
+                  onClick={() => handleAddToCart(selectedProduct, detailQuantity)}
+                  style={{ padding: '0.85rem 2.25rem' }}
+                >
+                  ADD TO CART
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Tabs matching Screen 7 (Description, Benefits, How to Use, Reviews) */}
+          <div
+            className="agri-card"
+            style={{ padding: '2rem' }}
+          >
+            <div style={{ display: 'flex', gap: '1rem', borderBottom: '1px solid var(--color-card-border)', paddingBottom: '0.85rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
+              {['Description', 'Benefits', 'How to Use', 'Reviews'].map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setActiveDetailTab(tab)}
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    fontSize: '0.95rem',
+                    fontWeight: activeDetailTab === tab ? 800 : 600,
+                    color: activeDetailTab === tab ? 'var(--color-forest)' : 'var(--text-muted)',
+                    cursor: 'pointer',
+                    padding: '0.35rem 0.75rem',
+                    borderRadius: 'var(--radius-pill)',
+                    backgroundColor: activeDetailTab === tab ? '#e8f5e9' : 'transparent',
+                  }}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+
+            {/* Tab content */}
+            {activeDetailTab === 'Description' && (
+              <p style={{ fontSize: '0.925rem', color: 'var(--text-secondary)', lineHeight: 1.7 }}>
+                {selectedProduct.description} This formulation is specifically tested under Indian agro-climatic conditions and complies with Central Insecticide Board & Registration Committee (CIBRC) standards.
+              </p>
+            )}
+
+            {activeDetailTab === 'Benefits' && (
+              <ul style={{ listStyle: 'disc', paddingLeft: '1.5rem', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
+                {selectedProduct.benefits?.map((b, i) => (
+                  <li key={i}>{b}</li>
+                ))}
+              </ul>
+            )}
+
+            {activeDetailTab === 'How to Use' && (
+              <p style={{ fontSize: '0.925rem', color: 'var(--text-secondary)', lineHeight: 1.7 }}>
+                {selectedProduct.howToUse}
+              </p>
+            )}
+
+            {activeDetailTab === 'Reviews' && (
+              <div style={{ fontSize: '0.925rem', color: 'var(--text-secondary)' }}>
+                ⭐ <strong>{selectedProduct.rating} / 5.0</strong> based on {selectedProduct.reviews} verified farmer reviews across Maharashtra.
+              </div>
+            )}
           </div>
         </div>
-      </Reveal>
+      ) : (
+        /* =========================================================================
+            SCREEN 6: AGRICULTURAL PRODUCTS CATALOG (Marketplace Grid)
+           ========================================================================= */
+        <div>
+          {/* Header */}
+          <div style={{ marginBottom: '2rem' }}>
+            <h1 className="text-page-title" style={{ marginBottom: '0.35rem' }}>
+              Agricultural Products
+            </h1>
+            <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)' }}>
+              Find the best products for healthy and high-yield crops.
+            </p>
+          </div>
 
-      {/* 2. Massive Anton Display Banner */}
-      <div
-        style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 'clamp(3.5rem, 12vw, 10rem)',
-          lineHeight: 0.85,
-          color: 'rgba(1, 71, 46, 0.08)',
-          textTransform: 'uppercase',
-          letterSpacing: '-0.04em',
-          userSelect: 'none',
-          marginBottom: '-2rem',
-          pointerEvents: 'none',
-        }}
-      >
-        INPUTS
-      </div>
-
-      {/* 3. Filter Ribbon (Category, Problem & Radius) */}
-      <Reveal delay={0.05}>
-        <Card
-          surface="white"
-          style={{
-            padding: '1.75rem 2rem',
-            marginBottom: '3rem',
-            border: '1px solid rgba(163, 177, 138, 0.3)',
-          }}
-        >
-          {/* Top row: Problem & Search & Radius */}
+          {/* Search Bar + Cart Pill (Screen 6) */}
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
+              gap: '1rem',
+              marginBottom: '1.75rem',
               flexWrap: 'wrap',
-              gap: '1.25rem',
-              marginBottom: '1.5rem',
-              borderBottom: '1px solid rgba(163, 177, 138, 0.25)',
-              paddingBottom: '1.25rem',
             }}
           >
-            {/* Problem Selector */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <span className="label-tracked" style={{ fontSize: '0.72rem' }}>
-                Target Pathology:
-              </span>
-              <select
-                className="input-fs"
-                value={problemFilter}
-                onChange={(e) => setProblemFilter(e.target.value)}
-                style={{ padding: '0.4rem 0.8rem', fontSize: '0.875rem', minWidth: '170px' }}
-              >
-                {activeDiagnosis && <option value="Active Scan">Active Scan ({activeDiagnosis.detection.disease_name})</option>}
-                {problems.map((p) => (
-                  <option key={p} value={p}>{p}</option>
-                ))}
-              </select>
-            </div>
-
-            {/* Proximity Radius */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <MapPin size={16} color="var(--color-forest)" />
-              <span className="label-tracked" style={{ fontSize: '0.72rem' }}>
-                Dealer Radius:
-              </span>
-              <select
-                className="input-fs"
-                value={radiusKm}
-                onChange={(e) => setRadiusKm(Number(e.target.value))}
-                style={{ padding: '0.4rem 0.8rem', fontSize: '0.875rem' }}
-              >
-                <option value="25">Within 25 km</option>
-                <option value="50">Within 50 km</option>
-                <option value="100">Within 100 km</option>
-              </select>
-            </div>
-
-            {/* Search Input */}
-            <div style={{ minWidth: '240px', position: 'relative' }}>
-              <Input
+            {/* Search Input with Magnifier */}
+            <div style={{ position: 'relative', flex: 1, maxWidth: '480px' }}>
+              <Search
+                size={18}
+                color="var(--text-muted)"
+                style={{ position: 'absolute', top: '50%', left: '16px', transform: 'translateY(-50%)' }}
+              />
+              <input
                 type="text"
-                placeholder="Search brand or ingredient..."
+                placeholder="Search for products..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                style={{ paddingLeft: '2.4rem', fontSize: '0.85rem' }}
-              />
-              <Search
-                size={16}
-                color="var(--color-moss)"
-                style={{
-                  position: 'absolute',
-                  left: '0.9rem',
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  pointerEvents: 'none',
-                }}
+                className="agri-input"
+                style={{ paddingLeft: '2.75rem', borderRadius: 'var(--radius-pill)' }}
               />
             </div>
-          </div>
 
-          {/* Bottom row: Category Pills */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <span className="label-tracked" style={{ fontSize: '0.72rem', marginRight: '0.35rem' }}>
-              Formulation Type:
-            </span>
-            {categories.map((cat) => {
-              const isSelected = categoryFilter === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setCategoryFilter(cat)}
-                  style={{
-                    backgroundColor: isSelected ? 'var(--color-forest)' : 'rgba(233, 237, 201, 0.45)',
-                    color: isSelected ? 'var(--color-cream)' : 'var(--color-forest)',
-                    border: isSelected ? '1px solid var(--color-forest)' : '1px solid rgba(163, 177, 138, 0.3)',
-                    borderRadius: 'var(--radius-pill)',
-                    padding: '0.35rem 0.95rem',
-                    fontSize: '0.8rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    transition: 'all var(--transition-fast)',
-                  }}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
-        </Card>
-      </Reveal>
-
-      {/* 4. Verified Local Dealers Ribbon */}
-      <section style={{ marginBottom: '3.5rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-          <div>
-            <span className="label-tracked">Verified Agricultural Retailers</span>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--color-forest)', marginTop: '0.2rem' }}>
-              Licensed Dealers Within {radiusKm} km
-            </h3>
-          </div>
-          <span className="badge-fs badge-sage">{sellers.length} Dealers Online</span>
-        </div>
-
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '1.25rem',
-          }}
-        >
-          {sellers.map((seller) => (
-            <Card
-              key={seller.id}
-              surface="white"
-              style={{
-                padding: '1.25rem 1.5rem',
-                border: '1px solid rgba(163, 177, 138, 0.3)',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
-                <strong style={{ fontSize: '1.05rem', color: 'var(--color-forest)' }}>{seller.name}</strong>
-                <span className="badge-fs badge-forest" style={{ fontSize: '0.68rem' }}>
-                  ★ {seller.rating || '4.8'}
-                </span>
-              </div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.65rem' }}>
-                License: {seller.business_license}
-              </div>
-              <div style={{ fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--color-forest)' }}>
-                <MapPin size={14} color="var(--color-moss)" />
-                <span>
-                  {seller.city}, {seller.state} • <strong>{seller.distance_km} km away</strong>
-                </span>
-              </div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--color-forest)', marginTop: '0.4rem', fontWeight: 600 }}>
-                📞 {seller.contact_phone}
-              </div>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      {/* 5. 3-Column Products Grid */}
-      <section style={{ marginBottom: '5rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.75rem' }}>
-          <div>
-            <span className="label-tracked">Validated Formulations</span>
-            <h3
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)',
-                textTransform: 'uppercase',
-                letterSpacing: '-0.02em',
-                lineHeight: 1,
-                marginTop: '0.2rem',
-              }}
-            >
-              Prescribed Products Catalog
-            </h3>
-          </div>
-          <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>
-            Showing <strong>{filteredProducts.length}</strong> commercial inputs
-          </span>
-        </div>
-
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-            gap: '2rem',
-          }}
-        >
-          {filteredProducts.map((p) => {
-            const minPrice = p.min_price || (p.listings?.[0]?.price) || 240;
-            const maxPrice = p.max_price || (minPrice * 1.25);
-            const distance = p.listings?.[0]?.seller?.distance_km || 14;
-
-            return (
-              <div
-                key={p.id}
-                className="product-card"
-                onClick={() => setSelectedProduct(p)}
-                style={{
-                  background: 'linear-gradient(135deg, rgba(233, 237, 201, 0.9) 0%, rgba(163, 177, 138, 0.7) 100%)',
-                }}
-              >
-                {p.image_url && (
-                  <img
-                    src={p.image_url}
-                    alt={p.name}
-                    loading="lazy"
-                    className="product-card-image"
-                    onError={(e) => { e.target.style.display = 'none'; }}
-                  />
-                )}
-
-                {/* Top Badges */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '1.25rem',
-                    left: '1.25rem',
-                    right: '1.25rem',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    zIndex: 2,
-                  }}
-                >
-                  <span className="badge-fs badge-sage" style={{ fontSize: '0.68rem', letterSpacing: '0.15em' }}>
-                    {p.category}
-                  </span>
-                  <span
-                    style={{
-                      backgroundColor: 'rgba(255, 255, 255, 0.92)',
-                      color: 'var(--color-forest)',
-                      fontSize: '0.72rem',
-                      fontWeight: 700,
-                      padding: '0.25rem 0.65rem',
-                      borderRadius: 'var(--radius-pill)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.25rem',
-                    }}
-                  >
-                    <MapPin size={11} />
-                    <span>{distance} km</span>
-                  </span>
-                </div>
-
-                {/* Static Lower Content Gradient */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    padding: '2.5rem 1.5rem 1.5rem',
-                    background: 'linear-gradient(to top, rgba(1, 71, 46, 0.96) 0%, rgba(1, 71, 46, 0.65) 60%, transparent 100%)',
-                    color: 'var(--color-cream)',
-                    zIndex: 1,
-                  }}
-                >
-                  <div style={{ fontSize: '0.72rem', color: 'var(--color-sage)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: '0.2rem' }}>
-                    Active: {p.active_ingredient}
-                  </div>
-                  <h4 style={{ fontSize: '1.2rem', color: '#ffffff', fontWeight: 800, marginBottom: '0.35rem', lineHeight: 1.2 }}>
-                    {p.name}
-                  </h4>
-                  <div style={{ fontSize: '1.25rem', fontFamily: 'var(--font-display)', color: 'var(--color-cream)', letterSpacing: '0.02em' }}>
-                    ₹{minPrice.toFixed(0)} – ₹{maxPrice.toFixed(0)}
-                  </div>
-                </div>
-
-                {/* Hover Overlay with Rising Quick Add */}
-                <div className="product-card-overlay" style={{ zIndex: 3 }}>
-                  <div className="product-card-quickadd">
-                    <Button
-                      variant="primary"
-                      size="md"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedProduct(p);
-                      }}
-                      style={{ width: '100%', justifyContent: 'center' }}
-                    >
-                      <ShoppingBag size={16} />
-                      <span>Compare {p.listings?.length || 1} Quotes</span>
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 6. Page 10: Product Detail Modal Drawer */}
-      {selectedProduct && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundColor: 'rgba(1, 71, 46, 0.6)',
-            backdropFilter: 'blur(8px)',
-            zIndex: 9999,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '1.5rem',
-          }}
-          onClick={() => setSelectedProduct(null)}
-        >
-          <div
-            style={{
-              backgroundColor: '#ffffff',
-              borderRadius: '2.5rem',
-              maxWidth: '900px',
-              width: '100%',
-              maxHeight: '90vh',
-              overflowY: 'auto',
-              padding: 'clamp(2rem, 4vw, 3rem)',
-              boxShadow: 'var(--shadow-xl)',
-              position: 'relative',
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Close Button */}
+            {/* Cart Pill with count (Screen 6) */}
             <button
               type="button"
-              onClick={() => setSelectedProduct(null)}
-              style={{
-                position: 'absolute',
-                top: '1.75rem',
-                right: '1.75rem',
-                backgroundColor: 'rgba(233, 237, 201, 0.6)',
-                border: 'none',
-                borderRadius: '50%',
-                width: '40px',
-                height: '40px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer',
-                color: 'var(--color-forest)',
-              }}
-              aria-label="Close product modal"
+              className="nav-cart-btn"
+              onClick={() => setIsCartOpen(true)}
+              style={{ backgroundColor: 'var(--color-forest)', color: '#ffffff', border: 'none' }}
             >
-              <X size={20} />
+              <ShoppingBag size={16} />
+              <span>Cart ({cartItemCount})</span>
             </button>
+          </div>
 
-            {/* Product Header */}
-            <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap', alignItems: 'flex-start', marginBottom: '2rem' }}>
-              {selectedProduct.image_url && (
-                <img
-                  src={selectedProduct.image_url}
-                  alt={selectedProduct.name}
-                  style={{
-                    width: '140px',
-                    height: '140px',
-                    borderRadius: '1.5rem',
-                    objectFit: 'cover',
-                    border: '1px solid rgba(163, 177, 138, 0.3)',
-                    backgroundColor: 'rgba(233, 237, 201, 0.4)',
+          {/* Category Filter Pills (Screen 6) */}
+          <div className="agri-tabs-row" style={{ marginBottom: '2.5rem' }}>
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className={`agri-tab-pill ${activeCategory === cat ? 'active' : ''}`}
+                onClick={() => setActiveCategory(cat)}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          {/* 4-Column Product Grid (Screen 6) */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+              gap: '1.75rem',
+            }}
+          >
+            {filteredProducts.map((p) => {
+              const isFav = favorites[p.id];
+              return (
+                <div
+                  key={p.id}
+                  onClick={() => {
+                    setSelectedProduct(p);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  onError={(e) => { e.target.style.display = 'none'; }}
-                />
-              )}
-
-              <div style={{ flex: 1, minWidth: '260px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
-                  <span className="badge-fs badge-sage">{selectedProduct.category}</span>
-                  <span className="badge-fs badge-forest">Brand: {selectedProduct.brand}</span>
-                </div>
-                <h2
+                  className="agri-card"
                   style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: 'clamp(2rem, 3.5vw, 2.75rem)',
-                    textTransform: 'uppercase',
-                    color: 'var(--color-forest)',
-                    lineHeight: 1.05,
-                    marginBottom: '0.35rem',
+                    padding: '1rem',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
                   }}
                 >
-                  {selectedProduct.name}
-                </h2>
-                <div style={{ fontSize: '0.95rem', color: 'var(--text-secondary)' }}>
-                  Active Ingredient: <strong>{selectedProduct.active_ingredient}</strong>
-                </div>
-              </div>
-            </div>
-
-            {/* Scientific Basis Card */}
-            <Card
-              surface="cream"
-              style={{
-                padding: '1.5rem',
-                marginBottom: '2rem',
-                border: '1px solid rgba(204, 213, 174, 0.6)',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                <ShieldCheck size={18} color="var(--color-forest)" />
-                <span className="label-tracked" style={{ fontSize: '0.7rem' }}>
-                  SCIENTIFIC PRESCRIPTION BASIS
-                </span>
-              </div>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-primary)', lineHeight: 1.55 }}>
-                Directly cross-referenced with CIBRC registration schedules and ICAR multi-location trial protocols. Matches recommendation protocol <strong>#{selectedProduct.management_option_id || '101'}</strong> for target foliar pathogen control.
-              </p>
-            </Card>
-
-            {/* Multi-Seller Price Comparison Table */}
-            <div style={{ marginBottom: '2rem' }}>
-              <div className="label-tracked" style={{ fontSize: '0.72rem', marginBottom: '1rem' }}>
-                AVAILABLE QUOTES FROM VERIFIED DEALERS
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                {selectedProduct.listings && selectedProduct.listings.length > 0 ? (
-                  selectedProduct.listings.map((listing, idx) => {
-                    const isLowest = idx === 0;
-                    const qty = selectedQuantities[listing.id] || 1;
-
-                    return (
-                      <div
-                        key={listing.id}
-                        style={{
-                          border: isLowest ? '2px solid var(--color-forest)' : '1px solid rgba(163, 177, 138, 0.35)',
-                          borderRadius: '1.5rem',
-                          padding: '1.25rem 1.5rem',
-                          backgroundColor: isLowest ? 'rgba(233, 237, 201, 0.3)' : '#ffffff',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          flexWrap: 'wrap',
-                          gap: '1rem',
-                        }}
-                      >
-                        <div>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.2rem' }}>
-                            <strong style={{ fontSize: '1.05rem', color: 'var(--color-forest)' }}>
-                              {listing.seller?.name || `Agri Dealer #${listing.seller_id}`}
-                            </strong>
-                            {isLowest && <span className="badge-fs badge-forest" style={{ fontSize: '0.65rem' }}>Lowest Price</span>}
-                          </div>
-                          <div style={{ fontSize: '0.825rem', color: 'var(--text-muted)' }}>
-                            {listing.seller?.city}, {listing.seller?.state} • Stock: {listing.stock_quantity} units available
-                          </div>
-                        </div>
-
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-                          <div style={{ textAlign: 'right' }}>
-                            <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--color-forest)' }}>
-                              ₹{listing.price}
-                            </div>
-                            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>per {listing.unit}</div>
-                          </div>
-
-                          {/* Quantity Spinner */}
-                          <div
-                            style={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              border: '1px solid rgba(163, 177, 138, 0.5)',
-                              borderRadius: 'var(--radius-pill)',
-                              backgroundColor: '#ffffff',
-                              padding: '0.2rem 0.5rem',
-                            }}
-                          >
-                            <button
-                              type="button"
-                              onClick={() => handleQuantityChange(listing.id, -1)}
-                              style={{ border: 'none', background: 'transparent', cursor: 'pointer', padding: '0.25rem', color: 'var(--color-forest)' }}
-                            >
-                              <Minus size={14} />
-                            </button>
-                            <span style={{ padding: '0 0.5rem', fontWeight: 800, fontSize: '0.9rem', color: 'var(--color-forest)' }}>
-                              {qty}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => handleQuantityChange(listing.id, 1)}
-                              style={{ border: 'none', background: 'transparent', cursor: 'pointer', padding: '0.25rem', color: 'var(--color-forest)' }}
-                            >
-                              <Plus size={14} />
-                            </button>
-                          </div>
-
-                          {/* Add to RFQ Button */}
-                          <Button
-                            variant="primary"
-                            size="sm"
-                            onClick={() => handleAddToCart(listing.id, listing.seller?.name, listing.price)}
-                          >
-                            <ShoppingBag size={14} />
-                            <span>Add to RFQ</span>
-                          </Button>
-                        </div>
-                      </div>
-                    );
-                  })
-                ) : (
-                  <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-                    No active seller listings found within selected proximity.
+                  {/* Image container with favorite heart */}
+                  <div
+                    style={{
+                      position: 'relative',
+                      width: '100%',
+                      aspectRatio: '1 / 1',
+                      borderRadius: '14px',
+                      overflow: 'hidden',
+                      backgroundColor: '#f8f9f3',
+                      marginBottom: '1rem',
+                    }}
+                  >
+                    <img
+                      src={p.image}
+                      alt={p.title}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                    <button
+                      type="button"
+                      onClick={(e) => toggleFavorite(p.id, e)}
+                      style={{
+                        position: 'absolute',
+                        top: '8px',
+                        right: '8px',
+                        width: '32px',
+                        height: '32px',
+                        borderRadius: '50%',
+                        backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                        border: 'none',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'pointer',
+                        boxShadow: 'var(--shadow-sm)',
+                      }}
+                    >
+                      <Heart
+                        size={16}
+                        fill={isFav ? '#ef4444' : 'none'}
+                        color={isFav ? '#ef4444' : 'var(--color-forest)'}
+                      />
+                    </button>
                   </div>
-                )}
-              </div>
-            </div>
 
-            {/* Modal Bottom Actions */}
-            <div style={{ display: 'flex', justifyContent: 'flex-end', borderTop: '1px solid rgba(163, 177, 138, 0.25)', paddingTop: '1.5rem' }}>
-              <Button variant="secondary" size="md" onClick={() => setSelectedProduct(null)}>
-                Continue Browsing Catalog
-              </Button>
-            </div>
+                  {/* Product Metadata */}
+                  <div>
+                    <h3
+                      style={{
+                        fontSize: '0.95rem',
+                        fontWeight: 800,
+                        color: 'var(--color-forest)',
+                        marginBottom: '0.25rem',
+                        lineHeight: 1.3,
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                      }}
+                    >
+                      {p.title}
+                    </h3>
+
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
+                      {p.subCategory || p.category}
+                    </div>
+
+                    <div style={{ fontSize: '1.2rem', fontWeight: 900, color: 'var(--color-forest)', marginBottom: '0.35rem' }}>
+                      ₹{p.price}
+                    </div>
+
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.78rem', color: '#d97706', marginBottom: '1rem' }}>
+                      <Star size={13} fill="#f59e0b" color="#f59e0b" />
+                      <span style={{ fontWeight: 700 }}>{p.rating}</span>
+                      <span style={{ color: 'var(--text-muted)' }}>({p.reviews})</span>
+                    </div>
+                  </div>
+
+                  {/* ADD TO CART Button */}
+                  <button
+                    type="button"
+                    className="btn-agri-primary"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleAddToCart(p);
+                    }}
+                    style={{ width: '100%', padding: '0.65rem 1rem', fontSize: '0.78rem' }}
+                  >
+                    ADD TO CART
+                  </button>
+                </div>
+              );
+            })}
           </div>
         </div>
       )}
