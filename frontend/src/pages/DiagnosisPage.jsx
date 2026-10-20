@@ -25,7 +25,8 @@ import {
  *   right column with Detected Disease, Confidence, Severity/Risk bars, and Top Predictions list.
  */
 export const DiagnosisPage = () => {
-  const { setActiveDiagnosis, setActiveTab, showToast } = useApp();
+  const { setActiveDiagnosis, setActiveTab, showToast, setIsChatbotOpen } = useApp();
+
 
   const [activeTabSub, setActiveTabSub] = useState('upload'); // 'upload' | 'samples' | 'instructions'
   const [selectedFile, setSelectedFile] = useState(null);
@@ -776,19 +777,50 @@ export const DiagnosisPage = () => {
                 </div>
               </div>
 
-              {/* CTA to Treatment Recommendations */}
-              <button
-                type="button"
-                className="btn-agri-primary"
-                onClick={() => {
-                  setActiveTab('recommendations');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                style={{ width: '100%', padding: '1rem' }}
-              >
-                <span>VIEW TREATMENT RECOMMENDATIONS</span>
-                <ArrowRight size={16} />
-              </button>
+              {/* Action Buttons Column */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                {/* CTA to Treatment Recommendations */}
+                <button
+                  type="button"
+                  className="btn-agri-primary"
+                  onClick={() => {
+                    setActiveTab('recommendations');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  style={{ width: '100%', padding: '1rem' }}
+                >
+                  <span>VIEW TREATMENT RECOMMENDATIONS</span>
+                  <ArrowRight size={16} />
+                </button>
+
+                {/* Voice & Chat Assistant Button */}
+                <button
+                  type="button"
+                  onClick={() => setIsChatbotOpen(true)}
+                  style={{
+                    width: '100%',
+                    padding: '0.85rem 1rem',
+                    backgroundColor: '#f0fdf4',
+                    color: '#15803d',
+                    border: '1.5px solid #86efac',
+                    borderRadius: 'var(--radius-pill)',
+                    fontWeight: 700,
+                    fontSize: '0.88rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s',
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#dcfce7')}
+                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#f0fdf4')}
+                >
+                  <Sparkles size={16} color="#16a34a" />
+                  <span>ASK KISAN AI ABOUT THIS DIAGNOSIS (VOICE & CHAT)</span>
+                </button>
+              </div>
+
             </div>
           </div>
         </div>

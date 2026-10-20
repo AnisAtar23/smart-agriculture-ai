@@ -43,6 +43,9 @@ export const AppProvider = ({ children }) => {
   const [cart, setCart] = useState({ items: [], total_amount: 0, item_count: 0 });
   const [isCartOpen, setIsCartOpen] = useState(false);
 
+  // Farmer Voice Chatbot State
+  const [isChatbotOpen, setIsChatbotOpen] = useState(false);
+
   // Notification Toast State
   const [toast, setToast] = useState(null);
 
@@ -112,6 +115,8 @@ export const AppProvider = ({ children }) => {
         setIsCartOpen,
         isAuthOpen,
         setIsAuthOpen,
+        isChatbotOpen,
+        setIsChatbotOpen,
         toast,
         showToast,
       }}

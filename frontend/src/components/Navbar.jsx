@@ -10,7 +10,8 @@ import {
   Users,
   Sprout,
   Menu,
-  X
+  X,
+  Mic,
 } from 'lucide-react';
 
 /**
@@ -28,8 +29,10 @@ export const Navbar = () => {
     cart,
     setIsCartOpen,
     setIsAuthOpen,
+    setIsChatbotOpen,
     user
   } = useApp();
+
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -83,6 +86,22 @@ export const Navbar = () => {
 
           {/* Right: Search, Cart Pill & Profile Circle */}
           <div className="nav-right-actions">
+            {/* Kisan AI Voice & Chatbot Button */}
+            <button
+              type="button"
+              className="nav-icon-btn"
+              onClick={() => setIsChatbotOpen(true)}
+              title="Ask Kisan AI (Voice & Chat)"
+              aria-label="Kisan AI Chatbot"
+              style={{
+                backgroundColor: '#dcfce7',
+                color: '#15803d',
+                borderColor: '#86efac',
+              }}
+            >
+              <Mic size={16} />
+            </button>
+
             {/* Search Icon Button */}
             <button
               type="button"
@@ -93,6 +112,7 @@ export const Navbar = () => {
             >
               <Search size={16} />
             </button>
+
 
             {/* Cart Pill with Count Badge */}
             <button

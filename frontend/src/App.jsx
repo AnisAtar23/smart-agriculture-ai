@@ -17,13 +17,14 @@ import { ModulesPage } from './pages/ModulesPage';
 import { KnowledgePage } from './pages/KnowledgePage';
 import { ContactPage } from './pages/ContactPage';
 import { DesignSystemShowcasePage } from './pages/DesignSystemShowcasePage';
+import { FarmerVoiceChatbot } from './components/FarmerVoiceChatbot';
 import { NoiseOverlay } from './components/NoiseOverlay';
-import { CheckCircle2, AlertCircle } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Mic, Sprout } from 'lucide-react';
 
 import { ErrorBoundary } from './components/ErrorBoundary';
 
 const MainLayout = () => {
-  const { activeTab, toast } = useApp();
+  const { activeTab, toast, isChatbotOpen, setIsChatbotOpen } = useApp();
 
   const renderActivePage = () => {
     switch (activeTab) {
@@ -72,6 +73,57 @@ const MainLayout = () => {
       <Footer />
       <CartDrawer />
       <AuthModal />
+
+      {/* Floating Kisan AI Chatbot & Voice Assistant Launcher */}
+      <button
+        type="button"
+        onClick={() => setIsChatbotOpen(true)}
+        style={{
+          position: 'fixed',
+          bottom: '26px',
+          right: '26px',
+          zIndex: 998,
+          backgroundColor: '#15803d',
+          color: '#ffffff',
+          borderRadius: '999px',
+          padding: '12px 22px',
+          boxShadow: '0 12px 28px -4px rgba(21, 128, 61, 0.45), 0 8px 12px -6px rgba(21, 128, 61, 0.25)',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '10px',
+          fontWeight: 700,
+          fontSize: '0.94rem',
+          border: '2px solid rgba(255, 255, 255, 0.25)',
+          cursor: 'pointer',
+          transition: 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.transform = 'translateY(-3px) scale(1.03)';
+          e.currentTarget.style.backgroundColor = '#166534';
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.transform = 'translateY(0) scale(1)';
+          e.currentTarget.style.backgroundColor = '#15803d';
+        }}
+      >
+        <span
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: 'rgba(255, 255, 255, 0.2)',
+            borderRadius: '50%',
+            width: '28px',
+            height: '28px',
+          }}
+        >
+          <Mic size={16} color="#86efac" />
+        </span>
+        <span>Kisan AI • Voice & Chat</span>
+      </button>
+
+      {/* Kisan AI Farmer Voice Chatbot Modal */}
+      <FarmerVoiceChatbot isOpen={isChatbotOpen} onClose={() => setIsChatbotOpen(false)} />
 
       {/* Real-time Feedback Toast */}
       {toast && (

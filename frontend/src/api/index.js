@@ -138,3 +138,10 @@ export const fetchCurrentUser = async () => {
   const response = await apiClient.get('/auth/me');
   return response.data;
 };
+
+// 7. AI Agronomist Voice & Chatbot (Kisan AI)
+export const sendFarmerChatMessage = async (chatData) => {
+  const response = await apiClient.post('/chatbot/chat', chatData);
+  return response.data;
+};
+
