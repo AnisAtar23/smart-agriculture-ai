@@ -1,0 +1,73 @@
+# Stage 2: Pepper Disease Classification Head Configuration
+# Governed by: Phase 1 Recognition Architecture & Zero-Leakage Group Split Manifest
+
+model:
+  architecture: "resnet50"
+  pretrained: true
+  num_classes: 2
+  dropout: 0.3
+  input_size: [3, 224, 224]
+
+classes:
+  0: "Pepper__bell___Bacterial_spot"
+  1: "Pepper__bell___healthy"
+
+dataset:
+  manifest_csv: "data/splits/plantvillage_group_split.csv"
+  crop_filter: "Pepper"
+  batch_size: 16  # Safe for RTX 2050 4GB VRAM
+  num_workers: 0
+  pin_memory: true
+
+augmentation:
+  random_resized_crop:
+    size: 224
+    scale: [0.8, 1.0]
+  random_horizontal_flip:
+    p: 0.5
+  random_vertical_flip:
+    p: 0.2
+  color_jitter:
+    brightness: 0.15
+    contrast: 0.15
+    saturation: 0.15
+    hue: 0.05
+  normalize:
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+
+training:
+  epochs: 15
+  seed: 42
+  mixed_precision: "fp16"
+  optimizer:
+    type: "AdamW"
+    lr: 2.0e-4
+    weight_decay: 1.0e-2
+  scheduler:
+    type: "CosineAnnealingLR"
+    T_max: 15
+    eta_min: 1.0e-6
+  loss:
+    type: "CrossEntropyLoss"
+    label_smoothing: 0.1
+
+calibration:
+  method: "temperature_scaling"
+  save_temperature: true
+
+early_stopping:
+  monitor: "val_macro_f1"
+  mode: "max"
+  patience: 4
+  min_delta: 0.005
+
+checkpoint:
+  output_dir: "backend/models/stage2_disease/pepper/v1"
+  save_best_only: true
+  save_metrics: true
+
+hardware:
+  device: "cuda"
+  gpu_name: "NVIDIA GeForce RTX 2050 Laptop GPU"
+  vram_budget_mb: 3500

@@ -1,0 +1,180 @@
+{
+  "model_name": "Stage 2 Tomato Disease Head",
+  "architecture": "resnet50",
+  "crop": "Tomato",
+  "num_classes": 10,
+  "classes": {
+    "0": "Tomato_Bacterial_spot",
+    "1": "Tomato_Early_blight",
+    "2": "Tomato_Late_blight",
+    "3": "Tomato_Leaf_Mold",
+    "4": "Tomato_Septoria_leaf_spot",
+    "5": "Tomato_Spider_mites_Two_spotted_spider_mite",
+    "6": "Tomato__Target_Spot",
+    "7": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+    "8": "Tomato__Tomato_mosaic_virus",
+    "9": "Tomato_healthy"
+  },
+  "git_commit": "50e3a7f2012f2007ac6f77a813394ec805c6785e",
+  "training_duration_s": 1467.95,
+  "best_epoch": 10,
+  "best_val_macro_f1": 0.9963,
+  "test_accuracy": 99.75,
+  "test_macro_f1": 0.9974,
+  "learned_temperature": 0.9457,
+  "test_ece": 0.0725,
+  "per_class_metrics": {
+    "Tomato_Bacterial_spot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Tomato_Early_blight": {
+      "precision": 1.0,
+      "recall": 0.9933,
+      "f1": 0.9967
+    },
+    "Tomato_Late_blight": {
+      "precision": 0.9965,
+      "recall": 0.993,
+      "f1": 0.9948
+    },
+    "Tomato_Leaf_Mold": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Tomato_Septoria_leaf_spot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Tomato_Spider_mites_Two_spotted_spider_mite": {
+      "precision": 0.9921,
+      "recall": 1.0,
+      "f1": 0.996
+    },
+    "Tomato__Target_Spot": {
+      "precision": 0.9905,
+      "recall": 0.9858,
+      "f1": 0.9882
+    },
+    "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Tomato__Tomato_mosaic_virus": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Tomato_healthy": {
+      "precision": 0.9959,
+      "recall": 1.0,
+      "f1": 0.9979
+    }
+  },
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7824,
+      "train_acc": 89.34,
+      "val_loss": 0.6557,
+      "val_acc": 95.29,
+      "val_macro_f1": 0.9468,
+      "lr": 0.0001951,
+      "duration_s": 174.1
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5915,
+      "train_acc": 97.18,
+      "val_loss": 0.5571,
+      "val_acc": 98.41,
+      "val_macro_f1": 0.9818,
+      "lr": 0.000181,
+      "duration_s": 138.6
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.566,
+      "train_acc": 98.22,
+      "val_loss": 0.5975,
+      "val_acc": 97.75,
+      "val_macro_f1": 0.9753,
+      "lr": 0.000159,
+      "duration_s": 138.7
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5464,
+      "train_acc": 98.79,
+      "val_loss": 0.6023,
+      "val_acc": 97.04,
+      "val_macro_f1": 0.9635,
+      "lr": 0.0001312,
+      "duration_s": 149.1
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5357,
+      "train_acc": 99.13,
+      "val_loss": 0.5531,
+      "val_acc": 98.71,
+      "val_macro_f1": 0.9842,
+      "lr": 0.0001005,
+      "duration_s": 148.5
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5244,
+      "train_acc": 99.43,
+      "val_loss": 0.5193,
+      "val_acc": 99.37,
+      "val_macro_f1": 0.9919,
+      "lr": 6.98e-05,
+      "duration_s": 142.7
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5152,
+      "train_acc": 99.71,
+      "val_loss": 0.5149,
+      "val_acc": 99.58,
+      "val_macro_f1": 0.9951,
+      "lr": 4.2e-05,
+      "duration_s": 142.3
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.5134,
+      "train_acc": 99.73,
+      "val_loss": 0.5156,
+      "val_acc": 99.46,
+      "val_macro_f1": 0.9931,
+      "lr": 2e-05,
+      "duration_s": 144.6
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.509,
+      "train_acc": 99.91,
+      "val_loss": 0.5187,
+      "val_acc": 99.25,
+      "val_macro_f1": 0.9908,
+      "lr": 5.9e-06,
+      "duration_s": 142.7
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.5075,
+      "train_acc": 99.96,
+      "val_loss": 0.5088,
+      "val_acc": 99.71,
+      "val_macro_f1": 0.9963,
+      "lr": 1e-06,
+      "duration_s": 144.2
+    }
+  ]
+}
