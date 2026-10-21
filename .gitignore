@@ -5,6 +5,9 @@
 __pycache__/
 *.pyc
 .env
+*.env
+backend/.env
+ml/.env
 .venv/
 node_modules/
 dist/
@@ -12,3 +15,4 @@ build/
 data/
 *.db
 references/
+*.log
