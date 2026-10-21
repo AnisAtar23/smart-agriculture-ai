@@ -1,0 +1,15 @@
+.env
+**/.env
+**/.env.*
+!**/.env.example
+*.pt
+*.pth
+*.joblib
+*.onnx
+*.zip
+*.log
+node_modules/
+dist/
+__pycache__/
+checkpoints/
+data/dataset_split/

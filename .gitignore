@@ -12,9 +12,12 @@ ml/.env
 node_modules/
 dist/
 build/
-data/
+/data/manuals/
+/data/tabular/
+/data/dataset_split/
 *.db
 references/
 *.log
 .cache_images/
 scripts/.cache_images/
+data/splits/plantvillage_group_split.json

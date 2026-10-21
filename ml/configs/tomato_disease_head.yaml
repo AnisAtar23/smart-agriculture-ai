@@ -1,0 +1,81 @@
+# Stage 2: Tomato Disease Classification Head Configuration
+# Governed by: Phase 1 Recognition Architecture & Zero-Leakage Group Split Manifest
+
+model:
+  architecture: "resnet50"
+  pretrained: true
+  num_classes: 10
+  dropout: 0.3
+  input_size: [3, 224, 224]
+
+classes:
+  0: "Tomato_Bacterial_spot"
+  1: "Tomato_Early_blight"
+  2: "Tomato_Late_blight"
+  3: "Tomato_Leaf_Mold"
+  4: "Tomato_Septoria_leaf_spot"
+  5: "Tomato_Spider_mites_Two_spotted_spider_mite"
+  6: "Tomato__Target_Spot"
+  7: "Tomato__Tomato_YellowLeaf__Curl_Virus"
+  8: "Tomato__Tomato_mosaic_virus"
+  9: "Tomato_healthy"
+
+dataset:
+  manifest_csv: "data/splits/plantvillage_group_split.csv"
+  crop_filter: "Tomato"
+  batch_size: 16  # Safe for RTX 2050 4GB VRAM
+  num_workers: 4
+  pin_memory: true
+
+augmentation:
+  random_resized_crop:
+    size: 224
+    scale: [0.8, 1.0]
+  random_horizontal_flip:
+    p: 0.5
+  random_vertical_flip:
+    p: 0.2
+  color_jitter:
+    brightness: 0.15
+    contrast: 0.15
+    saturation: 0.15
+    hue: 0.05
+  normalize:
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+
+training:
+  epochs: 15
+  seed: 42
+  mixed_precision: "fp16"
+  optimizer:
+    type: "AdamW"
+    lr: 2.0e-4
+    weight_decay: 1.0e-2
+  scheduler:
+    type: "CosineAnnealingLR"
+    T_max: 15
+    eta_min: 1.0e-6
+  loss:
+    type: "CrossEntropyLoss"
+    label_smoothing: 0.1
+
+calibration:
+  method: "temperature_scaling"
+  save_temperature: true
+
+early_stopping:
+  monitor: "val_macro_f1"
+  mode: "max"
+  patience: 4
+  min_delta: 0.005
+
+checkpoint:
+  output_dir: "backend/models/stage2_disease/tomato/v1"
+  save_best_only: true
+  save_metrics: true
+
+hardware:
+  device: "cuda"
+  gpu_name: "NVIDIA GeForce RTX 2050 Laptop GPU"
+  vram_budget_mb: 3500

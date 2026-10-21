@@ -1,0 +1,82 @@
+# Stage 1: Multi-Crop Identification & Botanical Gate Training Configuration
+# Governed by: Phase 1 Recognition Architecture & Hardware Constraints (NVIDIA RTX 2050 Mobile 4GB)
+
+model:
+  architecture: "mobilenet_v3_large"
+  pretrained: true
+  num_classes: 12  # 10 Crops + 'other_crop' + 'non_plant_ood'
+  dropout: 0.2
+  input_size: [3, 224, 224]
+
+classes:
+  0: "Tomato"
+  1: "Potato"
+  2: "Pepper"
+  3: "Rice"
+  4: "Banana"
+  5: "Corn"
+  6: "Grape"
+  7: "Mango"
+  8: "Orange"
+  9: "Apple"
+  10: "other_crop"
+  11: "non_plant_ood"
+
+dataset:
+  root_dir: "C:\\Users\\anisa\\Documents\\Plant Dataset"
+  train_manifest: "data/splits/crop_id_train.csv"
+  val_manifest: "data/splits/crop_id_val.csv"
+  test_manifest: "data/splits/crop_id_test.csv"
+  ood_negative_manifest: "data/splits/ood_negative_manifest.csv"
+  batch_size: 16  # Safe for 4GB VRAM
+  num_workers: 4
+  pin_memory: true
+
+augmentation:
+  random_resized_crop:
+    size: 224
+    scale: [0.8, 1.0]
+  random_horizontal_flip:
+    p: 0.5
+  random_vertical_flip:
+    p: 0.2
+  color_jitter:
+    brightness: 0.15
+    contrast: 0.15
+    saturation: 0.15
+    hue: 0.05
+  normalize:
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+
+training:
+  epochs: 15
+  seed: 42
+  mixed_precision: "fp16"  # PyTorch Automatic Mixed Precision (AMP)
+  optimizer:
+    type: "AdamW"
+    lr: 3.0e-4
+    weight_decay: 1.0e-2
+  scheduler:
+    type: "CosineAnnealingLR"
+    T_max: 15
+    eta_min: 1.0e-6
+  loss:
+    type: "CrossEntropyLoss"
+    label_smoothing: 0.1
+
+early_stopping:
+  monitor: "val_macro_f1"
+  mode: "max"
+  patience: 4
+  min_delta: 0.005
+
+checkpoint:
+  output_dir: "backend/models/stage1_crop_id/mobilenetv3/v1"
+  save_best_only: true
+  save_metrics: true
+
+hardware:
+  device: "cuda"
+  gpu_name: "NVIDIA GeForce RTX 2050 Laptop GPU"
+  vram_budget_mb: 3500

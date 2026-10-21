@@ -16,9 +16,9 @@ class BotanicalApiService:
     """
 
     def __init__(self):
-        self.plantnet_key = getattr(settings, "PLANTNET_API_KEY", "2b10GirxkS4TGtAV5BSQeS8Pe")
+        self.plantnet_key = getattr(settings, "PLANTNET_API_KEY", "")
         self.plantnet_url = getattr(settings, "PLANTNET_BASE_URL", "https://my-api.plantnet.org/v2/identify")
-        self.perenual_key = getattr(settings, "PERENUAL_API_KEY", "sk-hcSb6ad5cac71830620337")
+        self.perenual_key = getattr(settings, "PERENUAL_API_KEY", "")
         self.perenual_url = getattr(settings, "PERENUAL_BASE_URL", "https://perenual.com/api")
         self._perenual_cache: Dict[str, Any] = {}
 
