@@ -1,0 +1,14 @@
+{
+  "Tomato": 0,
+  "Potato": 1,
+  "Pepper": 2,
+  "Rice": 3,
+  "Banana": 4,
+  "Corn": 5,
+  "Grape": 6,
+  "Mango": 7,
+  "Orange": 8,
+  "Apple": 9,
+  "other_crop": 10,
+  "non_plant_ood": 11
+}

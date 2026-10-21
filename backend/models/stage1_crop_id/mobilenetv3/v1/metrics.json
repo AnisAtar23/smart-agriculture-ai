@@ -1,0 +1,189 @@
+{
+  "model_name": "Stage 1 Multi-Crop Identification Backbone",
+  "architecture": "mobilenet_v3_large",
+  "num_classes": 12,
+  "classes": {
+    "0": "Tomato",
+    "1": "Potato",
+    "2": "Pepper",
+    "3": "Rice",
+    "4": "Banana",
+    "5": "Corn",
+    "6": "Grape",
+    "7": "Mango",
+    "8": "Orange",
+    "9": "Apple",
+    "10": "other_crop",
+    "11": "non_plant_ood"
+  },
+  "git_commit": "8c781819d3592b868ae259d749c2a4a296e5d9b5",
+  "training_duration_s": 977.24,
+  "best_epoch": 7,
+  "best_val_macro_f1": 0.9941,
+  "test_accuracy": 99.59,
+  "test_macro_f1": 0.9955,
+  "per_class_metrics": {
+    "Tomato": {
+      "precision": 0.9933,
+      "recall": 0.9933,
+      "f1": 0.9933
+    },
+    "Potato": {
+      "precision": 0.9933,
+      "recall": 0.9933,
+      "f1": 0.9933
+    },
+    "Pepper": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Rice": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Banana": {
+      "precision": 0.9934,
+      "recall": 1.0,
+      "f1": 0.9967
+    },
+    "Corn": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Grape": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Mango": {
+      "precision": 1.0,
+      "recall": 0.9933,
+      "f1": 0.9967
+    },
+    "Orange": {
+      "precision": 0.9868,
+      "recall": 1.0,
+      "f1": 0.9934
+    },
+    "Apple": {
+      "precision": 0.9933,
+      "recall": 0.9933,
+      "f1": 0.9933
+    },
+    "other_crop": {
+      "precision": 0.9933,
+      "recall": 0.9867,
+      "f1": 0.99
+    },
+    "non_plant_ood": {
+      "precision": 1.0,
+      "recall": 0.9787,
+      "f1": 0.9892
+    }
+  },
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7754,
+      "train_acc": 91.89,
+      "val_loss": 0.618,
+      "val_acc": 98.29,
+      "val_macro_f1": 0.9781,
+      "lr": 0.0002927,
+      "duration_s": 133.3
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5965,
+      "train_acc": 98.46,
+      "val_loss": 0.6069,
+      "val_acc": 98.35,
+      "val_macro_f1": 0.9798,
+      "lr": 0.0002714,
+      "duration_s": 94.6
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5784,
+      "train_acc": 98.75,
+      "val_loss": 0.5643,
+      "val_acc": 99.12,
+      "val_macro_f1": 0.9884,
+      "lr": 0.0002384,
+      "duration_s": 108.3
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5595,
+      "train_acc": 99.42,
+      "val_loss": 0.5614,
+      "val_acc": 99.06,
+      "val_macro_f1": 0.9885,
+      "lr": 0.0001967,
+      "duration_s": 133.6
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5476,
+      "train_acc": 99.67,
+      "val_loss": 0.5464,
+      "val_acc": 99.53,
+      "val_macro_f1": 0.9923,
+      "lr": 0.0001505,
+      "duration_s": 90.1
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.542,
+      "train_acc": 99.73,
+      "val_loss": 0.5457,
+      "val_acc": 99.41,
+      "val_macro_f1": 0.9925,
+      "lr": 0.0001043,
+      "duration_s": 83.5
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5401,
+      "train_acc": 99.77,
+      "val_loss": 0.541,
+      "val_acc": 99.59,
+      "val_macro_f1": 0.9941,
+      "lr": 6.26e-05,
+      "duration_s": 84.9
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.5362,
+      "train_acc": 99.9,
+      "val_loss": 0.5395,
+      "val_acc": 99.59,
+      "val_macro_f1": 0.9941,
+      "lr": 2.96e-05,
+      "duration_s": 84.0
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.5327,
+      "train_acc": 99.99,
+      "val_loss": 0.5383,
+      "val_acc": 99.47,
+      "val_macro_f1": 0.9924,
+      "lr": 8.3e-06,
+      "duration_s": 80.7
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.5336,
+      "train_acc": 99.92,
+      "val_loss": 0.538,
+      "val_acc": 99.53,
+      "val_macro_f1": 0.993,
+      "lr": 1e-06,
+      "duration_s": 83.2
+    }
+  ]
+}

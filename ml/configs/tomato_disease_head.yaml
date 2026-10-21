@@ -24,7 +24,7 @@ dataset:
   manifest_csv: "data/splits/plantvillage_group_split.csv"
   crop_filter: "Tomato"
   batch_size: 16  # Safe for RTX 2050 4GB VRAM
-  num_workers: 4
+  num_workers: 0
   pin_memory: true
 
 augmentation:

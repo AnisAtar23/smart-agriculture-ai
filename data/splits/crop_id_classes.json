@@ -1,0 +1,44 @@
+{
+  "classes": [
+    "Tomato",
+    "Potato",
+    "Pepper",
+    "Rice",
+    "Banana",
+    "Corn",
+    "Grape",
+    "Mango",
+    "Orange",
+    "Apple",
+    "other_crop",
+    "non_plant_ood"
+  ],
+  "class_to_idx": {
+    "Tomato": 0,
+    "Potato": 1,
+    "Pepper": 2,
+    "Rice": 3,
+    "Banana": 4,
+    "Corn": 5,
+    "Grape": 6,
+    "Mango": 7,
+    "Orange": 8,
+    "Apple": 9,
+    "other_crop": 10,
+    "non_plant_ood": 11
+  },
+  "idx_to_class": {
+    "0": "Tomato",
+    "1": "Potato",
+    "2": "Pepper",
+    "3": "Rice",
+    "4": "Banana",
+    "5": "Corn",
+    "6": "Grape",
+    "7": "Mango",
+    "8": "Orange",
+    "9": "Apple",
+    "10": "other_crop",
+    "11": "non_plant_ood"
+  }
+}

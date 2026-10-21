@@ -43,4 +43,9 @@ class DiagnosisResponse(BaseModel):
     direct_answer: Optional[str] = None
     treatment: Optional[str] = None
     supported_crops_notice: Optional[str] = None
+    crop_name: Optional[str] = None
+    crop_confidence: Optional[float] = None
+    supported: bool = True
+    quality_warnings: List[str] = []
+    decision: str = "accept"  # accept | ask_better_photo | route_to_expert | unsupported_crop
 

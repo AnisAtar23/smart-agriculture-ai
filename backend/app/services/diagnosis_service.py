@@ -11,6 +11,7 @@ from app.ml.cnn_classifier import cnn_classifier
 from app.ml.yolo_detector import yolo_detector
 from app.schemas.diagnosis import DiagnosisResponse, DiseaseDetection, BoundingBox, TopPrediction
 from app.services.botanical_api_service import botanical_api_service
+from app.services.image_gate import image_gate_service
 
 logger = logging.getLogger("smart_agriculture.services.diagnosis")
 
@@ -107,6 +108,41 @@ class DiagnosisService:
     """
 
     def process_image(self, image_bytes: bytes, mock_scenario: str = None, db: Any = None) -> DiagnosisResponse:
+        # Stage 0: Botanical Image Gate & Quality Validation (Phase 1.2.A)
+        gate_eval = image_gate_service.evaluate_image(image_bytes)
+        if not gate_eval["is_acceptable"]:
+            detection = DiseaseDetection(
+                crop_name="Unidentified",
+                disease_name="Low Image Quality / Non-Plant",
+                pathogen="None",
+                confidence=0.0,
+                top3=[],
+                severity_level="None",
+                severity_percentage=0.0,
+                bounding_boxes=[],
+                direct_answer="Photo could not be verified: " + " ".join(gate_eval["quality_warnings"]),
+                treatment="Please retake a clear photo of the symptomatic foliage in adequate lighting.",
+                status_type="warning",
+                is_healthy=None,
+            )
+            return DiagnosisResponse(
+                success=False,
+                detection=detection,
+                needs_expert=True,
+                needs_expert_review=True,
+                review_reason="; ".join(gate_eval["quality_warnings"]),
+                annotated_image_url=None,
+                management_option_ids=[],
+                direct_answer=detection.direct_answer,
+                treatment=detection.treatment,
+                supported_crops_notice="Notice: Uploaded photo does not satisfy foliar diagnostic quality standards.",
+                crop_name="Unidentified",
+                crop_confidence=0.0,
+                supported=False,
+                quality_warnings=gate_eval["quality_warnings"],
+                decision=gate_eval["decision"],
+            )
+
         image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
 
         # 1. Botanical plant species identification via PlantNet API
@@ -244,6 +280,9 @@ class DiagnosisService:
             "For other crops, results are unverified - consult an expert."
         )
 
+        is_supported = crop_display.lower() in ["pepper", "potato", "tomato", "bell pepper"]
+        decision = "route_to_expert" if needs_expert else ("accept" if is_supported else "unsupported_crop")
+
         return DiagnosisResponse(
             success=True,
             detection=detection,
@@ -255,6 +294,11 @@ class DiagnosisService:
             direct_answer=direct_ans,
             treatment=treatment_ans,
             supported_crops_notice=supported_crops_notice,
+            crop_name=crop_display,
+            crop_confidence=confidence,
+            supported=is_supported,
+            quality_warnings=gate_eval.get("quality_warnings", []),
+            decision=decision,
         )
 
 
