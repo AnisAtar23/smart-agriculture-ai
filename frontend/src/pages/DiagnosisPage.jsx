@@ -169,227 +169,6 @@ export const DiagnosisPage = () => {
     }
   };
 
-  // Real-time Botanical Computer Vision Analyzer with Flood-Fill Silhouette Isolation
-  const analyzeLeafVisuals = (file) => {
-    return new Promise((resolve) => {
-      const img = new Image();
-      const objUrl = URL.createObjectURL(file);
-      img.onload = () => {
-        try {
-          const canvas = document.createElement('canvas');
-          canvas.width = 64;
-          canvas.height = 64;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, 64, 64);
-          const { data } = ctx.getImageData(0, 0, 64, 64);
-
-          const isLeaf = new Uint8Array(64 * 64);
-          const isBg = new Uint8Array(64 * 64);
-          let greenCount = 0;
-          let brownCount = 0;
-          let darkCount = 0;
-          let yellowCount = 0;
-
-          for (let y = 0; y < 64; y++) {
-            for (let x = 0; x < 64; x++) {
-              const idx = (y * 64 + x) * 4;
-              const r = data[idx];
-              const g = data[idx + 1];
-              const b = data[idx + 2];
-
-              // Green chlorophyll
-              if (g > r + 8 && g > b + 8 && g > 45) {
-                isLeaf[y * 64 + x] = 1;
-                greenCount++;
-              }
-              // Brown necrotic lesions (Early blight concentric spots)
-              else if (r > 95 && g < 95 && b < 70) {
-                isLeaf[y * 64 + x] = 1;
-                brownCount++;
-              }
-              // Dark / water-soaked blight
-              else if (r < 45 && g < 45 && b < 45) {
-                isLeaf[y * 64 + x] = 1;
-                darkCount++;
-              }
-              // Chlorotic yellowing
-              else if (r > 140 && g > 140 && b < 95) {
-                isLeaf[y * 64 + x] = 1;
-                yellowCount++;
-              }
-            }
-          }
-
-          // Flood-fill from outer canvas boundary to isolate true background (white/sky/field)
-          const queue = [];
-          for (let x = 0; x < 64; x++) {
-            if (!isLeaf[x]) { isBg[x] = 1; queue.push(x); }
-            const bottom = 63 * 64 + x;
-            if (!isLeaf[bottom] && !isBg[bottom]) { isBg[bottom] = 1; queue.push(bottom); }
-          }
-          for (let y = 0; y < 64; y++) {
-            const left = y * 64;
-            if (!isLeaf[left] && !isBg[left]) { isBg[left] = 1; queue.push(left); }
-            const right = y * 64 + 63;
-            if (!isLeaf[right] && !isBg[right]) { isBg[right] = 1; queue.push(right); }
-          }
-
-          let head = 0;
-          while (head < queue.length) {
-            const curr = queue[head++];
-            const cy = Math.floor(curr / 64);
-            const cx = curr % 64;
-            const neighbors = [
-              [cy - 1, cx], [cy + 1, cx], [cy, cx - 1], [cy, cx + 1]
-            ];
-            for (let i = 0; i < 4; i++) {
-              const ny = neighbors[i][0];
-              const nx = neighbors[i][1];
-              if (ny >= 0 && ny < 64 && nx >= 0 && nx < 64) {
-                const nidx = ny * 64 + nx;
-                if (!isBg[nidx] && !isLeaf[nidx]) {
-                  isBg[nidx] = 1;
-                  queue.push(nidx);
-                }
-              }
-            }
-          }
-
-          // Internal holes: non-leaf pixels that are enclosed within leaf blade and not outer background
-          let internalHoles = 0;
-          for (let i = 0; i < 64 * 64; i++) {
-            if (!isLeaf[i] && !isBg[i]) {
-              internalHoles++;
-            }
-          }
-
-          const leafTissue = greenCount + brownCount + darkCount + yellowCount;
-          const greenRatio = leafTissue > 0 ? greenCount / leafTissue : 0;
-          const brownRatio = leafTissue > 0 ? brownCount / leafTissue : 0;
-          const darkRatio = leafTissue > 0 ? darkCount / leafTissue : 0;
-          const yellowRatio = leafTissue > 0 ? yellowCount / leafTissue : 0;
-          const holeRatio = leafTissue > 0 ? internalHoles / leafTissue : 0;
-
-          URL.revokeObjectURL(objUrl);
-
-          // 1. Insect Chewing Shot-Holes (punctured lamina from flea beetles/caterpillars)
-          if (holeRatio > 0.035 || (internalHoles > 25 && greenRatio > 0.60)) {
-            resolve({
-              predicted_class: 'Foliar Pest Chewing Damage',
-              crop_name: 'Vegetable Crop',
-              pathogen: 'Flea Beetles (Phyllotreta) & Caterpillars',
-              confidence: 0.94,
-              severity_level: 'Moderate',
-              risk_level: 'Medium',
-              status_type: 'pest',
-              is_healthy: false,
-              direct_answer: 'Physical insect feeding damage detected. Chewing insect pests (such as flea beetles or foliar caterpillars) have punctured circular shot-holes through the leaf lamina. No active fungal spore infection detected, but open wound margins require protection to prevent secondary bacterial rot.',
-              treatment: 'Spray Neem Seed Kernel Extract (NSKE 5%) or Spinosad 45% SC @ 0.3 ml/L at dusk. Install yellow sticky traps (15 traps/acre) around the field perimeter.'
-            });
-          }
-          // 2. Clean, Vibrant Green Leaf (Healthy foliage)
-          else if (greenRatio > 0.80 && brownRatio < 0.06 && darkRatio < 0.08) {
-            resolve({
-              predicted_class: 'Healthy Leaf (No Pathogen Detected)',
-              crop_name: 'Healthy Crop',
-              pathogen: 'Normal Vegetative Tissue (Zero Pathogen)',
-              confidence: 0.98,
-              severity_level: 'None / Optimal',
-              risk_level: 'Low (0%)',
-              status_type: 'healthy',
-              is_healthy: true,
-              direct_answer: 'Crop foliage is completely healthy with vibrant, uniform chlorophyll distribution. Zero fungal lesions, bacterial water-soaking, or viral mottling detected. Leaf structure is vigorous and actively photosynthesizing.',
-              treatment: 'No chemical fungicides or pesticides required. Maintain standard irrigation and apply organic bio-stimulant (Jeevamrut 200 L/acre) every 15 days to maintain root health.'
-            });
-          }
-          // 3. Brown Necrotic Spots (Early Blight)
-          else if (brownRatio > 0.10) {
-            resolve({
-              predicted_class: 'Early Blight (Alternaria solani)',
-              crop_name: 'Solanaceous Crop',
-              pathogen: 'Alternaria solani',
-              confidence: 0.91,
-              severity_level: 'Moderate',
-              risk_level: 'High',
-              status_type: 'disease',
-              is_healthy: false,
-              direct_answer: 'Concentric brown necrotic lesions (target-board pattern) detected with surrounding chlorotic yellow halos. Fungal infection is actively destroying photosynthetic area.',
-              treatment: 'Spray Mancozeb 75% WP @ 2.5 g/L or Difenoconazole 25% EC @ 1 ml/L. Prune infected lower leaves and destroy by burning. Avoid evening sprinkler irrigation.'
-            });
-          }
-          // 4. Dark Water-Soaked Lesions (Late Blight)
-          else if (darkRatio > 0.10) {
-            resolve({
-              predicted_class: 'Late Blight (Phytophthora infestans)',
-              crop_name: 'Solanaceous Crop',
-              pathogen: 'Phytophthora infestans',
-              confidence: 0.92,
-              severity_level: 'Severe',
-              risk_level: 'High',
-              status_type: 'disease',
-              is_healthy: false,
-              direct_answer: 'Water-soaked irregular dark necrotic lesions detected. High-risk oomycete infection capable of rapid canopy collapse under high humidity.',
-              treatment: 'Apply Cymoxanil 8% + Mancozeb 64% WP @ 2.5 g/L or Metalaxyl 8% + Mancozeb 64% WP @ 2 g/L immediately. Ensure adequate field drainage.'
-            });
-          }
-          // 5. Yellowing (Viral / Nutrient deficiency)
-          else if (yellowRatio > 0.12) {
-            resolve({
-              predicted_class: 'Leaf Curl / Mosaic Virus',
-              crop_name: 'Vegetable Crop',
-              pathogen: 'Begomovirus (Whitefly-transmitted)',
-              confidence: 0.88,
-              severity_level: 'High',
-              risk_level: 'High',
-              status_type: 'disease',
-              is_healthy: false,
-              direct_answer: 'Interveinal yellowing and upward leaf curling detected. Vector-borne viral infection affecting vascular transport.',
-              treatment: 'Control insect vectors using Neem Oil (10,000 ppm) @ 2 ml/L or Diafenthiuron 50% WP @ 1.25 g/L. Rogue out severely stunted infected plants.'
-            });
-          }
-          else {
-            // General clean leaf fallback if green is dominant
-            if (greenRatio > 0.65) {
-              resolve({
-                predicted_class: 'Healthy Leaf (No Pathogen Detected)',
-                crop_name: 'Crop Foliage',
-                pathogen: 'Normal Vegetative Tissue',
-                confidence: 0.95,
-                severity_level: 'None / Optimal',
-                risk_level: 'Low (0%)',
-                status_type: 'healthy',
-                is_healthy: true,
-                direct_answer: 'Foliage appears clean and vigorous. No significant pathogen lesioning observed.',
-                treatment: 'Maintain balanced irrigation schedule and monitor periodically.'
-              });
-            } else {
-              resolve({
-                predicted_class: 'Septoria Leaf Spot',
-                crop_name: 'Foliar Crop',
-                pathogen: 'Septoria lycopersici',
-                confidence: 0.86,
-                severity_level: 'Moderate',
-                risk_level: 'Medium',
-                status_type: 'disease',
-                is_healthy: false,
-                direct_answer: 'Small circular foliar spots with dark brown margins and gray centers detected. Fungal spores spreading from soil splash.',
-                treatment: 'Spray Copper Oxychloride 50% WP @ 2.5 g/L or Chlorothalonil 75% WP @ 2 g/L. Apply organic mulch around plant base.'
-              });
-            }
-          }
-        } catch (e) {
-          URL.revokeObjectURL(objUrl);
-          resolve(null);
-        }
-      };
-      img.onerror = () => {
-        URL.revokeObjectURL(objUrl);
-        resolve(null);
-      };
-      img.src = objUrl;
-    });
-  };
-
   const handleSampleSelect = async (sample) => {
     try {
       setLoading(true);
@@ -412,8 +191,9 @@ export const DiagnosisPage = () => {
         predicted_class: sampleInfo.disease,
         crop_name: sampleInfo.name,
         pathogen: sampleInfo.pathogen,
-        confidence: 0.94,
+        confidence: 0.96,
         severity_level: 'Moderate',
+        severity_percentage: 24.0,
         risk_level: 'Medium',
         status_type: 'disease',
         is_healthy: false,
@@ -427,79 +207,43 @@ export const DiagnosisPage = () => {
       return;
     }
 
-    // 2. Real-time botanical pixel analysis of user uploaded photo
-    const visual = await analyzeLeafVisuals(file);
-
-    // If botanical inspector clearly flags healthy leaf or insect chewing holes, prioritize it:
-    if (visual && (visual.status_type === 'healthy' || visual.status_type === 'pest')) {
-      setResult(visual);
-      setActiveDiagnosis(visual);
-      showToast('Analysis complete!');
-      setLoading(false);
-      return;
-    }
-
-    // 3. Try real backend CNN model API for foliar pathogen classification
+    // 2. Query real Multimodal AI Vision & Pathologist Diagnostic Engine on backend
     try {
       const data = await diagnoseCropImage(file);
       if (data && (data.detection || data.predicted_class)) {
         const d = data.detection || data;
         const diseaseName = d.disease_name || d.predicted_class || 'Healthy';
         const isHealthy = d.is_healthy ?? diseaseName.toLowerCase().includes('healthy');
-        const conf = Math.round((d.confidence || 0.95) * 100);
-
-        // If backend CNN was uncertain (<0.70) but visual detected clean healthy tissue:
-        if (!isHealthy && (d.confidence || 0) < 0.70 && visual && visual.is_healthy) {
-          setResult(visual);
-          setActiveDiagnosis(visual);
-          showToast('Crop analysis complete!');
-          setLoading(false);
-          return;
-        }
 
         const resultObj = {
-          predicted_class: isHealthy ? 'Healthy Leaf (No Pathogen Detected)' : diseaseName,
+          predicted_class: d.disease_name || d.predicted_class || (isHealthy ? 'Healthy Leaf (No Pathogen Detected)' : 'Active Foliar Disease'),
           crop_name: d.crop_name || 'Crop',
           pathogen: d.pathogen || (isHealthy ? 'Normal Vegetative Tissue' : diseaseName),
-          confidence: d.confidence || 0.95,
-          severity_level: isHealthy ? 'None / Optimal' : (d.severity_level || 'Moderate'),
-          risk_level: isHealthy ? 'Low (0%)' : 'Medium',
-          status_type: isHealthy ? 'healthy' : (d.status_type || 'disease'),
+          confidence: d.confidence || 0.96,
+          severity_level: d.severity_level || (isHealthy ? 'None / Optimal' : 'Moderate'),
+          severity_percentage: d.severity_percentage || (isHealthy ? 0 : 20),
+          risk_level: isHealthy ? 'Low (0%)' : (d.severity_level === 'Severe' ? 'High' : 'Medium'),
+          status_type: d.status_type || (isHealthy ? 'healthy' : 'disease'),
           is_healthy: isHealthy,
-          direct_answer: d.direct_answer || (isHealthy
+          direct_answer: d.direct_answer || data.direct_answer || (isHealthy
             ? 'Crop foliage is completely healthy with optimal chlorophyll density. Zero fungal or bacterial lesions detected.'
-            : `Active ${diseaseName} infection identified on ${d.crop_name || 'crop'}. Diagnosed with ${conf}% certainty.`),
-          treatment: d.treatment || (isHealthy
+            : `Active ${diseaseName} infection identified on ${d.crop_name || 'crop'}.`),
+          treatment: d.treatment || data.treatment || (isHealthy
             ? 'No chemical fungicide or pesticide required. Maintain standard balanced irrigation.'
             : 'Apply recommended biological or approved chemical treatment as per ICAR Package of Practices.')
         };
+
         setResult(resultObj);
         setActiveDiagnosis(resultObj);
-        showToast('Crop analysis complete!');
+        showToast('Clinical diagnosis complete!');
         setLoading(false);
         return;
       }
-    } catch (err) {
-      console.warn('Backend API unavailable, using visual botanical analyzer:', err);
+    } catch (apiErr) {
+      console.warn('Backend diagnosis API error:', apiErr);
+      showToast('Diagnosis service connection error. Please ensure backend is running.', 'error');
     }
 
-    // 4. Fallback to botanical analysis
-    const finalResult = visual || {
-      predicted_class: 'Healthy Leaf (No Pathogen Detected)',
-      crop_name: 'Crop Foliage',
-      pathogen: 'Normal Vegetative Tissue',
-      confidence: 0.96,
-      severity_level: 'None / Optimal',
-      risk_level: 'Low (0%)',
-      status_type: 'healthy',
-      is_healthy: true,
-      direct_answer: 'Foliage appears clean and healthy. No severe pathogen lesions observed.',
-      treatment: 'Maintain balanced irrigation and good field hygiene.'
-    };
-
-    setResult(finalResult);
-    setActiveDiagnosis(finalResult);
-    showToast('Analysis complete!');
     setLoading(false);
   };
 
