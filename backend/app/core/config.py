@@ -51,9 +51,9 @@ class Settings(BaseSettings):
     NASA_POWER_API_KEY: str = ""
 
     # Botanical Species & Disease APIs (PlantNet & Perenual)
-    PLANTNET_API_KEY: str = "2b10GirxkS4TGtAV5BSQeS8Pe"
+    PLANTNET_API_KEY: str = ""
     PLANTNET_BASE_URL: str = "https://my-api.plantnet.org/v2/identify"
-    PERENUAL_API_KEY: str = "sk-hcSb6ad5cac71830620337"
+    PERENUAL_API_KEY: str = ""
     PERENUAL_BASE_URL: str = "https://perenual.com/api"
 
 
@@ -82,6 +82,9 @@ class Settings(BaseSettings):
     # Confidence Threshold for Expert Escalation (default 0.70)
     CONFIDENCE_THRESHOLD: float = 0.70
     DIAGNOSIS_CONFIDENCE_THRESHOLD: float = 0.70  # backward-compatible alias
+
+    # Feature Toggles (SMS disabled until Phase 6 with explicit consent)
+    FEATURE_SMS: bool = False
 
     # Upload constraints
     MAX_IMAGE_SIZE_BYTES: int = 15 * 1024 * 1024  # 15MB limit

@@ -143,19 +143,19 @@ class DiagnosisService:
         else:
             # 3. Fallback: Local PyTorch CNN disease classifier + YOLO lesion detector
             cnn_result = cnn_classifier.predict(image, mock_scenario=mock_scenario)
-            yolo_result = yolo_detector.detect_and_estimate_severity(image)
+            crop_display = identified_crop or cnn_result["crop_name"]
+            yolo_result = yolo_detector.detect_and_estimate_severity(image, crop_name=crop_display)
 
             confidence = cnn_result["confidence"]
             is_healthy = "healthy" in cnn_result["disease_name"].lower()
-            crop_display = identified_crop or cnn_result["crop_name"]
             disease_display = "Healthy Leaf (No Pathogen Detected)" if is_healthy else cnn_result["disease_name"]
             pathogen = "Normal Vegetative Tissue" if is_healthy else cnn_result["disease_name"]
-            severity = "None" if is_healthy else yolo_result.get("severity_level", "Moderate")
+            severity = "None" if is_healthy else yolo_result.get("severity_level", "Simulated")
             severity_pct = 0.0 if is_healthy else yolo_result.get("severity_percentage", 15.0)
             status_type = "healthy" if is_healthy else "disease"
 
             threshold = getattr(settings, "CONFIDENCE_THRESHOLD", settings.DIAGNOSIS_CONFIDENCE_THRESHOLD)
-            needs_expert = (confidence < threshold) and not is_healthy
+            needs_expert = confidence < threshold
             review_reason = (
                 f"Confidence score ({confidence:.2f}) is below standard diagnostic certainty threshold ({threshold:.2f}). Directing to specialist consultation."
                 if needs_expert
@@ -170,7 +170,7 @@ class DiagnosisService:
             treatment_ans = (
                 "No chemical fungicide or pesticide required. Maintain standard balanced irrigation."
                 if is_healthy
-                else "Apply recommended biological or approved chemical treatment as per ICAR Package of Practices."
+                else "Guidance not available yet - consult an expert."
             )
 
             # Query Perenual API for verified disease solution
@@ -215,7 +215,7 @@ class DiagnosisService:
         )
 
         # Lookup management option IDs from database if session provided
-        option_ids = [1, 2, 3]
+        option_ids = []
         if db is not None:
             try:
                 from app.db.models.knowledge import Disease, ManagementOption, Crop
@@ -235,6 +235,15 @@ class DiagnosisService:
             except Exception as e:
                 logger.warning(f"Could not query management options from DB: {e}")
 
+        # If not healthy and no options found in KB, explicitly guide to expert
+        if not is_healthy and not option_ids and (not treatment_ans or "ICAR" in treatment_ans):
+            treatment_ans = "Guidance not available yet - consult an expert."
+
+        supported_crops_notice = (
+            "Notice: Current vision model currently supports: Pepper, Potato, Tomato. "
+            "For other crops, results are unverified - consult an expert."
+        )
+
         return DiagnosisResponse(
             success=True,
             detection=detection,
@@ -245,6 +254,7 @@ class DiagnosisService:
             management_option_ids=option_ids,
             direct_answer=direct_ans,
             treatment=treatment_ans,
+            supported_crops_notice=supported_crops_notice,
         )
 
 

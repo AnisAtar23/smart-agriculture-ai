@@ -589,12 +589,35 @@ export const DiagnosisPage = () => {
                 fontSize: '1.05rem',
                 color: 'var(--text-secondary)',
                 maxWidth: '640px',
-                margin: '0 auto 1.5rem',
+                margin: '0 auto 1.25rem',
                 lineHeight: 1.5,
               }}
             >
               Upload an image of your plant, leaf, fruit or stem to detect diseases and get treatment suggestions.
             </p>
+
+            {/* Supported Crops Transparency Notice */}
+            <div
+              style={{
+                backgroundColor: '#eff6ff',
+                border: '1px solid #bfdbfe',
+                borderRadius: '12px',
+                padding: '0.75rem 1.25rem',
+                maxWidth: '680px',
+                margin: '0 auto 1.5rem',
+                fontSize: '0.85rem',
+                color: '#1e40af',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.6rem',
+                textAlign: 'left',
+              }}
+            >
+              <AlertCircle size={18} style={{ flexShrink: 0, color: '#2563eb' }} />
+              <div>
+                <strong>Supported Crops Notice:</strong> Current vision model currently supports <strong>Pepper, Potato, and Tomato</strong>. For other crops, results are unverified — consult an expert.
+              </div>
+            </div>
 
             {/* 3 Tabs: Upload Image, Sample Images, Instructions */}
             <div style={{ display: 'inline-flex', gap: '0.5rem', backgroundColor: '#ffffff', padding: '0.35rem', borderRadius: 'var(--radius-pill)', border: '1px solid var(--color-card-border)' }}>

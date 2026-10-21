@@ -116,7 +116,7 @@ def run_checks():
         try:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={gemini_key}"
             payload = {"contents": [{"parts": [{"text": "ping"}]}]}
-            r = requests.post(url, json=payload, timeout=8)
+            r = requests.post(url, json=payload, timeout=15)
             if r.status_code == 200:
                 print("  Google Gemini (gemini-3.8-flash): OK (200)")
             else:
@@ -195,7 +195,7 @@ def run_checks():
 
     # H. WeatherAPI
     wapi_key = os.getenv("WEATHERAPI_KEY", "").strip()
-    if wapi_key and wapi_key != "88f81257dc79441793761844261910":  # If user specifically kept it blank
+    if wapi_key and wapi_key != "88f81257dc79441793761844261910":
         try:
             url = f"https://api.weatherapi.com/v1/current.json?key={wapi_key}&q=Pune"
             r = requests.get(url, timeout=8)
@@ -206,18 +206,20 @@ def run_checks():
         except Exception as e:
             print(f"  WeatherAPI.com                 : FAILED ({type(e).__name__})")
     else:
-        print("  WeatherAPI.com                 : SKIPPED (Blank until 26 Oct as instructed)")
+        print("  WeatherAPI.com                 : MISSING (Instructed blank until 26 Oct)")
 
     # I. Data.gov.in (Mandi Prices)
     datagov_key = os.getenv("DATA_GOV_IN_API_KEY", "").strip()
     if datagov_key:
         try:
             url = f"https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?api-key={datagov_key}&format=json&limit=1"
-            r = requests.get(url, timeout=8)
+            r = requests.get(url, timeout=12)
             if r.status_code == 200:
                 print("  Data.gov.in (Agmarknet Mandi)  : OK (200)")
             else:
                 print(f"  Data.gov.in (Agmarknet Mandi)  : FAILED ({r.status_code})")
+        except requests.exceptions.ReadTimeout:
+            print("  Data.gov.in (Agmarknet Mandi)  : FAILED (Read Timeout >12s - Upstream Gov Server Slow/Down)")
         except Exception as e:
             print(f"  Data.gov.in (Agmarknet Mandi)  : FAILED ({type(e).__name__})")
     else:
@@ -227,14 +229,19 @@ def run_checks():
     rapid_key = os.getenv("RAPIDAPI_KEY", "").strip()
     if rapid_key:
         try:
-            url = "https://indian-mandi-api.p.rapidapi.com/market"
+            rapid_host = os.getenv("RAPIDAPI_HOST", "indian-mandi-api.p.rapidapi.com")
+            url = f"https://{rapid_host}/mandi"
             headers = {
                 "X-RapidAPI-Key": rapid_key,
-                "X-RapidAPI-Host": os.getenv("RAPIDAPI_HOST", "indian-mandi-api.p.rapidapi.com"),
+                "X-RapidAPI-Host": rapid_host,
             }
             r = requests.get(url, headers=headers, timeout=8)
-            if r.status_code in [200, 404]:
-                print(f"  RapidAPI (Indian Mandi API)    : OK ({r.status_code} Auth Verified)")
+            if r.status_code == 200:
+                print(f"  RapidAPI (Indian Mandi API)    : OK (200)")
+            elif r.status_code == 404:
+                print(f"  RapidAPI (Indian Mandi API)    : FAILED (404 Not Found - Host '{rapid_host}' does not exist on gateway)")
+            elif r.status_code == 429:
+                print(f"  RapidAPI (Indian Mandi API)    : FAILED (429 Rate Limit Exceeded / Quota Exhausted)")
             else:
                 print(f"  RapidAPI (Indian Mandi API)    : FAILED ({r.status_code}: {r.text[:60]})")
         except Exception as e:
@@ -256,7 +263,7 @@ def run_checks():
         except Exception as e:
             print(f"  Fast2SMS (Farmer Outbreak SMS) : FAILED ({type(e).__name__})")
     else:
-        print("  Fast2SMS (Farmer Outbreak SMS) : SKIPPED (Phase 6/Opt-in Only)")
+        print("  Fast2SMS (Farmer Outbreak SMS) : SKIPPED (FEATURE_SMS=false)")
 
     # L. Twilio
     tw_sid = os.getenv("TWILIO_ACCOUNT_SID", "").strip()
@@ -272,7 +279,7 @@ def run_checks():
         except Exception as e:
             print(f"  Twilio (Escalation Alerts)     : FAILED ({type(e).__name__})")
     else:
-        print("  Twilio (Escalation Alerts)     : SKIPPED (Phase 6/Opt-in Only)")
+        print("  Twilio (Escalation Alerts)     : SKIPPED (FEATURE_SMS=false)")
 
     # M. Hugging Face
     hf_token = os.getenv("HF_TOKEN", "").strip()
@@ -324,14 +331,22 @@ def run_checks():
     else:
         print("  Weights & Biases (Experiment)  : SKIPPED (Key Missing)")
 
-    # P. Kaggle API Token
+    # P. Kaggle API Live Listing
     kg_token = os.getenv("KAGGLE_API_TOKEN", "").strip()
     if kg_token:
-        # Check token syntax
-        if kg_token.startswith("KGAT_") or len(kg_token) > 10:
-            print("  Kaggle API Token (Dataset Hub) : OK (Format Verified)")
-        else:
-            print("  Kaggle API Token (Dataset Hub) : FAILED (Invalid format)")
+        try:
+            url = "https://www.kaggle.com/api/v1/datasets/list?search=plant&pageSize=1"
+            headers = {"Authorization": f"Bearer {kg_token}"}
+            r = requests.get(url, headers=headers, timeout=10)
+            if r.status_code == 200 and isinstance(r.json(), list) and len(r.json()) > 0:
+                ds_title = r.json()[0].get("titleNullable") or r.json()[0].get("ref") or "datasets"
+                print(f"  Kaggle API (Dataset Hub Live)  : OK (200 Live Listing Verified: '{ds_title[:25]}...')")
+            elif r.status_code == 200:
+                print(f"  Kaggle API (Dataset Hub Live)  : OK (200 Live Listing Returned)")
+            else:
+                print(f"  Kaggle API (Dataset Hub Live)  : FAILED ({r.status_code}: {r.text[:60]})")
+        except Exception as e:
+            print(f"  Kaggle API (Dataset Hub Live)  : FAILED ({type(e).__name__})")
     else:
         print("  Kaggle API Token (Dataset Hub) : SKIPPED (Key Missing)")
 

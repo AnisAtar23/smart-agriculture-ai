@@ -14,9 +14,13 @@
 - **Architecture Flaw**: In `cnn_classifier.py`, crop names are derived by string-splitting the predicted disease label (`full_label.split("___")[0]`).
 - **Impact**: The model assumes every uploaded photo is Tomato, Potato, or Pepper. It cannot recognize Cotton, Soybean, Sugarcane, Onion, or Wheat.
 
-### 3. Field Photo Degradation & Zero Non-Plant Rejection (Item 2.c)
-- **Field Benchmark (22 In-The-Wild Classes from PlantDoc)**: Model accuracy dropped to **13.6%** (3/22 correct). Mean confidence was only 47.3%.
-- **Negative Sample Test (10 Non-Plant Images: Brick, Denim, Paper, Skin, Wood, Metal)**: OOD rejection rate was **0.0%**. Every non-plant input was forced into `Tomato_Late_blight` with up to **62.4% confidence**.
+### 3. Field Photo Degradation & Zero Non-Plant Rejection (Item 2.c & Phase 0 Corrections)
+- **Supported Field Photos Only (Pepper, Potato, Tomato from PlantDoc)**: Accuracy collapses to **42.9%** (3/7 correct). Even on crops the CNN was trained on, real in-the-wild background variations (soil, direct sunlight) break laboratory-trained weights.
+- **Unsupported Field Photos (Apple, Corn, Grape, Peach, etc.)**: 15 unsupported crop photos were forced into tomato/pepper classes. **1 / 15 (6.7%) scored above 0.70** (`Corn leaf blight` forced into `Pepper__bell___Bacterial_spot` with **71.7% confidence**).
+- **Non-Plant Evaluation (32 REAL Photographs: Soil, Hands, Insects, Fruits, Buildings, Foliage)**:
+  - *Correction Note*: The initial audit tested 10 synthetic flat RGB solid colors. The re-evaluation used **32 genuine real-world photos**.
+  - **Results**: Mean confidence was 43.5%. **3 / 32 photos (9.4%) scored above 0.70** (`Fresh Guava Fruit` at **82.9%**, `Real Human Hand` at **77.4%**, `Outdoor Shrub Leaf` at **77.4%**).
+  - **OOD Rejection Rate**: **0.0%**. Every real-world non-plant photo is assigned a closed-set crop disease diagnosis.
 
 ### 4. Severe Data Leakage in Dataset Splits (Item 2.d)
 - **Laboratory Split Flaw**: `split_dataset.py` used per-image `random.shuffle()`. Multiple photos of the same physical leaf blade were partitioned across both `train/` and `val/`.

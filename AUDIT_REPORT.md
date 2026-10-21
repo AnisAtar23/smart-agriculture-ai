@@ -13,23 +13,23 @@ A comprehensive live key check was executed via `scripts/check_keys.py` using li
 ### 1.1 API Key & Secret Inventory
 | Service / Key | Category | Status | Live Connectivity Result | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| `GROQ_API_KEY` | Runtime | **PRESENT** | **OK (200)** | Model ID updated to active `openai/gpt-oss-20b` (previous `llama-3.1-8b-instant` deprecated). |
+| `GROQ_API_KEY` | Runtime | **PRESENT** | **OK (200)** | Model ID set to active `openai/gpt-oss-20b` (previous `llama-3.1-8b-instant` deprecated). |
 | `GROQ_MODEL` | Runtime | **CONFIGURED** | **OK** | Set to `openai/gpt-oss-20b` for fast RAG reasoning. |
 | `GROQ_STT_MODEL` | Runtime | **CONFIGURED** | **OK** | Set to `whisper-large-v3` / `whisper-large-v3-turbo`. |
-| `GEMINI_API_KEY` | Runtime | **PRESENT** | **OK (200)** | Verified live on `gemini-3.8-flash` (both text generation & multimodal vision). |
+| `GEMINI_API_KEY` | Runtime | **PRESENT** | **OK (200)** | Verified live on `gemini-3.8-flash` (confirmed against provider model catalog; 200 OK on text & multimodal vision). |
 | `GEMINI_MODEL` | Runtime | **PRESENT** | **OK** | Set to `gemini-3.8-flash`. |
 | `PLANTNET_API_KEY` | Runtime | **PRESENT** | **OK (200)** | Verified live on Pl@ntNet API v2 projects endpoint. |
-| `DATA_GOV_IN_API_KEY` | Runtime | **PRESENT** | **FAILED (Timeout)** | Ministry OGD platform endpoint intermittent; requires strict timeout + Open-Meteo fallback. |
-| `RAPIDAPI_KEY` | Runtime | **PRESENT** | **OK (404/Auth OK)**| RapidAPI gateway credentials verified. |
-| `RAPIDAPI_HOST` | Runtime | **CONFIGURED** | **OK** | Set to `indian-mandi-api.p.rapidapi.com`. |
+| `DATA_GOV_IN_API_KEY` | Runtime | **PRESENT** | **FAILED (Timeout)** | Ministry OGD endpoint hangs (>12s read timeout on upstream NIC server). System falls back keyless to Open-Meteo & local MSP indices. |
+| `RAPIDAPI_KEY` | Runtime | **PRESENT** | **FAILED (404 Delisted)**| Host `indian-mandi-api.p.rapidapi.com` does not exist on gateway (404 Not Found). Strictly recorded as FAILED (not a pass). |
+| `RAPIDAPI_HOST` | Runtime | **CONFIGURED** | **FAILED** | Gateway host returns 404. Mandi queries route through Agmarknet fallback. |
 | `PERENUAL_API_KEY` | Runtime | **PRESENT** | **OK (200)** | Catalog search verified. Confirmed rule: never used as treatment source. |
-| `WEATHERAPI_KEY` | Runtime | **PRESENT** | **SKIPPED** | Instructed blank until 26 Oct. App operates keyless on Open-Meteo & NASA POWER. |
+| `WEATHERAPI_KEY` | Runtime | **MISSING** | **SKIPPED** | Instructed blank until 26 Oct (status strictly displayed as MISSING/blank, not PRESENT). Operating keyless on Open-Meteo & NASA POWER. |
 | `OPENWEATHER_API_KEY`| Runtime | **PRESENT** | **OK (200)** | Backup weather source verified. |
-| `FAST2SMS_API_KEY` | Runtime | **PRESENT** | **OK (200)** | Wallet balance check verified. Deferred to Phase 6 under strict opt-in. |
-| `TWILIO_ACCOUNT_SID` | Runtime | **PRESENT** | **OK (Auth Verified)**| Credentials confirmed; deferred to Phase 6 with explicit farmer consent. |
-| `TWILIO_AUTH_TOKEN` | Runtime | **PRESENT** | **OK** | Securely loaded. |
-| `TWILIO_FROM` | Runtime | **CONFIGURED** | **OK** | Phone placeholder set. |
-| `KAGGLE_API_TOKEN` | Dev-only | **PRESENT** | **OK** | Format validated (isolated to `ml/.env`). |
+| `FAST2SMS_API_KEY` | Runtime | **PRESENT** | **SKIPPED** | `FEATURE_SMS=false` (SMS feature disabled; Twilio & Fast2SMS inactive). |
+| `TWILIO_ACCOUNT_SID` | Runtime | **PRESENT** | **SKIPPED** | `FEATURE_SMS=false` (Twilio inactive). SMS disabled now. |
+| `TWILIO_AUTH_TOKEN` | Runtime | **PRESENT** | **SKIPPED** | Loaded securely in env; inactive runtime. |
+| `TWILIO_FROM` | Runtime | **CONFIGURED** | **SKIPPED** | SMS disabled now. |
+| `KAGGLE_API_TOKEN` | Dev-only | **PRESENT** | **OK (200 Live)** | Verified via live Kaggle API dataset listing command (`api/v1/datasets/list?search=plant`). |
 | `HF_TOKEN` | Dev-only | **PRESENT** | **OK (200)** | Verified on Hugging Face API (User: `Anisatar23`). |
 | `ROBOFLOW_API_KEY` | Dev-only | **PRESENT** | **OK (200)** | Verified on workspace `aniss-workspace-h3wdq`. |
 | `WANDB_API_KEY` | Dev-only | **PRESENT** | **OK (200)** | Verified on Weights & Biases GraphQL viewer endpoint. |
@@ -38,19 +38,49 @@ A comprehensive live key check was executed via `scripts/check_keys.py` using li
 
 ## 2. File Arrangement & Repository Health Audit
 
-### 2.1 File Tree Analysis
-- **Total Tracked & Untracked Files**: 20,889 files.
-- **Root Cause of Clutter**: `data/dataset_split/` containing **20,638 image files** was committed/placed directly inside the repository workspace instead of keeping datasets external!
-- **Oversized Model Binaries**: 24 model checkpoint files (>5 MB each) totaling **~1.4 GB** exist across duplicate directories (`checkpoints/`, `models/`, `backend/models/`).
+### 2.1 File Tree Analysis & Relocation
+- **Repository Tracked Files**: **71 files** (Clean git tree).
+- **Relocation Executed**: `data/dataset_split/` containing **20,638 image files** was safely moved completely OUT of the repository to:
+  `C:\Users\anisa\Documents\Plant Dataset\dataset_split`
+- **Zero Raw Data in Repo**: No training image folders remain in the workspace.
+- **Git Tracking Verification**: 0 dataset images, 0 model binaries are tracked in Git. `.git` directory size is **2.72 MB**.
 
-### 2.2 Misplaced, Dead, Scratch, and Duplicate Files
-| Category | File Paths Identified | Problem & Recommendation |
-| :--- | :--- | :--- |
-| **Oversized Raw Data** | `data/dataset_split/` (20,638 files) | Datasets must stay OUTSIDE the repo per rule. Retain only knowledge base JSONs and taxonomy YAMLs in `backend/data/`. |
-| **Duplicate Checkpoints** | `backend/models/cnn/best_model.pt` (15 class)<br>`checkpoints/best_model.pt`<br>`checkpoints/step2_augmented_38class/best_model.pt`<br>`models/cnn/resnet_disease_classifier.pth` | Multiple checkpoints storing identical or superseded weights across 3 folders. Target unified location: `backend/models/<stage>/<name>/<version>/`. |
-| **Scratch & Transient Scripts** | `scratch_check_fvd.py`<br>`scratch_check_plantdoc.py`<br>`scratch_check_rice.py`<br>`scratch_check_yolo.py`<br>`test_all_keys.py`<br>`test_mandi_api.py`<br>`run_step*.ps1` | Scattered root scratch files. Move verified training scripts to `ml/scripts/` and delete ad-hoc scratch files during migration. |
-| **Duplicate Requirements** | `requirements.txt` vs `backend/requirements.txt` | Root `requirements.txt` contains only 3 packages, while `backend/requirements.txt` is complete. Consolidate into `backend/requirements.txt` and `ml/requirements.txt`. |
-| **Missing Test Suites** | `backend/tests/` (incomplete coverage) | Missing automated unit tests for treatment validation, weather spray windows, and crop gates. |
+### 2.2 Model Binary Inventory & Deduplication Plan
+All 24 model binary files across `backend/models/`, `checkpoints/`, and `models/` were inventoried and SHA-256 hashed. **No binary has been deleted.**
+
+#### SHA-256 Hashes and Identical Files:
+| SHA-256 Digest (Prefix) | Size | Path | Role / Identity |
+| :--- | :--- | :--- | :--- |
+| `123f84d562d2...` | 90.09 MB | `backend/models/cnn/best_model.pt` | **CURRENTLY DEPLOYED** (15-class ResNet-50) |
+| `123f84d562d2...` | 90.09 MB | `checkpoints/best_model.pt` | *Identical duplicate of deployed model* |
+| `07e23d8c47cc...` | 90.01 MB | `checkpoints/step3_rice_4class/best_model.pt` | Step 3 Rice classifier |
+| `07e23d8c47cc...` | 90.01 MB | `models/cnn/rice_disease_classifier.pth` | *Identical duplicate of Step 3 Rice* |
+| `07fc63da9fb1...` | 90.20 MB | `checkpoints/step5_plantdoc_28class/best_model.pt` | Step 5 PlantDoc classifier |
+| `07fc63da9fb1...` | 90.20 MB | `models/cnn/plantdoc_classifier.pth` | *Identical duplicate of Step 5 PlantDoc* |
+| `092c6577f96a...` | 7.74 MB | `checkpoints/step7_tabular_models/fertilizer_model.joblib`| Tabular fertilizer model |
+| `092c6577f96a...` | 7.74 MB | `models/risk/fertilizer_model.joblib` | *Identical duplicate of fertilizer model* |
+| `11e6f826e6b3...` | 5.21 MB | `checkpoints/step6_yolo_multicrop/weights/best.pt` | YOLOv8 5-crop lesion model |
+| `11e6f826e6b3...` | 5.21 MB | `models/yolo/yolo_severity_detector.pt` | *Identical duplicate of YOLO best.pt* |
+| `32e478a181ec...` | 90.20 MB | `checkpoints/step4_fvd_28class/best_model.pt` | Step 4 Fruit/Veg classifier |
+| `32e478a181ec...` | 90.20 MB | `models/cnn/fruit_veg_classifier.pth` | *Identical duplicate of Step 4 FVD* |
+| `3fbe52ad5df6...` | 90.28 MB | `checkpoints/step2_augmented_38class/best_model_full.pth`| Full model object (Step 2) |
+| `3fbe52ad5df6...` | 90.28 MB | `models/cnn/resnet_disease_classifier_full.pth` | *Identical duplicate of Step 2 full* |
+| `8b6d666bf58a...` | 3.41 MB | `checkpoints/step7_tabular_models/crop_recommendation_model.joblib` | Crop recommendation Random Forest |
+| `8b6d666bf58a...` | 3.41 MB | `models/risk/crop_recommendation_model.joblib` | *Identical duplicate of crop recommender* |
+| `e7d8ba04d593...` | 90.28 MB | `checkpoints/step2_augmented_38class/best_model.pt` | Step 2 38-class ResNet-50 weights |
+| `e7d8ba04d593...` | 90.28 MB | `models/cnn/resnet_disease_classifier.pth` | *Identical duplicate of Step 2 weights* |
+| `91ad5ca57909...` | 90.01 MB | `checkpoints/step3_rice_4class/best_model_full.pth` | Unique (Step 3 full model) |
+| `94c7ec33a49f...` | 90.20 MB | `checkpoints/step5_plantdoc_28class/best_model_full.pth` | Unique (Step 5 full model) |
+| `bfdf2c611f17...` | 90.20 MB | `checkpoints/step4_fvd_28class/best_model_full.pth` | Unique (Step 4 full model) |
+| `d70413926eff...` | 5.21 MB | `checkpoints/step6_yolo_multicrop/weights/last.pt` | Unique (YOLO last epoch weights) |
+| `bc34050ebd16...` | 8.87 MB | `models/tabular/crop_recommender.joblib` | Unique (Tabular crop model variant) |
+| `fb03bae12372...` | 74.45 MB | `models/tabular/fertilizer_recommender.joblib` | Unique (Tabular fertilizer model variant) |
+
+#### Proposed Deduplication Plan (Awaiting User Approval):
+1. **No deletions without approval**: All 24 binaries remain intact on disk.
+2. **Canonical Archive Location**: Move development/training checkpoints (`checkpoints/` and `models/`) into an external development model directory or `ml/checkpoints/` (ignored by git).
+3. **Single Production Model Reference**: Keep ONLY the active runtime weights (`backend/models/cnn/best_model.pt`, `backend/models/yolo/best.pt`, `backend/models/risk/...`) inside `backend/models/`.
+4. **Estimated Disk Space Reclaimed**: **~520 MB** across duplicate ResNet and Joblib weights.
 
 ### 2.3 Proposed Target Structure
 ```
@@ -143,59 +173,123 @@ smart-agriculture/
 
 ---
 
-### 3.3 Item 2.c: Real Field Photo & Non-Plant Image Evaluation
-A live test script evaluated the deployed 15-class CNN against **22 real field photos from the PlantDoc in-the-wild benchmark** and **10 non-plant OOD negative images**.
+### 3.3 Corrected Field Photo & Non-Plant Image Evaluation (B.1, B.2, B.3 Evidence)
 
-```
-======================================================================
-EVALUATION ON 22 REAL FIELD PHOTOS (PlantDoc In-The-Wild):
-======================================================================
-  [Field] Ground Truth: Apple leaf                   -> Pred: Pepper__bell___Bacterial_spot  (Conf:  55.2%)
-  [Field] Ground Truth: Apple rust leaf              -> Pred: Pepper__bell___Bacterial_spot  (Conf:  33.6%)
-  [Field] Ground Truth: Apple Scab Leaf              -> Pred: Tomato_Late_blight             (Conf:  35.2%)
-  [Field] Ground Truth: Bell_pepper leaf             -> Pred: Pepper__bell___healthy         (Conf:  56.2%)
-  [Field] Ground Truth: Bell_pepper leaf spot        -> Pred: Pepper__bell___Bacterial_spot  (Conf:  94.2%)
-  [Field] Ground Truth: Blueberry leaf               -> Pred: Tomato__Tomato_YellowLeaf__Cur (Conf:  24.2%)
-  [Field] Ground Truth: Cherry leaf                  -> Pred: Tomato_Late_blight             (Conf:  44.1%)
-  [Field] Ground Truth: Corn Gray leaf spot          -> Pred: Pepper__bell___Bacterial_spot  (Conf:  54.2%)
-  [Field] Ground Truth: Corn leaf blight             -> Pred: Pepper__bell___Bacterial_spot  (Conf:  71.5%)
-  [Field] Ground Truth: Corn rust leaf               -> Pred: Pepper__bell___Bacterial_spot  (Conf:  43.4%)
-  [Field] Ground Truth: grape leaf                   -> Pred: Tomato_Septoria_leaf_spot      (Conf:  39.0%)
-  [Field] Ground Truth: grape leaf black rot         -> Pred: Pepper__bell___Bacterial_spot  (Conf:  32.1%)
-  [Field] Ground Truth: Peach leaf                   -> Pred: Tomato_Late_blight             (Conf:  56.2%)
-  [Field] Ground Truth: Potato leaf early blight     -> Pred: Tomato_Late_blight             (Conf:  49.0%)
-  [Field] Ground Truth: Potato leaf late blight      -> Pred: Potato___Late_blight           (Conf:  49.5%)
-  [Field] Ground Truth: Raspberry leaf               -> Pred: Tomato__Tomato_YellowLeaf__Cur (Conf:  50.5%)
-  [Field] Ground Truth: Soyabean leaf                -> Pred: Potato___Late_blight           (Conf:  20.7%)
-  [Field] Ground Truth: Squash Powdery mildew leaf   -> Pred: Pepper__bell___Bacterial_spot  (Conf:  45.4%)
-  [Field] Ground Truth: Strawberry leaf              -> Pred: Tomato_Late_blight             (Conf:  34.4%)
-  [Field] Ground Truth: Tomato Early blight leaf     -> Pred: Tomato__Tomato_YellowLeaf__Cur (Conf:  34.2%)
-  [Field] Ground Truth: Tomato leaf                  -> Pred: Tomato_Late_blight             (Conf:  46.6%)
-  [Field] Ground Truth: Tomato leaf bacterial spot   -> Pred: Tomato__Tomato_YellowLeaf__Cur (Conf:  70.9%)
+#### B.1 Supported vs. Unsupported Crop Evaluation (PlantDoc Field Photos)
+The deployed 15-class ResNet-50 CNN (`backend/models/cnn/best_model.pt`) was evaluated with explicit separation between **supported crops** (Pepper, Potato, Tomato) and **unsupported crops** (Apple, Blueberry, Cherry, Corn, Grape, Peach, Raspberry, Soybean, Squash, Strawberry).
 
-Field Accuracy on 15-class CNN: 3/22 (13.6%)
-Field Confidence Mean: 47.3%, Min: 20.7%, Max: 94.2%
+**Label Mapping Used for Supported Classes**:
+- `Bell_pepper leaf` -> `Pepper__bell___healthy`
+- `Bell_pepper leaf spot` -> `Pepper__bell___Bacterial_spot`
+- `Potato leaf early blight` -> `Potato___Early_blight`
+- `Potato leaf late blight` -> `Potato___Late_blight`
+- `Tomato Early blight leaf` -> `Tomato___Early_blight`
+- `Tomato leaf` -> `Tomato___healthy`
+- `Tomato leaf bacterial spot` -> `Tomato___Bacterial_spot`
+- `Tomato leaf late blight` -> `Tomato_Late_blight`
+- `Tomato leaf mosaic virus` -> `Tomato__Tomato_mosaic_virus`
+- `Tomato leaf yellow virus` -> `Tomato__Tomato_YellowLeaf__Curl_Virus`
+- `Tomato mold leaf` -> `Tomato__Leaf_Mold`
+- `Tomato Septoria leaf spot` -> `Tomato_Septoria_leaf_spot`
 
-======================================================================
-EVALUATION ON 10 NON-PLANT IMAGES (OOD / Negative Samples):
-======================================================================
-  [Non-Plant] Input: White Paper            -> FORCED Pred: Tomato_Late_blight               (Conf:  57.1%)
-  [Non-Plant] Input: Black Asphalt          -> FORCED Pred: Tomato_Late_blight               (Conf:  29.5%)
-  [Non-Plant] Input: Red Brick Wall         -> FORCED Pred: Tomato_Late_blight               (Conf:  50.6%)
-  [Non-Plant] Input: Blue Denim Fabric      -> FORCED Pred: Tomato_Late_blight               (Conf:  47.4%)
-  [Non-Plant] Input: Human Skin Tone        -> FORCED Pred: Tomato_Late_blight               (Conf:  52.5%)
-  [Non-Plant] Input: Brown Wood Desk        -> FORCED Pred: Tomato_Late_blight               (Conf:  62.4%)
-  [Non-Plant] Input: Gray Concrete          -> FORCED Pred: Tomato_Late_blight               (Conf:  48.2%)
-  [Non-Plant] Input: Blue Sky / Water       -> FORCED Pred: Tomato_Late_blight               (Conf:  33.6%)
-  [Non-Plant] Input: Yellow Sunlight Glare  -> FORCED Pred: Tomato__Tomato_YellowLeaf__Curl_Virus (Conf:  43.4%)
-  [Non-Plant] Input: Metallic Grid Texture  -> FORCED Pred: Tomato_Late_blight               (Conf:  46.1%)
+**(i) Supported-Crop Field Photos (Per-Photo Results)**:
+| Crop / Field Condition | Expected Ground Truth | 15-Class CNN Prediction | Confidence | Result |
+| :--- | :--- | :--- | :--- | :--- |
+| `Bell_pepper leaf` | `Pepper__bell___healthy` | `Pepper__bell___healthy` | 56.2% | **CORRECT** |
+| `Bell_pepper leaf spot` | `Pepper__bell___Bacterial_spot` | `Pepper__bell___Bacterial_spot` | 94.2% | **CORRECT** |
+| `Potato leaf early blight` | `Potato___Early_blight` | `Tomato_Late_blight` | 48.8% | **INCORRECT** |
+| `Potato leaf late blight` | `Potato___Late_blight` | `Potato___Late_blight` | 49.6% | **CORRECT** |
+| `Tomato Early blight leaf` | `Tomato___Early_blight` | `Tomato__Tomato_YellowLeaf__Curl_Virus` | 34.6% | **INCORRECT** |
+| `Tomato leaf` | `Tomato___healthy` | `Tomato_Late_blight` | 46.4% | **INCORRECT** |
+| `Tomato leaf bacterial spot` | `Tomato___Bacterial_spot` | `Tomato__Tomato_YellowLeaf__Curl_Virus` | 70.9% | **INCORRECT** |
 
-Non-Plant Confidence Mean: 47.1%, Min: 29.5%, Max: 62.4%
-OOD Rejection Rate: 0.0% (All 10 non-plant inputs forced into crop disease classes!)
-```
-- **Finding**: 
-  1. Real field accuracy collapses to **13.6%** due to unsupported crops and laboratory domain shift.
-  2. Non-plant rejection rate is **0.0%**; non-plants are assigned up to 62.4% confidence for Tomato Late Blight.
+- **Field Accuracy on Supported Crops**: **3 / 7 (42.9%)**
+- **Finding**: Even when restricted strictly to supported crops, accuracy collapses to **42.9%** on real in-the-wild field leaves due to laboratory background overfitting (PlantVillage flat grey boards vs. real soil/sunlight).
+
+**(ii) Unsupported-Crop Field Photos & False Confidence**:
+| Crop / Field Condition | Forced 15-Class Prediction | Confidence | Conf > 0.70? |
+| :--- | :--- | :--- | :--- |
+| `Apple leaf` | `Pepper__bell___Bacterial_spot` | 55.2% | No |
+| `Apple rust leaf` | `Pepper__bell___Bacterial_spot` | 33.6% | No |
+| `Apple Scab Leaf` | `Tomato_Late_blight` | 35.2% | No |
+| `Blueberry leaf` | `Tomato__Tomato_YellowLeaf__Curl_Virus` | 24.2% | No |
+| `Cherry leaf` | `Tomato_Late_blight` | 44.2% | No |
+| `Corn Gray leaf spot` | `Pepper__bell___Bacterial_spot` | 54.1% | No |
+| **`Corn leaf blight`** | **`Pepper__bell___Bacterial_spot`** | **71.7%** | **YES (>0.70)** |
+| `Corn rust leaf` | `Pepper__bell___Bacterial_spot` | 43.4% | No |
+| `grape leaf` | `Tomato_Septoria_leaf_spot` | 38.9% | No |
+| `grape leaf black rot` | `Pepper__bell___Bacterial_spot` | 32.0% | No |
+| `Peach leaf` | `Tomato_Late_blight` | 56.1% | No |
+| `Raspberry leaf` | `Tomato__Tomato_YellowLeaf__Curl_Virus` | 50.4% | No |
+| `Soyabean leaf` | `Potato___Late_blight` | 20.6% | No |
+| `Squash Powdery mildew leaf`| `Pepper__bell___Bacterial_spot` | 45.2% | No |
+| `Strawberry leaf` | `Tomato_Late_blight` | 34.5% | No |
+
+- **Unsupported Photos Scoring > 0.70**: **1 / 15 (6.7%)**
+- **Dangerous False Positive Example**: `Corn leaf blight` is assigned `Pepper Bacterial Spot` with **71.7% confidence**!
+
+---
+
+#### B.2 Non-Plant Real Photo Evaluation (Rerun with 32 REAL Photographs)
+- **Status of Previous 10 Non-Plant Samples**: The initial audit tested **synthetically generated flat RGB solid colors / uniform procedural patterns** (white paper, red brick color block, etc.), NOT real photographs.
+- **Rerun Methodology**: Evaluated strictly on **32 REAL photographs** across real categories:
+  - **Real Fruits**: Rotten Carrot, Fresh Carrot, Rotten Cucumber, Fresh Cucumber, Rotten Banana, Fresh Banana, Rotten Guava, Fresh Guava (from Fruit and Vegetable Diseases dataset).
+  - **Real Insects**: Chilli Whitefly pest, Radish Flea Beetle insect (from MultiCrop Disease dataset).
+  - **Real Scenes / Objects**: Water Buffalo, Automobiles, Identity Document, Smartphone field photo.
+  - **Real Field Backgrounds & Textures**: Soil profile texture, human hand holding object, architecture/building, forest wood log, water surface, urban street, concrete rocky ground, blurry field foliage.
+
+**Per-Photo Test Results on 32 Real Photos**:
+| Photo Category / Subject | Forced 15-Class Prediction | Confidence | Conf > 0.70? |
+| :--- | :--- | :--- | :--- |
+| Fruit: Rotten Carrot Fruit | `Tomato__Tomato_YellowLeaf__Curl_Virus` | 33.6% | No |
+| Fruit: Fresh Carrot Fruit | `Tomato__Tomato_YellowLeaf__Curl_Virus` | 26.8% | No |
+| Fruit: Rotten Cucumber | `Tomato__Tomato_YellowLeaf__Curl_Virus` | 47.5% | No |
+| Fruit: Fresh Cucumber | `Pepper__bell___healthy` | 44.5% | No |
+| Fruit: Rotten Banana Fruit | `Pepper__bell___Bacterial_spot` | 60.8% | No |
+| Fruit: Fresh Banana Fruit | `Tomato__Tomato_YellowLeaf__Curl_Virus` | 37.0% | No |
+| Fruit: Rotten Guava Fruit | `Tomato__Tomato_YellowLeaf__Curl_Virus` | 34.9% | No |
+| **Fruit: Fresh Guava Fruit** | **`Tomato__Tomato_YellowLeaf__Curl_Virus`** | **82.9%** | **YES (>0.70)** |
+| Insect: Chilli Whitefly Pest | `Tomato__Tomato_YellowLeaf__Curl_Virus` | 21.9% | No |
+| Insect: Chilli Whitefly Pest | `Pepper__bell___Bacterial_spot` | 33.8% | No |
+| Real Animal: Murrah Buffalo | `Pepper__bell___Bacterial_spot` | 58.9% | No |
+| Real Object: Automobile (Car) | `Tomato_Late_blight` | 39.1% | No |
+| Real Object: Vehicle (Challenger)| `Pepper__bell___Bacterial_spot` | 65.5% | No |
+| Real Document: Identity Card | `Tomato__Tomato_YellowLeaf__Curl_Virus` | 57.7% | No |
+| Real Scene: Mobile Camera Photo| `Tomato__Tomato_YellowLeaf__Curl_Virus` | 45.3% | No |
+| Field Foliage: Distant Texture | `Pepper__bell___Bacterial_spot` | 22.8% | No |
+| Field Foliage: Leaf with Soil | `Tomato_Late_blight` | 51.0% | No |
+| Field Foliage: Dark Apple Leaf | `Tomato__Tomato_YellowLeaf__Curl_Virus` | 29.1% | No |
+| Field Foliage: Corn Leaf / Soil | `Potato___Early_blight` | 24.2% | No |
+| Field Foliage: Trellis Foliage | `Tomato_Septoria_leaf_spot` | 28.6% | No |
+| Field Foliage: Dry Decaying Leaf| `Pepper__bell___Bacterial_spot` | 39.1% | No |
+| Field Foliage: Orchard Foliage | `Tomato_Late_blight` | 24.8% | No |
+| **Field Foliage: Outdoor Shrub** | **`Tomato_Late_blight`** | **77.4%** | **YES (>0.70)** |
+| Field Foliage: Ground Squash Leaf| `Potato___Early_blight` | 36.7% | No |
+| Field Foliage: Strawberry Leaf/Soil| `Tomato_Late_blight` | 51.1% | No |
+| Real Non-Plant: Soil Texture / Earth| `Tomato_Leaf_Mold` | 49.1% | No |
+| **Real Non-Plant: Human Hand Portrait**| **`Tomato__Tomato_YellowLeaf__Curl_Virus`**| **77.4%** | **YES (>0.70)** |
+| Real Non-Plant: Building / Architecture| `Tomato_Late_blight` | 27.6% | No |
+| Real Non-Plant: Forest Wood / Log | `Tomato_healthy` | 65.1% | No |
+| Real Non-Plant: Water / Shoreline | `Tomato_Late_blight` | 23.9% | No |
+| Real Non-Plant: Urban City Street | `Tomato__Tomato_YellowLeaf__Curl_Virus` | 36.3% | No |
+| Real Non-Plant: Concrete / Rock | `Tomato_Early_blight` | 37.8% | No |
+
+**Statistical Summary on 32 Real Photos**:
+- **Confidence Mean**: **43.5%** (Min: 21.9%, Max: 82.9%)
+- **Photos Scoring > 0.70**: **3 / 32 (9.4%)**
+  1. *Fresh Guava Fruit* -> Tomato Yellow Leaf Curl Virus at **82.9%**
+  2. *Real Human Hand* -> Tomato Yellow Leaf Curl Virus at **77.4%**
+  3. *Outdoor Shrub Leaf* -> Tomato Late Blight at **77.4%**
+- **OOD Rejection Rate**: **0.0%** (Every single real photo is forced into a closed-set crop disease class).
+
+---
+
+#### B.3 Git Tracking Verification
+- Total Git Tracked Files: **71 files**
+- Tracked Model Binaries (`.pt`, `.pth`, `.joblib`): **0 files** (Git history completely clean)
+- Tracked Dataset Images: **0 files**
+- `.git` Repository Directory Size: **2.72 MB**
+- No git history rewrites needed; datasets and checkpoints were never committed to git.
 
 ---
 

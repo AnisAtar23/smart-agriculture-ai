@@ -42,4 +42,5 @@ class DiagnosisResponse(BaseModel):
     management_option_ids: List[int] = []
     direct_answer: Optional[str] = None
     treatment: Optional[str] = None
+    supported_crops_notice: Optional[str] = None
 

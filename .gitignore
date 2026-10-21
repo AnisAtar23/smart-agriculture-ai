@@ -16,3 +16,5 @@ data/
 *.db
 references/
 *.log
+.cache_images/
+scripts/.cache_images/

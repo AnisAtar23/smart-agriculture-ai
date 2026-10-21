@@ -90,11 +90,15 @@ class GeminiAgronomistService:
 
         prompt += f"\nFarmer: {message}\nKisan AI:"
 
-        sources = [
-            "ICAR Package of Practices for Vegetable Cultivation (pop_veg_culti.pdf)",
-            "ICAR Organic Guidelines (pop_organic_culti.pdf)",
-            "Bharat GAP Operating Manual (NHB Standard)",
-        ]
+        retrieved_sources = []
+        # Check if local knowledge base contains verified matching entry for this crop/query
+        if self.local_kb and crop_clean != "Crop":
+            for k, doc in self.local_kb.items():
+                if crop_clean.lower() in str(k).lower() or crop_clean.lower() in str(doc).lower():
+                    retrieved_sources.append(f"ICAR Grounded Reference ({k})")
+                    break
+
+        sources = retrieved_sources if retrieved_sources else ["No verified sources used"]
 
         # 1. Try Google Gemini 3.8-Flash
         if self.api_key:
@@ -130,8 +134,9 @@ class GeminiAgronomistService:
                     "Authorization": f"Bearer {self.groq_key}",
                     "Content-Type": "application/json",
                 }
+                groq_model = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
                 groq_payload = {
-                    "model": "llama-3.3-70b-versatile",
+                    "model": groq_model,
                     "messages": [
                         {"role": "system", "content": SYSTEM_INSTRUCTION + "\n" + lang_instruction},
                         {"role": "user", "content": f"Crop: {crop_clean}\n{context_block}\nFarmer's Query: {message}"}
@@ -146,7 +151,7 @@ class GeminiAgronomistService:
                         "reply": reply,
                         "language": language,
                         "crop": crop,
-                        "sources": sources + ["Groq Agronomy Advisory Engine"],
+                        "sources": sources,
                         "suggested_followups": self._get_followups(crop, language),
                     }
             except Exception as e:
@@ -158,7 +163,7 @@ class GeminiAgronomistService:
             "reply": reply,
             "language": language,
             "crop": crop,
-            "sources": sources + ["ICAR Offline Knowledge Base"],
+            "sources": ["ICAR Offline Knowledge Base"] if self.local_kb else ["No verified sources used"],
             "suggested_followups": self._get_followups(crop, language),
         }
 
