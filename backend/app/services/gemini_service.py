@@ -100,32 +100,34 @@ class GeminiAgronomistService:
 
         sources = retrieved_sources if retrieved_sources else ["No verified sources used"]
 
-        # 1. Try Google Gemini 3.8-Flash
+        # 1. Try Google Gemini
         if self.api_key:
-            try:
-                url = f"{GEMINI_API_URL}?key={self.api_key}"
-                payload = {
-                    "contents": [{"parts": [{"text": prompt}]}],
-                    "generationConfig": {
-                        "temperature": 0.4,
-                        "maxOutputTokens": 800,
+            candidate_models = list(dict.fromkeys([os.getenv("GEMINI_MODEL", "gemini-3.5-flash"), "gemini-3.5-flash", "gemini-3.8-flash"]))
+            for model_name in candidate_models:
+                try:
+                    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={self.api_key}"
+                    payload = {
+                        "contents": [{"parts": [{"text": prompt}]}],
+                        "generationConfig": {
+                            "temperature": 0.4,
+                            "maxOutputTokens": 800,
+                        }
                     }
-                }
-                res = requests.post(url, json=payload, timeout=20)
-                if res.status_code == 200:
-                    data = res.json()
-                    reply = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-                    return {
-                        "reply": reply,
-                        "language": language,
-                        "crop": crop,
-                        "sources": sources,
-                        "suggested_followups": self._get_followups(crop, language),
-                    }
-                else:
-                    logger.warning(f"Gemini API status {res.status_code}: {res.text[:150]}")
-            except Exception as e:
-                logger.warning(f"Gemini call error: {e}")
+                    res = requests.post(url, json=payload, timeout=15)
+                    if res.status_code == 200:
+                        data = res.json()
+                        reply = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                        return {
+                            "reply": reply,
+                            "language": language,
+                            "crop": crop,
+                            "sources": sources,
+                            "suggested_followups": self._get_followups(crop, language),
+                        }
+                    else:
+                        logger.warning(f"Gemini API ({model_name}) status {res.status_code}: {res.text[:150]}")
+                except Exception as e:
+                    logger.warning(f"Gemini ({model_name}) call error: {e}")
 
         # 2. Try Groq Cloud LLM
         if self.groq_key:

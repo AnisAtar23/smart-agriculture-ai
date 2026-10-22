@@ -79,20 +79,24 @@ def gemini_vision_diagnose(image_bytes: bytes) -> Optional[Dict[str, Any]]:
             },
         }
 
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={api_key}"
-        res = requests.post(url, json=payload, timeout=14)
+        model_name = getattr(settings, "GEMINI_MODEL", "gemini-3.5-flash")
+        candidate_models = list(dict.fromkeys([model_name, "gemini-3.5-flash", "gemini-3.8-flash"]))
 
-        if res.status_code == 200:
-            res_data = res.json()
-            candidates = res_data.get("candidates", [])
-            if candidates:
-                text = candidates[0].get("content", {}).get("parts", [{}])[0].get("text", "")
-                parsed = json.loads(text)
-                if parsed.get("disease_name") and parsed.get("crop_name"):
-                    logger.info(f"Gemini Vision diagnosed: {parsed.get('crop_name')} -> {parsed.get('disease_name')} ({parsed.get('confidence')})")
-                    return parsed
-        else:
-            logger.warning(f"Gemini Vision API error ({res.status_code}): {res.text[:200]}")
+        for model in candidate_models:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+            res = requests.post(url, json=payload, timeout=14)
+
+            if res.status_code == 200:
+                res_data = res.json()
+                candidates = res_data.get("candidates", [])
+                if candidates:
+                    text = candidates[0].get("content", {}).get("parts", [{}])[0].get("text", "")
+                    parsed = json.loads(text)
+                    if parsed.get("disease_name") and parsed.get("crop_name"):
+                        logger.info(f"Gemini Vision ({model}) diagnosed: {parsed.get('crop_name')} -> {parsed.get('disease_name')} ({parsed.get('confidence')})")
+                        return parsed
+            else:
+                logger.warning(f"Gemini Vision API ({model}) returned {res.status_code}: {res.text[:120]}")
     except Exception as e:
         logger.warning(f"Gemini Vision diagnosis failed: {e}")
 
