@@ -1,0 +1,2693 @@
+[
+  {
+    "filename": "28.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\28.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "470d3cf4c306f0d3",
+    "group_id": "grp_Sugarcane_Healthy_00001",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_8.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_8.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "0307271f2f3e3cdc",
+    "group_id": "grp_Sugarcane_Healthy_00002",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_144.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_144.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "274b2b3f1b0f3f1b",
+    "group_id": "grp_Sugarcane_Healthy_00003",
+    "split": "train"
+  },
+  {
+    "filename": "70.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\70.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "23033b7c70620e70",
+    "group_id": "grp_Sugarcane_Healthy_00004",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_242.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_242.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "1fe3cb071e3c6a80",
+    "group_id": "grp_Sugarcane_Healthy_00005",
+    "split": "train"
+  },
+  {
+    "filename": "55.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\55.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "360d1cf063cc0f4f",
+    "group_id": "grp_Sugarcane_Healthy_00006",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_100.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_100.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "b76a1120080fe7fc",
+    "group_id": "grp_Sugarcane_Healthy_00007",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_24.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_24.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "f423607c4b4afcd9",
+    "group_id": "grp_Sugarcane_Healthy_00008",
+    "split": "train"
+  },
+  {
+    "filename": "29.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\29.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "03033b3e31830e70",
+    "group_id": "grp_Sugarcane_Healthy_00009",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_321.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_321.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "dcdc9db9686c6c4d",
+    "group_id": "grp_Sugarcane_Healthy_00010",
+    "split": "train"
+  },
+  {
+    "filename": "30.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\30.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "0372c036e10730e1",
+    "group_id": "grp_Sugarcane_Healthy_00011",
+    "split": "train"
+  },
+  {
+    "filename": "49.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\49.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "0372c936e30730e1",
+    "group_id": "grp_Sugarcane_Healthy_00011",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_400.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_400.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "712332f2d2daa165",
+    "group_id": "grp_Sugarcane_Healthy_00012",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_167.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_167.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "cc8801391e87f360",
+    "group_id": "grp_Sugarcane_Healthy_00013",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_238.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_238.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "b6b39f4801dffe4b",
+    "group_id": "grp_Sugarcane_Healthy_00014",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_195.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_195.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "e8fc3e1b8dc667a1",
+    "group_id": "grp_Sugarcane_Healthy_00015",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_40.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_40.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "cc9e8d074f8e8c8d",
+    "group_id": "grp_Sugarcane_Healthy_00016",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_362.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_362.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "9323a3b9669576fe",
+    "group_id": "grp_Sugarcane_Healthy_00017",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_71.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_71.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "845830100c0fe7e6",
+    "group_id": "grp_Sugarcane_Healthy_00018",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_315.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_315.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "fc7b4f0c049173eb",
+    "group_id": "grp_Sugarcane_Healthy_00019",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_14.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_14.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "1f1f9f97938b8f9f",
+    "group_id": "grp_Sugarcane_Healthy_00020",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_255.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_255.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "2683dcbdc3c38346",
+    "group_id": "grp_Sugarcane_Healthy_00021",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_91.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_91.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "990471381ddfe9d9",
+    "group_id": "grp_Sugarcane_Healthy_00022",
+    "split": "train"
+  },
+  {
+    "filename": "20.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\20.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "7e89bccc30f1239b",
+    "group_id": "grp_Sugarcane_Healthy_00023",
+    "split": "train"
+  },
+  {
+    "filename": "42.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\42.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "5e89bc4c30f1239b",
+    "group_id": "grp_Sugarcane_Healthy_00023",
+    "split": "train"
+  },
+  {
+    "filename": "44.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\44.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "7e8bbccc3071239b",
+    "group_id": "grp_Sugarcane_Healthy_00023",
+    "split": "train"
+  },
+  {
+    "filename": "59.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\59.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "5e89bc4c30f1239b",
+    "group_id": "grp_Sugarcane_Healthy_00023",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_36.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_36.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "f7c7d976804e8d03",
+    "group_id": "grp_Sugarcane_Healthy_00024",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_219.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_219.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "141e1a0f0d8786cb",
+    "group_id": "grp_Sugarcane_Healthy_00025",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_335.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_335.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "21c298236feee4ed",
+    "group_id": "grp_Sugarcane_Healthy_00026",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_252.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_252.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "3b33fefff3f7fa3f",
+    "group_id": "grp_Sugarcane_Healthy_00027",
+    "split": "train"
+  },
+  {
+    "filename": "21.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\21.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "760c1ce063cc0f5f",
+    "group_id": "grp_Sugarcane_Healthy_00028",
+    "split": "train"
+  },
+  {
+    "filename": "22.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\22.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "760d1ce063cc0f5f",
+    "group_id": "grp_Sugarcane_Healthy_00028",
+    "split": "train"
+  },
+  {
+    "filename": "25.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\25.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "760d1ce063cc8f5f",
+    "group_id": "grp_Sugarcane_Healthy_00028",
+    "split": "train"
+  },
+  {
+    "filename": "50.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\50.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "760d1ce063cc8f5f",
+    "group_id": "grp_Sugarcane_Healthy_00028",
+    "split": "train"
+  },
+  {
+    "filename": "64.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\64.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "760d1cf063cc0f4f",
+    "group_id": "grp_Sugarcane_Healthy_00028",
+    "split": "train"
+  },
+  {
+    "filename": "72.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\72.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "760d1ce063cc8f5f",
+    "group_id": "grp_Sugarcane_Healthy_00028",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_149.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_149.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "5661384c2f8e47f9",
+    "group_id": "grp_Sugarcane_Healthy_00029",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_179.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_179.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "890b571c1e5afeae",
+    "group_id": "grp_Sugarcane_Healthy_00030",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_339.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_339.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "9d365000effb93d6",
+    "group_id": "grp_Sugarcane_Healthy_00031",
+    "split": "train"
+  },
+  {
+    "filename": "38.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\38.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "47093c74c10718f0",
+    "group_id": "grp_Sugarcane_Healthy_00032",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_241.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_241.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "e2c1c307162fcab6",
+    "group_id": "grp_Sugarcane_Healthy_00033",
+    "split": "train"
+  },
+  {
+    "filename": "0.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\0.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "6d7d6527a3a8767c",
+    "group_id": "grp_Sugarcane_Healthy_00034",
+    "split": "train"
+  },
+  {
+    "filename": "1.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\1.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "695d6527a3a8767c",
+    "group_id": "grp_Sugarcane_Healthy_00034",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_247.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_247.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "8bf133d82c6cdd77",
+    "group_id": "grp_Sugarcane_Healthy_00035",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_176.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_176.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "f0686c0a0f8fcfe9",
+    "group_id": "grp_Sugarcane_Healthy_00036",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_66.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_66.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "820f46840bfe3d56",
+    "group_id": "grp_Sugarcane_Healthy_00037",
+    "split": "train"
+  },
+  {
+    "filename": "26.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\26.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "4e893cf4f3870c30",
+    "group_id": "grp_Sugarcane_Healthy_00038",
+    "split": "train"
+  },
+  {
+    "filename": "37.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\37.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "4e893cf0f3830e30",
+    "group_id": "grp_Sugarcane_Healthy_00038",
+    "split": "train"
+  },
+  {
+    "filename": "58.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\58.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "5eb99c661170a39b",
+    "group_id": "grp_Sugarcane_Healthy_00039",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_182.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_182.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "4b469e0e5e5c2c3c",
+    "group_id": "grp_Sugarcane_Healthy_00040",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_405.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_405.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "165657f1f3e9f072",
+    "group_id": "grp_Sugarcane_Healthy_00041",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_138.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_138.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "c38307072e2c5c08",
+    "group_id": "grp_Sugarcane_Healthy_00042",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_289.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_289.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "cf8f8f07075e1ccc",
+    "group_id": "grp_Sugarcane_Healthy_00043",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_316.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_316.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "9b9b8b17068e8e8d",
+    "group_id": "grp_Sugarcane_Healthy_00044",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_152.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_152.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "3d062791407fff71",
+    "group_id": "grp_Sugarcane_Healthy_00045",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_293.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_293.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "dfeee3ce4d919e2d",
+    "group_id": "grp_Sugarcane_Healthy_00046",
+    "split": "train"
+  },
+  {
+    "filename": "47.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\47.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "6093f4c30e70c30e",
+    "group_id": "grp_Sugarcane_Healthy_00047",
+    "split": "train"
+  },
+  {
+    "filename": "67.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\67.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "720d1ce0634c0f4f",
+    "group_id": "grp_Sugarcane_Healthy_00048",
+    "split": "train"
+  },
+  {
+    "filename": "69.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\69.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "720d1ce0634c0f4f",
+    "group_id": "grp_Sugarcane_Healthy_00048",
+    "split": "train"
+  },
+  {
+    "filename": "17.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\17.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "7e891c74f1c30f38",
+    "group_id": "grp_Sugarcane_Healthy_00049",
+    "split": "train"
+  },
+  {
+    "filename": "18.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\18.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "7e891c74f1c30f38",
+    "group_id": "grp_Sugarcane_Healthy_00049",
+    "split": "train"
+  },
+  {
+    "filename": "11.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\11.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "7e899c76c10738f0",
+    "group_id": "grp_Sugarcane_Healthy_00050",
+    "split": "train"
+  },
+  {
+    "filename": "12.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\12.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "7e999c76c10738f0",
+    "group_id": "grp_Sugarcane_Healthy_00050",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_29.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_29.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "939f9ff7c70c4246",
+    "group_id": "grp_Sugarcane_Healthy_00051",
+    "split": "train"
+  },
+  {
+    "filename": "61.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\61.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "4f893cc833f1c79b",
+    "group_id": "grp_Sugarcane_Healthy_00052",
+    "split": "train"
+  },
+  {
+    "filename": "23.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\23.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "76241ef0634c8f4f",
+    "group_id": "grp_Sugarcane_Healthy_00053",
+    "split": "train"
+  },
+  {
+    "filename": "63.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\63.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "76251ef0634c8f4f",
+    "group_id": "grp_Sugarcane_Healthy_00053",
+    "split": "train"
+  },
+  {
+    "filename": "65.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\65.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "76251ef0634c8f4f",
+    "group_id": "grp_Sugarcane_Healthy_00053",
+    "split": "train"
+  },
+  {
+    "filename": "66.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\66.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "76241ef0634c8f4f",
+    "group_id": "grp_Sugarcane_Healthy_00053",
+    "split": "train"
+  },
+  {
+    "filename": "68.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\68.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "76250ef0634c8f4f",
+    "group_id": "grp_Sugarcane_Healthy_00053",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_382.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_382.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "f1e3830f6cc8f46d",
+    "group_id": "grp_Sugarcane_Healthy_00054",
+    "split": "train"
+  },
+  {
+    "filename": "19.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\19.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "4f013cf0e30718f0",
+    "group_id": "grp_Sugarcane_Healthy_00055",
+    "split": "train"
+  },
+  {
+    "filename": "40.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\40.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "4f013cf0c30738f1",
+    "group_id": "grp_Sugarcane_Healthy_00055",
+    "split": "train"
+  },
+  {
+    "filename": "10.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\10.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "5699dc86831b0838",
+    "group_id": "grp_Sugarcane_Healthy_00056",
+    "split": "train"
+  },
+  {
+    "filename": "35.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\35.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "6e1b7c8930d326ab",
+    "group_id": "grp_Sugarcane_Healthy_00057",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_272.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_272.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "27cb870f36356b26",
+    "group_id": "grp_Sugarcane_Healthy_00058",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_414.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_414.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "cc6c3216160f1717",
+    "group_id": "grp_Sugarcane_Healthy_00059",
+    "split": "train"
+  },
+  {
+    "filename": "74.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\74.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "093bfec31ec00658",
+    "group_id": "grp_Sugarcane_Healthy_00060",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_419.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_419.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "74a6d033c06a73c9",
+    "group_id": "grp_Sugarcane_Healthy_00061",
+    "split": "train"
+  },
+  {
+    "filename": "53.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\53.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "698c4310a1c9bc91",
+    "group_id": "grp_Sugarcane_Healthy_00062",
+    "split": "train"
+  },
+  {
+    "filename": "71.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\71.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "0b137ee907e00358",
+    "group_id": "grp_Sugarcane_Healthy_00063",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_133.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_133.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "1b2f2f2e2e1c3c6c",
+    "group_id": "grp_Sugarcane_Healthy_00064",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_261.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_261.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "f852d0088df2c8b4",
+    "group_id": "grp_Sugarcane_Healthy_00065",
+    "split": "train"
+  },
+  {
+    "filename": "2.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\2.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "685d6523a3a8f67c",
+    "group_id": "grp_Sugarcane_Healthy_00066",
+    "split": "train"
+  },
+  {
+    "filename": "57.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\57.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "5e919c268130f397",
+    "group_id": "grp_Sugarcane_Healthy_00067",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_361.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_361.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "5777d6e17018febd",
+    "group_id": "grp_Sugarcane_Healthy_00068",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_109.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_109.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "907049f09e0916c4",
+    "group_id": "grp_Sugarcane_Healthy_00069",
+    "split": "train"
+  },
+  {
+    "filename": "41.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\41.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "5f919c17c430f097",
+    "group_id": "grp_Sugarcane_Healthy_00070",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_396.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_396.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "959d6b6347f6b6e3",
+    "group_id": "grp_Sugarcane_Healthy_00071",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_58.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_58.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "0f17365e4e4c0c0b",
+    "group_id": "grp_Sugarcane_Healthy_00072",
+    "split": "train"
+  },
+  {
+    "filename": "5.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\5.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "6a7f25a5a3b8747c",
+    "group_id": "grp_Sugarcane_Healthy_00073",
+    "split": "train"
+  },
+  {
+    "filename": "6.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\6.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "6a7b21a5a3b8f47c",
+    "group_id": "grp_Sugarcane_Healthy_00073",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_265.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_265.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "73787004faf9d4d8",
+    "group_id": "grp_Sugarcane_Healthy_00074",
+    "split": "train"
+  },
+  {
+    "filename": "9.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\9.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "5799dc86a30b1838",
+    "group_id": "grp_Sugarcane_Healthy_00075",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_224.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_224.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "0e0e1f07878f87d7",
+    "group_id": "grp_Sugarcane_Healthy_00076",
+    "split": "train"
+  },
+  {
+    "filename": "43.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\43.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "5e8bbccc3051239b",
+    "group_id": "grp_Sugarcane_Healthy_00077",
+    "split": "train"
+  },
+  {
+    "filename": "48.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\48.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "709372c30c70c30f",
+    "group_id": "grp_Sugarcane_Healthy_00078",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_125.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_125.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "e4e0682c4e078989",
+    "group_id": "grp_Sugarcane_Healthy_00079",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_169.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_169.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "399c6d3f1787cbcd",
+    "group_id": "grp_Sugarcane_Healthy_00080",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_243.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_243.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "b1e0c88b1e3c68c0",
+    "group_id": "grp_Sugarcane_Healthy_00081",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_102.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_102.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "b5f622211c0ec7dc",
+    "group_id": "grp_Sugarcane_Healthy_00082",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_34.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_34.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "b9620fe10e781206",
+    "group_id": "grp_Sugarcane_Healthy_00083",
+    "split": "train"
+  },
+  {
+    "filename": "56.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\56.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "388cc61132c9dca9",
+    "group_id": "grp_Sugarcane_Healthy_00084",
+    "split": "train"
+  },
+  {
+    "filename": "ext_healthy_50.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_50.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "2f4f16164e5e7c3c",
+    "group_id": "grp_Sugarcane_Healthy_00085",
+    "split": "val"
+  },
+  {
+    "filename": "ext_healthy_13.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_13.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "4c0e3e1f0783cbcf",
+    "group_id": "grp_Sugarcane_Healthy_00086",
+    "split": "val"
+  },
+  {
+    "filename": "ext_healthy_136.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_136.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "931b27064e5c2ca8",
+    "group_id": "grp_Sugarcane_Healthy_00087",
+    "split": "val"
+  },
+  {
+    "filename": "73.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\73.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "6d7525a7a3b8767c",
+    "group_id": "grp_Sugarcane_Healthy_00088",
+    "split": "val"
+  },
+  {
+    "filename": "ext_healthy_134.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_134.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "767e2e6ccc8c0808",
+    "group_id": "grp_Sugarcane_Healthy_00089",
+    "split": "val"
+  },
+  {
+    "filename": "13.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\13.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "4e1b7cf1e30f38f1",
+    "group_id": "grp_Sugarcane_Healthy_00090",
+    "split": "val"
+  },
+  {
+    "filename": "ext_healthy_302.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_302.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "eed7e7cf8fad3b5e",
+    "group_id": "grp_Sugarcane_Healthy_00091",
+    "split": "val"
+  },
+  {
+    "filename": "36.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\36.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "5f918c36c030f197",
+    "group_id": "grp_Sugarcane_Healthy_00092",
+    "split": "val"
+  },
+  {
+    "filename": "33.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\33.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "4f093ce00330e39f",
+    "group_id": "grp_Sugarcane_Healthy_00093",
+    "split": "val"
+  },
+  {
+    "filename": "34.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\34.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "4f097ce10330f39f",
+    "group_id": "grp_Sugarcane_Healthy_00093",
+    "split": "val"
+  },
+  {
+    "filename": "51.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\51.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "4e1b698930d326ab",
+    "group_id": "grp_Sugarcane_Healthy_00094",
+    "split": "val"
+  },
+  {
+    "filename": "32.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\32.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "4f097cc132f0c79b",
+    "group_id": "grp_Sugarcane_Healthy_00095",
+    "split": "val"
+  },
+  {
+    "filename": "45.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\45.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "4f097cc132f1879b",
+    "group_id": "grp_Sugarcane_Healthy_00095",
+    "split": "val"
+  },
+  {
+    "filename": "62.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\62.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "4f097cc932f1879b",
+    "group_id": "grp_Sugarcane_Healthy_00095",
+    "split": "val"
+  },
+  {
+    "filename": "ext_healthy_393.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_393.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "79e373fd4fb7e969",
+    "group_id": "grp_Sugarcane_Healthy_00096",
+    "split": "val"
+  },
+  {
+    "filename": "ext_healthy_235.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_235.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "4239702c0e8dc573",
+    "group_id": "grp_Sugarcane_Healthy_00097",
+    "split": "val"
+  },
+  {
+    "filename": "ext_healthy_376.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_376.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "4a8746fffbb7070b",
+    "group_id": "grp_Sugarcane_Healthy_00098",
+    "split": "val"
+  },
+  {
+    "filename": "ext_healthy_338.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_338.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "3f9debbf19a68cce",
+    "group_id": "grp_Sugarcane_Healthy_00099",
+    "split": "val"
+  },
+  {
+    "filename": "ext_healthy_313.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_313.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "ca0ffbfb8d1232e7",
+    "group_id": "grp_Sugarcane_Healthy_00100",
+    "split": "val"
+  },
+  {
+    "filename": "27.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\27.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "1f2cb8f2830e18f1",
+    "group_id": "grp_Sugarcane_Healthy_00101",
+    "split": "val"
+  },
+  {
+    "filename": "39.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\39.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "1f6cb9f6830e18f1",
+    "group_id": "grp_Sugarcane_Healthy_00101",
+    "split": "val"
+  },
+  {
+    "filename": "ext_healthy_57.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_57.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "0f06165ccc8c1c19",
+    "group_id": "grp_Sugarcane_Healthy_00102",
+    "split": "val"
+  },
+  {
+    "filename": "52.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\52.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "709d0230538ba831",
+    "group_id": "grp_Sugarcane_Healthy_00103",
+    "split": "test"
+  },
+  {
+    "filename": "54.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\54.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "70990230538ba831",
+    "group_id": "grp_Sugarcane_Healthy_00103",
+    "split": "test"
+  },
+  {
+    "filename": "ext_healthy_344.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_344.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "32e0c103069cb160",
+    "group_id": "grp_Sugarcane_Healthy_00104",
+    "split": "test"
+  },
+  {
+    "filename": "46.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\46.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "13f493fcc30e70c3",
+    "group_id": "grp_Sugarcane_Healthy_00105",
+    "split": "test"
+  },
+  {
+    "filename": "ext_healthy_87.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_87.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "b363d3f0280feb71",
+    "group_id": "grp_Sugarcane_Healthy_00106",
+    "split": "test"
+  },
+  {
+    "filename": "ext_healthy_81.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_81.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "93b1f85c2e169bcf",
+    "group_id": "grp_Sugarcane_Healthy_00107",
+    "split": "test"
+  },
+  {
+    "filename": "ext_healthy_282.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_282.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "d7f4fcffffef7bab",
+    "group_id": "grp_Sugarcane_Healthy_00108",
+    "split": "test"
+  },
+  {
+    "filename": "ext_healthy_229.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_229.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "3033480ec374761a",
+    "group_id": "grp_Sugarcane_Healthy_00109",
+    "split": "test"
+  },
+  {
+    "filename": "7.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\7.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "6a5a632123a8b47c",
+    "group_id": "grp_Sugarcane_Healthy_00110",
+    "split": "test"
+  },
+  {
+    "filename": "8.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\8.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "6a5a632123a8b47c",
+    "group_id": "grp_Sugarcane_Healthy_00110",
+    "split": "test"
+  },
+  {
+    "filename": "15.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\15.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "7e0b3c8c30d126bb",
+    "group_id": "grp_Sugarcane_Healthy_00111",
+    "split": "test"
+  },
+  {
+    "filename": "16.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\16.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "6e0b3c8830d126bb",
+    "group_id": "grp_Sugarcane_Healthy_00111",
+    "split": "test"
+  },
+  {
+    "filename": "24.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\24.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "7e0b3ccc30d127bb",
+    "group_id": "grp_Sugarcane_Healthy_00111",
+    "split": "test"
+  },
+  {
+    "filename": "3.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\3.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "697d25a5a3a87e7c",
+    "group_id": "grp_Sugarcane_Healthy_00112",
+    "split": "test"
+  },
+  {
+    "filename": "4.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\4.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "6b7d25a5a3a87e7c",
+    "group_id": "grp_Sugarcane_Healthy_00112",
+    "split": "test"
+  },
+  {
+    "filename": "ext_healthy_160.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_160.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "2e1c643e0f173f3f",
+    "group_id": "grp_Sugarcane_Healthy_00113",
+    "split": "test"
+  },
+  {
+    "filename": "31.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\31.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "4f893ce413f0c79f",
+    "group_id": "grp_Sugarcane_Healthy_00114",
+    "split": "test"
+  },
+  {
+    "filename": "60.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\60.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "4f893cc013f0c79f",
+    "group_id": "grp_Sugarcane_Healthy_00114",
+    "split": "test"
+  },
+  {
+    "filename": "ext_healthy_374.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_374.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "448746fffb772747",
+    "group_id": "grp_Sugarcane_Healthy_00115",
+    "split": "test"
+  },
+  {
+    "filename": "ext_healthy_207.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_207.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "1e020a030b0d0b0b",
+    "group_id": "grp_Sugarcane_Healthy_00116",
+    "split": "test"
+  },
+  {
+    "filename": "ext_healthy_327.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_327.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "9e1d5bd6ccddcac2",
+    "group_id": "grp_Sugarcane_Healthy_00117",
+    "split": "test"
+  },
+  {
+    "filename": "ext_healthy_251.JPG",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_251.JPG",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "a6f5ef8f179e3d2a",
+    "group_id": "grp_Sugarcane_Healthy_00118",
+    "split": "test"
+  },
+  {
+    "filename": "14.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\Healthy\\14.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "4e1b7cf1e38f1cf0",
+    "group_id": "grp_Sugarcane_Healthy_00119",
+    "split": "test"
+  },
+  {
+    "filename": "ext_healthy_215.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane\\Images\\Healthy\\healthy_215.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_Healthy",
+    "dhash_hex": "0f1f1f1f0f0b0a1a",
+    "group_id": "grp_Sugarcane_Healthy_00120",
+    "split": "test"
+  },
+  {
+    "filename": "17.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\17.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "7fefc622cdcfffff",
+    "group_id": "grp_Sugarcane_RedRot_00001",
+    "split": "train"
+  },
+  {
+    "filename": "52.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\52.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "d64bbc52a1d42199",
+    "group_id": "grp_Sugarcane_RedRot_00002",
+    "split": "train"
+  },
+  {
+    "filename": "72.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\72.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "cdc1376ec9838faf",
+    "group_id": "grp_Sugarcane_RedRot_00003",
+    "split": "train"
+  },
+  {
+    "filename": "37.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\37.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "0322f372071e78e1",
+    "group_id": "grp_Sugarcane_RedRot_00004",
+    "split": "train"
+  },
+  {
+    "filename": "34.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\34.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "90544bd3307eab94",
+    "group_id": "grp_Sugarcane_RedRot_00005",
+    "split": "train"
+  },
+  {
+    "filename": "71.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\71.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "3d5e9cb933343c3a",
+    "group_id": "grp_Sugarcane_RedRot_00006",
+    "split": "train"
+  },
+  {
+    "filename": "73.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\73.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "3d5e9cb933343c3a",
+    "group_id": "grp_Sugarcane_RedRot_00006",
+    "split": "train"
+  },
+  {
+    "filename": "74.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\74.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "3d5e9cb933343c3a",
+    "group_id": "grp_Sugarcane_RedRot_00006",
+    "split": "train"
+  },
+  {
+    "filename": "28.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\28.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "b99ea100040f0f58",
+    "group_id": "grp_Sugarcane_RedRot_00007",
+    "split": "train"
+  },
+  {
+    "filename": "27.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\27.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "b9988700040e0f58",
+    "group_id": "grp_Sugarcane_RedRot_00008",
+    "split": "train"
+  },
+  {
+    "filename": "36.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\36.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "aaad85c4eecf0641",
+    "group_id": "grp_Sugarcane_RedRot_00009",
+    "split": "train"
+  },
+  {
+    "filename": "11.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\11.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "301000cfdbf4cac8",
+    "group_id": "grp_Sugarcane_RedRot_00010",
+    "split": "train"
+  },
+  {
+    "filename": "33.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\33.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "b894428613003cfd",
+    "group_id": "grp_Sugarcane_RedRot_00011",
+    "split": "train"
+  },
+  {
+    "filename": "58.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\58.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "27c4811b366cc981",
+    "group_id": "grp_Sugarcane_RedRot_00012",
+    "split": "train"
+  },
+  {
+    "filename": "59.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\59.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "27c6811b266cc983",
+    "group_id": "grp_Sugarcane_RedRot_00012",
+    "split": "train"
+  },
+  {
+    "filename": "0.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\0.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "3731bfc340c7cfff",
+    "group_id": "grp_Sugarcane_RedRot_00013",
+    "split": "train"
+  },
+  {
+    "filename": "22.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\22.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "e068ffc6c72b3d17",
+    "group_id": "grp_Sugarcane_RedRot_00014",
+    "split": "train"
+  },
+  {
+    "filename": "62.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\62.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "276afc7963862e0b",
+    "group_id": "grp_Sugarcane_RedRot_00015",
+    "split": "train"
+  },
+  {
+    "filename": "12.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\12.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "1c000ccf9ff64ac8",
+    "group_id": "grp_Sugarcane_RedRot_00016",
+    "split": "train"
+  },
+  {
+    "filename": "9.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\9.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "37ffe93002cfd348",
+    "group_id": "grp_Sugarcane_RedRot_00017",
+    "split": "train"
+  },
+  {
+    "filename": "38.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\38.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "a8ad85e87ecf0961",
+    "group_id": "grp_Sugarcane_RedRot_00018",
+    "split": "train"
+  },
+  {
+    "filename": "41.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\41.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "a8ad85ea7ecf0964",
+    "group_id": "grp_Sugarcane_RedRot_00018",
+    "split": "train"
+  },
+  {
+    "filename": "63.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\63.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "8f8d23eed987a68b",
+    "group_id": "grp_Sugarcane_RedRot_00019",
+    "split": "train"
+  },
+  {
+    "filename": "44.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\44.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "46f05dd0c0ce0007",
+    "group_id": "grp_Sugarcane_RedRot_00020",
+    "split": "train"
+  },
+  {
+    "filename": "14.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\14.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "f008020ffffffd6a",
+    "group_id": "grp_Sugarcane_RedRot_00021",
+    "split": "train"
+  },
+  {
+    "filename": "15.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\15.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "f008020bffffff68",
+    "group_id": "grp_Sugarcane_RedRot_00021",
+    "split": "train"
+  },
+  {
+    "filename": "53.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\53.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "9653add621d46099",
+    "group_id": "grp_Sugarcane_RedRot_00022",
+    "split": "train"
+  },
+  {
+    "filename": "66.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\66.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "8e8f336ed983a68f",
+    "group_id": "grp_Sugarcane_RedRot_00023",
+    "split": "train"
+  },
+  {
+    "filename": "60.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\60.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "e7c7b56b56fdab87",
+    "group_id": "grp_Sugarcane_RedRot_00024",
+    "split": "train"
+  },
+  {
+    "filename": "61.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\61.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "e7c7b56b56fda387",
+    "group_id": "grp_Sugarcane_RedRot_00024",
+    "split": "train"
+  },
+  {
+    "filename": "45.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\45.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "97c14901b1180421",
+    "group_id": "grp_Sugarcane_RedRot_00025",
+    "split": "train"
+  },
+  {
+    "filename": "10.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\10.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "bffb680003dfcbe8",
+    "group_id": "grp_Sugarcane_RedRot_00026",
+    "split": "train"
+  },
+  {
+    "filename": "35.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\35.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "48236da9f46f0f00",
+    "group_id": "grp_Sugarcane_RedRot_00027",
+    "split": "train"
+  },
+  {
+    "filename": "46.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\46.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "874149b1b9008421",
+    "group_id": "grp_Sugarcane_RedRot_00028",
+    "split": "train"
+  },
+  {
+    "filename": "47.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\47.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "974149b1b1008421",
+    "group_id": "grp_Sugarcane_RedRot_00028",
+    "split": "train"
+  },
+  {
+    "filename": "48.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\48.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "dc663391402c93c0",
+    "group_id": "grp_Sugarcane_RedRot_00029",
+    "split": "train"
+  },
+  {
+    "filename": "16.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\16.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "7fefd721cdcfffdf",
+    "group_id": "grp_Sugarcane_RedRot_00030",
+    "split": "train"
+  },
+  {
+    "filename": "42.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\42.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "0220f172031e78e1",
+    "group_id": "grp_Sugarcane_RedRot_00031",
+    "split": "train"
+  },
+  {
+    "filename": "1.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\1.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "3731bde301c7cfff",
+    "group_id": "grp_Sugarcane_RedRot_00032",
+    "split": "train"
+  },
+  {
+    "filename": "18.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\18.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "e0ec80cf83c26e57",
+    "group_id": "grp_Sugarcane_RedRot_00033",
+    "split": "train"
+  },
+  {
+    "filename": "19.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\19.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "e0ec80cb83c26e57",
+    "group_id": "grp_Sugarcane_RedRot_00033",
+    "split": "train"
+  },
+  {
+    "filename": "20.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\20.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "e0ec80cb83c26e57",
+    "group_id": "grp_Sugarcane_RedRot_00033",
+    "split": "train"
+  },
+  {
+    "filename": "23.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\23.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "1626f4efef0e8841",
+    "group_id": "grp_Sugarcane_RedRot_00034",
+    "split": "train"
+  },
+  {
+    "filename": "25.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\25.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "3c36c6f3efef0e91",
+    "group_id": "grp_Sugarcane_RedRot_00035",
+    "split": "train"
+  },
+  {
+    "filename": "3.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\3.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "0f0a1a0243071606",
+    "group_id": "grp_Sugarcane_RedRot_00036",
+    "split": "train"
+  },
+  {
+    "filename": "8.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\8.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "0f0a1a0243071606",
+    "group_id": "grp_Sugarcane_RedRot_00036",
+    "split": "train"
+  },
+  {
+    "filename": "26.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\26.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "4c68af61181f8f12",
+    "group_id": "grp_Sugarcane_RedRot_00037",
+    "split": "train"
+  },
+  {
+    "filename": "67.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\67.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "a5cebe75faedcb46",
+    "group_id": "grp_Sugarcane_RedRot_00038",
+    "split": "train"
+  },
+  {
+    "filename": "68.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\68.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "e5ceb671faedcb46",
+    "group_id": "grp_Sugarcane_RedRot_00038",
+    "split": "train"
+  },
+  {
+    "filename": "31.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\31.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "6aa92dc5fce30f92",
+    "group_id": "grp_Sugarcane_RedRot_00039",
+    "split": "train"
+  },
+  {
+    "filename": "6.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\6.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "c1cf2e8b8b0f4485",
+    "group_id": "grp_Sugarcane_RedRot_00040",
+    "split": "val"
+  },
+  {
+    "filename": "7.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\7.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "c1cf2e8b8b0f4485",
+    "group_id": "grp_Sugarcane_RedRot_00040",
+    "split": "val"
+  },
+  {
+    "filename": "29.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\29.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "3db720002c2f2dd2",
+    "group_id": "grp_Sugarcane_RedRot_00041",
+    "split": "val"
+  },
+  {
+    "filename": "13.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\13.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "300ec78f0f36cbc8",
+    "group_id": "grp_Sugarcane_RedRot_00042",
+    "split": "val"
+  },
+  {
+    "filename": "55.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\55.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "3d9659a4739440a9",
+    "group_id": "grp_Sugarcane_RedRot_00043",
+    "split": "val"
+  },
+  {
+    "filename": "21.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\21.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "1626e6ffefcf8841",
+    "group_id": "grp_Sugarcane_RedRot_00044",
+    "split": "val"
+  },
+  {
+    "filename": "40.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\40.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "88ad85ec7ac78841",
+    "group_id": "grp_Sugarcane_RedRot_00045",
+    "split": "val"
+  },
+  {
+    "filename": "43.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\43.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "46d05dd0c0ec0807",
+    "group_id": "grp_Sugarcane_RedRot_00046",
+    "split": "val"
+  },
+  {
+    "filename": "24.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\24.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "3436c6fbefcf0c91",
+    "group_id": "grp_Sugarcane_RedRot_00047",
+    "split": "val"
+  },
+  {
+    "filename": "56.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\56.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "cd8d173e6ce8c183",
+    "group_id": "grp_Sugarcane_RedRot_00048",
+    "split": "test"
+  },
+  {
+    "filename": "57.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\57.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "cc8d173e6ce8c183",
+    "group_id": "grp_Sugarcane_RedRot_00048",
+    "split": "test"
+  },
+  {
+    "filename": "64.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\64.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "ceccb17ed883a68f",
+    "group_id": "grp_Sugarcane_RedRot_00049",
+    "split": "test"
+  },
+  {
+    "filename": "39.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\39.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "66d09cd0c0ec0807",
+    "group_id": "grp_Sugarcane_RedRot_00050",
+    "split": "test"
+  },
+  {
+    "filename": "4.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\4.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "a293996dd4dbde7d",
+    "group_id": "grp_Sugarcane_RedRot_00051",
+    "split": "test"
+  },
+  {
+    "filename": "5.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\5.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "a293996dd4dbde7d",
+    "group_id": "grp_Sugarcane_RedRot_00051",
+    "split": "test"
+  },
+  {
+    "filename": "30.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\30.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "b1b09ec3002c2f78",
+    "group_id": "grp_Sugarcane_RedRot_00052",
+    "split": "test"
+  },
+  {
+    "filename": "32.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\32.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "b1b09ec3002c2f30",
+    "group_id": "grp_Sugarcane_RedRot_00052",
+    "split": "test"
+  },
+  {
+    "filename": "54.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\54.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "96d2c9d631d460b9",
+    "group_id": "grp_Sugarcane_RedRot_00053",
+    "split": "test"
+  },
+  {
+    "filename": "50.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\50.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "99cc63b1d0681681",
+    "group_id": "grp_Sugarcane_RedRot_00054",
+    "split": "test"
+  },
+  {
+    "filename": "51.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\51.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "99cc63b1d06816c1",
+    "group_id": "grp_Sugarcane_RedRot_00054",
+    "split": "test"
+  },
+  {
+    "filename": "49.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\49.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "dc462391c02c96c1",
+    "group_id": "grp_Sugarcane_RedRot_00055",
+    "split": "test"
+  },
+  {
+    "filename": "65.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\65.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "2daf7c91d56fd7c7",
+    "group_id": "grp_Sugarcane_RedRot_00056",
+    "split": "test"
+  },
+  {
+    "filename": "69.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\69.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "2dab7cb1d56f97c7",
+    "group_id": "grp_Sugarcane_RedRot_00056",
+    "split": "test"
+  },
+  {
+    "filename": "70.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRot\\70.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRot",
+    "dhash_hex": "6daf7c91d56fd7c7",
+    "group_id": "grp_Sugarcane_RedRot_00056",
+    "split": "test"
+  },
+  {
+    "filename": "45.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\45.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "f00c0f6e912c9734",
+    "group_id": "grp_Sugarcane_RedRust_00001",
+    "split": "train"
+  },
+  {
+    "filename": "0.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\0.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "6d7a92857ae6851e",
+    "group_id": "grp_Sugarcane_RedRust_00002",
+    "split": "train"
+  },
+  {
+    "filename": "4.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\4.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "63d2b46dcab57be2",
+    "group_id": "grp_Sugarcane_RedRust_00003",
+    "split": "train"
+  },
+  {
+    "filename": "29.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\29.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "8fac4c19f48dc002",
+    "group_id": "grp_Sugarcane_RedRust_00004",
+    "split": "train"
+  },
+  {
+    "filename": "26.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\26.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "0fac0e823ed53222",
+    "group_id": "grp_Sugarcane_RedRust_00005",
+    "split": "train"
+  },
+  {
+    "filename": "20.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\20.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "c727e4f5126ac6c9",
+    "group_id": "grp_Sugarcane_RedRust_00006",
+    "split": "train"
+  },
+  {
+    "filename": "22.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\22.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "e727e4f5126ac6c9",
+    "group_id": "grp_Sugarcane_RedRust_00006",
+    "split": "train"
+  },
+  {
+    "filename": "37.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\37.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "d00c8f3e812c9734",
+    "group_id": "grp_Sugarcane_RedRust_00007",
+    "split": "train"
+  },
+  {
+    "filename": "38.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\38.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "d10c8fae812c9734",
+    "group_id": "grp_Sugarcane_RedRust_00007",
+    "split": "train"
+  },
+  {
+    "filename": "39.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\39.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "d00c8f6e812c9734",
+    "group_id": "grp_Sugarcane_RedRust_00007",
+    "split": "train"
+  },
+  {
+    "filename": "1.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\1.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "6972948d7ae69d1e",
+    "group_id": "grp_Sugarcane_RedRust_00008",
+    "split": "train"
+  },
+  {
+    "filename": "2.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\2.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "6972948d7ae49d1e",
+    "group_id": "grp_Sugarcane_RedRust_00008",
+    "split": "train"
+  },
+  {
+    "filename": "36.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\36.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "81c1e3e80ce1f082",
+    "group_id": "grp_Sugarcane_RedRust_00009",
+    "split": "train"
+  },
+  {
+    "filename": "27.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\27.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "0fac0e8872dff022",
+    "group_id": "grp_Sugarcane_RedRust_00010",
+    "split": "train"
+  },
+  {
+    "filename": "8.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\8.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "d199639429f67bc6",
+    "group_id": "grp_Sugarcane_RedRust_00011",
+    "split": "train"
+  },
+  {
+    "filename": "3.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\3.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "66d6bd69c2357ac6",
+    "group_id": "grp_Sugarcane_RedRust_00012",
+    "split": "train"
+  },
+  {
+    "filename": "11.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\11.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "e6a7a4f51e68e2c9",
+    "group_id": "grp_Sugarcane_RedRust_00013",
+    "split": "train"
+  },
+  {
+    "filename": "13.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\13.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "e6a7e4f51e6ac2c9",
+    "group_id": "grp_Sugarcane_RedRust_00013",
+    "split": "train"
+  },
+  {
+    "filename": "14.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\14.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "e6a7e4f51e6ae2c9",
+    "group_id": "grp_Sugarcane_RedRust_00013",
+    "split": "train"
+  },
+  {
+    "filename": "12.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\12.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "e727e4f51e6ae2c1",
+    "group_id": "grp_Sugarcane_RedRust_00014",
+    "split": "train"
+  },
+  {
+    "filename": "15.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\15.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "e737e4f51e6ae2c9",
+    "group_id": "grp_Sugarcane_RedRust_00014",
+    "split": "train"
+  },
+  {
+    "filename": "17.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\17.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "c737e4f51e6ae2c9",
+    "group_id": "grp_Sugarcane_RedRust_00014",
+    "split": "train"
+  },
+  {
+    "filename": "18.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\18.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "c737e4f51e6ae2c9",
+    "group_id": "grp_Sugarcane_RedRust_00014",
+    "split": "train"
+  },
+  {
+    "filename": "28.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\28.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "0fac0e88a24ff022",
+    "group_id": "grp_Sugarcane_RedRust_00015",
+    "split": "train"
+  },
+  {
+    "filename": "10.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\10.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "59e2c491639c6997",
+    "group_id": "grp_Sugarcane_RedRust_00016",
+    "split": "train"
+  },
+  {
+    "filename": "9.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\9.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "59e2c491639c6997",
+    "group_id": "grp_Sugarcane_RedRust_00016",
+    "split": "train"
+  },
+  {
+    "filename": "5.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\5.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "9b2b46b469d2356a",
+    "group_id": "grp_Sugarcane_RedRust_00017",
+    "split": "train"
+  },
+  {
+    "filename": "6.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\6.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "9b2b46b46996356a",
+    "group_id": "grp_Sugarcane_RedRust_00017",
+    "split": "train"
+  },
+  {
+    "filename": "44.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\44.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "d10c0fef312cb734",
+    "group_id": "grp_Sugarcane_RedRust_00018",
+    "split": "train"
+  },
+  {
+    "filename": "59.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\59.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "40010470c096c042",
+    "group_id": "grp_Sugarcane_RedRust_00019",
+    "split": "train"
+  },
+  {
+    "filename": "60.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\60.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "40010430c097c042",
+    "group_id": "grp_Sugarcane_RedRust_00019",
+    "split": "train"
+  },
+  {
+    "filename": "52.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\52.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "f0000fcf704c3734",
+    "group_id": "grp_Sugarcane_RedRust_00020",
+    "split": "train"
+  },
+  {
+    "filename": "34.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\34.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "870e9998004685b4",
+    "group_id": "grp_Sugarcane_RedRust_00021",
+    "split": "train"
+  },
+  {
+    "filename": "35.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\35.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "830e99b8004685b4",
+    "group_id": "grp_Sugarcane_RedRust_00021",
+    "split": "train"
+  },
+  {
+    "filename": "49.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\49.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "f0080f6d700cb734",
+    "group_id": "grp_Sugarcane_RedRust_00022",
+    "split": "train"
+  },
+  {
+    "filename": "50.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\50.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "f0080f6d700cb734",
+    "group_id": "grp_Sugarcane_RedRust_00022",
+    "split": "train"
+  },
+  {
+    "filename": "51.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\51.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "f0080f6d700cb734",
+    "group_id": "grp_Sugarcane_RedRust_00022",
+    "split": "train"
+  },
+  {
+    "filename": "74.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\74.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "4d4d49414d69692d",
+    "group_id": "grp_Sugarcane_RedRust_00023",
+    "split": "train"
+  },
+  {
+    "filename": "75.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\75.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "4d4d49414d69692d",
+    "group_id": "grp_Sugarcane_RedRust_00023",
+    "split": "train"
+  },
+  {
+    "filename": "21.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\21.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "8637a4f51a6ae6c9",
+    "group_id": "grp_Sugarcane_RedRust_00024",
+    "split": "train"
+  },
+  {
+    "filename": "23.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\23.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "8627a4f51a6ae6c9",
+    "group_id": "grp_Sugarcane_RedRust_00024",
+    "split": "train"
+  },
+  {
+    "filename": "24.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\24.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "9627e4f51a6be2c9",
+    "group_id": "grp_Sugarcane_RedRust_00025",
+    "split": "train"
+  },
+  {
+    "filename": "25.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\25.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "9627e4f51a6be2c9",
+    "group_id": "grp_Sugarcane_RedRust_00025",
+    "split": "train"
+  },
+  {
+    "filename": "30.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\30.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "870c989c204784b6",
+    "group_id": "grp_Sugarcane_RedRust_00026",
+    "split": "train"
+  },
+  {
+    "filename": "31.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\31.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "870ed89c004785b4",
+    "group_id": "grp_Sugarcane_RedRust_00027",
+    "split": "train"
+  },
+  {
+    "filename": "32.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\32.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "870ed89c004785b4",
+    "group_id": "grp_Sugarcane_RedRust_00027",
+    "split": "train"
+  },
+  {
+    "filename": "33.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\33.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "870ed898004385b4",
+    "group_id": "grp_Sugarcane_RedRust_00027",
+    "split": "train"
+  },
+  {
+    "filename": "76.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\76.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "1b1346262d3a3a33",
+    "group_id": "grp_Sugarcane_RedRust_00028",
+    "split": "val"
+  },
+  {
+    "filename": "48.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\48.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "f00c0f6d302c9734",
+    "group_id": "grp_Sugarcane_RedRust_00029",
+    "split": "val"
+  },
+  {
+    "filename": "19.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\19.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "8737e4f51e6ae2c9",
+    "group_id": "grp_Sugarcane_RedRust_00030",
+    "split": "val"
+  },
+  {
+    "filename": "61.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\61.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "c0011460c0b6c846",
+    "group_id": "grp_Sugarcane_RedRust_00031",
+    "split": "val"
+  },
+  {
+    "filename": "62.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\62.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "c0003060c0b6c846",
+    "group_id": "grp_Sugarcane_RedRust_00031",
+    "split": "val"
+  },
+  {
+    "filename": "7.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\7.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "d1b9629469b67bc6",
+    "group_id": "grp_Sugarcane_RedRust_00032",
+    "split": "val"
+  },
+  {
+    "filename": "53.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\53.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "eb04204150a08846",
+    "group_id": "grp_Sugarcane_RedRust_00033",
+    "split": "test"
+  },
+  {
+    "filename": "54.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\54.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "ef0c206150a08846",
+    "group_id": "grp_Sugarcane_RedRust_00033",
+    "split": "test"
+  },
+  {
+    "filename": "63.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\63.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "810230c090aec846",
+    "group_id": "grp_Sugarcane_RedRust_00034",
+    "split": "test"
+  },
+  {
+    "filename": "64.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\64.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "c10030c090aec846",
+    "group_id": "grp_Sugarcane_RedRust_00034",
+    "split": "test"
+  },
+  {
+    "filename": "65.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\65.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "c10230c090aec846",
+    "group_id": "grp_Sugarcane_RedRust_00034",
+    "split": "test"
+  },
+  {
+    "filename": "66.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\66.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "c10230c090aec846",
+    "group_id": "grp_Sugarcane_RedRust_00034",
+    "split": "test"
+  },
+  {
+    "filename": "67.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\67.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "c10230c090aec846",
+    "group_id": "grp_Sugarcane_RedRust_00034",
+    "split": "test"
+  },
+  {
+    "filename": "68.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\68.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "c00230c090aec846",
+    "group_id": "grp_Sugarcane_RedRust_00034",
+    "split": "test"
+  },
+  {
+    "filename": "55.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\55.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "ef0c006150a88846",
+    "group_id": "grp_Sugarcane_RedRust_00035",
+    "split": "test"
+  },
+  {
+    "filename": "41.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\41.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "d10c0f6f812c9734",
+    "group_id": "grp_Sugarcane_RedRust_00036",
+    "split": "test"
+  },
+  {
+    "filename": "42.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\42.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "d10c0f6e812c9734",
+    "group_id": "grp_Sugarcane_RedRust_00036",
+    "split": "test"
+  },
+  {
+    "filename": "43.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\43.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "d10c0fef212c9734",
+    "group_id": "grp_Sugarcane_RedRust_00036",
+    "split": "test"
+  },
+  {
+    "filename": "46.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\46.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "f00c0f6f912c9734",
+    "group_id": "grp_Sugarcane_RedRust_00036",
+    "split": "test"
+  },
+  {
+    "filename": "47.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\47.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "f00c0f6f912c9734",
+    "group_id": "grp_Sugarcane_RedRust_00036",
+    "split": "test"
+  },
+  {
+    "filename": "71.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\71.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "4685e8c8176ccd07",
+    "group_id": "grp_Sugarcane_RedRust_00037",
+    "split": "test"
+  },
+  {
+    "filename": "72.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\72.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "4685e8c8176cc907",
+    "group_id": "grp_Sugarcane_RedRust_00037",
+    "split": "test"
+  },
+  {
+    "filename": "73.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\73.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "4685e8c8176ccd07",
+    "group_id": "grp_Sugarcane_RedRust_00037",
+    "split": "test"
+  },
+  {
+    "filename": "69.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\69.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "06c5e8cb176c4b37",
+    "group_id": "grp_Sugarcane_RedRust_00038",
+    "split": "test"
+  },
+  {
+    "filename": "70.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\70.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "06c5e8ca176c4b37",
+    "group_id": "grp_Sugarcane_RedRust_00038",
+    "split": "test"
+  },
+  {
+    "filename": "56.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\56.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "f70c106154a88846",
+    "group_id": "grp_Sugarcane_RedRust_00039",
+    "split": "test"
+  },
+  {
+    "filename": "57.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\57.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "f60c106154a88846",
+    "group_id": "grp_Sugarcane_RedRust_00039",
+    "split": "test"
+  },
+  {
+    "filename": "58.jpg",
+    "full_path": "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main\\Sugarcane-Leaf-Disease-Detection-main\\dataset\\RedRust\\58.jpg",
+    "crop": "Sugarcane",
+    "class_name": "Sugarcane_RedRust",
+    "dhash_hex": "f50c106154a88846",
+    "group_id": "grp_Sugarcane_RedRust_00039",
+    "split": "test"
+  }
+]

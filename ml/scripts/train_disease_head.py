@@ -60,14 +60,14 @@ class DiseaseDataset(Dataset):
 
 class TemperatureScaler(nn.Module):
     """
-    Learns a scalar temperature T > 0 on the validation set to calibrate model confidence.
+    Learns a scalar temperature T = exp(log_temp) > 0 on the validation set to calibrate model confidence.
     """
     def __init__(self):
         super().__init__()
-        self.temperature = nn.Parameter(torch.ones(1) * 1.5)
+        self.log_temp = nn.Parameter(torch.zeros(1))
 
     def forward(self, logits):
-        return logits / self.temperature.clamp(min=0.1)
+        return logits / torch.exp(self.log_temp)
 
 def compute_ece(probs: np.ndarray, targets: np.ndarray, n_bins: int = 15) -> float:
     """Computes Expected Calibration Error (ECE)."""
@@ -321,7 +321,7 @@ def train_disease_head(config_path: str, max_epochs: int = None, dry_run: bool =
     # Optimize temperature T via LBFGS
     scaler_model = TemperatureScaler().to(device)
     nll_criterion = nn.CrossEntropyLoss()
-    optimizer_t = torch.optim.LBFGS([scaler_model.temperature], lr=0.01, max_iter=50)
+    optimizer_t = torch.optim.LBFGS([scaler_model.log_temp], lr=0.01, max_iter=50)
 
     def eval_temp():
         optimizer_t.zero_grad()
@@ -330,7 +330,7 @@ def train_disease_head(config_path: str, max_epochs: int = None, dry_run: bool =
         return loss
 
     optimizer_t.step(eval_temp)
-    learned_temperature = float(scaler_model.temperature.item())
+    learned_temperature = float(torch.exp(scaler_model.log_temp).item())
 
     # Compute calibrated ECE
     with torch.no_grad():

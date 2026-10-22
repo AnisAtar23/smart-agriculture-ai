@@ -1,0 +1,124 @@
+{
+  "model_name": "Stage 2 Cotton Disease Head",
+  "architecture": "resnet50",
+  "crop": "Cotton",
+  "num_classes": 4,
+  "classes": {
+    "0": "Cotton_bacterial_blight",
+    "1": "Cotton_curl_virus",
+    "2": "Cotton_fussarium_wilt",
+    "3": "Cotton_healthy"
+  },
+  "git_commit": "f2867f41cf270fd9f5546f9d1a4131b95edf6134",
+  "training_duration_s": 153.3,
+  "best_epoch": 4,
+  "best_val_macro_f1": 1.0,
+  "test_accuracy": 98.49,
+  "test_macro_f1": 0.984,
+  "learned_temperature": 0.8289,
+  "test_ece": 0.0442,
+  "per_class_metrics": {
+    "Cotton_bacterial_blight": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Cotton_curl_virus": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Cotton_fussarium_wilt": {
+      "precision": 0.9403,
+      "recall": 1.0,
+      "f1": 0.9692
+    },
+    "Cotton_healthy": {
+      "precision": 1.0,
+      "recall": 0.9355,
+      "f1": 0.9667
+    }
+  },
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6827,
+      "train_acc": 86.37,
+      "val_loss": 0.4036,
+      "val_acc": 98.79,
+      "val_macro_f1": 0.988,
+      "lr": 0.0001951,
+      "duration_s": 21.2
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4075,
+      "train_acc": 98.83,
+      "val_loss": 0.369,
+      "val_acc": 99.6,
+      "val_macro_f1": 0.9959,
+      "lr": 0.000181,
+      "duration_s": 18.7
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3947,
+      "train_acc": 99.16,
+      "val_loss": 0.371,
+      "val_acc": 99.6,
+      "val_macro_f1": 0.9956,
+      "lr": 0.000159,
+      "duration_s": 18.5
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.3795,
+      "train_acc": 99.67,
+      "val_loss": 0.3614,
+      "val_acc": 100.0,
+      "val_macro_f1": 1.0,
+      "lr": 0.0001312,
+      "duration_s": 18.4
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3733,
+      "train_acc": 99.67,
+      "val_loss": 0.3588,
+      "val_acc": 100.0,
+      "val_macro_f1": 1.0,
+      "lr": 0.0001005,
+      "duration_s": 18.3
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.3658,
+      "train_acc": 99.83,
+      "val_loss": 0.3593,
+      "val_acc": 100.0,
+      "val_macro_f1": 1.0,
+      "lr": 6.98e-05,
+      "duration_s": 18.3
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.362,
+      "train_acc": 99.92,
+      "val_loss": 0.3549,
+      "val_acc": 100.0,
+      "val_macro_f1": 1.0,
+      "lr": 4.2e-05,
+      "duration_s": 18.3
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.3604,
+      "train_acc": 100.0,
+      "val_loss": 0.355,
+      "val_acc": 100.0,
+      "val_macro_f1": 1.0,
+      "lr": 2e-05,
+      "duration_s": 18.3
+    }
+  ]
+}

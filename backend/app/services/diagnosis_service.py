@@ -282,7 +282,7 @@ class DiagnosisService:
                 TopPrediction(label=item["label"], confidence=item["confidence"])
                 for item in cnn_result.get("top3", [])
             ]
-            is_supported = crop_display.lower() in ["pepper", "potato", "tomato", "bell pepper"]
+            is_supported = crop_display.lower() in ["pepper", "potato", "tomato", "bell pepper", "cotton", "sugarcane"]
             diagnostic_engine = "Local PyTorch CNN"
 
         detection = DiseaseDetection(
@@ -332,7 +332,7 @@ class DiagnosisService:
             supported_crops_notice = "Notice: Diagnosed via local PyTorch CNN classifier."
         else:
             supported_crops_notice = (
-                "Notice: Current offline model supports: Pepper, Potato, Tomato. "
+                "Notice: Current offline model supports: Pepper, Potato, Tomato, Cotton, Sugarcane. "
                 "For other crops, results are unverified - consult an expert."
             )
 

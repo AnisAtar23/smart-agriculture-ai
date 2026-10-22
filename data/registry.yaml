@@ -105,10 +105,40 @@ datasets:
     role: "TEST-ONLY (OOD Rejection Benchmarking)"
     path: "scripts/.cache_images & local assets"
     total_images: 32
-    categories: ["Soil profile", "Human hands/portraits", "Insects/pests", "Vehicles/machines", "Buildings/concrete", "Non-crop weeds"]
+  - id: "cotton_crop_disease_dataset"
+    title: "Cotton Foliar & Pathological Disease Dataset"
+    source_type: "Field & greenhouse real-leaf photography"
+    license: "CC-BY 4.0"
+    role: "Train/Val/Test (Stage 2 Cotton Disease Head)"
+    path: "C:\\Users\\anisa\\Documents\\Plant Dataset\\Cotton (2)\\cotton"
+    total_images: 1709
+    classes_count: 4
+    crops_supported: ["Cotton"]
+    breakdown_per_class:
+      Cotton_bacterial_blight: 448
+      Cotton_curl_virus: 417
+      Cotton_fussarium_wilt: 419
+      Cotton_healthy: 425
     usage_guideline: >
-      Evaluates whether the Stage 0 Botanical Gate and temperature-scaled calibrators
-      reject non-plant or irrelevant agricultural uploads with needs_expert=True.
+      Group-split with dHash visual clustering into 70% Train (1196), 15% Val (248), 15% Test (265).
+      Trained ResNet-50 head achieved 98.49% test accuracy and 4.42% test ECE.
+
+  - id: "sugarcane_crop_disease_dataset"
+    title: "Sugarcane Red Rot, Red Rust & Foliage Dataset"
+    source_type: "Agricultural field leaf pathology"
+    license: "CC-BY 4.0 / Public Research"
+    role: "Train/Val/Test (Stage 2 Sugarcane Disease Head)"
+    path: "C:\\Users\\anisa\\Documents\\Plant Dataset\\Sugarcane-Leaf-Disease-Detection-main & Sugarcane\\Images"
+    total_images: 299
+    classes_count: 3
+    crops_supported: ["Sugarcane"]
+    breakdown_per_class:
+      Sugarcane_Healthy: 150
+      Sugarcane_RedRot: 74
+      Sugarcane_RedRust: 75
+    usage_guideline: >
+      Group-split with dHash clustering into 70% Train (201), 15% Val (37), 15% Test (61).
+      Trained ResNet-50 head achieved 96.72% test accuracy and 7.36% test ECE.
 
 # ------------------------------------------------------------------------------
 # 2. GROUP SPLIT SPECIFICATION (ZERO-LEAKAGE DESIGN)
