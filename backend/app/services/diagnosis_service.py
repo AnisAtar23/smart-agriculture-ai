@@ -12,6 +12,7 @@ from app.ml.yolo_detector import yolo_detector
 from app.schemas.diagnosis import DiagnosisResponse, DiseaseDetection, BoundingBox, TopPrediction
 from app.services.botanical_api_service import botanical_api_service
 from app.services.image_gate import image_gate_service
+from app.services.plant_id_service import plant_id_service
 
 logger = logging.getLogger("smart_agriculture.services.diagnosis")
 
@@ -146,11 +147,17 @@ class DiagnosisService:
         image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
 
         # 1. Botanical plant species identification via PlantNet API
+        # 1. Botanical plant species identification via PlantNet API
         plantnet_species = botanical_api_service.identify_species(image_bytes)
         identified_crop = plantnet_species.get("common_name") if plantnet_species else None
 
-        # 2. Primary: Google Gemini 3.8-Flash Multimodal AI Vision Diagnostic Engine
+        # 2. Primary: Google Gemini Multimodal Vision Diagnostic Engine
         gemini_result = gemini_vision_diagnose(image_bytes)
+
+        # 3. Dedicated Plant Pathology Engine: Plant.id v3 Health Assessment
+        plant_id_result = None
+        if not gemini_result and plant_id_service.is_configured():
+            plant_id_result = plant_id_service.diagnose(image_bytes)
 
         if gemini_result:
             crop_display = identified_crop or gemini_result.get("crop_name", "Crop")
@@ -176,8 +183,46 @@ class DiagnosisService:
             top3_preds = [TopPrediction(label=disease_display, confidence=confidence)]
             needs_expert = False
             review_reason = None
+            is_supported = True
+            diagnostic_engine = "Gemini Multimodal Vision AI"
+
+        elif plant_id_result:
+            crop_display = identified_crop or plant_id_result.get("crop_name", "Crop")
+            disease_display = plant_id_result.get("disease_name", "Unknown Foliar Condition")
+            pathogen = plant_id_result.get("pathogen", disease_display)
+            is_healthy = bool(plant_id_result.get("is_healthy", False))
+            status_type = plant_id_result.get("status_type", "healthy" if is_healthy else "disease")
+            confidence = float(plant_id_result.get("confidence", 0.90))
+            severity = plant_id_result.get("severity_level", "None" if is_healthy else "Moderate")
+            severity_pct = float(plant_id_result.get("severity_percentage", 0.0 if is_healthy else 20.0))
+            direct_ans = plant_id_result.get("direct_answer", f"Diagnosis confirmed for {crop_display}.")
+            treatment_ans = plant_id_result.get("treatment", "Maintain standard agricultural practices.")
+
+            # Enrich treatment with Perenual API if disease
+            if not is_healthy:
+                perenual_data = botanical_api_service.query_disease_treatment(disease_display, crop_display)
+                if perenual_data and perenual_data.get("treatment"):
+                    treatment_ans = f"{treatment_ans} [Perenual Clinical Guideline: {perenual_data['treatment']}]"
+                    if perenual_data.get("scientific_name"):
+                        pathogen = f"{pathogen} ({perenual_data['scientific_name']})"
+
+            boxes = []
+            top3_preds = [
+                TopPrediction(label=item["label"], confidence=item["confidence"])
+                for item in plant_id_result.get("top3", [])
+            ]
+            threshold = getattr(settings, "CONFIDENCE_THRESHOLD", settings.DIAGNOSIS_CONFIDENCE_THRESHOLD)
+            needs_expert = confidence < threshold
+            review_reason = (
+                f"Confidence score ({confidence:.2f}) is below standard diagnostic certainty threshold ({threshold:.2f}). Directing to specialist consultation."
+                if needs_expert
+                else None
+            )
+            is_supported = True
+            diagnostic_engine = "Plant.id Health & Botanical AI Engine"
+
         else:
-            # 3. Fallback: Local PyTorch CNN disease classifier + YOLO lesion detector
+            # 4. Fallback: Local PyTorch CNN disease classifier + YOLO lesion detector
             cnn_result = cnn_classifier.predict(image, mock_scenario=mock_scenario)
             crop_display = identified_crop or cnn_result["crop_name"]
             yolo_result = yolo_detector.detect_and_estimate_severity(image, crop_name=crop_display)
@@ -233,6 +278,8 @@ class DiagnosisService:
                 TopPrediction(label=item["label"], confidence=item["confidence"])
                 for item in cnn_result.get("top3", [])
             ]
+            is_supported = crop_display.lower() in ["pepper", "potato", "tomato", "bell pepper"]
+            diagnostic_engine = "Local PyTorch CNN"
 
         detection = DiseaseDetection(
             crop_name=crop_display,
@@ -275,12 +322,16 @@ class DiagnosisService:
         if not is_healthy and not option_ids and (not treatment_ans or "ICAR" in treatment_ans):
             treatment_ans = "Guidance not available yet - consult an expert."
 
-        supported_crops_notice = (
-            "Notice: Current vision model currently supports: Pepper, Potato, Tomato. "
-            "For other crops, results are unverified - consult an expert."
-        )
+        if is_supported and diagnostic_engine != "Local PyTorch CNN":
+            supported_crops_notice = f"Diagnosis powered by {diagnostic_engine} with universal crop & foliar pathology coverage."
+        elif is_supported:
+            supported_crops_notice = "Notice: Diagnosed via local PyTorch CNN classifier."
+        else:
+            supported_crops_notice = (
+                "Notice: Current offline model supports: Pepper, Potato, Tomato. "
+                "For other crops, results are unverified - consult an expert."
+            )
 
-        is_supported = crop_display.lower() in ["pepper", "potato", "tomato", "bell pepper"]
         decision = "route_to_expert" if needs_expert else ("accept" if is_supported else "unsupported_crop")
 
         return DiagnosisResponse(

@@ -50,11 +50,13 @@ class Settings(BaseSettings):
     NASA_POWER_BASE_URL: str = "https://power.larc.nasa.gov/api/temporal/daily/point"
     NASA_POWER_API_KEY: str = ""
 
-    # Botanical Species & Disease APIs (PlantNet & Perenual)
+    # Botanical Species & Disease APIs (PlantNet, Perenual, Plant.id)
     PLANTNET_API_KEY: str = ""
     PLANTNET_BASE_URL: str = "https://my-api.plantnet.org/v2/identify"
     PERENUAL_API_KEY: str = ""
     PERENUAL_BASE_URL: str = "https://perenual.com/api"
+    PLANT_ID_API_KEY: str = ""
+    PLANT_ID_BASE_URL: str = "https://plant.id/api/v3"
 
 
     # ML Model Checkpoint Paths
@@ -103,7 +105,7 @@ class Settings(BaseSettings):
         return v
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(".env", "backend/.env"),
         env_file_encoding="utf-8",
         case_sensitive=True,
         extra="ignore",
