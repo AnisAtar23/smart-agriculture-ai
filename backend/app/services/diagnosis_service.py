@@ -8,6 +8,7 @@ import requests
 from PIL import Image
 from app.core.config import settings
 from app.ml.cnn_classifier import cnn_classifier
+from app.ml.multihead_classifier import multihead_classifier
 from app.ml.yolo_detector import yolo_detector
 from app.schemas.diagnosis import DiagnosisResponse, DiseaseDetection, BoundingBox, TopPrediction
 from app.services.botanical_api_service import botanical_api_service
@@ -150,21 +151,65 @@ class DiagnosisService:
 
         image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
 
-        # 1. Botanical plant species identification via PlantNet API
-        # 1. Botanical plant species identification via PlantNet API
+        # 1. Stage 1: MobileNetV3 Crop Identification & Botanical Verification
+        crop_eval = multihead_classifier.predict_crop(image)
+        stage1_crop = crop_eval.get("crop_name", "Unknown")
+        stage1_conf = float(crop_eval.get("crop_confidence", 0.0))
+
+        # Out-of-Distribution / Non-Plant Rejection Gate (Phase 1.2.B)
+        if crop_eval.get("is_non_plant"):
+            detection = DiseaseDetection(
+                crop_name="Non-Plant / Out-of-Distribution",
+                disease_name="Non-Plant Subject Detected",
+                pathogen="None",
+                confidence=stage1_conf,
+                top3=[TopPrediction(label=item["label"], confidence=item["confidence"]) for item in crop_eval.get("top3", [])],
+                severity_level="None",
+                severity_percentage=0.0,
+                bounding_boxes=[],
+                direct_answer="Uploaded image was identified as a non-plant object, background clutter, or non-agricultural subject.",
+                treatment="Please retake a clear photo of an authentic agricultural crop leaf.",
+                status_type="warning",
+                is_healthy=None,
+            )
+            return DiagnosisResponse(
+                success=False,
+                detection=detection,
+                needs_expert=True,
+                needs_expert_review=True,
+                review_reason="Non-plant or out-of-distribution image rejected by Stage 1 botanical backbone.",
+                annotated_image_url=None,
+                management_option_ids=[],
+                direct_answer=detection.direct_answer,
+                treatment=detection.treatment,
+                supported_crops_notice="Notice: Non-plant or out-of-distribution subject rejected.",
+                crop_name=stage1_crop,
+                crop_confidence=stage1_conf,
+                supported=False,
+                quality_warnings=gate_eval.get("quality_warnings", []) + ["Non-plant subject identified."],
+                decision="route_to_expert",
+            )
+
+        # 2. Botanical plant species identification via PlantNet API if available
         plantnet_species = botanical_api_service.identify_species(image_bytes)
         identified_crop = plantnet_species.get("common_name") if plantnet_species else None
+        crop_display = identified_crop or (stage1_crop if stage1_crop not in ["other_crop", "Unknown"] else "Crop")
 
-        # 2. Primary: Google Gemini Multimodal Vision Diagnostic Engine
+        # 3. Primary: Google Gemini Multimodal Vision Diagnostic Engine
         gemini_result = gemini_vision_diagnose(image_bytes)
 
-        # 3. Dedicated Plant Pathology Engine: Plant.id v3 Health Assessment
+        # 4. Dedicated Plant Pathology Engine: Plant.id v3 Health Assessment
         plant_id_result = None
         if not gemini_result and plant_id_service.is_configured():
             plant_id_result = plant_id_service.diagnose(image_bytes)
 
+        # 5. Offline Stage 2 Calibrated Disease Head
+        stage2_result = None
+        if multihead_classifier.is_crop_supported_offline(crop_display):
+            stage2_result = multihead_classifier.predict_disease(image, crop_display)
+
         if gemini_result:
-            crop_display = identified_crop or gemini_result.get("crop_name", "Crop")
+            crop_display = identified_crop or gemini_result.get("crop_name", crop_display)
             disease_display = gemini_result.get("disease_name", "Unknown Foliar Condition")
             pathogen = gemini_result.get("pathogen", disease_display)
             is_healthy = bool(gemini_result.get("is_healthy", False))
@@ -191,7 +236,7 @@ class DiagnosisService:
             diagnostic_engine = "Gemini Multimodal Vision AI"
 
         elif plant_id_result:
-            crop_display = identified_crop or plant_id_result.get("crop_name", "Crop")
+            crop_display = identified_crop or plant_id_result.get("crop_name", crop_display)
             disease_display = plant_id_result.get("disease_name", "Unknown Foliar Condition")
             pathogen = plant_id_result.get("pathogen", disease_display)
             is_healthy = bool(plant_id_result.get("is_healthy", False))
@@ -225,8 +270,58 @@ class DiagnosisService:
             is_supported = True
             diagnostic_engine = "Plant.id Health & Botanical AI Engine"
 
+        elif stage2_result:
+            # 5. Local Calibrated PyTorch Stage 2 Disease Head
+            crop_display = stage2_result["crop_name"]
+            disease_display = stage2_result["disease_name"]
+            confidence = float(stage2_result["confidence"])
+            is_healthy = bool(stage2_result["is_healthy"])
+            pathogen = "Normal Vegetative Tissue" if is_healthy else disease_display
+            status_type = "healthy" if is_healthy else "disease"
+            top3_preds = [
+                TopPrediction(label=item["label"], confidence=item["confidence"])
+                for item in stage2_result["top3"]
+            ]
+            needs_expert = bool(stage2_result["needs_expert"])
+            review_reason = (
+                f"Calibrated confidence ({confidence:.2f}) or margin ({stage2_result['margin']:.2f}) requires specialist verification."
+                if needs_expert
+                else None
+            )
+
+            # YOLO Lesion Detection for validated crops
+            yolo_result = yolo_detector.detect_and_estimate_severity(image, crop_name=crop_display)
+            severity = "None" if is_healthy else yolo_result.get("severity_level", "Moderate")
+            severity_pct = 0.0 if is_healthy else yolo_result.get("severity_percentage", 15.0)
+
+            boxes = [
+                BoundingBox(
+                    x1=box["x1"],
+                    y1=box["y1"],
+                    x2=box["x2"],
+                    y2=box["y2"],
+                    confidence=box["confidence"],
+                    label=box["label"],
+                )
+                for box in yolo_result.get("bounding_boxes", [])
+            ] if not is_healthy else []
+
+            direct_ans = (
+                f"{crop_display} foliage shows normal vegetative vigor. Zero active pathogenic lesions detected."
+                if is_healthy
+                else f"Active {disease_display} infection identified on {crop_display}. Diagnosed with {round(confidence * 100)}% calibrated certainty."
+            )
+            treatment_ans = (
+                "No chemical fungicide or pesticide required. Maintain standard balanced irrigation."
+                if is_healthy
+                else "Consult ICAR/SAU recommended management plan."
+            )
+
+            is_supported = True
+            diagnostic_engine = f"Calibrated PyTorch Stage 2 ({crop_display} Head)"
+
         else:
-            # 4. Fallback: Local PyTorch CNN disease classifier + YOLO lesion detector
+            # 6. Fallback: Legacy CNN Classifier for edge offline environments
             cnn_result = cnn_classifier.predict(image, mock_scenario=mock_scenario)
             crop_display = identified_crop or cnn_result["crop_name"]
             yolo_result = yolo_detector.detect_and_estimate_severity(image, crop_name=crop_display)
@@ -350,7 +445,7 @@ class DiagnosisService:
             treatment=treatment_ans,
             supported_crops_notice=supported_crops_notice,
             crop_name=crop_display,
-            crop_confidence=confidence,
+            crop_confidence=stage1_conf if stage1_conf > 0 else confidence,
             supported=is_supported,
             quality_warnings=gate_eval.get("quality_warnings", []),
             decision=decision,
