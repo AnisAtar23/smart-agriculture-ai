@@ -1,0 +1,523 @@
+{
+  "registry_name": "Central Insecticide Board & Registration Committee (CIB&RC) Crop Protection & Pesticide Registry",
+  "statutory_authority": "Directorate of Plant Protection, Quarantine & Storage, Ministry of Agriculture & Farmers Welfare, Government of India",
+  "version": "2026.1",
+  "banned_and_restricted_substances": [
+    {
+      "chemical_name": "Endosulfan",
+      "status": "BANNED",
+      "statutory_order": "Supreme Court of India Writ Petition (Civil) No. 213 of 2011",
+      "reason": "Severe neurotoxicity, congenital deformities, environmental persistence"
+    },
+    {
+      "chemical_name": "Monocrotophos",
+      "status": "BANNED_ON_VEGETABLES",
+      "statutory_order": "Gazette of India S.O. 3951(E)",
+      "reason": "Extreme mammalian toxicity (WHO Class Ib); strictly banned on all vegetable crops"
+    },
+    {
+      "chemical_name": "Phorate",
+      "status": "BANNED",
+      "statutory_order": "S.O. 2486(E) dated 24th September 2020",
+      "reason": "Extremely hazardous organophosphate (WHO Class Ia)"
+    },
+    {
+      "chemical_name": "Methyl Parathion",
+      "status": "BANNED",
+      "statutory_order": "S.O. 682(E) dated 17th July 2001",
+      "reason": "WHO Class Ia acute poison"
+    },
+    {
+      "chemical_name": "Diazinon",
+      "status": "BANNED_ON_VEGETABLES",
+      "statutory_order": "Gazette notification under Insecticides Act 1968",
+      "reason": "High dietary risk and cholinesterase inhibition"
+    },
+    {
+      "chemical_name": "Chlorpyrifos",
+      "status": "BANNED_ON_VEGETABLES_AND_RESIDENTIAL",
+      "statutory_order": "Gazette Notification S.O. 706(E)",
+      "reason": "Developmental neurotoxicity in children"
+    },
+    {
+      "chemical_name": "Carbofuran",
+      "status": "RESTRICTED",
+      "statutory_order": "Prohibited on food and vegetable crops",
+      "reason": "High acute oral toxicity"
+    },
+    {
+      "chemical_name": "Triazophos",
+      "status": "BANNED_ON_VEGETABLES",
+      "statutory_order": "S.O. 2486(E)",
+      "reason": "Severe hazard to non-target aquatic organisms and farmworkers"
+    },
+    {
+      "chemical_name": "Phosphamidon",
+      "status": "BANNED",
+      "statutory_order": "S.O. 682(E)",
+      "reason": "WHO Class Ia extreme toxicity"
+    },
+    {
+      "chemical_name": "Methomyl",
+      "status": "BANNED",
+      "statutory_order": "Insecticides Act Phase-out schedule",
+      "reason": "Extremely toxic carbamate"
+    }
+  ],
+  "registered_active_ingredients": [
+    {
+      "active_ingredient": "Mancozeb",
+      "formulation": "75% WP",
+      "type": "Contact Protective Dithiocarbamate Fungicide (FRAC M03)",
+      "approved_crops": [
+        "Tomato",
+        "Potato",
+        "Chilli",
+        "Grape",
+        "Apple",
+        "Rice",
+        "Cotton",
+        "Groundnut"
+      ],
+      "target_pathogens": [
+        "Early Blight",
+        "Late Blight",
+        "Anthracnose",
+        "Blast",
+        "Leaf Spot",
+        "Rust"
+      ],
+      "standard_dose": "2.0 - 2.5 g/L (600 - 800 g/acre in 200 - 300 L water)",
+      "phi_days": 7,
+      "max_applications_per_season": 3,
+      "cibrc_schedule": "CIBRC-FUNG-M03-01",
+      "safety_instructions": "Wear rubber gloves, face shield. Do not spray during peak honeybee activity. Toxic to aquatic life."
+    },
+    {
+      "active_ingredient": "Difenoconazole",
+      "formulation": "25% EC",
+      "type": "Systemic Triazole Ergosterol Biosynthesis Inhibitor (FRAC 3)",
+      "approved_crops": [
+        "Tomato",
+        "Potato",
+        "Chilli",
+        "Pomegranate",
+        "Apple",
+        "Rice",
+        "Sugarcane"
+      ],
+      "target_pathogens": [
+        "Early Blight",
+        "Anthracnose",
+        "Sheath Blight",
+        "Powdery Mildew",
+        "Scab"
+      ],
+      "standard_dose": "0.5 - 1.0 ml/L (100 - 150 ml/acre in 200 L water)",
+      "phi_days": 5,
+      "max_applications_per_season": 2,
+      "cibrc_schedule": "CIBRC-FUNG-DIF-02",
+      "safety_instructions": "Do not exceed 2 consecutive applications to prevent fungal resistance. Safe for bees when dried."
+    },
+    {
+      "active_ingredient": "Azoxystrobin",
+      "formulation": "23% SC",
+      "type": "Systemic QoI Strobilurin Respiration Inhibitor (FRAC 11)",
+      "approved_crops": [
+        "Tomato",
+        "Chilli",
+        "Potato",
+        "Grape",
+        "Cucumber",
+        "Rice"
+      ],
+      "target_pathogens": [
+        "Early Blight",
+        "Late Blight",
+        "Anthracnose",
+        "Powdery Mildew",
+        "Blast"
+      ],
+      "standard_dose": "1.0 ml/L (200 ml/acre in 200 L water)",
+      "phi_days": 3,
+      "max_applications_per_season": 2,
+      "cibrc_schedule": "CIBRC-FUNG-AZX-03",
+      "safety_instructions": "Extremely toxic to fish. Do not apply near water bodies. Alternate with multi-site contact fungicides."
+    },
+    {
+      "active_ingredient": "Azoxystrobin 18.2% + Difenoconazole 11.4%",
+      "formulation": "SC (Suspension Concentrate)",
+      "type": "Broad-Spectrum Dual Systemic Fungicide (FRAC 11 + 3)",
+      "approved_crops": [
+        "Tomato",
+        "Chilli",
+        "Potato",
+        "Rice",
+        "Pomegranate"
+      ],
+      "target_pathogens": [
+        "Early Blight",
+        "Anthracnose",
+        "Leaf Spot",
+        "Fruit Rot",
+        "Sheath Blight"
+      ],
+      "standard_dose": "1.0 ml/L (200 ml/acre in 200 L water)",
+      "phi_days": 5,
+      "max_applications_per_season": 2,
+      "cibrc_schedule": "CIBRC-FUNG-COMB-04",
+      "safety_instructions": "Ensure complete foliar coverage. Highly effective on dual foliar lesions and fruit rots."
+    },
+    {
+      "active_ingredient": "Copper Oxychloride",
+      "formulation": "50% WP",
+      "type": "Inorganic Protective Contact Bactericide & Fungicide (FRAC M01)",
+      "approved_crops": [
+        "Tomato",
+        "Chilli",
+        "Potato",
+        "Cotton",
+        "Sugarcane",
+        "Pomegranate",
+        "Citrus",
+        "Banana"
+      ],
+      "target_pathogens": [
+        "Bacterial Spot",
+        "Bacterial Blight",
+        "Late Blight",
+        "Anthracnose",
+        "Canker",
+        "Red Rot"
+      ],
+      "standard_dose": "2.5 - 3.0 g/L (500 - 600 g/acre in 200 L water)",
+      "phi_days": 3,
+      "max_applications_per_season": 4,
+      "cibrc_schedule": "CIBRC-FUNG-M01-05",
+      "safety_instructions": "Compatible with Bharat GAP and selected IPM organic programs. Do not mix with acidic chemicals."
+    },
+    {
+      "active_ingredient": "Cymoxanil 8% + Mancozeb 64%",
+      "formulation": "WP",
+      "type": "Systemic & Protective Late Blight Specialist (FRAC 27 + M03)",
+      "approved_crops": [
+        "Tomato",
+        "Potato",
+        "Grape"
+      ],
+      "target_pathogens": [
+        "Late Blight (Phytophthora infestans)",
+        "Downy Mildew"
+      ],
+      "standard_dose": "2.0 - 2.5 g/L (500 g/acre in 200 L water)",
+      "phi_days": 7,
+      "max_applications_per_season": 2,
+      "cibrc_schedule": "CIBRC-FUNG-CYM-06",
+      "safety_instructions": "Apply within 48 hours of infection or upon high humidity alert (>80% RH)."
+    },
+    {
+      "active_ingredient": "Streptomycin Sulphate 90% + Tetracycline Hydrochloride 10%",
+      "formulation": "SP (Soluble Powder)",
+      "type": "Agricultural Antibiotic Bactericide",
+      "approved_crops": [
+        "Tomato",
+        "Cotton",
+        "Pomegranate",
+        "Citrus",
+        "Rice"
+      ],
+      "target_pathogens": [
+        "Bacterial Spot",
+        "Bacterial Blight (Black Arm)",
+        "Bacterial Canker",
+        "Bacterial Leaf Streak"
+      ],
+      "standard_dose": "0.5 g per 10 L water (50 ppm) + Copper Oxychloride @ 2.5 g/L",
+      "phi_days": 15,
+      "max_applications_per_season": 2,
+      "cibrc_schedule": "CIBRC-BACT-STR-07",
+      "safety_instructions": "Strictly reserved for verified bacterial outbreaks. Do not use prophylactically to prevent antibiotic resistance."
+    },
+    {
+      "active_ingredient": "Hexaconazole",
+      "formulation": "5% SC",
+      "type": "Systemic Triazole (FRAC 3)",
+      "approved_crops": [
+        "Sugarcane",
+        "Cotton",
+        "Rice",
+        "Groundnut",
+        "Mango",
+        "Soybean"
+      ],
+      "target_pathogens": [
+        "Red Rust",
+        "Sheath Blight",
+        "Tikka Leaf Spot",
+        "Powdery Mildew"
+      ],
+      "standard_dose": "2.0 ml/L (400 ml/acre in 200 L water)",
+      "phi_days": 10,
+      "max_applications_per_season": 2,
+      "cibrc_schedule": "CIBRC-FUNG-HEX-08",
+      "safety_instructions": "Apply at first sign of pustules on lower leaves."
+    },
+    {
+      "active_ingredient": "Thiophanate Methyl",
+      "formulation": "70% WP",
+      "type": "Systemic Benzimidazole Fungicide (FRAC 1)",
+      "approved_crops": [
+        "Sugarcane",
+        "Cotton",
+        "Soybean",
+        "Papaya",
+        "Pigeonpea"
+      ],
+      "target_pathogens": [
+        "Red Rot",
+        "Fusarium Wilt",
+        "Anthracnose",
+        "Root Rot"
+      ],
+      "standard_dose": "1.0 - 1.5 g/L (Setts treatment @ 2g/L water for Sugarcane)",
+      "phi_days": 14,
+      "max_applications_per_season": 2,
+      "cibrc_schedule": "CIBRC-FUNG-THI-09",
+      "safety_instructions": "Excellent sett dip treatment for sugarcane seed pieces prior to planting."
+    },
+    {
+      "active_ingredient": "Carbendazim 12% + Mancozeb 63%",
+      "formulation": "WP",
+      "type": "Broad Spectrum Dual Systemic & Contact Fungicide (FRAC 1 + M03)",
+      "approved_crops": [
+        "Cotton",
+        "Soybean",
+        "Groundnut",
+        "Rice",
+        "Potato"
+      ],
+      "target_pathogens": [
+        "Fusarium Wilt",
+        "Leaf Spot",
+        "Blast",
+        "Collar Rot"
+      ],
+      "standard_dose": "2.0 g/L (400 g/acre in 200 L water)",
+      "phi_days": 14,
+      "max_applications_per_season": 2,
+      "cibrc_schedule": "CIBRC-FUNG-CARB-10",
+      "safety_instructions": "Seed dressing @ 2.5 g/kg seed or early foliar spray."
+    },
+    {
+      "active_ingredient": "Spiromesifen",
+      "formulation": "22.9% SC",
+      "type": "Lipid Biosynthesis Inhibitor (LBI) Acaricide & Whitefly Insecticide (IRAC Group 23)",
+      "approved_crops": [
+        "Tomato",
+        "Brinjal",
+        "Chilli",
+        "Cotton"
+      ],
+      "target_pathogens": [
+        "Two-Spotted Spider Mites",
+        "Red Spider Mites",
+        "Whitefly Nymphs"
+      ],
+      "standard_dose": "1.0 ml/L (200 ml/acre in 200 L water)",
+      "phi_days": 3,
+      "max_applications_per_season": 2,
+      "cibrc_schedule": "CIBRC-ACAR-SPIRO-11",
+      "safety_instructions": "Direct spray to the undersides of leaves where mites congregate. Rotate with wettable sulphur to prevent acaricide resistance."
+    },
+    {
+      "active_ingredient": "Propiconazole",
+      "formulation": "25% EC",
+      "type": "Systemic Triazole Ergosterol Biosynthesis Inhibitor Fungicide (FRAC 3)",
+      "approved_crops": [
+        "Sugarcane",
+        "Wheat",
+        "Rice",
+        "Groundnut",
+        "Soybean"
+      ],
+      "target_pathogens": [
+        "Red Rust",
+        "Puccinia Rust",
+        "Leaf Spot",
+        "Sheath Blight"
+      ],
+      "standard_dose": "1.0 ml/L (200 ml/acre in 200 L water)",
+      "phi_days": 30,
+      "max_applications_per_season": 2,
+      "cibrc_schedule": "CIBRC-FUNG-PROP-12",
+      "safety_instructions": "Apply at first onset of rust pustules. Highly toxic to aquatic organisms; maintain 10 m buffer from farm ponds and waterways."
+    },
+    {
+      "active_ingredient": "Kasugamycin",
+      "formulation": "3% SL",
+      "type": "Aminoglycoside Antibiotic / Agricultural Bactericide & Fungicide (FRAC 24)",
+      "approved_crops": [
+        "Tomato",
+        "Chilli",
+        "Rice"
+      ],
+      "target_pathogens": [
+        "Bacterial Spot",
+        "Bacterial Blight",
+        "Blast"
+      ],
+      "standard_dose": "2.0 ml/L (400 ml/acre in 200 L water)",
+      "phi_days": 10,
+      "max_applications_per_season": 2,
+      "cibrc_schedule": "CIBRC-BACT-KASU-13",
+      "safety_instructions": "Ensure complete foliar coverage. Avoid mixing with highly alkaline spray solutions or copper hydroxide."
+    },
+    {
+      "active_ingredient": "Wettable Sulphur",
+      "formulation": "80% WP",
+      "type": "Multi-site Contact Fungicide & Acaricide (FRAC M02)",
+      "approved_crops": [
+        "Tomato",
+        "Chilli",
+        "Cotton",
+        "Grapes",
+        "Apple",
+        "Cowpea"
+      ],
+      "target_pathogens": [
+        "Powdery Mildew",
+        "Two-Spotted Spider Mites",
+        "Rust"
+      ],
+      "standard_dose": "2.5 - 3.0 g/L (500 - 600 g/acre in 200 L water)",
+      "phi_days": 5,
+      "max_applications_per_season": 3,
+      "cibrc_schedule": "CIBRC-FUNG-SULF-14",
+      "safety_instructions": "Do not apply when ambient temperatures exceed 32\u00b0C to prevent foliar scorching. Do not apply within 14 days of oil-based sprays."
+    },
+    {
+      "active_ingredient": "Imidacloprid",
+      "formulation": "17.8% SL",
+      "type": "Neonicotinoid Systemic Insecticide (IRAC 4A) - Vector Control",
+      "approved_crops": [
+        "Cotton",
+        "Sugarcane",
+        "Tomato",
+        "Chilli"
+      ],
+      "target_pathogens": [
+        "Whitefly (Bemisia tabaci)",
+        "Aphids",
+        "Jassids",
+        "Pyrilla"
+      ],
+      "standard_dose": "0.3 - 0.5 ml/L (60 - 100 ml/acre in 200 L water)",
+      "phi_days": 15,
+      "max_applications_per_season": 2,
+      "cibrc_schedule": "CIBRC-INSECT-IMID-15",
+      "safety_instructions": "Apply strictly as vector suppressor to arrest Tomato Yellow Leaf Curl Virus (TYLCV) and Cotton Leaf Curl Virus spread. Strictly avoid during crop flowering to protect pollinators."
+    }
+  ],
+  "registered_bio_control_agents": [
+    {
+      "name": "Trichoderma harzianum / viride",
+      "formulation": "1% WP (min 2 x 10^6 CFU/g)",
+      "category": "Biological Fungicide",
+      "approved_crops": [
+        "All Agricultural & Horticultural Crops"
+      ],
+      "target_pathogens": [
+        "Fusarium Wilt",
+        "Damping-off",
+        "Root Rot",
+        "Early Blight",
+        "Rhizoctonia Collar Rot"
+      ],
+      "dosage": "5.0 - 10.0 g/L for foliar/drenching; 5 kg/acre incubated in 500 kg FYM for soil application; 10 g/kg seed for seed treatment",
+      "phi_days": 0,
+      "cibrc_schedule": "CIBRC-BIO-TRI-01",
+      "safety_instructions": "Organic-certified. Do not mix with synthetic chemical fungicides. Apply during evening or overcast weather."
+    },
+    {
+      "name": "Pseudomonas fluorescens",
+      "formulation": "1% WP (min 1 x 10^8 CFU/g)",
+      "category": "Biological Bactericide & Plant Growth Promoting Rhizobacteria",
+      "approved_crops": [
+        "All Agricultural Crops, Vegetables, Fruits, Rice"
+      ],
+      "target_pathogens": [
+        "Bacterial Blight",
+        "Bacterial Wilt",
+        "Blast",
+        "Sheath Blight",
+        "Collar Rot"
+      ],
+      "dosage": "5.0 - 10.0 g/L for foliar spray; 10 g/kg seed",
+      "phi_days": 0,
+      "cibrc_schedule": "CIBRC-BIO-PSE-02",
+      "safety_instructions": "Organic-certified. Induces systemic acquired resistance (SAR). Compatible with bio-fertilizers."
+    },
+    {
+      "name": "Bacillus subtilis",
+      "formulation": "1.5% WP (min 1 x 10^8 CFU/g)",
+      "category": "Biological Bio-Fungicide",
+      "approved_crops": [
+        "Tomato",
+        "Chilli",
+        "Potato",
+        "Grapes",
+        "Pomegranate"
+      ],
+      "target_pathogens": [
+        "Powdery Mildew",
+        "Bacterial Spot",
+        "Downy Mildew",
+        "Early Blight"
+      ],
+      "dosage": "5.0 g/L foliar spray at 7-10 day intervals",
+      "phi_days": 0,
+      "cibrc_schedule": "CIBRC-BIO-BAC-03",
+      "safety_instructions": "Produces lipopeptides that disrupt fungal spore walls. Zero residue concern."
+    },
+    {
+      "name": "Beauveria bassiana",
+      "formulation": "1.15% WP (min 1 x 10^8 CFU/g)",
+      "category": "Entomopathogenic Bio-Pesticide",
+      "approved_crops": [
+        "Cotton",
+        "Chilli",
+        "Tomato",
+        "Sugarcane",
+        "Soybean"
+      ],
+      "target_pathogens": [
+        "Whiteflies",
+        "Thrips",
+        "Aphids",
+        "Helicoverpa caterpillars",
+        "Pyrilla"
+      ],
+      "dosage": "5.0 g/L water (1.0 kg/acre in 200 L water)",
+      "phi_days": 0,
+      "cibrc_schedule": "CIBRC-BIO-BEA-04",
+      "safety_instructions": "Requires relative humidity >70% for conidial germination. Spray in late evening."
+    },
+    {
+      "name": "Azadirachtin (Neem Oil / NSKE)",
+      "formulation": "10,000 ppm / 1,500 ppm EC / 5% NSKE",
+      "category": "Botanical Bio-Pesticide & Anti-Feedant",
+      "approved_crops": [
+        "All Crops"
+      ],
+      "target_pathogens": [
+        "Sucking Pests (Whitefly, Thrips, Jassids)",
+        "Early Leaf Miner",
+        "Chewing larvae (anti-oviposition)"
+      ],
+      "dosage": "2.0 - 3.0 ml/L for 10,000 ppm EC; 50 ml/L for 5% NSKE extract",
+      "phi_days": 0,
+      "cibrc_schedule": "CIBRC-BIO-NEEM-05",
+      "safety_instructions": "Eco-friendly, completely safe for honeybees and natural predatory ladybird beetles."
+    }
+  ]
+}
