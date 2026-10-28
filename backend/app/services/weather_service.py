@@ -1,3 +1,4 @@
+import os
 import logging
 from typing import Dict, Any, List, Optional
 from datetime import datetime, timedelta
@@ -12,12 +13,14 @@ class WeatherService:
     Agrometeorological Intelligence Engine for Maharashtra Crops.
     Integrates:
     1. Open-Meteo High-Resolution 7-to-16 Day Forecast (Hourly + Daily)
-    2. NASA POWER Recent Historical Agrometeorology
-    3. Pathogen-Specific Disease Favorable Weather Scoring (0.0 to 1.0)
-    4. CIB&RC & Bharat GAP Spray-Window Safety Calculator (Rain wash-off & wind drift)
+    2. WeatherAPI.com Real-time Satellite Telemetry & Forecast (Key-backed)
+    3. NASA POWER Recent Historical Agrometeorology
+    4. Pathogen-Specific Disease Favorable Weather Scoring (0.0 to 1.0)
+    5. CIB&RC & Bharat GAP Spray-Window Safety Calculator (Rain wash-off & wind drift)
     """
 
     OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast"
+    WEATHERAPI_URL = "https://api.weatherapi.com/v1/forecast.json"
 
     # Default coordinates for Maharashtra agricultural heartland (Ahilyanagar / Pune central hub)
     DEFAULT_LAT = 19.0948
@@ -31,6 +34,7 @@ class WeatherService:
         """
         Fetches current, recent, and 7-day forecast data.
         Primary: Open-Meteo (fast, live 7-day).
+        Secondary: WeatherAPI.com (live key-backed telemetry).
         Fallback: NASA POWER API.
         """
         lat = latitude if latitude is not None and -90 <= latitude <= 90 else self.DEFAULT_LAT
@@ -39,6 +43,11 @@ class WeatherService:
         open_meteo_res = await self._fetch_open_meteo(lat, lon)
         if open_meteo_res:
             return open_meteo_res
+
+        # Secondary: WeatherAPI.com
+        weatherapi_res = await self._fetch_weatherapi(lat, lon)
+        if weatherapi_res:
+            return weatherapi_res
 
         # Fallback to NASA POWER
         logger.info("Falling back to NASA POWER agroclimatological service.")
@@ -110,6 +119,80 @@ class WeatherService:
                     }
         except Exception as e:
             logger.warning(f"Open-Meteo weather fetch failed: {e}")
+            return None
+
+    async def _fetch_weatherapi(self, lat: float, lon: float) -> Optional[Dict[str, Any]]:
+        api_key = os.getenv("WEATHERAPI_KEY", "").strip()
+        if not api_key:
+            return None
+
+        params = {
+            "key": api_key,
+            "q": f"{lat},{lon}",
+            "days": 7,
+            "aqi": "no",
+            "alerts": "no",
+        }
+
+        try:
+            async with httpx.AsyncClient(timeout=6.0) as client:
+                resp = await client.get(self.WEATHERAPI_URL, params=params)
+                if resp.status_code == 200:
+                    data = resp.json()
+                    curr = data.get("current", {})
+                    forecast_obj = data.get("forecast", {})
+                    forecast_days_raw = forecast_obj.get("forecastday", [])
+
+                    curr_temp = float(curr.get("temp_c", 28.0))
+                    curr_rh = float(curr.get("humidity", 70.0))
+                    curr_wind_kmh = float(curr.get("wind_kph", 10.0))
+
+                    # 24h metrics from hourly forecast of day 0
+                    day0_hours = forecast_days_raw[0].get("hour", []) if forecast_days_raw else []
+                    if day0_hours:
+                        rh_list = [float(h.get("humidity", 70.0)) for h in day0_hours]
+                        rain_probs = [float(h.get("chance_of_rain", 10.0)) for h in day0_hours]
+                        wind_list = [float(h.get("wind_kph", 10.0)) for h in day0_hours]
+                        avg_rh = round(sum(rh_list) / len(rh_list), 1)
+                        max_rh = round(max(rh_list), 1)
+                        max_rain_prob_24h = round(max(rain_probs), 1)
+                        max_wind_kmh = round(max(wind_list), 1)
+                    else:
+                        avg_rh = curr_rh
+                        max_rh = curr_rh + 5.0
+                        max_rain_prob_24h = 15.0
+                        max_wind_kmh = curr_wind_kmh
+
+                    forecast_days = []
+                    for fday in forecast_days_raw:
+                        d_info = fday.get("day", {})
+                        forecast_days.append({
+                            "date": fday.get("date", ""),
+                            "temp_max_c": float(d_info.get("maxtemp_c", 30.0)),
+                            "temp_min_c": float(d_info.get("mintemp_c", 20.0)),
+                            "precipitation_mm": float(d_info.get("totalprecip_mm", 0.0)),
+                            "rain_probability_pct": float(d_info.get("daily_chance_of_rain", 10.0)),
+                            "wind_max_kmh": float(d_info.get("maxwind_kph", 12.0)),
+                        })
+
+                    return {
+                        "source": "WeatherAPI.com Live Telemetry & Forecast",
+                        "latitude": lat,
+                        "longitude": lon,
+                        "current_temp_c": curr_temp,
+                        "current_humidity_pct": curr_rh,
+                        "avg_humidity_24h_pct": avg_rh,
+                        "max_humidity_24h_pct": max_rh,
+                        "max_rain_probability_24h_pct": max_rain_prob_24h,
+                        "max_wind_speed_24h_kmh": max_wind_kmh,
+                        "forecast_days": forecast_days,
+                        "is_live": True,
+                    }
+                else:
+                    logger.warning(f"WeatherAPI.com returned status {resp.status_code}")
+                    return None
+        except Exception as e:
+            logger.warning(f"WeatherAPI.com fetch failed: {e}")
             return None
 
     def _format_nasa_fallback(self, nasa_data: Dict[str, Any], lat: float, lon: float) -> Dict[str, Any]:

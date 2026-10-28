@@ -68,7 +68,7 @@ def run_checks():
         status = mask_status(k)
         note = ""
         if k == "WEATHERAPI_KEY" and status == "PRESENT":
-            note = " (Note: instructed blank until 26 Oct)"
+            note = " (Live key configured)"
         print(f"  {k:<24}: {status}{note}")
 
     # 2. Dev-Only Keys Inventory
@@ -195,18 +195,18 @@ def run_checks():
 
     # H. WeatherAPI
     wapi_key = os.getenv("WEATHERAPI_KEY", "").strip()
-    if wapi_key and wapi_key != "88f81257dc79441793761844261910":
+    if wapi_key:
         try:
             url = f"https://api.weatherapi.com/v1/current.json?key={wapi_key}&q=Pune"
             r = requests.get(url, timeout=8)
             if r.status_code == 200:
                 print("  WeatherAPI.com                 : OK (200)")
             else:
-                print(f"  WeatherAPI.com                 : FAILED ({r.status_code})")
+                print(f"  WeatherAPI.com                 : FAILED ({r.status_code}: {r.text[:100]})")
         except Exception as e:
             print(f"  WeatherAPI.com                 : FAILED ({type(e).__name__})")
     else:
-        print("  WeatherAPI.com                 : MISSING (Instructed blank until 26 Oct)")
+        print("  WeatherAPI.com                 : MISSING (Key not set)")
 
     # I. Data.gov.in (Mandi Prices)
     datagov_key = os.getenv("DATA_GOV_IN_API_KEY", "").strip()
