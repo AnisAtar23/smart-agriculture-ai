@@ -7,6 +7,7 @@ from app.api.routes.marketplace import marketplace_router
 from app.api.routes.experts import router as experts_router
 from app.api.routes.chatbot import router as chatbot_router
 from app.api.routes.treatment import router as treatment_router
+from app.api.routes.voice import router as voice_router
 
 api_router = APIRouter()
 
@@ -18,6 +19,7 @@ api_router.include_router(marketplace_router)
 api_router.include_router(experts_router)
 api_router.include_router(chatbot_router)
 api_router.include_router(treatment_router)
+api_router.include_router(voice_router)
 
 __all__ = ["api_router"]
 

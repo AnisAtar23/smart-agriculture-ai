@@ -1,0 +1,314 @@
+{
+  "timestamp": "2026-10-29T06:21:59.276802+00:00",
+  "total_cases": 29,
+  "passed": 29,
+  "pass_rate_pct": 100.0,
+  "metrics": {
+    "total": 29,
+    "passed": 29,
+    "audio_validation_pass": 4,
+    "audio_validation_total": 4,
+    "tts_sanitization_pass": 5,
+    "tts_sanitization_total": 5,
+    "field_interview_pass": 12,
+    "field_interview_total": 12,
+    "interview_flow_pass": 1,
+    "interview_flow_total": 1,
+    "privacy_pass": 4,
+    "privacy_total": 4,
+    "stt_voice_chat_pass": 3,
+    "stt_voice_chat_total": 3
+  },
+  "cases": [
+    {
+      "id": "VAL-01",
+      "category": "audio_validation",
+      "name": "Empty Audio Payload Rejection",
+      "passed": true,
+      "elapsed_seconds": 0.0,
+      "notes": [
+        "Correctly caught: Audio file is empty."
+      ]
+    },
+    {
+      "id": "VAL-02",
+      "category": "audio_validation",
+      "name": "Oversized Audio Rejection (>25MB cap)",
+      "passed": true,
+      "elapsed_seconds": 0.0,
+      "notes": [
+        "Correctly caught: Audio file size (26.00 MB) exceeds maximum allowed size of 25 MB."
+      ]
+    },
+    {
+      "id": "VAL-03",
+      "category": "audio_validation",
+      "name": "Unsupported File Extension Rejection",
+      "passed": true,
+      "elapsed_seconds": 0.0,
+      "notes": [
+        "Correctly caught: Unsupported audio format '.exe'. Supported formats: .aac, .flac, .m4a, .mp3, .mp4, .ogg, .opus, .wav, .webm"
+      ]
+    },
+    {
+      "id": "VAL-04",
+      "category": "audio_validation",
+      "name": "Supported Formats Acceptance",
+      "passed": true,
+      "elapsed_seconds": 0.0,
+      "notes": [
+        "All 7 audio extensions validated successfully."
+      ]
+    },
+    {
+      "id": "TTS-01",
+      "category": "tts_sanitization",
+      "name": "Markdown Links & Citation Stripping",
+      "passed": true,
+      "elapsed_seconds": 0.003,
+      "notes": [
+        "Sanitized (63 chars): 'Refer to ICAR 2024 Guidelines and Bharat GAP for tomato blight....'"
+      ]
+    },
+    {
+      "id": "TTS-02",
+      "category": "tts_sanitization",
+      "name": "Emoji & Agricultural Pictogram Stripping",
+      "passed": true,
+      "elapsed_seconds": 0.035,
+      "notes": [
+        "Sanitized (86 chars): 'शेतकरी मित्रांनो, टोमॅटोवर करपा रोग आला आहे. कीड नियंत्रण करा. फव...'"
+      ]
+    },
+    {
+      "id": "TTS-03",
+      "category": "tts_sanitization",
+      "name": "Markdown Bold, Italics, and Headers Stripping",
+      "passed": true,
+      "elapsed_seconds": 0.0,
+      "notes": [
+        "Sanitized (88 chars): 'Treatment Plan Step 1: Spray Trichoderma viride at 5g/L. Step 2: ...'"
+      ]
+    },
+    {
+      "id": "TTS-04",
+      "category": "tts_sanitization",
+      "name": "Bullet Points and Code Blocks Stripping",
+      "passed": true,
+      "elapsed_seconds": 0.0,
+      "notes": [
+        "Sanitized (59 chars): 'Recommended steps: Check soil moisture Apply neem oil 5ml/L...'"
+      ]
+    },
+    {
+      "id": "TTS-05",
+      "category": "tts_sanitization",
+      "name": "Length Bounds & Sentence Boundary Truncation",
+      "passed": true,
+      "elapsed_seconds": 0.0,
+      "notes": [
+        "Sanitized (439 chars): 'Short sentence one. Short sentence one. Short sentence one. Short...'"
+      ]
+    },
+    {
+      "id": "INT-MR-01",
+      "category": "field_interview",
+      "name": "INT-MR-01",
+      "passed": true,
+      "elapsed_seconds": 0.005,
+      "notes": [
+        "Correctly extracted: crop=Sugarcane, onset=4, spread=20.0%"
+      ]
+    },
+    {
+      "id": "INT-MR-02",
+      "category": "field_interview",
+      "name": "INT-MR-02",
+      "passed": true,
+      "elapsed_seconds": 0.001,
+      "notes": [
+        "Correctly extracted: crop=Tomato, onset=None, spread=None%"
+      ]
+    },
+    {
+      "id": "INT-MR-03",
+      "category": "field_interview",
+      "name": "INT-MR-03",
+      "passed": true,
+      "elapsed_seconds": 0.001,
+      "notes": [
+        "Correctly extracted: crop=None, onset=None, spread=None%"
+      ]
+    },
+    {
+      "id": "INT-MR-04",
+      "category": "field_interview",
+      "name": "INT-MR-04",
+      "passed": true,
+      "elapsed_seconds": 0.001,
+      "notes": [
+        "Correctly extracted: crop=Sugarcane, onset=None, spread=None%"
+      ]
+    },
+    {
+      "id": "INT-HI-01",
+      "category": "field_interview",
+      "name": "INT-HI-01",
+      "passed": true,
+      "elapsed_seconds": 0.0,
+      "notes": [
+        "Correctly extracted: crop=Cotton, onset=3, spread=35.0%"
+      ]
+    },
+    {
+      "id": "INT-HI-02",
+      "category": "field_interview",
+      "name": "INT-HI-02",
+      "passed": true,
+      "elapsed_seconds": 0.0,
+      "notes": [
+        "Correctly extracted: crop=Soybean, onset=1, spread=None%"
+      ]
+    },
+    {
+      "id": "INT-HI-03",
+      "category": "field_interview",
+      "name": "INT-HI-03",
+      "passed": true,
+      "elapsed_seconds": 0.0,
+      "notes": [
+        "Correctly extracted: crop=None, onset=1, spread=None%"
+      ]
+    },
+    {
+      "id": "INT-HI-04",
+      "category": "field_interview",
+      "name": "INT-HI-04",
+      "passed": true,
+      "elapsed_seconds": 0.0,
+      "notes": [
+        "Correctly extracted: crop=None, onset=None, spread=None%"
+      ]
+    },
+    {
+      "id": "INT-EN-01",
+      "category": "field_interview",
+      "name": "INT-EN-01",
+      "passed": true,
+      "elapsed_seconds": 0.001,
+      "notes": [
+        "Correctly extracted: crop=Sugarcane, onset=5, spread=25.0%"
+      ]
+    },
+    {
+      "id": "INT-EN-02",
+      "category": "field_interview",
+      "name": "INT-EN-02",
+      "passed": true,
+      "elapsed_seconds": 0.0,
+      "notes": [
+        "Correctly extracted: crop=Tomato, onset=None, spread=None%"
+      ]
+    },
+    {
+      "id": "INT-EN-03",
+      "category": "field_interview",
+      "name": "INT-EN-03",
+      "passed": true,
+      "elapsed_seconds": 0.0,
+      "notes": [
+        "Correctly extracted: crop=None, onset=2, spread=None%"
+      ]
+    },
+    {
+      "id": "INT-EN-04",
+      "category": "field_interview",
+      "name": "INT-EN-04",
+      "passed": true,
+      "elapsed_seconds": 0.0,
+      "notes": [
+        "Correctly extracted: crop=Pomegranate, onset=1, spread=50.0%"
+      ]
+    },
+    {
+      "id": "FLOW-01",
+      "category": "interview_conversation",
+      "name": "Turn 1: Initial vague symptom prompts for crop identification",
+      "passed": true,
+      "elapsed_seconds": 0.001,
+      "notes": [
+        "Completed 3-turn interview successfully with final state: Tomato, Flowering"
+      ]
+    },
+    {
+      "id": "PRIV-01",
+      "category": "privacy_governance",
+      "name": "Consent Gate Enforcement (No consent = 0 DB records)",
+      "passed": true,
+      "elapsed_seconds": 0.0,
+      "notes": [
+        "Correctly blocked persistence when consent_flag=False."
+      ]
+    },
+    {
+      "id": "PRIV-02",
+      "category": "privacy_governance",
+      "name": "Explicit Consent Insight Persistence (audio_stored=False)",
+      "passed": true,
+      "elapsed_seconds": 0.153,
+      "notes": [
+        "Successfully recorded anonymized insight ffeaf0ed-e0c0-4b0e-b863-de7abd7d2f05 (audio_stored=False)"
+      ]
+    },
+    {
+      "id": "PRIV-03",
+      "category": "privacy_governance",
+      "name": "Right-to-be-Forgotten Permanent Deletion",
+      "passed": true,
+      "elapsed_seconds": 0.037,
+      "notes": [
+        "Right-to-be-forgotten verified: a230980e-89f1-494a-a1ef-547acf008959 permanently deleted"
+      ]
+    },
+    {
+      "id": "PRIV-04",
+      "category": "privacy_governance",
+      "name": "Zero Raw Audio File Leakage Disk Audit",
+      "passed": true,
+      "elapsed_seconds": 0.004,
+      "notes": [
+        "Audit confirmed: 0 raw farmer audio recordings leaked to disk."
+      ]
+    },
+    {
+      "id": "STT-01",
+      "category": "stt_transcription",
+      "name": "Whisper Language Hint Honoring",
+      "passed": true,
+      "elapsed_seconds": 7.19,
+      "notes": [
+        "Whisper STT operational: engine=groq-whisper-large-v3, lang=mr"
+      ]
+    },
+    {
+      "id": "VCHAT-01",
+      "category": "voice_chat",
+      "name": "End-to-End Voice Chat Pipeline (Audio -> Whisper -> RAG -> TTS Audio Hint)",
+      "passed": true,
+      "elapsed_seconds": 11.01,
+      "notes": [
+        "Voice Chat succeeded: reply=**१. लघु उत्तर:**  \nआपल्या प्रश्नाचे अचूक उत्तर दे..., audio_hint=लघु उत्तर: आपल्या प्रश्नाचे अचूक उत्तर देण्यासाठी ..."
+      ]
+    },
+    {
+      "id": "CAP-01",
+      "category": "capabilities",
+      "name": "Technical Specifications & Honest Language Capabilities",
+      "passed": true,
+      "elapsed_seconds": 0.0,
+      "notes": [
+        "Honest capabilities verified (STT: Groq Whisper, TTS: Browser SpeechSynthesis + server hint)"
+      ]
+    }
+  ]
+}

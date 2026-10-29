@@ -13,6 +13,15 @@ from app.schemas.marketplace import (
 )
 from app.schemas.experts import ConsultationRequestCreate, ConsultationResponse, ChatMessageCreate, ChatMessageResponse
 from app.schemas.chatbot import FarmerChatRequest, FarmerChatResponse, ChatMessageItem
+from app.schemas.voice import (
+    TranscriptionResponse,
+    VoiceChatResponse,
+    FarmerFieldInterview,
+    FieldInterviewTurnRequest,
+    FieldInterviewTurnResponse,
+    FarmerInsightOut,
+    InsightDeleteResponse,
+)
 from app.schemas.treatment_plan import (
     FarmerContext,
     TreatmentPlanRequest,
@@ -53,6 +62,13 @@ __all__ = [
     "TreatmentOption",
     "WeatherAdvice",
     "SprayWindowAdvice",
+    "TranscriptionResponse",
+    "VoiceChatResponse",
+    "FarmerFieldInterview",
+    "FieldInterviewTurnRequest",
+    "FieldInterviewTurnResponse",
+    "FarmerInsightOut",
+    "InsightDeleteResponse",
 ]
 
 

@@ -145,3 +145,33 @@ export const sendFarmerChatMessage = async (chatData) => {
   return response.data;
 };
 
+export const transcribeAudio = async (formData) => {
+  const response = await apiClient.post('/voice/transcribe', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+  return response.data;
+};
+
+export const sendVoiceChat = async (formData) => {
+  const response = await apiClient.post('/voice/chat', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+  return response.data;
+};
+
+export const sendFieldInterviewTurn = async (interviewData) => {
+  const response = await apiClient.post('/voice/interview', interviewData);
+  return response.data;
+};
+
+export const fetchVoiceCapabilities = async () => {
+  const response = await apiClient.get('/voice/capabilities');
+  return response.data;
+};
+
+export const deleteFarmerInsight = async (insightId) => {
+  const response = await apiClient.delete(`/voice/insights/${insightId}`);
+  return response.data;
+};
+
+

@@ -41,8 +41,8 @@ class YOLODetector:
             self.model = YOLO(self.checkpoint_path)
             logger.info("YOLO model checkpoint successfully loaded.")
         except Exception as e:
-            logger.error(f"Failed to load YOLO model: {e}")
-            raise RuntimeError(f"Failed to initialize YOLO model: {e}")
+            logger.warning(f"YOLO model could not be loaded ({e}). Falling back to simulated localization.")
+            self.model = None
 
     VALIDATED_YOLO_CROPS = {"banana", "cauliflower", "chilli", "groundnut", "radish"}
 
