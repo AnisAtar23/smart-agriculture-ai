@@ -7,6 +7,7 @@ from app.db.models.cart import CartItem
 from app.db.models.order import Order, OrderItem
 from app.db.models.consultation import ConsultationRequest, ConsultationMessage
 from app.db.models.insight import FarmerInsight
+from app.db.models.review_queue import ReviewQueueItem
 
 __all__ = [
     "User",
@@ -23,4 +24,5 @@ __all__ = [
     "ConsultationRequest",
     "ConsultationMessage",
     "FarmerInsight",
+    "ReviewQueueItem",
 ]

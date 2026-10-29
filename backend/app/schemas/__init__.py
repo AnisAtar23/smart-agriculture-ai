@@ -22,6 +22,18 @@ from app.schemas.voice import (
     FarmerInsightOut,
     InsightDeleteResponse,
 )
+from app.schemas.regions import (
+    DistrictInfo,
+    AgroClimaticZoneInfo,
+    CropCalendarItem,
+    CoverageItem,
+    CoverageDashboardResponse,
+    UnsupportedCropGuidanceRequest,
+    UnsupportedCropGuidanceResponse,
+    CorrectionFeedbackCreate,
+    CorrectionFeedbackResponse,
+    ReviewQueueItemOut,
+)
 from app.schemas.treatment_plan import (
     FarmerContext,
     TreatmentPlanRequest,
@@ -69,6 +81,16 @@ __all__ = [
     "FieldInterviewTurnResponse",
     "FarmerInsightOut",
     "InsightDeleteResponse",
+    "DistrictInfo",
+    "AgroClimaticZoneInfo",
+    "CropCalendarItem",
+    "CoverageItem",
+    "CoverageDashboardResponse",
+    "UnsupportedCropGuidanceRequest",
+    "UnsupportedCropGuidanceResponse",
+    "CorrectionFeedbackCreate",
+    "CorrectionFeedbackResponse",
+    "ReviewQueueItemOut",
 ]
 
 

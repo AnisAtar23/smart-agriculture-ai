@@ -40,6 +40,9 @@ def __getattr__(name: str):
     elif name == "voice_service":
         from app.services.voice_service import voice_service
         return voice_service
+    elif name == "region_service":
+        from app.services.region_service import region_service
+        return region_service
     raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
 
 
@@ -56,5 +59,6 @@ __all__ = [
     "ai_treatment_service",
     "chat_service",
     "voice_service",
+    "region_service",
 ]
 

@@ -174,4 +174,51 @@ export const deleteFarmerInsight = async (insightId) => {
   return response.data;
 };
 
+// 8. Regional Agronomy & Coverage Dashboard (Phase 5)
+export const fetchDistricts = async () => {
+  const response = await apiClient.get('/regions/districts');
+  return response.data;
+};
+
+export const fetchDistrictDetails = async (districtName) => {
+  const response = await apiClient.get(`/regions/districts/${encodeURIComponent(districtName)}`);
+  return response.data;
+};
+
+export const fetchAgroClimaticZones = async () => {
+  const response = await apiClient.get('/regions/zones');
+  return response.data;
+};
+
+export const fetchCropCalendar = async (params = {}) => {
+  const response = await apiClient.get('/regions/calendar', { params });
+  return response.data;
+};
+
+export const fetchRegionalPriors = async (district, month) => {
+  const response = await apiClient.get('/regions/priors', { params: { district, month } });
+  return response.data;
+};
+
+export const fetchCoverageDashboard = async () => {
+  const response = await apiClient.get('/coverage');
+  return response.data;
+};
+
+export const fetchUnsupportedCropGuidance = async (guidanceData) => {
+  const response = await apiClient.post('/coverage/unsupported-guidance', guidanceData);
+  return response.data;
+};
+
+export const submitLabelCorrection = async (correctionData) => {
+  const response = await apiClient.post('/feedback/correction', correctionData);
+  return response.data;
+};
+
+export const fetchReviewQueue = async (params = {}) => {
+  const response = await apiClient.get('/feedback/review-queue', { params });
+  return response.data;
+};
+
+
 

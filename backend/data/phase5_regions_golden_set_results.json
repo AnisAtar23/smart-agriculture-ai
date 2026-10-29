@@ -1,0 +1,128 @@
+{
+  "timestamp": "2026-10-29T06:38:09.799441+00:00",
+  "total_cases": 13,
+  "passed": 13,
+  "pass_rate_pct": 100.0,
+  "metrics": {
+    "total": 13,
+    "passed": 13,
+    "districts_zones_pass": 4,
+    "districts_zones_total": 4,
+    "crop_calendar_pass": 2,
+    "crop_calendar_total": 2,
+    "regional_priors_pass": 2,
+    "regional_priors_total": 2,
+    "coverage_dashboard_pass": 2,
+    "coverage_dashboard_total": 2,
+    "unsupported_safety_pass": 1,
+    "unsupported_safety_total": 1,
+    "review_queue_pass": 2,
+    "review_queue_total": 2
+  },
+  "cases": [
+    {
+      "id": "REG-01",
+      "name": "36 Official Maharashtra Districts Count",
+      "passed": true,
+      "notes": [
+        "Found 36 districts in Maharashtra registry."
+      ]
+    },
+    {
+      "id": "REG-02",
+      "name": "9 ICAR-CRIDA Agro-Climatic Zones",
+      "passed": true,
+      "notes": [
+        "Found 9 ICAR-CRIDA agro-climatic zones."
+      ]
+    },
+    {
+      "id": "REG-03",
+      "name": "Geographic Coordinates Weather Grid Validity",
+      "passed": true,
+      "notes": [
+        "All 36 district coordinates within Maharashtra bounds."
+      ]
+    },
+    {
+      "id": "REG-04",
+      "name": "Marathi District Name Localization",
+      "passed": true,
+      "notes": [
+        "All 36 districts have verified Marathi names."
+      ]
+    },
+    {
+      "id": "CAL-01",
+      "name": "Core Maharashtra Crop Sowing Calendar",
+      "passed": true,
+      "notes": [
+        "Covered 9 crops across Kharif, Rabi, and Summer."
+      ]
+    },
+    {
+      "id": "CAL-02",
+      "name": "Kharif Season Crop Filter Resolution",
+      "passed": true,
+      "notes": [
+        "Filtered 6 Kharif/Annual crops."
+      ]
+    },
+    {
+      "id": "PRIOR-01",
+      "name": "Kolhapur Regional Prior",
+      "passed": true,
+      "notes": [
+        "Sugarcane prior: 0.2, Cotton prior: 0.1143"
+      ]
+    },
+    {
+      "id": "PRIOR-02",
+      "name": "Yavatmal Regional Prior",
+      "passed": true,
+      "notes": [
+        "Cotton prior: 0.2632, Sugarcane prior: 0.0526"
+      ]
+    },
+    {
+      "id": "COV-01",
+      "name": "Supported Heads Accuracy",
+      "passed": true,
+      "notes": [
+        "Verified 10 calibrated heads >= 96.0% accuracy."
+      ]
+    },
+    {
+      "id": "COV-02",
+      "name": "Catalog Partitioning",
+      "passed": true,
+      "notes": [
+        "Beta: 6, Unsupported: 32, Total: 48"
+      ]
+    },
+    {
+      "id": "SAFE-01",
+      "name": "Unsupported Crop Safety Gate",
+      "passed": true,
+      "notes": [
+        "Verified zero chemical dosages and active Expert Connect routing."
+      ]
+    },
+    {
+      "id": "QUEUE-01",
+      "name": "Consent Enforcement",
+      "passed": true,
+      "notes": [
+        "Rejected review queue logging when consent=False."
+      ]
+    },
+    {
+      "id": "QUEUE-02",
+      "name": "Correction Queue Persistence",
+      "passed": true,
+      "notes": [
+        "Feedback 67aec6f0-3f6f-4c82-845d-73a0137b41a2 recorded for agronomist review."
+      ]
+    }
+  ]
+}

@@ -17,6 +17,7 @@ import { ModulesPage } from './pages/ModulesPage';
 import { KnowledgePage } from './pages/KnowledgePage';
 import { ContactPage } from './pages/ContactPage';
 import { DesignSystemShowcasePage } from './pages/DesignSystemShowcasePage';
+import { CoveragePage } from './pages/CoveragePage';
 import { FarmerVoiceChatbot } from './components/FarmerVoiceChatbot';
 import { NoiseOverlay } from './components/NoiseOverlay';
 import { CheckCircle2, AlertCircle, Mic, Sprout } from 'lucide-react';
@@ -42,6 +43,8 @@ const MainLayout = () => {
         return <DesignSystemShowcasePage />;
       case 'diagnosis':
         return <DiagnosisPage />;
+      case 'coverage':
+        return <CoveragePage />;
       case 'risk':
         return <RiskDashboard />;
       case 'recommendations':
