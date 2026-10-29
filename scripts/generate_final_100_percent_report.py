@@ -96,9 +96,6 @@ def configure_page_setup(doc):
         f_p.append(fldSimple)
 
 
-MD_LINES = []
-
-
 def style_p(p, font_name="Times New Roman", font_size=12, line_spacing=1.5, space_after=6, space_before=0, align=WD_ALIGN_PARAGRAPH.JUSTIFY):
     p.alignment = align
     p.paragraph_format.line_spacing = line_spacing
@@ -119,7 +116,6 @@ def add_heading_1(doc, text):
     p.paragraph_format.space_before = Pt(16)
     p.paragraph_format.space_after = Pt(8)
     p.paragraph_format.keep_with_next = True
-    MD_LINES.append(f"\n# {text}\n")
     return p
 
 
@@ -133,7 +129,6 @@ def add_heading_2(doc, text):
     p.paragraph_format.space_before = Pt(12)
     p.paragraph_format.space_after = Pt(4)
     p.paragraph_format.keep_with_next = True
-    MD_LINES.append(f"\n## {text}\n")
     return p
 
 
@@ -148,7 +143,6 @@ def add_heading_3(doc, text):
     p.paragraph_format.space_before = Pt(8)
     p.paragraph_format.space_after = Pt(2)
     p.paragraph_format.keep_with_next = True
-    MD_LINES.append(f"\n### {text}\n")
     return p
 
 
@@ -164,10 +158,6 @@ def add_para(doc, text, bold_prefix="", italic=False):
     run.font.size = Pt(11.5)
     run.font.italic = italic
     style_p(p, font_size=11.5, space_after=6, line_spacing=1.35)
-    
-    prefix = f"**{bold_prefix}** " if bold_prefix else ""
-    body = f"*{text}*" if italic else text
-    MD_LINES.append(f"{prefix}{body}\n")
     return p
 
 
@@ -184,9 +174,6 @@ def add_bullet(doc, text, bold_prefix=""):
     p.paragraph_format.space_before = Pt(0)
     p.paragraph_format.space_after = Pt(3)
     p.paragraph_format.line_spacing = 1.25
-    
-    prefix = f"**{bold_prefix}** " if bold_prefix else ""
-    MD_LINES.append(f"- {prefix}{text}")
     return p
 
 
@@ -241,17 +228,6 @@ def add_custom_table(doc, headers, data, col_widths=None):
     p_after = doc.add_paragraph()
     p_after.paragraph_format.space_after = Pt(6)
 
-    # Markdown Table formatting
-    hdr_row = "| " + " | ".join(str(h).replace('\n', '<br/>') for h in headers) + " |"
-    sep_row = "| " + " | ".join("---" for _ in headers) + " |"
-    MD_LINES.append("")
-    MD_LINES.append(hdr_row)
-    MD_LINES.append(sep_row)
-    for row in data:
-        data_row = "| " + " | ".join(str(c).replace('\n', '<br/>') for c in row) + " |"
-        MD_LINES.append(data_row)
-    MD_LINES.append("")
-
 
 def build_100_percent_report():
     print("Building 100% Final Academic Project Report (DOCX & MD)...", flush=True)
@@ -261,14 +237,6 @@ def build_100_percent_report():
     # =========================================================================
     # TITLE PAGE
     # =========================================================================
-    MD_LINES.append("# Shivaji University, Kolhapur (Affiliated)\n")
-    MD_LINES.append("## DR. D. Y. PATIL PRATISHTHAN’S COLLEGE OF ENGINEERING\n")
-    MD_LINES.append("### Salokhenagar, Kolhapur – 416007, Maharashtra\n")
-    MD_LINES.append("### DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING\n\n---\n")
-    MD_LINES.append("# FINAL YEAR B.TECH PROJECT REPORT\n")
-    MD_LINES.append("## “SMART AGRICULTURE AI ASSISTANT: AN INTELLIGENT INDIC VOICE-FIRST & MULTIMODAL AGRO-CLIMATIC CROP DIAGNOSTIC PLATFORM FOR MAHARASHTRA”\n\n")
-    MD_LINES.append("**Project Group No.:** G-12\n")
-
     p0 = doc.add_paragraph()
     r0 = p0.add_run("Shivaji University, Kolhapur\n(Affiliated)")
     style_p(p0, font_size=13, space_before=10, space_after=14, align=WD_ALIGN_PARAGRAPH.CENTER)
@@ -320,11 +288,6 @@ def build_100_percent_report():
     r_g5 = p_guide.add_run("Academic Year 2026–27")
     r_g5.font.bold = True
     style_p(p_guide, font_size=11, space_before=14, space_after=10, align=WD_ALIGN_PARAGRAPH.CENTER)
-
-    MD_LINES.append("\n**Under the Esteemed Guidance of:**  ")
-    MD_LINES.append("**Prof. S. R. Desai** (Assistant Professor, Dept. of CSE)  ")
-    MD_LINES.append("**Head of Department:** **Dr. Mahesh P. Gaikwad**  ")
-    MD_LINES.append("**Academic Year:** 2026–27\n\n---\n")
     
     doc.add_page_break()
     
@@ -333,7 +296,7 @@ def build_100_percent_report():
     # =========================================================================
     add_heading_1(doc, "CERTIFICATE")
     p_cert = doc.add_paragraph()
-    cert_text = (
+    r_cert = p_cert.add_run(
         "This is to certify that the project entitled “SMART AGRICULTURE AI ASSISTANT: AN INTELLIGENT INDIC "
         "VOICE-FIRST & MULTIMODAL AGRO-CLIMATIC CROP DIAGNOSTIC PLATFORM FOR MAHARASHTRA” has been successfully "
         "completed by Anis Atar (Roll No. 23), Pooja Patil (Roll No. 35), Rahul Shinde (Roll No. 48), and "
@@ -343,9 +306,7 @@ def build_100_percent_report():
         "Dr. Mahesh P. Gaikwad, and is submitted in fulfillment of the academic requirements of the Bachelor "
         "of Technology (B. Tech) Program in Computer Science and Engineering under Shivaji University, Kolhapur."
     )
-    r_cert = p_cert.add_run(cert_text)
     style_p(p_cert, font_size=11.5, line_spacing=1.5, space_after=36)
-    MD_LINES.append(f"{cert_text}\n")
     
     cert_table = [
         ["Project Guide", "Department Academic Coordinator", "Head of Department"],
@@ -362,7 +323,7 @@ def build_100_percent_report():
     # =========================================================================
     add_heading_1(doc, "DECLARATION")
     p_dec = doc.add_paragraph()
-    dec_text = (
+    p_dec.add_run(
         "We hereby declare that the project work entitled “SMART AGRICULTURE AI ASSISTANT: AN INTELLIGENT INDIC "
         "VOICE-FIRST & MULTIMODAL AGRO-CLIMATIC CROP DIAGNOSTIC PLATFORM FOR MAHARASHTRA” presented in this report is "
         "our original work carried out under the guidance of our project guide, Prof. S. R. Desai.\n\n"
@@ -372,9 +333,7 @@ def build_100_percent_report():
         "Google Gemini), and official agronomic Package of Practices (ICAR, MPKV Rahuri) used in the project have been "
         "duly cited and acknowledged."
     )
-    p_dec.add_run(dec_text)
     style_p(p_dec, font_size=11.5, line_spacing=1.5, space_after=30)
-    MD_LINES.append(f"{dec_text}\n")
     
     dec_table = [
         ["Name of Student", "Roll No.", "Signature", "Date"],
@@ -1148,7 +1107,6 @@ def build_100_percent_report():
         p = doc.add_paragraph()
         p.add_run(r)
         style_p(p, font_size=10, space_before=2, space_after=4, line_spacing=1.2, align=WD_ALIGN_PARAGRAPH.LEFT)
-        MD_LINES.append(f"{r}\n")
 
     doc.add_page_break()
 
@@ -1184,7 +1142,6 @@ def build_100_percent_report():
     r_c.font.name = "Consolas"
     r_c.font.size = Pt(8.5)
     p_code.paragraph_format.line_spacing = 1.1
-    MD_LINES.append(f"```python\n{code_snippet}\n```\n")
 
     add_heading_2(doc, "Appendix C: Comprehensive Phase 8 QA Test Execution Report")
     add_para(doc, "Complete test execution matrix of all 10 integration tests evaluated in backend/tests/test_phase8_comprehensive_qa.py, confirming a 100.0% pass rate. Full machine-readable JSON logs saved in backend/data/phase8_qa_integration_report.json.")
@@ -1212,33 +1169,16 @@ def build_100_percent_report():
     ]
     add_custom_table(doc, sign_table[0], sign_table[1:], [Inches(0.6), Inches(2.2), Inches(1.0), Inches(1.8), Inches(1.2)])
 
-    guide_remarks = (
-        "\n### PROJECT GUIDE REMARKS & EVALUATION:\n"
-        "_____________________________________________________________________________________\n"
-        "_____________________________________________________________________________________\n"
-        "_____________________________________________________________________________________\n\n"
-        "**Project Guide Signature:** __________________________     **Date:** ______________  \n"
-        "Prof. S. R. Desai (Assistant Professor, Dept. of CSE)\n\n"
-        "### HOD REMARKS / SIGNATURE (If required):\n"
-        "_____________________________________________________________________________________\n"
-        "_____________________________________________________________________________________\n\n"
-        "**Head of Department Signature:** __________________________     **Date:** ______________  \n"
-        "Dr. Mahesh P. Gaikwad (Professor & HOD, Dept. of CSE)\n"
-    )
     add_para(doc, "\nPROJECT GUIDE REMARKS & EVALUATION:\n" + "_"*85 + "\n" + "_"*85 + "\n" + "_"*85)
     add_para(doc, "\nProject Guide Signature: __________________________     Date: ______________\nProf. S. R. Desai (Assistant Professor, Dept. of CSE)")
     add_para(doc, "\n\nHOD REMARKS / SIGNATURE (If required):\n" + "_"*85 + "\n" + "_"*85)
     add_para(doc, "\nHead of Department Signature: __________________________     Date: ______________\nDr. Mahesh P. Gaikwad (Professor & HOD, Dept. of CSE)")
-    MD_LINES.append(guide_remarks)
 
     out_docx_path = Path("docs/FINAL_YEAR_PROJECT_REPORT.docx").resolve()
     doc.save(str(out_docx_path))
     print(f"Successfully generated 100% Final DOCX report at: {out_docx_path}", flush=True)
 
-    out_md_path = Path("docs/FINAL_YEAR_PROJECT_REPORT.md").resolve()
-    out_md_path.write_text("\n".join(MD_LINES), encoding="utf-8")
-    print(f"Successfully generated 100% Final Markdown report at: {out_md_path}", flush=True)
-
 
 if __name__ == "__main__":
     build_100_percent_report()
+
