@@ -121,3 +121,4 @@ class InsightDeleteResponse(BaseModel):
     success: bool = True
     message: str
     insight_id: str
+

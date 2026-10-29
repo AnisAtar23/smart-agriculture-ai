@@ -145,3 +145,4 @@ class ReviewQueueItemOut(BaseModel):
 
     class Config:
         from_attributes = True
+

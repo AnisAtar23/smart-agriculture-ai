@@ -245,3 +245,4 @@ def delete_farmer_insight(
 )
 def get_voice_capabilities() -> Dict[str, Any]:
     return voice_service.get_capabilities()
+

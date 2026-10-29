@@ -34,3 +34,4 @@ class ReviewQueueItem(Base):
 
     def __repr__(self) -> str:
         return f"<ReviewQueueItem {self.feedback_id} ({self.corrected_crop} - {self.status})>"
+

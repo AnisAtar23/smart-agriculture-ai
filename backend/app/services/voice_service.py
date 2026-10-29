@@ -306,12 +306,16 @@ class VoiceService:
             user_text = "नमस्कार, मला पिकाच्या समस्येबद्दल विचारायचे आहे."
 
         # 2. Call Kisan AI Chat Service
+        chat_lang = LANGUAGE_NAME_MAP.get(language.lower(), language) if language else "auto"
+        if chat_lang not in ["English", "Hindi", "Marathi", "auto"]:
+            chat_lang = "auto"
+
         chat_req = FarmerChatRequest(
             message=user_text,
             session_id=session_id,
             crop=crop,
             district=district,
-            language=language or "auto",
+            language=chat_lang,
             farmer_preference=farmer_preference or "All",
         )
         chat_resp = chat_service.process(chat_req)

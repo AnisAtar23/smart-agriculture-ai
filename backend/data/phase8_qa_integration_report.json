@@ -1,0 +1,99 @@
+{
+  "timestamp": "2026-10-29T12:47:30.878581+00:00",
+  "total_tests": 10,
+  "passed": 10,
+  "pass_rate_pct": 100.0,
+  "average_latency_s": 10.391,
+  "tests": [
+    {
+      "id": "QA-01",
+      "name": "Foliar Image Diagnosis (/diagnosis)",
+      "passed": true,
+      "latency_seconds": 49.841,
+      "notes": [
+        "Crop: Potato, Confidence: 90.0%, Engine: accept"
+      ]
+    },
+    {
+      "id": "QA-02",
+      "name": "Weather-Calibrated Treatment Plan (/treatment/plan)",
+      "passed": true,
+      "latency_seconds": 35.545,
+      "notes": [
+        "Engine: Deterministic ICAR/SAU Package of Practices (PoP), Options: 3, Organic Safe: True"
+      ]
+    },
+    {
+      "id": "QA-03",
+      "name": "Multilingual RAG Agronomist (/chatbot/chat)",
+      "passed": true,
+      "latency_seconds": 0.002,
+      "notes": [
+        "Language: Marathi, Sources: 0, Escalation: False"
+      ]
+    },
+    {
+      "id": "QA-04",
+      "name": "Whisper Speech-to-Text (/voice/transcribe)",
+      "passed": true,
+      "latency_seconds": 10.658,
+      "notes": [
+        "Engine: groq-whisper-large-v3, Language: Marathi"
+      ]
+    },
+    {
+      "id": "QA-05",
+      "name": "Field Interview Crop Intake (/voice/interview)",
+      "passed": true,
+      "latency_seconds": 0.003,
+      "notes": [
+        "Extracted Crop: Sugarcane, Onset: 3d, Area: N/A"
+      ]
+    },
+    {
+      "id": "QA-06",
+      "name": "Privacy Consent & Erasure (/voice/insights/:id)",
+      "passed": true,
+      "latency_seconds": 7.838,
+      "notes": [
+        "Persisted ID: 0c9a69b1-b313-46b8-b300-52a0fb9b5ac0, Permanent Erasure Status: True"
+      ]
+    },
+    {
+      "id": "QA-07",
+      "name": "36 Maharashtra Districts Registry (/regions/districts)",
+      "passed": true,
+      "latency_seconds": 0.001,
+      "notes": [
+        "Total Districts Verified: 36 across 9 Agro-Climatic Zones"
+      ]
+    },
+    {
+      "id": "QA-08",
+      "name": "Model Coverage Dashboard (/coverage)",
+      "passed": true,
+      "latency_seconds": 0.001,
+      "notes": [
+        "Total Crops Tracked: 48, Supported Heads: 10"
+      ]
+    },
+    {
+      "id": "QA-09",
+      "name": "Unsupported Crop Zero-Chemical Safety (/coverage/unsupported-guidance)",
+      "passed": true,
+      "latency_seconds": 0.0,
+      "notes": [
+        "Status Badge: Unsupported - Unverified AI Suggestion, Expert Handoff: True"
+      ]
+    },
+    {
+      "id": "QA-10",
+      "name": "Farmer Review Queue Persistence (/feedback/correction)",
+      "passed": true,
+      "latency_seconds": 0.017,
+      "notes": [
+        "Feedback ID: e023a933-4028-4c27-9bc5-adf06127a958, Queue Status: PENDING_AGRONOMIST_REVIEW"
+      ]
+    }
+  ]
+}

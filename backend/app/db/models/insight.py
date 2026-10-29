@@ -30,3 +30,4 @@ class FarmerInsight(Base):
 
     def __repr__(self) -> str:
         return f"<FarmerInsight {self.insight_id} ({self.crop} - {self.district})>"
+

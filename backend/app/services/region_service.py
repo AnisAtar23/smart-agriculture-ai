@@ -755,3 +755,4 @@ class RegionService:
 
 # Global singleton instance
 region_service = RegionService()
+

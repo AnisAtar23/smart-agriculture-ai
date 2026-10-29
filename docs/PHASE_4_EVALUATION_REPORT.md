@@ -112,3 +112,4 @@ In compliance with project standards, the system honestly reports its speech cap
 - **Backend Routes**: `backend/app/api/routes/voice.py`
 - **Backend Service**: `backend/app/services/voice_service.py`
 - **Database Model**: `backend/app/db/models/insight.py`
+
