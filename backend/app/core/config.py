@@ -58,6 +58,13 @@ class Settings(BaseSettings):
     PLANT_ID_API_KEY: str = ""
     PLANT_ID_BASE_URL: str = "https://plant.id/api/v3"
 
+    # Multimodal & LLM Cloud Engines (Gemini & Groq)
+    GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-3-flash-preview"
+    GROQ_API_KEY: str = ""
+    GROQ_MODEL: str = "openai/gpt-oss-120b"
+    WEATHER_API_KEY: str = ""
+
 
     # ML Model Checkpoint Paths
     MODELS_DIR: str = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../models"))

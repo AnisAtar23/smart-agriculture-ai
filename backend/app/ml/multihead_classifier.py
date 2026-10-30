@@ -1,6 +1,7 @@
 import os
 import json
 import logging
+import threading
 from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple
 from PIL import Image
@@ -67,57 +68,59 @@ class MultiHeadClassifier:
 
         # Stage 2 Disease Heads: crop_name -> {"model": nn.Module, "classes": dict, "temperature": float}
         self.stage2_heads: Dict[str, Dict[str, Any]] = {}
+        self._lock = threading.Lock()
 
     def get_stage1_backbone(self) -> Optional[Tuple[nn.Module, Dict[int, str]]]:
-        """Lazily loads Stage 1 MobileNetV3 Crop Identification backbone."""
-        if self.stage1_loaded and self.stage1_model is not None:
-            return self.stage1_model, self.stage1_classes
+        """Lazily loads Stage 1 MobileNetV3 Crop Identification backbone in a thread-safe manner."""
+        with self._lock:
+            if self.stage1_loaded and self.stage1_model is not None:
+                return self.stage1_model, self.stage1_classes
 
-        if self.use_mock:
-            self.stage1_classes = {
-                0: "Tomato", 1: "Potato", 2: "Pepper", 3: "Rice", 4: "Banana",
-                5: "Corn", 6: "Grape", 7: "Mango", 8: "Orange", 9: "Apple",
-                10: "other_crop", 11: "non_plant_ood"
-            }
-            self.stage1_loaded = True
-            return None, self.stage1_classes
+            if self.use_mock:
+                self.stage1_classes = {
+                    0: "Tomato", 1: "Potato", 2: "Pepper", 3: "Rice", 4: "Banana",
+                    5: "Corn", 6: "Grape", 7: "Mango", 8: "Orange", 9: "Apple",
+                    10: "other_crop", 11: "non_plant_ood"
+                }
+                self.stage1_loaded = True
+                return None, self.stage1_classes
 
-        s1_dir = self.models_dir / "stage1_crop_id" / "mobilenetv3" / "v1"
-        chk_path = s1_dir / "best_model.pt"
-        cmap_path = s1_dir / "class_to_idx.json"
+            s1_dir = self.models_dir / "stage1_crop_id" / "mobilenetv3" / "v1"
+            chk_path = s1_dir / "best_model.pt"
+            cmap_path = s1_dir / "class_to_idx.json"
 
-        if not chk_path.exists() or not cmap_path.exists():
-            logger.warning(f"Stage 1 Crop ID model not found at {chk_path}. Offline crop ID unavailable.")
-            return None
+            if not chk_path.exists() or not cmap_path.exists():
+                logger.warning(f"Stage 1 Crop ID model not found at {chk_path}. Offline crop ID unavailable.")
+                return None
 
-        try:
-            with open(cmap_path, "r", encoding="utf-8") as f:
-                class_to_idx = json.load(f)
-            self.stage1_classes = {int(idx): name for name, idx in class_to_idx.items()}
-            num_classes = len(self.stage1_classes)
+            try:
+                with open(cmap_path, "r", encoding="utf-8") as f:
+                    class_to_idx = json.load(f)
+                self.stage1_classes = {int(idx): name for name, idx in class_to_idx.items()}
+                num_classes = len(self.stage1_classes)
 
-            model = models.mobilenet_v3_large(weights=None)
-            in_features = model.classifier[0].in_features
-            model.classifier = nn.Sequential(
-                nn.Linear(in_features, 1024),
-                nn.Hardswish(),
-                nn.Dropout(p=0.2),
-                nn.Linear(1024, num_classes),
-            )
+                model = models.mobilenet_v3_large(weights=None)
+                in_features = model.classifier[0].in_features
+                model.classifier = nn.Sequential(
+                    nn.Linear(in_features, 1024),
+                    nn.Hardswish(),
+                    nn.Dropout(p=0.2),
+                    nn.Linear(1024, num_classes),
+                )
 
-            checkpoint = torch.load(chk_path, map_location="cpu", weights_only=False)
-            state_dict = checkpoint.get("model_state_dict", checkpoint)
-            model.load_state_dict(state_dict)
-            model.to(self.device)
-            model.eval()
+                checkpoint = torch.load(chk_path, map_location="cpu", weights_only=False)
+                state_dict = checkpoint.get("model_state_dict", checkpoint)
+                model.load_state_dict(state_dict)
+                model.to(self.device)
+                model.eval()
 
-            self.stage1_model = model
-            self.stage1_loaded = True
-            logger.info(f"Loaded Stage 1 Crop ID Backbone ({num_classes} classes) on {self.device}")
-            return self.stage1_model, self.stage1_classes
-        except Exception as e:
-            logger.error(f"Failed to load Stage 1 Crop ID model: {e}", exc_info=True)
-            return None
+                self.stage1_model = model
+                self.stage1_loaded = True
+                logger.info(f"Loaded Stage 1 Crop ID Backbone ({num_classes} classes) on {self.device}")
+                return self.stage1_model, self.stage1_classes
+            except Exception as e:
+                logger.error(f"Failed to load Stage 1 Crop ID model: {e}", exc_info=True)
+                return None
 
     def _normalize_crop_key(self, crop_name: Optional[str]) -> Optional[str]:
         if not crop_name:
@@ -136,63 +139,89 @@ class MultiHeadClassifier:
         return None
 
     def get_stage2_head(self, crop: str) -> Optional[Dict[str, Any]]:
-        """Lazily loads and caches the Stage 2 ResNet-50 head for the requested crop."""
+        """Lazily loads and caches the Stage 2 ResNet-50 head for the requested crop in a thread-safe manner."""
         crop_clean = self._normalize_crop_key(crop)
         if not crop_clean:
             return None
 
-        # Return cached head if already loaded
-        if crop_clean in self.stage2_heads:
-            return self.stage2_heads[crop_clean]
+        with self._lock:
+            # Return cached head if already loaded
+            if crop_clean in self.stage2_heads:
+                return self.stage2_heads[crop_clean]
 
-        head_dir = self.models_dir / "stage2_disease" / crop_clean / "v1"
-        chk_path = head_dir / "best_model.pt"
-        cmap_path = head_dir / "class_to_idx.json"
-        calib_path = head_dir / "temperature_calibration.json"
+            head_dir = self.models_dir / "stage2_disease" / crop_clean / "v1"
+            chk_path = head_dir / "best_model.pt"
+            cmap_path = head_dir / "class_to_idx.json"
+            calib_path = head_dir / "temperature_calibration.json"
 
-        if not chk_path.exists() or not cmap_path.exists():
-            logger.warning(f"Stage 2 head for '{crop_clean}' not found at {chk_path}.")
-            return None
+            if not chk_path.exists() or not cmap_path.exists():
+                logger.warning(f"Stage 2 head for '{crop_clean}' not found at {chk_path}.")
+                return None
 
+            try:
+                with open(cmap_path, "r", encoding="utf-8") as f:
+                    class_to_idx = json.load(f)
+                idx_to_class = {int(idx): name for name, idx in class_to_idx.items()}
+                num_classes = len(idx_to_class)
+
+                temperature = 1.0
+                if calib_path.exists():
+                    with open(calib_path, "r", encoding="utf-8") as f:
+                        calib_data = json.load(f)
+                        temperature = float(calib_data.get("temperature", 1.0))
+
+                model = models.resnet50(weights=None)
+                in_features = model.fc.in_features
+                model.fc = nn.Sequential(
+                    nn.Dropout(p=0.3),
+                    nn.Linear(in_features, num_classes),
+                )
+
+                checkpoint = torch.load(chk_path, map_location="cpu", weights_only=False)
+                state_dict = checkpoint.get("model_state_dict", checkpoint)
+                model.load_state_dict(state_dict)
+                model.to(self.device)
+                model.eval()
+
+                head_info = {
+                    "model": model,
+                    "classes": idx_to_class,
+                    "num_classes": num_classes,
+                    "temperature": temperature,
+                }
+                self.stage2_heads[crop_clean] = head_info
+                logger.info(
+                    f"Lazily loaded Stage 2 {crop_clean.capitalize()} Disease Head ({num_classes} classes, T={temperature:.4f}) on {self.device}"
+                )
+                return head_info
+            except Exception as e:
+                logger.error(f"Failed to load Stage 2 head for '{crop_clean}': {e}", exc_info=True)
+                return None
+
+    def _forward_pass(self, model: nn.Module, image: Image.Image) -> torch.Tensor:
+        """
+        Executes model forward pass with CUDA OOM protection and automatic CPU fallback.
+        """
+        if image.mode != "RGB":
+            image = image.convert("RGB")
+
+        dev = self.device
         try:
-            with open(cmap_path, "r", encoding="utf-8") as f:
-                class_to_idx = json.load(f)
-            idx_to_class = {int(idx): name for name, idx in class_to_idx.items()}
-            num_classes = len(idx_to_class)
-
-            temperature = 1.0
-            if calib_path.exists():
-                with open(calib_path, "r", encoding="utf-8") as f:
-                    calib_data = json.load(f)
-                    temperature = float(calib_data.get("temperature", 1.0))
-
-            model = models.resnet50(weights=None)
-            in_features = model.fc.in_features
-            model.fc = nn.Sequential(
-                nn.Dropout(p=0.3),
-                nn.Linear(in_features, num_classes),
-            )
-
-            checkpoint = torch.load(chk_path, map_location="cpu", weights_only=False)
-            state_dict = checkpoint.get("model_state_dict", checkpoint)
-            model.load_state_dict(state_dict)
-            model.to(self.device)
-            model.eval()
-
-            head_info = {
-                "model": model,
-                "classes": idx_to_class,
-                "num_classes": num_classes,
-                "temperature": temperature,
-            }
-            self.stage2_heads[crop_clean] = head_info
-            logger.info(
-                f"Lazily loaded Stage 2 {crop_clean.capitalize()} Disease Head ({num_classes} classes, T={temperature:.4f}) on {self.device}"
-            )
-            return head_info
-        except Exception as e:
-            logger.error(f"Failed to load Stage 2 head for '{crop_clean}': {e}", exc_info=True)
-            return None
+            tensor = self.transform(image).unsqueeze(0).to(dev)
+            with torch.no_grad():
+                return model(tensor)
+        except (torch.cuda.OutOfMemoryError, RuntimeError) as e:
+            if "out of memory" in str(e).lower() and dev.type == "cuda":
+                logger.warning("CUDA Out-Of-Memory encountered during inference. Purging GPU cache and falling back to CPU.")
+                torch.cuda.empty_cache()
+                cpu_dev = torch.device("cpu")
+                model.to(cpu_dev)
+                tensor = self.transform(image).unsqueeze(0).to(cpu_dev)
+                with torch.no_grad():
+                    logits = model(tensor)
+                self.device = cpu_dev
+                return logits
+            raise
 
     def is_crop_supported_offline(self, crop_name: Optional[str]) -> bool:
         """Returns True if crop has a trained offline Stage 2 disease head."""
@@ -235,14 +264,8 @@ class MultiHeadClassifier:
         model, classes = stage1_res
 
         try:
-            if image.mode != "RGB":
-                image = image.convert("RGB")
-
-            tensor = self.transform(image).unsqueeze(0).to(self.device)
-
-            with torch.no_grad():
-                logits = model(tensor)
-                probs = torch.softmax(logits, dim=1)[0]
+            logits = self._forward_pass(model, image)
+            probs = torch.softmax(logits, dim=1)[0]
 
             k = min(3, len(classes))
             top_probs, top_indices = torch.topk(probs, k=k)
@@ -257,7 +280,7 @@ class MultiHeadClassifier:
 
             top1_crop = top3[0]["label"]
             top1_conf = top3[0]["confidence"]
-            is_non_plant = top1_crop in ["non_plant_ood", "other_crop"] and top1_conf >= 0.50
+            is_non_plant = top1_crop == "non_plant_ood" and top1_conf >= 0.65
 
             return {
                 "crop_name": top1_crop,
@@ -305,16 +328,10 @@ class MultiHeadClassifier:
         temperature = head_info["temperature"]
 
         try:
-            if image.mode != "RGB":
-                image = image.convert("RGB")
-
-            tensor = self.transform(image).unsqueeze(0).to(self.device)
-
-            with torch.no_grad():
-                raw_logits = model(tensor)
-                # Calibrated posterior probabilities via Temperature Scaling
-                calibrated_logits = raw_logits / max(temperature, 1e-4)
-                probs = torch.softmax(calibrated_logits, dim=1)[0]
+            raw_logits = self._forward_pass(model, image)
+            # Calibrated posterior probabilities via Temperature Scaling
+            calibrated_logits = raw_logits / max(temperature, 1e-4)
+            probs = torch.softmax(calibrated_logits, dim=1)[0]
 
             k = min(3, num_classes)
             top_probs, top_indices = torch.topk(probs, k=k)

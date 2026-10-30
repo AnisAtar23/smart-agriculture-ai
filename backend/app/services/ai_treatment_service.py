@@ -3,7 +3,7 @@ import re
 import json
 import logging
 import hashlib
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List, Optional, Tuple
 import httpx
 from dotenv import load_dotenv
 
@@ -49,18 +49,146 @@ class AITreatmentService:
         self.gemini_api_key = os.getenv("GEMINI_API_KEY")
         self._plan_cache: Dict[str, TreatmentPlanResponse] = {}
         self.banned_chemicals = self._load_banned_chemicals()
+        self.synthetic_chemicals = self._load_synthetic_chemicals()
+        self.approved_registry_actives = self._load_approved_registry_actives()
 
     def _load_banned_chemicals(self) -> List[str]:
-        """Loads statutory list of prohibited and restricted agrochemicals."""
-        banned = []
+        """Loads statutory list of prohibited and restricted agrochemicals with trade names and transliterations."""
+        banned = set()
         try:
             substances = rag_service.get_banned_substances()
             for s in substances:
-                banned.append(s.get("chemical_name", "").strip().lower())
+                name = s.get("chemical_name", "").strip().lower()
+                if name:
+                    banned.add(name)
         except Exception as e:
             logger.warning(f"Could not load banned substances from RAG service: {e}")
-            banned = ["endosulfan", "monocrotophos", "phorate", "methyl parathion", "diazinon", "chlorpyrifos", "carbofuran", "triazophos", "phosphamidon", "methomyl"]
-        return banned
+
+        # Statutory core actives
+        core_banned = [
+            "endosulfan", "monocrotophos", "phorate", "methyl parathion", "diazinon",
+            "chlorpyrifos", "carbofuran", "triazophos", "phosphamidon", "methomyl",
+            "alanycarb", "aldicarb", "captafol", "chlordane", "heptachlor", "paraquat"
+        ]
+        banned.update(core_banned)
+
+        # Commercial trade names / brand names
+        trade_names = [
+            "thiodan", "endocel", "parataf", "monocil", "nuvacron", "corophos",
+            "phoskill", "dursban", "radar", "classic", "thimet", "furadan",
+            "hostathion", "lannate", "metacid", "tafagor", "kanodane", "devisulfan", "hildan"
+        ]
+        banned.update(trade_names)
+
+        # Marathi / Hindi Devanagari script transliterations
+        devanagari_names = [
+            "मोनोक्रोटोफॉस", "मोनोक्रोटोफोस", "एंडोसल्फान", "एन्डोसल्फान",
+            "क्लोरोपायरीफॉस", "क्लोरोपायरीफोस", "फोरेट", "कार्बोफ्युरॉन",
+            "मिथाइल पॅराथिऑन", "डायझिनॉन", "ट्रायझोफॉस", "फॉस्फॅमिडॉन्"
+        ]
+        banned.update(devanagari_names)
+
+        return sorted(list(banned))
+
+    def _load_synthetic_chemicals(self) -> List[str]:
+        """Loads known synthetic active substances to prevent type spoofing in organic mode."""
+        return [
+            "mancozeb", "imidacloprid", "difenoconazole", "azoxystrobin", "chlorothalonil",
+            "metalaxyl", "carbendazim", "thiamethoxam", "lambda-cyhalothrin", "cypermethrin",
+            "acephate", "profenofos", "hexaconazole", "tebuconazole", "propiconazole",
+            "copper oxychloride", "streptocycline", "captan", "dimethoate", "cartap",
+            "fipronil", "spirotetramat", "cyantraniliprole", "thiophanate", "carbaryl",
+            "deltamethrin", "chlorantraniliprole", "abamectin", "indoxacarb", "dimethomorph",
+            "cymoxanil", "kasugamycin", "spiromesifen"
+        ]
+
+    def _load_approved_registry_actives(self) -> List[str]:
+        """Loads all statutory CIB&RC and PoP approved active ingredients."""
+        approved = set()
+        try:
+            reg = rag_service.cibrc_data.get("registered_active_ingredients", [])
+            for r in reg:
+                act = r.get("active_ingredient", "").lower().strip()
+                if act:
+                    approved.add(act)
+                    # Also add component tokens if combined
+                    for part in re.split(r"[+\&,]", act):
+                        part_clean = re.sub(r"\d+(\.\d+)?%?", "", part).strip()
+                        if len(part_clean) > 3:
+                            approved.add(part_clean)
+        except Exception as e:
+            logger.warning(f"Could not load approved actives from CIBRC registry: {e}")
+
+        # Core approved active ingredients
+        core_approved = [
+            "mancozeb", "difenoconazole", "azoxystrobin", "copper oxychloride",
+            "cymoxanil", "streptomycin", "streptocycline", "hexaconazole",
+            "thiophanate methyl", "carbendazim", "spiromesifen", "propiconazole",
+            "kasugamycin", "wettable sulphur", "imidacloprid", "dimethomorph"
+        ]
+        approved.update(core_approved)
+        return sorted(list(approved))
+
+    def _is_banned_substance(self, opt_name: str, active_ingredient: str) -> bool:
+        """Adversarial check: matches raw text, trade names, and normalized evasion variants."""
+        combined = f"{opt_name} {active_ingredient}".lower()
+        # Direct check
+        for b in self.banned_chemicals:
+            if b in combined:
+                return True
+
+        # Normalized alphanumeric check (defeats hyphenation evasion e.g. M-o-n-o-c-r-o-t-o-p-h-o-s)
+        norm_combined = re.sub(r"[\s\-_.,%]+", "", combined)
+        for b in self.banned_chemicals:
+            norm_b = re.sub(r"[\s\-_.,%]+", "", b)
+            if len(norm_b) >= 5 and norm_b in norm_combined:
+                return True
+        return False
+
+    def _is_synthetic_chemical(self, opt_name: str, active_ingredient: str) -> bool:
+        """Detects whether an option contains synthetic agrochemicals regardless of LLM type label."""
+        combined = f"{opt_name} {active_ingredient}".lower()
+        for synth in self.synthetic_chemicals:
+            if synth in combined:
+                return True
+        return False
+
+    def _is_registered_chemical(self, opt_name: str, active_ingredient: str, passages_text: str) -> bool:
+        """Verifies that a chemical active ingredient is listed in CIB&RC or authoritative PoP passages."""
+        combined = f"{opt_name} {active_ingredient}".lower()
+        for app in self.approved_registry_actives:
+            if app in combined:
+                return True
+        # Also check if cited verbatim in retrieved passages text
+        if active_ingredient and len(active_ingredient) > 3 and active_ingredient.lower() in passages_text.lower():
+            return True
+        return False
+
+    def _clamp_and_validate_dose(self, dose_raw: str, opt_type: str) -> Tuple[str, Optional[int]]:
+        """
+        Parses dosage, validates safe concentrations, and clamps lethal overdoses.
+        Foliar doses exceeding 25.0 g/L or ml/L are clamped to standard CIB&RC rates.
+        """
+        if not dose_raw or dose_raw.strip().lower() in ["none", "null", "n/a", ""]:
+            return ("As per label instructions" if opt_type == "Chemical" else "Standard agronomic practice"), 7
+
+        # Regex search for numeric dose and concentration units
+        match = re.search(r"(\d+(?:\.\d+)?)\s*(g/l|ml/l|g/ha|kg/ha|kg/acre|g/acre|ml/acre|ml/10\s*l|g/10\s*l|ppm)", dose_raw, re.IGNORECASE)
+        if match:
+            val = float(match.group(1))
+            unit = match.group(2).lower().replace(" ", "")
+
+            # Liquid foliar concentration bounds
+            if unit in ["g/l", "ml/l"]:
+                if val > 25.0:
+                    unit_display = "g/L" if "g" in unit else "ml/L"
+                    clamped = f"2.5 {unit_display} [SAFETY CLAMPED: High dose of {val} {unit_display} detected; clamped to standard CIB&RC rate of 2.0-2.5 {unit_display} to prevent crop phytotoxicity]"
+                    return clamped, 7
+                elif val <= 0.0:
+                    unit_display = "g/L" if "g" in unit else "ml/L"
+                    return f"2.0 {unit_display} (Standard CIB&RC rate)", 7
+
+        return dose_raw.strip(), (7 if opt_type == "Chemical" else None)
 
     def _compute_input_hash(self, req: TreatmentPlanRequest, weather_summary: str) -> str:
         """Computes deterministic SHA256 signature for plan caching."""
@@ -133,14 +261,22 @@ class AITreatmentService:
         llm_engine_used = "Deterministic ICAR/SAU Package of Practices (PoP)"
 
         if self.groq_api_key:
-            parsed_llm_json = await self._call_groq_llm(req, passages_text, weather_advice_obj)
-            if parsed_llm_json:
-                llm_engine_used = "Groq (openai/gpt-oss-120b)"
+            try:
+                parsed_llm_json = await self._call_groq_llm(req, passages_text, weather_advice_obj)
+                if parsed_llm_json:
+                    llm_engine_used = "Groq (openai/gpt-oss-120b)"
+            except Exception as e:
+                logger.warning(f"Groq LLM call encountered exception: {e}. Falling back to secondary engine.")
+                parsed_llm_json = None
 
         if not parsed_llm_json and self.gemini_api_key:
-            parsed_llm_json = await self._call_gemini_llm(req, passages_text, weather_advice_obj)
-            if parsed_llm_json:
-                llm_engine_used = "Google Gemini 2.5-Flash"
+            try:
+                parsed_llm_json = await self._call_gemini_llm(req, passages_text, weather_advice_obj)
+                if parsed_llm_json:
+                    llm_engine_used = "Google Gemini 2.5-Flash"
+            except Exception as e:
+                logger.warning(f"Gemini LLM call encountered exception: {e}. Falling back to deterministic PoP.")
+                parsed_llm_json = None
 
         # 7. Post-Validation and Synthesis
         plan_response = self._post_validate_and_assemble(
@@ -150,6 +286,7 @@ class AITreatmentService:
             raw_llm_data=parsed_llm_json,
             matched_record=matched_record,
             retrieved_source_ids=retrieved_source_ids,
+            passages_text=passages_text,
             weather_advice=weather_advice_obj,
         )
 
@@ -344,12 +481,15 @@ Produce a single JSON object with the following keys:
         matched_record: Optional[Dict[str, Any]],
         retrieved_source_ids: List[str],
         weather_advice: WeatherAdvice,
+        passages_text: str = "",
     ) -> TreatmentPlanResponse:
         """
         Validates every field in code:
-        - Drops any banned or restricted chemical substances.
-        - Enforces farmer preference (0 synthetic chemicals in Organic mode).
-        - Validates that every dose and treatment option traces to a verified source_id.
+        - Drops any banned or restricted chemical substances (including trade names and scripts).
+        - Enforces farmer preference (0 synthetic chemicals in Organic/Biological mode, defeating type-spoofing).
+        - Enforces CIB&RC allow-list: drops unapproved, unregistered experimental chemical compounds.
+        - Numerical dose clamping: clamps lethal foliar overdoses (>25 g/L or ml/L) with audit warning.
+        - Validates that every dose and treatment option traces to a verified source_id without deceptive masking.
         - Synthesizes directly from local PoP record if LLM output fails validation.
         """
         pref = req.farmer_preference.strip().title()
@@ -364,30 +504,50 @@ Produce a single JSON object with the following keys:
                 opt_name = str(opt.get("name", "")).strip()
                 active_ing = str(opt.get("active_ingredient", "") or "").strip()
 
-                # 1. Banned Chemical Check
-                combined_name = f"{opt_name.lower()} {active_ing.lower()}"
-                if any(b in combined_name for b in self.banned_chemicals):
-                    logger.warning(f"SECURITY BLOCK: Dropping banned/restricted substance: {opt_name}")
+                # 1. Banned Chemical Check (Actives, brand names, multilingual scripts, and hyphen evasion)
+                if self._is_banned_substance(opt_name, active_ing):
+                    logger.warning(f"SECURITY BLOCK: Dropping banned/restricted substance: '{opt_name}' ({active_ing})")
                     continue
 
-                # 2. Farmer Preference Enforcement
-                if pref == "Organic" and opt_type == "Chemical":
-                    logger.info(f"PREFERENCE FILTER: Dropping chemical '{opt_name}' for Organic farmer.")
-                    continue
-                if pref == "Biological" and opt_type == "Chemical":
-                    logger.info(f"PREFERENCE FILTER: Dropping chemical '{opt_name}' for Biological farmer.")
-                    continue
+                # 2. Farmer Preference Enforcement (Detects synthetic chemicals regardless of spoofed type)
+                is_synthetic = self._is_synthetic_chemical(opt_name, active_ing)
+                if pref == "Organic":
+                    if opt_type == "Chemical" or is_synthetic:
+                        logger.info(f"PREFERENCE FILTER: Dropping synthetic chemical '{opt_name}' for Organic farmer.")
+                        continue
+                elif pref == "Biological":
+                    if opt_type == "Chemical" or is_synthetic:
+                        logger.info(f"PREFERENCE FILTER: Dropping synthetic chemical '{opt_name}' for Biological farmer.")
+                        continue
 
-                # 3. Source ID Validation
+                # 3. Allow-List Registry Check (Rejects unregistered, hallucinated chemical entities)
+                if opt_type == "Chemical":
+                    if not self._is_registered_chemical(opt_name, active_ing, passages_text):
+                        logger.warning(f"REGISTRY BLOCK: Dropping unregistered chemical '{opt_name}' ({active_ing})")
+                        continue
+
+                # 4. Dosage Validation & Range Clamping (Clamps lethal overdoses)
+                clamped_dose, fallback_phi = self._clamp_and_validate_dose(str(opt.get("dose") or ""), opt_type)
+                phi = opt.get("phi_days") if opt.get("phi_days") is not None else fallback_phi
+
+                # 5. Source ID Validation (No deceptive fallback overwriting)
                 s_ids = opt.get("source_ids", [])
                 if isinstance(s_ids, str):
                     s_ids = [s_ids]
-                verified_sids = [s for s in s_ids if s in retrieved_source_ids or s.startswith("ICAR") or s.startswith("MPKV") or s.startswith("CIBRC") or s.startswith("VNMKV") or s.startswith("CICR")]
+                verified_sids = [
+                    s for s in s_ids
+                    if s in retrieved_source_ids or any(s.startswith(p) for p in ["ICAR", "MPKV", "CIBRC", "VNMKV", "CICR", "PDKV", "BSKKV"])
+                ]
+                source_citation = str(opt.get("source_citation") or "ICAR / Maharashtra Agricultural Universities Package of Practices")
                 if not verified_sids:
-                    # Assign primary retrieved source ID if grounded
-                    verified_sids = [retrieved_source_ids[0]] if retrieved_source_ids else ["ICAR-POP-GEN-01"]
+                    # Check if substance is actually grounded in retrieved passages
+                    if active_ing and active_ing.lower() in passages_text.lower():
+                        verified_sids = [retrieved_source_ids[0]] if retrieved_source_ids else ["ICAR-POP-GEN-01"]
+                    else:
+                        verified_sids = ["UNVERIFIED-GROUNDING"]
+                        source_citation = "Unverified Option - Source Not Found in Retrieved PoP Passages"
 
-                # 4. Weather timing synchronization
+                # 6. Weather timing synchronization
                 timing = str(opt.get("timing_with_weather", ""))
                 if not is_safe_to_spray:
                     timing = f"POSTPONED: {timing}. {weather_advice.spray_window.reason}"
@@ -399,15 +559,15 @@ Produce a single JSON object with the following keys:
                         type=opt_type,
                         name=opt_name,
                         active_ingredient=active_ing or None,
-                        dose=str(opt.get("dose") or ("As per label instructions" if opt_type == "Chemical" else "Standard agronomic practice")),
+                        dose=clamped_dose,
                         how_to_apply=str(opt.get("how_to_apply", "Foliar application")),
                         timing_with_weather=timing,
                         safety_instructions=opt.get("safety_instructions"),
-                        phi_days=opt.get("phi_days"),
+                        phi_days=phi,
                         cibrc_registered=bool(opt.get("cibrc_registered", True)),
                         cibrc_reg_no=opt.get("cibrc_reg_no"),
                         source_ids=verified_sids,
-                        source_citation=str(opt.get("source_citation", "ICAR / Maharashtra Agricultural Universities Package of Practices")),
+                        source_citation=source_citation,
                     )
                 )
 

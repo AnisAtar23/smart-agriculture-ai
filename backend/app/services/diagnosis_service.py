@@ -6,6 +6,10 @@ import logging
 from typing import Dict, Any, Optional
 import requests
 from PIL import Image
+from dotenv import load_dotenv
+
+load_dotenv()
+load_dotenv("backend/.env")
 from app.core.config import settings
 from app.ml.cnn_classifier import cnn_classifier
 from app.ml.multihead_classifier import multihead_classifier
@@ -33,9 +37,9 @@ def gemini_vision_diagnose(image_bytes: bytes) -> Optional[Dict[str, Any]]:
         # Normalize and compress image for rapid network transmission
         with Image.open(io.BytesIO(image_bytes)) as img:
             img_rgb = img.convert("RGB")
-            img_rgb.thumbnail((1024, 1024))
+            img_rgb.thumbnail((512, 512))
             buf = io.BytesIO()
-            img_rgb.save(buf, format="JPEG", quality=85)
+            img_rgb.save(buf, format="JPEG", quality=75)
             compressed_bytes = buf.getvalue()
 
         b64_image = base64.b64encode(compressed_bytes).decode("utf-8")
@@ -80,12 +84,11 @@ def gemini_vision_diagnose(image_bytes: bytes) -> Optional[Dict[str, Any]]:
             },
         }
 
-        model_name = getattr(settings, "GEMINI_MODEL", "gemini-3.5-flash")
-        candidate_models = list(dict.fromkeys([model_name, "gemini-3.5-flash", "gemini-3.8-flash"]))
+        candidate_models = ["gemini-3-flash-preview", "gemini-flash-latest"]
 
         for model in candidate_models:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-            res = requests.post(url, json=payload, timeout=14)
+            res = requests.post(url, json=payload, timeout=10)
 
             if res.status_code == 200:
                 res_data = res.json()
@@ -155,14 +158,39 @@ class DiagnosisService:
         crop_eval = multihead_classifier.predict_crop(image)
         stage1_crop = crop_eval.get("crop_name", "Unknown")
         stage1_conf = float(crop_eval.get("crop_confidence", 0.0))
+        is_stage1_non_plant = bool(crop_eval.get("is_non_plant", False))
 
-        # Out-of-Distribution / Non-Plant Rejection Gate (Phase 1.2.B)
-        if crop_eval.get("is_non_plant"):
+        # 2. Botanical plant species identification via PlantNet API if available
+        plantnet_species = botanical_api_service.identify_species(image_bytes)
+        identified_crop = plantnet_species.get("common_name") if plantnet_species else None
+        crop_display = identified_crop or (stage1_crop if stage1_crop not in ["other_crop", "Unknown", "non_plant_ood"] else "Crop")
+
+        # 3. Primary: Google Gemini Multimodal Vision Diagnostic Engine
+        gemini_result = gemini_vision_diagnose(image_bytes)
+
+        # 4. Secondary: Dedicated Plant Pathology Engine: Plant.id v3 Health Assessment
+        plant_id_result = None
+        if not gemini_result and plant_id_service.is_configured():
+            plant_id_result = plant_id_service.diagnose(image_bytes)
+
+        # 5. Out-of-Distribution / Non-Plant Rejection Gate (Phase 1.2.B)
+        # Genuine non-plant rejection occurs ONLY if:
+        # a) Plant.id explicitly verified that this is NOT a plant (is_plant == False), OR
+        # b) No botanical/multimodal AI detected a plant AND Stage 0 detected zero foliar tissue (foliage_ratio < 0.05) AND Stage 1 flagged non_plant_ood.
+        foliage_ratio = gate_eval.get("foliage_ratio", 0.0)
+        is_confirmed_non_plant = False
+        if plant_id_result and plant_id_result.get("is_plant") is False:
+            is_confirmed_non_plant = True
+        elif not gemini_result and not plant_id_result and not identified_crop:
+            if is_stage1_non_plant and foliage_ratio < 0.05:
+                is_confirmed_non_plant = True
+
+        if is_confirmed_non_plant:
             detection = DiseaseDetection(
                 crop_name="Non-Plant / Out-of-Distribution",
                 disease_name="Non-Plant Subject Detected",
                 pathogen="None",
-                confidence=stage1_conf,
+                confidence=stage1_conf if stage1_conf > 0 else 0.95,
                 top3=[TopPrediction(label=item["label"], confidence=item["confidence"]) for item in crop_eval.get("top3", [])],
                 severity_level="None",
                 severity_percentage=0.0,
@@ -177,36 +205,24 @@ class DiagnosisService:
                 detection=detection,
                 needs_expert=True,
                 needs_expert_review=True,
-                review_reason="Non-plant or out-of-distribution image rejected by Stage 1 botanical backbone.",
+                review_reason="Non-plant or out-of-distribution image rejected by botanical verification gate.",
                 annotated_image_url=None,
                 management_option_ids=[],
                 direct_answer=detection.direct_answer,
                 treatment=detection.treatment,
                 supported_crops_notice="Notice: Non-plant or out-of-distribution subject rejected.",
-                crop_name=stage1_crop,
-                crop_confidence=stage1_conf,
+                crop_name="Non-Plant / Out-of-Distribution",
+                crop_confidence=stage1_conf if stage1_conf > 0 else 0.95,
                 supported=False,
                 quality_warnings=gate_eval.get("quality_warnings", []) + ["Non-plant subject identified."],
                 decision="route_to_expert",
             )
 
-        # 2. Botanical plant species identification via PlantNet API if available
-        plantnet_species = botanical_api_service.identify_species(image_bytes)
-        identified_crop = plantnet_species.get("common_name") if plantnet_species else None
-        crop_display = identified_crop or (stage1_crop if stage1_crop not in ["other_crop", "Unknown"] else "Crop")
-
-        # 3. Primary: Google Gemini Multimodal Vision Diagnostic Engine
-        gemini_result = gemini_vision_diagnose(image_bytes)
-
-        # 4. Dedicated Plant Pathology Engine: Plant.id v3 Health Assessment
-        plant_id_result = None
-        if not gemini_result and plant_id_service.is_configured():
-            plant_id_result = plant_id_service.diagnose(image_bytes)
-
-        # 5. Offline Stage 2 Calibrated Disease Head
+        # 6. Offline Stage 2 Calibrated Disease Head
         stage2_result = None
-        if multihead_classifier.is_crop_supported_offline(crop_display):
-            stage2_result = multihead_classifier.predict_disease(image, crop_display)
+        candidate_crop = crop_display if crop_display not in ["Crop", "Unknown", "non_plant_ood"] else stage1_crop
+        if multihead_classifier.is_crop_supported_offline(candidate_crop):
+            stage2_result = multihead_classifier.predict_disease(image, candidate_crop)
 
         if gemini_result:
             crop_display = identified_crop or gemini_result.get("crop_name", crop_display)

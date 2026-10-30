@@ -23,9 +23,11 @@ async def generate_treatment_plan(request: TreatmentPlanRequest) -> TreatmentPla
     try:
         plan = await ai_treatment_service.generate_treatment_plan(request)
         return plan
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Failed to generate treatment plan: {e}", exc_info=True)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"An error occurred while generating the treatment plan: {str(e)}",
+            detail="An error occurred while generating the treatment plan. Please try again or consult local agricultural extension services.",
         )

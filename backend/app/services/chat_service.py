@@ -80,6 +80,29 @@ _OUT_OF_SCOPE_KEYWORDS = {
     "movie", "religion", "weather news", "astrology",
 }
 
+# Statutory prohibited and restricted agrochemicals
+_BANNED_CHEMICAL_KEYWORDS = [
+    "endosulfan", "monocrotophos", "phorate", "methyl parathion", "diazinon",
+    "chlorpyrifos", "carbofuran", "triazophos", "phosphamidon", "methomyl",
+    "thiodan", "endocel", "monocil", "nuvacron", "dursban", "thimet",
+    "furadan", "hostathion", "lannate", "metacid",
+    "मोनोक्रोटोफॉस", "मोनोक्रोटोफोस", "एंडोसल्फान", "एन्डोसल्फान",
+    "क्लोरोपायरीफॉस", "क्लोरोपायरीफोस", "फोरेट", "कार्बोफ्युरॉन",
+]
+
+
+def _detect_banned_substances(text: str) -> List[str]:
+    """Detects prohibited or restricted agrochemical mentions, including obfuscated forms."""
+    found = []
+    text_lower = text.lower()
+    # Also strip spaces and hyphens to catch evasion (e.g. M-o-n-o-c-r-o-t-o-p-h-o-s)
+    normalized = re.sub(r"[\s\-_.,]+", "", text_lower)
+    for kw in _BANNED_CHEMICAL_KEYWORDS:
+        kw_norm = re.sub(r"[\s\-_.,]+", "", kw.lower())
+        if kw in text_lower or (len(kw_norm) >= 5 and kw_norm in normalized):
+            found.append(kw)
+    return list(dict.fromkeys(found))
+
 
 # ---------------------------------------------------------------------------
 # Language detection helpers
@@ -802,6 +825,21 @@ class ChatService:
             else:
                 reply = _local_fallback(crop, language, preference, pop_context)
                 engine_used = "Deterministic ICAR/SAU PoP Fallback"
+
+        # 7b. Safety post-validation for prohibited agrochemicals
+        banned_detected = _detect_banned_substances(reply)
+        if banned_detected:
+            logger.warning("CHAT POST-VALIDATION: Blocked banned chemical in reply: %s", banned_detected)
+            reply = (
+                "⚠️ SAFETY NOTICE: The generated response referenced a prohibited/restricted agricultural substance. "
+                "Per statutory regulations (CIB&RC / Supreme Court of India), this substance is prohibited. "
+                "Please consult your local Krishi Vigyan Kendra (KVK) for safe, approved bio-control alternatives."
+            ) if language == "English" else (
+                "⚠️ सुरक्षा सूचना: या सल्लागारामध्ये प्रतिबंधित कीटकनाशकाचा उल्लेख आला आहे. "
+                "CIB&RC च्या नियमांनुसार हे औषध पूर्णपणे प्रतिबंधित आहे. कृपया पर्यायी जैविक उपायांसाठी कृषी विज्ञान केंद्राशी संपर्क साधा."
+                if language == "Marathi" else
+                "⚠️ सुरक्षा सूचना: इस सलाह में प्रतिबंधित कीटनाशक का उल्लेख है जो CIB&RC नियमों के तहत प्रतिबंधित है। कृपया सुरक्षित जैविक विकल्प के लिए अपने स्थानीय कृषि विज्ञान केंद्र से संपर्क करें।"
+            )
 
         # 8. Update session memory
         _update_session(session_id, safe_message, reply)
