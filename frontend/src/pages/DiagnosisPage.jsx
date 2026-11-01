@@ -40,15 +40,17 @@ export const DiagnosisPage = () => {
   const [result, setResult] = useState(null);
 
   // Phase 6 State: Crop Confirmation, Preference Selector, Weather
-  const [confirmedCrop, setConfirmedCrop] = useState('Tomato');
+  const [confirmedCrop, setConfirmedCrop] = useState('');
   const [isConfirmed, setIsConfirmed] = useState(false);
   const [isChangingCrop, setIsChangingCrop] = useState(false);
   const [treatmentPreference, setTreatmentPreference] = useState('All');
   const [selectedDistrict, setSelectedDistrict] = useState('Kolhapur');
 
   const supportedCropsList = [
-    'Tomato', 'Sugarcane', 'Cotton', 'Soybean', 'Rice',
-    'Potato', 'Pepper', 'Corn', 'Grape', 'Apple'
+    'Jowar (Sorghum)', 'Soybean', 'Cotton', 'Sugarcane', 'Pigeonpea (Tur)',
+    'Chickpea (Chana)', 'Tomato', 'Potato', 'Chilli', 'Onion',
+    'Wheat', 'Rice', 'Corn (Maize)', 'Grapes', 'Pomegranate',
+    'Banana', 'Mango', 'Citrus (Orange)'
   ];
 
   const fileInputRef = useRef(null);
@@ -199,7 +201,7 @@ export const DiagnosisPage = () => {
     }
   };
 
-  const executeDiagnosis = async (file, sampleInfo = null) => {
+  const executeDiagnosis = async (file, sampleInfo = null, cropHint = null) => {
     setLoading(true);
 
     // 1. Sample thumbnail selection
@@ -228,17 +230,18 @@ export const DiagnosisPage = () => {
 
     // 2. Query real Multimodal AI Vision & Pathologist Diagnostic Engine on backend
     try {
-      const data = await diagnoseCropImage(file);
+      const data = await diagnoseCropImage(file, null, cropHint);
       if (data && (data.detection || data.predicted_class)) {
         const d = data.detection || data;
         const diseaseName = d.disease_name || d.predicted_class || 'Healthy';
         const isHealthy = d.is_healthy ?? diseaseName.toLowerCase().includes('healthy');
+        const needsExpert = data.needs_expert ?? (d.confidence < 0.65);
 
         const resultObj = {
           predicted_class: d.disease_name || d.predicted_class || (isHealthy ? 'Healthy Leaf (No Pathogen Detected)' : 'Active Foliar Disease'),
-          crop_name: d.crop_name || 'Crop',
+          crop_name: d.crop_name || data.crop_name || 'Crop',
           pathogen: d.pathogen || (isHealthy ? 'Normal Vegetative Tissue' : diseaseName),
-          confidence: d.confidence || 0.96,
+          confidence: d.confidence !== undefined ? d.confidence : 0.96,
           severity_level: d.severity_level || (isHealthy ? 'None / Optimal' : 'Moderate'),
           severity_percentage: d.severity_percentage || (isHealthy ? 0 : 20),
           risk_level: isHealthy ? 'Low (0%)' : (d.severity_level === 'Severe' ? 'High' : 'Medium'),
@@ -249,12 +252,19 @@ export const DiagnosisPage = () => {
             : `Active ${diseaseName} infection identified on ${d.crop_name || 'crop'}.`),
           treatment: d.treatment || data.treatment || (isHealthy
             ? 'No chemical fungicide or pesticide required. Maintain standard balanced irrigation.'
-            : 'Apply recommended biological or approved chemical treatment as per ICAR Package of Practices.')
+            : 'Apply recommended biological or approved chemical treatment as per ICAR Package of Practices.'),
+          needs_expert: needsExpert,
+          needs_expert_review: data.needs_expert_review || false,
+          review_reason: data.review_reason || (needsExpert ? 'Diagnostic confidence is below 65% clinical certainty threshold.' : null),
+          supported: data.supported ?? false,
+          decision: data.decision || (needsExpert ? 'route_to_expert' : 'accept'),
+          supported_crops_notice: data.supported_crops_notice || '',
+          diagnostic_engine: d.diagnostic_engine || data.diagnostic_engine || '',
         };
 
         setResult(resultObj);
-        setConfirmedCrop(resultObj.crop_name || 'Tomato');
-        setIsConfirmed(false);
+        setConfirmedCrop(resultObj.crop_name || 'Crop');
+        setIsConfirmed(Boolean(cropHint));
         setActiveDiagnosis(resultObj);
         showToast('Clinical diagnosis complete!');
         setLoading(false);
@@ -273,6 +283,8 @@ export const DiagnosisPage = () => {
     setSelectedFile(null);
     setPreviewUrl(null);
     setResult(null);
+    setConfirmedCrop('');
+    setIsConfirmed(false);
   };
 
   return (
@@ -451,26 +463,34 @@ export const DiagnosisPage = () => {
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <span style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a' }}>
-                          Detected Crop: {confirmedCrop}
+                          Detected Crop: {confirmedCrop || result?.crop_name || 'Crop'}
                         </span>
                         <span
                           style={{
                             fontSize: '0.7rem',
                             padding: '2px 8px',
                             borderRadius: '999px',
-                            backgroundColor: supportedCropsList.includes(confirmedCrop) ? '#dcfce7' : '#f1f5f9',
-                            color: supportedCropsList.includes(confirmedCrop) ? '#15803d' : '#64748b',
+                            backgroundColor: (result?.confidence < 0.65 || result?.needs_expert)
+                              ? '#fef3c7'
+                              : (supportedCropsList.includes(confirmedCrop) ? '#dcfce7' : '#f1f5f9'),
+                            color: (result?.confidence < 0.65 || result?.needs_expert)
+                              ? '#b45309'
+                              : (supportedCropsList.includes(confirmedCrop) ? '#15803d' : '#64748b'),
                             fontWeight: 700,
                             textTransform: 'uppercase',
                           }}
                         >
-                          {supportedCropsList.includes(confirmedCrop) ? '✓ Supported Model' : '⚠️ Unsupported AI Suggestion'}
+                          {(result?.confidence < 0.65 || result?.needs_expert)
+                            ? '⚠️ Low Certainty / Needs Review'
+                            : (supportedCropsList.includes(confirmedCrop) ? '✓ Supported Model' : '⚠️ Unsupported AI Suggestion')}
                         </span>
                       </div>
                       <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
-                        {supportedCropsList.includes(confirmedCrop)
-                          ? 'Calibrated Deep Learning Head (ECE <3.5%)'
-                          : 'Zero synthetic chemical dosages issued per safety protocol'}
+                        {(result?.confidence < 0.65 || result?.needs_expert)
+                          ? (result?.review_reason || 'Diagnostic certainty below 65% clinical threshold. Please verify crop or consult an expert.')
+                          : (supportedCropsList.includes(confirmedCrop)
+                            ? 'Calibrated Deep Learning Head (ECE <3.5%)'
+                            : 'Zero synthetic chemical dosages issued per safety protocol')}
                       </span>
                     </div>
                   </div>
@@ -525,11 +545,15 @@ export const DiagnosisPage = () => {
                     <span style={{ fontSize: '0.78rem', color: '#475569', fontWeight: 600 }}>Select correct crop:</span>
                     <select
                       value={confirmedCrop}
-                      onChange={(e) => {
-                        setConfirmedCrop(e.target.value);
+                      onChange={async (e) => {
+                        const newCrop = e.target.value;
+                        setConfirmedCrop(newCrop);
                         setIsConfirmed(true);
                         setIsChangingCrop(false);
-                        showToast(`Crop updated to ${e.target.value}`);
+                        showToast(`Re-evaluating diagnosis for ${newCrop}...`);
+                        if (selectedFile) {
+                          await executeDiagnosis(selectedFile, null, newCrop);
+                        }
                       }}
                       style={{
                         padding: '4px 10px',
@@ -540,15 +564,9 @@ export const DiagnosisPage = () => {
                       }}
                     >
                       {supportedCropsList.map((c) => (
-                        <option key={c} value={c}>{c} (Calibrated Head)</option>
+                        <option key={c} value={c}>{c}</option>
                       ))}
-                      <option value="Banana">Banana (Beta)</option>
-                      <option value="Pomegranate">Pomegranate (Beta)</option>
-                      <option value="Onion">Onion (Beta)</option>
-                      <option value="Wheat">Wheat (Beta)</option>
-                      <option value="Chilli">Chilli (Beta)</option>
-                      <option value="Groundnut">Groundnut (Beta)</option>
-                      <option value="Other">Other / Unsupported</option>
+                      <option value="Other">Other / Unlisted Crop</option>
                     </select>
                   </div>
                 )}
@@ -573,10 +591,16 @@ export const DiagnosisPage = () => {
                     fontWeight: 800,
                     padding: '0.25rem 0.65rem',
                     borderRadius: 'var(--radius-pill)',
-                    backgroundColor: result.is_healthy ? '#dcfce7' : (result.status_type === 'pest' ? '#fef3c7' : '#fee2e2'),
-                    color: result.is_healthy ? '#166534' : (result.status_type === 'pest' ? '#b45309' : '#b91c1c')
+                    backgroundColor: (result?.confidence < 0.65 || result?.needs_expert)
+                      ? '#fef3c7'
+                      : (result.is_healthy ? '#dcfce7' : (result.status_type === 'pest' ? '#fef3c7' : '#fee2e2')),
+                    color: (result?.confidence < 0.65 || result?.needs_expert)
+                      ? '#b45309'
+                      : (result.is_healthy ? '#166534' : (result.status_type === 'pest' ? '#b45309' : '#b91c1c'))
                   }}>
-                    {result.is_healthy ? '● HEALTHY' : (result.status_type === 'pest' ? '● PEST DAMAGE' : '● DISEASE DETECTED')}
+                    {(result?.confidence < 0.65 || result?.needs_expert)
+                      ? '⚠️ REVIEW REQUIRED'
+                      : (result.is_healthy ? '● HEALTHY' : (result.status_type === 'pest' ? '● PEST DAMAGE' : '● DISEASE DETECTED'))}
                   </span>
                 </div>
 
@@ -595,11 +619,33 @@ export const DiagnosisPage = () => {
                   ({result.pathogen || 'Normal Plant Tissue'})
                 </div>
 
-                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-forest)', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-forest)', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <span>Diagnostic Confidence:</span>
-                  <span style={{ color: 'var(--color-accent-green)', fontWeight: 800 }}>{Math.round((result.confidence || 0.95) * 100)}%</span>
-                  <span style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>• ResNet-50 Calibrated</span>
+                  <span style={{ color: (result.confidence || 0) < 0.65 ? '#d97706' : 'var(--color-accent-green)', fontWeight: 800 }}>
+                    {Math.round((result.confidence || 0.95) * 100)}%
+                  </span>
+                  <span style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>
+                    • {result.diagnostic_engine || 'Calibrated Head'}
+                  </span>
                 </div>
+
+                {(result?.confidence < 0.65 || result?.needs_expert) && (
+                  <div style={{
+                    backgroundColor: '#fffbeb',
+                    border: '1px solid #fde68a',
+                    borderRadius: '12px',
+                    padding: '0.75rem 1rem',
+                    marginBottom: '1.25rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px'
+                  }}>
+                    <AlertTriangle size={18} color="#d97706" style={{ flexShrink: 0 }} />
+                    <span style={{ fontSize: '0.8rem', color: '#92400e', lineHeight: 1.4 }}>
+                      <strong>Low Diagnostic Confidence:</strong> Symptom patterns could not be verified with high certainty. Use "Change Crop" above if the crop was misidentified, or connect with an agricultural specialist. Synthetic chemicals are safely withheld.
+                    </span>
+                  </div>
+                )}
 
                 {/* Severity Level Progress Bar */}
                 <div style={{ marginBottom: '1.25rem' }}>

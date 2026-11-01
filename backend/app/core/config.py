@@ -57,6 +57,8 @@ class Settings(BaseSettings):
     PERENUAL_BASE_URL: str = "https://perenual.com/api"
     PLANT_ID_API_KEY: str = ""
     PLANT_ID_BASE_URL: str = "https://plant.id/api/v3"
+    CROP_HEALTH_API_KEY: str = ""
+    CROP_HEALTH_BASE_URL: str = "https://crop.kindwise.com/api/v1"
 
     # Multimodal & LLM Cloud Engines (Gemini & Groq)
     GEMINI_API_KEY: str = ""
