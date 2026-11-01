@@ -105,7 +105,7 @@ def gemini_vision_diagnose(image_bytes: bytes, user_crop: Optional[str] = None) 
             },
         }
 
-        candidate_models = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"]
+        candidate_models = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-2.5-flash-lite", "gemini-3.5-flash"]
 
         for model in candidate_models:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
@@ -122,14 +122,16 @@ def gemini_vision_diagnose(image_bytes: bytes, user_crop: Optional[str] = None) 
                             _GEMINI_CACHE[img_hash] = parsed
                             return parsed
                 elif res.status_code == 429:
-                    _GEMINI_QUOTA_EXCEEDED_UNTIL = time.time() + 300.0
-                    logger.warning(f"Gemini Vision API quota exceeded (HTTP 429) for {model}. Entering 5-minute cooldown and failing over to commercial Crop.health and botanical models.")
-                    break
+                    logger.warning(f"Gemini Vision model {model} returned HTTP 429. Trying next candidate model.")
+                    continue
                 else:
                     logger.warning(f"Gemini Vision API ({model}) returned {res.status_code}: {res.text[:120]}")
             except Exception as model_err:
                 logger.warning(f"Gemini Vision model {model} attempt timed out or failed: {model_err}")
                 continue
+
+        _GEMINI_QUOTA_EXCEEDED_UNTIL = time.time() + 180.0
+        logger.warning("All Gemini Vision candidate models exhausted. Entering 3-minute cooldown and failing over to commercial Crop.health and botanical models.")
     except Exception as e:
         logger.warning(f"Gemini Vision diagnosis failed: {e}")
 

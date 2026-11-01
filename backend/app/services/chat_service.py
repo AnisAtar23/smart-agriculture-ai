@@ -335,10 +335,14 @@ def _classify_request(text: str) -> Tuple[str, str]:
     """
     Returns (classification, reason):
       'ok'          - proceed normally
+      'greeting'    - friendly greeting
       'high_risk'   - escalate to expert
       'out_of_scope'- politely refuse
     """
-    t = text.lower()
+    t = text.lower().strip()
+    cleaned_greeting = re.sub(r"[^\w\s]", "", t).strip()
+    if cleaned_greeting in {"hi", "hello", "hey", "how are you", "namaste", "namaskar", "ram ram", "pranam", "good morning", "good evening", "good afternoon"}:
+        return "greeting", "User greeted the assistant."
     for kw in _HIGH_RISK_KEYWORDS:
         if kw in t:
             return "high_risk", f"Message contains high-risk keyword: '{kw}'."
@@ -372,8 +376,8 @@ def _needs_clarification(request: FarmerChatRequest) -> List[ClarifyingQuestion]
 
     questions: List[ClarifyingQuestion] = []
 
-    # Ask about crop stage only if not already in context
-    context_text = (request.diagnosis_context or "") + json.dumps(
+    # Check context in message, crop, diagnosis context, and conversation history
+    context_text = f"{request.message} {getattr(request, 'crop', '') or ''} {getattr(request, 'diagnosis_context', '') or ''} " + json.dumps(
         [m.content for m in request.conversation_history]
     )
     ctx_lower = context_text.lower()
@@ -521,7 +525,7 @@ def _call_groq(system: str, user_turn: str, max_tokens: int = 900) -> Optional[s
     key = os.getenv("GROQ_API_KEY", "")
     if not key:
         return None
-    model = os.getenv("GROQ_CHAT_MODEL", "openai/gpt-oss-120b")
+    model = os.getenv("GROQ_CHAT_MODEL", "openai/gpt-oss-20b")
     try:
         headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
         payload = {
@@ -546,7 +550,7 @@ def _call_gemini(system: str, user_turn: str, max_tokens: int = 900) -> Optional
     key = os.getenv("GEMINI_API_KEY", "")
     if not key:
         return None
-    model = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     try:
         url = f"{GEMINI_BASE}/{model}:generateContent?key={key}"
         payload = {
@@ -720,6 +724,17 @@ class ChatService:
 
         # 3. Risk / scope classification
         classification, reason = _classify_request(safe_message)
+
+        if classification == "greeting":
+            greeting_reply = {
+                "English": "Hello! I am Kisan AI, your agricultural advisory assistant. I'm here to help you with crop diagnosis, pest and disease remedies, ICAR Package of Practices, organic solutions, and fertilizer recommendations. How can I assist with your farm today?",
+                "Marathi": "नमस्कार! मी किसान एआय (Kisan AI), आपला कृषी सल्लागार सहाय्यक आहे. मी आपल्याला पीक रोग निदान, कीड नियंत्रण, जैविक उपाय, खत व्यवस्थापन आणि ICAR शिफारसींमध्ये मदत करू शकतो. आज आपल्या शेतीबाबत काय प्रश्न आहे?",
+                "Hindi": "नमस्ते! मैं किसान एआई (Kisan AI), आपका कृषि सलाहकार सहायक हूँ। मैं आपको फसल रोग निदान, कीट नियंत्रण, जैविक समाधान और खाद प्रबंधन में मदद कर सकता हूँ। आज आपकी फसल से संबंधित क्या समस्या है?",
+            }.get(language, "Hello! I am Kisan AI, your agricultural assistant. How can I help with your crops today?")
+            return FarmerChatResponse(
+                success=True, session_id=session_id, reply=greeting_reply,
+                language_detected=language, engine_used="greeting_handler",
+            )
 
         if classification == "out_of_scope":
             oos_reply = {
