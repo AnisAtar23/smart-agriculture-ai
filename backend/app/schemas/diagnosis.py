@@ -48,4 +48,5 @@ class DiagnosisResponse(BaseModel):
     supported: bool = True
     quality_warnings: List[str] = []
     decision: str = "accept"  # accept | ask_better_photo | route_to_expert | unsupported_crop
+    diagnostic_engine: Optional[str] = None
 

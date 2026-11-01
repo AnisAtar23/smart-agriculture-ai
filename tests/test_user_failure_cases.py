@@ -76,3 +76,4 @@ class TestUserReportedFailureCases:
         assert res.detection.is_healthy is False
         assert res.detection.confidence >= 0.85
         assert any(d in res.detection.disease_name for d in ["Anthracnose", "Rust"])
+

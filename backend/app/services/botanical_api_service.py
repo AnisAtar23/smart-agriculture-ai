@@ -70,13 +70,31 @@ class BotanicalApiService:
                     genus = species_info.get("genus", {}).get("scientificNameWithoutAuthor", "")
                     score = float(top.get("score", 0.0))
 
-                    logger.info(f"PlantNet identified: {common_name} ({scientific_name}) with score {score:.4f}")
+                    candidates = []
+                    has_sorghum = False
+                    for r in results[:5]:
+                        sp = r.get("species", {})
+                        comm = sp.get("commonNames", [])
+                        c_name = comm[0] if comm else sp.get("scientificNameWithoutAuthor", "")
+                        s_name = sp.get("scientificNameWithoutAuthor", "")
+                        sc = float(r.get("score", 0.0))
+                        candidates.append({
+                            "common_name": c_name,
+                            "scientific_name": s_name,
+                            "score": sc,
+                        })
+                        if "sorghum" in s_name.lower() or "sorghum" in c_name.lower():
+                            has_sorghum = True
+
+                    logger.info(f"PlantNet identified: {common_name} ({scientific_name}) with score {score:.4f}, has_sorghum={has_sorghum}")
                     return {
                         "common_name": common_name,
                         "scientific_name": scientific_name,
                         "family": family,
                         "genus": genus,
                         "score": score,
+                        "candidates": candidates,
+                        "has_sorghum": has_sorghum,
                     }
             else:
                 logger.warning(f"PlantNet API returned {resp.status_code}: {resp.text[:200]}")
