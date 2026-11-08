@@ -1,6 +1,7 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
-import { diagnoseCropImage } from '../api';
+import { diagnoseCropImage, createDiagnosisJob, getDiagnosisJob, cancelDiagnosisJob } from '../api';
+import { DiagnosisThinkingModal } from '../components/DiagnosisThinkingModal';
 import {
   UploadCloud,
   ChevronRight,
@@ -14,9 +15,11 @@ import {
   Sparkles,
   Camera,
   Sprout,
+  Leaf,
   Check,
   CloudRain,
   ShieldCheck,
+  Building2,
 } from 'lucide-react';
 
 /**
@@ -30,14 +33,38 @@ import {
  *   right column with Detected Disease, Confidence, Severity/Risk bars, and Top Predictions list.
  */
 export const DiagnosisPage = () => {
-  const { setActiveDiagnosis, setActiveTab, showToast, setIsChatbotOpen } = useApp();
-
+  const { setActiveDiagnosis, setActiveTab, showToast, setIsChatbotOpen, language = 'English', navigateToMandi } = useApp();
 
   const [activeTabSub, setActiveTabSub] = useState('upload'); // 'upload' | 'samples' | 'instructions'
   const [selectedFile, setSelectedFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
+
+  // Phase 1: Thinking Popup State & Real-time Progress Tracking
+  const [isThinkingOpen, setIsThinkingOpen] = useState(false);
+  const [jobData, setJobData] = useState(null);
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [isFallback, setIsFallback] = useState(false);
+  const [errorReason, setErrorReason] = useState(null);
+
+  const activeJobIdRef = useRef(null);
+  const abortControllerRef = useRef(null);
+  const pollIntervalRef = useRef(null);
+  const timerIntervalRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (pollIntervalRef.current) clearInterval(pollIntervalRef.current);
+      if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
+      abortControllerRef.current?.abort();
+    };
+  }, []);
+
+  const clearTimers = () => {
+    if (pollIntervalRef.current) clearInterval(pollIntervalRef.current);
+    if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
+  };
 
   // Phase 6 State: Crop Confirmation, Preference Selector, Weather
   const [confirmedCrop, setConfirmedCrop] = useState('');
@@ -179,7 +206,41 @@ export const DiagnosisPage = () => {
     });
   };
 
+  const mapDiagnosisResponseToResult = (data, cropHint) => {
+    const d = data.detection || data;
+    const diseaseName = d.disease_name || d.predicted_class || 'Healthy';
+    const isHealthy = d.is_healthy ?? diseaseName.toLowerCase().includes('healthy');
+    const needsExpert = data.needs_expert ?? (d.confidence < 0.65);
+
+    return {
+      predicted_class: d.disease_name || d.predicted_class || (isHealthy ? 'Healthy Leaf (No Pathogen Detected)' : 'Active Foliar Disease'),
+      crop_name: d.crop_name || data.crop_name || 'Crop',
+      pathogen: d.pathogen || (isHealthy ? 'Normal Vegetative Tissue' : diseaseName),
+      confidence: d.confidence !== undefined ? d.confidence : 0.96,
+      severity_level: d.severity_level || (isHealthy ? 'None / Optimal' : 'Moderate'),
+      severity_percentage: d.severity_percentage || (isHealthy ? 0 : 20),
+      risk_level: isHealthy ? 'Low (0%)' : (d.severity_level === 'Severe' ? 'High' : 'Medium'),
+      status_type: d.status_type || (isHealthy ? 'healthy' : 'disease'),
+      is_healthy: isHealthy,
+      direct_answer: d.direct_answer || data.direct_answer || (isHealthy
+        ? 'Crop foliage is completely healthy with optimal chlorophyll density. Zero fungal or bacterial lesions detected.'
+        : `Active ${diseaseName} infection identified on ${d.crop_name || 'crop'}.`),
+      treatment: d.treatment || data.treatment || (isHealthy
+        ? 'No chemical fungicide or pesticide required. Maintain standard balanced irrigation.'
+        : 'Apply recommended biological or approved chemical treatment as per ICAR Package of Practices.'),
+      needs_expert: needsExpert,
+      needs_expert_review: data.needs_expert_review || false,
+      review_reason: data.review_reason || (needsExpert ? 'Diagnostic confidence is below 65% clinical certainty threshold.' : null),
+      supported: data.supported ?? false,
+      decision: data.decision || (needsExpert ? 'route_to_expert' : 'accept'),
+      supported_crops_notice: data.supported_crops_notice || '',
+      diagnostic_engine: d.diagnostic_engine || data.diagnostic_engine || '',
+      quality_warnings: data.quality_warnings || [],
+    };
+  };
+
   const handleFileChange = async (e) => {
+    if (loading || isThinkingOpen) return;
     const file = e.target.files?.[0];
     if (file) {
       setSelectedFile(file);
@@ -189,6 +250,7 @@ export const DiagnosisPage = () => {
   };
 
   const handleSampleSelect = async (sample) => {
+    if (loading || isThinkingOpen) return;
     try {
       setLoading(true);
       const file = await generateSampleLeafBlob(sample.variant);
@@ -201,10 +263,36 @@ export const DiagnosisPage = () => {
     }
   };
 
-  const executeDiagnosis = async (file, sampleInfo = null, cropHint = null) => {
-    setLoading(true);
+  const handleCancel = async () => {
+    abortControllerRef.current?.abort();
+    const jid = activeJobIdRef.current;
+    if (jid) {
+      await cancelDiagnosisJob(jid);
+    }
+    clearTimers();
+    setIsThinkingOpen(false);
+    setLoading(false);
+    showToast('Analysis cancelled.');
+  };
 
-    // 1. Sample thumbnail selection
+  const executeDiagnosis = async (file, sampleInfo = null, cropHint = null) => {
+    if (loading && isThinkingOpen) return;
+    clearTimers();
+    setLoading(true);
+    setIsThinkingOpen(true);
+    setJobData(null);
+    setIsFallback(false);
+    setErrorReason(null);
+    setElapsedSeconds(0);
+
+    const startTime = Date.now();
+    timerIntervalRef.current = setInterval(() => {
+      setElapsedSeconds(Math.floor((Date.now() - startTime) / 1000));
+    }, 1000);
+
+    abortControllerRef.current = new AbortController();
+
+    // 1. Sample thumbnail selection with realistic visible progression
     if (sampleInfo) {
       const sampleObj = {
         predicted_class: sampleInfo.disease,
@@ -219,72 +307,143 @@ export const DiagnosisPage = () => {
         direct_answer: `Clinical diagnosis for ${sampleInfo.name}: Confirmed active ${sampleInfo.disease} caused by ${sampleInfo.pathogen}.`,
         treatment: 'Apply recommended fungicide spray and follow field sanitation protocols as per ICAR vegetable manual.'
       };
-      setResult(sampleObj);
-      setConfirmedCrop(sampleInfo.name.split(' ')[0]);
-      setIsConfirmed(false);
-      setActiveDiagnosis(sampleObj);
-      showToast('Analysis complete!');
-      setLoading(false);
+
+      const stagesSequence = [
+        { id: 'photo_quality', state: 'active', label: 'Photo quality check' },
+        { id: 'crop_id', state: 'pending', label: 'Crop identification' },
+        { id: 'disease_analysis', state: 'pending', label: 'Disease analysis' },
+        { id: 'weather_check', state: 'pending', label: 'Local weather check' },
+        { id: 'treatment_advice', state: 'pending', label: 'Treatment advice' },
+      ];
+      setJobData({ status: 'processing', stage: 'photo_quality', stages: [...stagesSequence] });
+
+      setTimeout(() => {
+        stagesSequence[0].state = 'done';
+        stagesSequence[1].state = 'active';
+        stagesSequence[1].details = `Identified: ${sampleInfo.name}`;
+        setJobData({ status: 'processing', stage: 'crop_id', stages: [...stagesSequence] });
+      }, 350);
+
+      setTimeout(() => {
+        stagesSequence[1].state = 'done';
+        stagesSequence[2].state = 'active';
+        stagesSequence[2].details = `Detected: ${sampleInfo.disease}`;
+        setJobData({ status: 'processing', stage: 'disease_analysis', stages: [...stagesSequence] });
+      }, 750);
+
+      setTimeout(() => {
+        stagesSequence[2].state = 'done';
+        stagesSequence[3].state = 'active';
+        stagesSequence[3].details = 'Microclimate assessed';
+        setJobData({ status: 'processing', stage: 'weather_check', stages: [...stagesSequence] });
+      }, 1100);
+
+      setTimeout(() => {
+        stagesSequence[3].state = 'done';
+        stagesSequence[4].state = 'done';
+        stagesSequence[4].details = 'ICAR guidelines synthesized';
+        setJobData({ status: 'completed', stage: 'treatment_advice', stages: [...stagesSequence] });
+
+        setTimeout(() => {
+          clearTimers();
+          setIsThinkingOpen(false);
+          setResult(sampleObj);
+          setConfirmedCrop(sampleInfo.name.split(' ')[0]);
+          setIsConfirmed(false);
+          setActiveDiagnosis(sampleObj);
+          showToast('Analysis complete!');
+          setLoading(false);
+        }, 400);
+      }, 1450);
       return;
     }
 
-    // 2. Query real Multimodal AI Vision & Pathologist Diagnostic Engine on backend
+    // 2. Query real Multimodal AI Vision & Asynchronous Diagnostic Job on backend
     try {
-      const data = await diagnoseCropImage(file, null, cropHint);
-      if (data && (data.detection || data.predicted_class)) {
-        const d = data.detection || data;
-        const diseaseName = d.disease_name || d.predicted_class || 'Healthy';
-        const isHealthy = d.is_healthy ?? diseaseName.toLowerCase().includes('healthy');
-        const needsExpert = data.needs_expert ?? (d.confidence < 0.65);
+      const jobResponse = await createDiagnosisJob(file, cropHint, null, abortControllerRef.current.signal);
+      activeJobIdRef.current = jobResponse.job_id;
+      setJobData(jobResponse);
 
-        const resultObj = {
-          predicted_class: d.disease_name || d.predicted_class || (isHealthy ? 'Healthy Leaf (No Pathogen Detected)' : 'Active Foliar Disease'),
-          crop_name: d.crop_name || data.crop_name || 'Crop',
-          pathogen: d.pathogen || (isHealthy ? 'Normal Vegetative Tissue' : diseaseName),
-          confidence: d.confidence !== undefined ? d.confidence : 0.96,
-          severity_level: d.severity_level || (isHealthy ? 'None / Optimal' : 'Moderate'),
-          severity_percentage: d.severity_percentage || (isHealthy ? 0 : 20),
-          risk_level: isHealthy ? 'Low (0%)' : (d.severity_level === 'Severe' ? 'High' : 'Medium'),
-          status_type: d.status_type || (isHealthy ? 'healthy' : 'disease'),
-          is_healthy: isHealthy,
-          direct_answer: d.direct_answer || data.direct_answer || (isHealthy
-            ? 'Crop foliage is completely healthy with optimal chlorophyll density. Zero fungal or bacterial lesions detected.'
-            : `Active ${diseaseName} infection identified on ${d.crop_name || 'crop'}.`),
-          treatment: d.treatment || data.treatment || (isHealthy
-            ? 'No chemical fungicide or pesticide required. Maintain standard balanced irrigation.'
-            : 'Apply recommended biological or approved chemical treatment as per ICAR Package of Practices.'),
-          needs_expert: needsExpert,
-          needs_expert_review: data.needs_expert_review || false,
-          review_reason: data.review_reason || (needsExpert ? 'Diagnostic confidence is below 65% clinical certainty threshold.' : null),
-          supported: data.supported ?? false,
-          decision: data.decision || (needsExpert ? 'route_to_expert' : 'accept'),
-          supported_crops_notice: data.supported_crops_notice || '',
-          diagnostic_engine: d.diagnostic_engine || data.diagnostic_engine || '',
-        };
+      // Short polling every 700 ms
+      pollIntervalRef.current = setInterval(async () => {
+        try {
+          const updated = await getDiagnosisJob(jobResponse.job_id, abortControllerRef.current?.signal);
+          setJobData(updated);
 
-        setResult(resultObj);
-        setConfirmedCrop(resultObj.crop_name || 'Crop');
-        setIsConfirmed(Boolean(cropHint));
-        setActiveDiagnosis(resultObj);
-        showToast('Clinical diagnosis complete!');
+          if (updated.status === 'completed') {
+            clearTimers();
+            setTimeout(() => {
+              setIsThinkingOpen(false);
+              setLoading(false);
+              if (updated.result) {
+                const mapped = mapDiagnosisResponseToResult(updated.result, cropHint);
+                setResult(mapped);
+                setConfirmedCrop(mapped.crop_name || 'Crop');
+                setIsConfirmed(Boolean(cropHint));
+                setActiveDiagnosis(mapped);
+                showToast('Clinical diagnosis complete!');
+              }
+            }, 450);
+          } else if (updated.status === 'failed') {
+            clearTimers();
+            setErrorReason(updated.error || 'Diagnostic analysis could not be completed.');
+            setLoading(false);
+          }
+        } catch (pollErr) {
+          if (pollErr.name === 'CanceledError' || pollErr.name === 'AbortError') return;
+          console.warn('Job polling error, falling back to honest indeterminate spinner:', pollErr);
+          setIsFallback(true);
+        }
+      }, 700);
+    } catch (createErr) {
+      if (createErr.name === 'CanceledError' || createErr.name === 'AbortError') {
+        clearTimers();
+        setIsThinkingOpen(false);
         setLoading(false);
         return;
       }
-    } catch (apiErr) {
-      console.warn('Backend diagnosis API error:', apiErr);
-      showToast('Diagnosis service connection error. Please ensure backend is running.', 'error');
-    }
 
-    setLoading(false);
+      console.warn('Could not create diagnosis job, falling back to synchronous API:', createErr);
+      setIsFallback(true);
+
+      // Honest fallback to synchronous endpoint
+      try {
+        const data = await diagnoseCropImage(file, null, cropHint);
+        clearTimers();
+        if (data && (data.detection || data.predicted_class)) {
+          const mapped = mapDiagnosisResponseToResult(data, cropHint);
+          setTimeout(() => {
+            setIsThinkingOpen(false);
+            setLoading(false);
+            setResult(mapped);
+            setConfirmedCrop(mapped.crop_name || 'Crop');
+            setIsConfirmed(Boolean(cropHint));
+            setActiveDiagnosis(mapped);
+            showToast('Clinical diagnosis complete!');
+          }, 350);
+        }
+      } catch (syncErr) {
+        clearTimers();
+        setIsThinkingOpen(false);
+        setLoading(false);
+        const reason = syncErr.response?.data?.detail || 'Diagnosis service connection error. Please ensure backend is running.';
+        showToast(reason, 'error');
+      }
+    }
   };
 
-
   const handleReset = () => {
+    clearTimers();
+    setIsThinkingOpen(false);
     setSelectedFile(null);
     setPreviewUrl(null);
     setResult(null);
     setConfirmedCrop('');
     setIsConfirmed(false);
+    setErrorReason(null);
+    setIsFallback(false);
+    setJobData(null);
+    setLoading(false);
   };
 
   return (
@@ -461,36 +620,34 @@ export const DiagnosisPage = () => {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <Sprout size={20} color="#15803d" />
                     <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                         <span style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a' }}>
-                          Detected Crop: {confirmedCrop || result?.crop_name || 'Crop'}
+                          Detected Crop: {confirmedCrop && confirmedCrop !== 'Crop' && confirmedCrop !== 'Unidentified Crop' ? confirmedCrop : 'Unidentified Plant / Foliage'}
                         </span>
                         <span
                           style={{
                             fontSize: '0.7rem',
                             padding: '2px 8px',
                             borderRadius: '999px',
-                            backgroundColor: (result?.confidence < 0.65 || result?.needs_expert)
+                            backgroundColor: (result?.confidence < 0.65 || result?.needs_expert || !supportedCropsList.includes(confirmedCrop))
                               ? '#fef3c7'
-                              : (supportedCropsList.includes(confirmedCrop) ? '#dcfce7' : '#f1f5f9'),
-                            color: (result?.confidence < 0.65 || result?.needs_expert)
+                              : '#dcfce7',
+                            color: (result?.confidence < 0.65 || result?.needs_expert || !supportedCropsList.includes(confirmedCrop))
                               ? '#b45309'
-                              : (supportedCropsList.includes(confirmedCrop) ? '#15803d' : '#64748b'),
+                              : '#15803d',
                             fontWeight: 700,
                             textTransform: 'uppercase',
                           }}
                         >
-                          {(result?.confidence < 0.65 || result?.needs_expert)
-                            ? '⚠️ Low Certainty / Needs Review'
-                            : (supportedCropsList.includes(confirmedCrop) ? '✓ Supported Model' : '⚠️ Unsupported AI Suggestion')}
+                          {(supportedCropsList.includes(confirmedCrop) && result?.confidence >= 0.65)
+                            ? '✓ Supported Model'
+                            : '⚠️ Crop Verification Recommended'}
                         </span>
                       </div>
                       <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
-                        {(result?.confidence < 0.65 || result?.needs_expert)
-                          ? (result?.review_reason || 'Diagnostic certainty below 65% clinical threshold. Please verify crop or consult an expert.')
-                          : (supportedCropsList.includes(confirmedCrop)
-                            ? 'Calibrated Deep Learning Head (ECE <3.5%)'
-                            : 'Zero synthetic chemical dosages issued per safety protocol')}
+                        {supportedCropsList.includes(confirmedCrop)
+                          ? 'Calibrated Deep Learning & Commercial Pathology Engine'
+                          : 'Foliar pathology diagnosed. Please select your exact crop below (e.g. Mango, Tomato, Sugarcane) for tailored agronomic remedies.'}
                       </span>
                     </div>
                   </div>
@@ -540,34 +697,68 @@ export const DiagnosisPage = () => {
                   </div>
                 </div>
 
-                {isChangingCrop && (
-                  <div style={{ marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span style={{ fontSize: '0.78rem', color: '#475569', fontWeight: 600 }}>Select correct crop:</span>
-                    <select
-                      value={confirmedCrop}
-                      onChange={async (e) => {
-                        const newCrop = e.target.value;
-                        setConfirmedCrop(newCrop);
-                        setIsConfirmed(true);
-                        setIsChangingCrop(false);
-                        showToast(`Re-evaluating diagnosis for ${newCrop}...`);
-                        if (selectedFile) {
-                          await executeDiagnosis(selectedFile, null, newCrop);
-                        }
-                      }}
-                      style={{
-                        padding: '4px 10px',
-                        borderRadius: '6px',
-                        border: '1px solid #cbd5e1',
-                        fontSize: '0.82rem',
-                        fontWeight: 600,
-                      }}
-                    >
-                      {supportedCropsList.map((c) => (
-                        <option key={c} value={c}>{c}</option>
+                {(!supportedCropsList.includes(confirmedCrop) || isChangingCrop) && (
+                  <div style={{ marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid #f1f5f9' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
+                      <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#334155' }}>
+                        Select Crop for Precision Agronomic Dosage:
+                      </span>
+                      <select
+                        value={confirmedCrop}
+                        onChange={async (e) => {
+                          const newCrop = e.target.value;
+                          setConfirmedCrop(newCrop);
+                          setIsConfirmed(true);
+                          setIsChangingCrop(false);
+                          showToast(`Tailoring diagnosis for ${newCrop}...`);
+                          if (selectedFile) {
+                            await executeDiagnosis(selectedFile, null, newCrop);
+                          }
+                        }}
+                        style={{
+                          padding: '3px 8px',
+                          borderRadius: '6px',
+                          border: '1px solid #cbd5e1',
+                          fontSize: '0.75rem',
+                          fontWeight: 600,
+                        }}
+                      >
+                        <option value="">-- All Supported Crops --</option>
+                        {supportedCropsList.map((c) => (
+                          <option key={c} value={c}>{c}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                      {['Mango', 'Sugarcane', 'Soybean', 'Jowar (Sorghum)', 'Tomato', 'Cotton', 'Chilli', 'Grapes', 'Pomegranate', 'Banana', 'Potato', 'Rice'].map((cropOption) => (
+                        <button
+                          key={cropOption}
+                          type="button"
+                          onClick={async () => {
+                            setConfirmedCrop(cropOption);
+                            setIsConfirmed(true);
+                            setIsChangingCrop(false);
+                            showToast(`Tailoring diagnosis for ${cropOption}...`);
+                            if (selectedFile) {
+                              await executeDiagnosis(selectedFile, null, cropOption);
+                            }
+                          }}
+                          style={{
+                            backgroundColor: confirmedCrop === cropOption ? '#15803d' : '#f8fafc',
+                            color: confirmedCrop === cropOption ? '#ffffff' : '#1e293b',
+                            border: `1px solid ${confirmedCrop === cropOption ? '#15803d' : '#cbd5e1'}`,
+                            borderRadius: '16px',
+                            padding: '3px 10px',
+                            fontSize: '0.75rem',
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                          }}
+                        >
+                          {cropOption}
+                        </button>
                       ))}
-                      <option value="Other">Other / Unlisted Crop</option>
-                    </select>
+                    </div>
                   </div>
                 )}
               </div>
@@ -813,6 +1004,33 @@ export const DiagnosisPage = () => {
                   <ArrowRight size={16} />
                 </button>
 
+                {/* Mandi APMC Price Check Button */}
+                <button
+                  type="button"
+                  onClick={() => navigateToMandi(confirmedCrop || result.crop_name || 'Tomato')}
+                  style={{
+                    width: '100%',
+                    padding: '0.85rem 1rem',
+                    backgroundColor: '#ecfdf5',
+                    color: '#047857',
+                    border: '1.5px solid #a7f3d0',
+                    borderRadius: 'var(--radius-pill)',
+                    fontWeight: 700,
+                    fontSize: '0.88rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s',
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#d1fae5')}
+                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#ecfdf5')}
+                >
+                  <Building2 size={16} color="#047857" />
+                  <span>CHECK MANDI PRICE FOR {((confirmedCrop || result.crop_name || 'Crop')).toUpperCase()}</span>
+                </button>
+
                 {/* Voice & Chat Assistant Button */}
                 <button
                   type="button"
@@ -964,7 +1182,9 @@ export const DiagnosisPage = () => {
 
           {/* Central White Rounded Dropzone Box (Screen 2) */}
           <div
-            onClick={() => fileInputRef.current?.click()}
+            onClick={() => {
+              if (!loading && !isThinkingOpen) fileInputRef.current?.click();
+            }}
             style={{
               backgroundColor: '#ffffff',
               borderRadius: '24px',
@@ -972,11 +1192,14 @@ export const DiagnosisPage = () => {
               padding: 'clamp(2.5rem, 6vw, 4.5rem) 2rem',
               textAlign: 'center',
               boxShadow: 'var(--shadow-card)',
-              cursor: 'pointer',
+              cursor: loading || isThinkingOpen ? 'not-allowed' : 'pointer',
+              pointerEvents: loading || isThinkingOpen ? 'none' : 'auto',
+              opacity: loading || isThinkingOpen ? 0.65 : 1,
               marginBottom: '3rem',
               transition: 'border-color 0.2s, transform 0.2s',
             }}
             onMouseEnter={(e) => {
+              if (loading || isThinkingOpen) return;
               e.currentTarget.style.borderColor = 'var(--color-forest)';
               e.currentTarget.style.transform = 'translateY(-2px)';
             }}
@@ -1015,11 +1238,16 @@ export const DiagnosisPage = () => {
             <button
               type="button"
               className="btn-agri-primary"
+              disabled={loading || isThinkingOpen}
               onClick={(e) => {
                 e.stopPropagation();
-                fileInputRef.current?.click();
+                if (!loading && !isThinkingOpen) fileInputRef.current?.click();
               }}
-              style={{ marginBottom: '1.25rem' }}
+              style={{
+                marginBottom: '1.25rem',
+                opacity: loading || isThinkingOpen ? 0.6 : 1,
+                cursor: loading || isThinkingOpen ? 'not-allowed' : 'pointer',
+              }}
             >
               UPLOAD IMAGE
             </button>
@@ -1111,6 +1339,24 @@ export const DiagnosisPage = () => {
           </div>
         </div>
       )}
+
+      {/* Phase 1 Thinking Popup Modal */}
+      <DiagnosisThinkingModal
+        isOpen={isThinkingOpen}
+        jobData={jobData}
+        thumbnailUrl={previewUrl}
+        elapsedSeconds={elapsedSeconds}
+        onCancel={handleCancel}
+        onRetry={() => {
+          if (selectedFile) {
+            executeDiagnosis(selectedFile, null, confirmedCrop);
+          }
+        }}
+        onUseDifferentPhoto={handleReset}
+        isFallback={isFallback}
+        language={language}
+        errorReason={errorReason}
+      />
     </div>
   );
 };

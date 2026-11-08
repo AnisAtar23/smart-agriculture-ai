@@ -1,0 +1,824 @@
+file:line or key,language,current text,category,proposed plain text,risk,why
+frontend/index.html:7,en,AgriVision AI — Smart Agriculture Assistant & Marketplace,fine,AgriVision AI — Smart Agriculture Assistant & Marketplace,low,Clean farmer-friendly UI text
+frontend/index.html:8,en,"AI Crop Disease Diagnosis, NASA POWER Environmental Outbreak Prediction, Evidence-Ranked Guidance, Verified Agri Marketplace, and Expert Consultation.",must-stay,"Smart crop care, weather-based outbreak forecasts, safe university treatment advice, and direct expert help.",high,Mixes critical safety/certainty message with technical terms: nasa power
+frontend/src/App.jsx:125,en,Kisan AI • Voice & Chat,fine,Kisan AI • Voice & Chat,low,Clean farmer-friendly UI text
+frontend/src/components/AuthModal.jsx:95,en,Full Name,fine,Full Name,low,Clean farmer-friendly UI text
+frontend/src/components/AuthModal.jsx:100 [placeholder],en,e.g. Ramesh Patel,fine,e.g. Ramesh Patel,low,Clean farmer-friendly UI text
+frontend/src/components/AuthModal.jsx:108,en,Phone Number,fine,Phone Number,low,Clean farmer-friendly UI text
+frontend/src/components/AuthModal.jsx:112 [placeholder],en,+91-9876543210,fine,+91-9876543210,low,Clean farmer-friendly UI text
+frontend/src/components/AuthModal.jsx:118,en,Account Role,fine,Account Role,low,Clean farmer-friendly UI text
+frontend/src/components/AuthModal.jsx:124,en,Farmer / Cultivator,fine,Farmer / Cultivator,low,Clean farmer-friendly UI text
+frontend/src/components/AuthModal.jsx:125,en,Verified Agri-Input Dealer,fine,Verified Agri-Input Dealer,low,Clean farmer-friendly UI text
+frontend/src/components/AuthModal.jsx:126,en,Plant Pathologist / Agronomist,must-stay,Plant Pathologist / Agronomist,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/components/AuthModal.jsx:133,en,Email Address,fine,Email Address,low,Clean farmer-friendly UI text
+frontend/src/components/AuthModal.jsx:137 [placeholder],en,farmer.rajesh@agriai.org,fine,farmer.rajesh@agriai.org,low,Clean farmer-friendly UI text
+frontend/src/components/AuthModal.jsx:145,en,Password,fine,Password,low,Clean farmer-friendly UI text
+frontend/src/components/AuthModal.jsx:149 [placeholder],en,••••••••,fine,••••••••,low,Clean farmer-friendly UI text
+frontend/src/components/CartDrawer.jsx:61 [toast],en,Item removed from cart.,fine,Item removed from cart.,low,Clean farmer-friendly UI text
+frontend/src/components/CartDrawer.jsx:68 [toast],en,Order confirmed! Dealer coordination dispatched.,fine,Order confirmed! Dealer coordination dispatched.,low,Clean farmer-friendly UI text
+frontend/src/components/CartDrawer.jsx:278 [title],en,Remove item,fine,Remove item,low,Clean farmer-friendly UI text
+frontend/src/components/CartDrawer.jsx:301,en,Subtotal,fine,Subtotal,low,Clean farmer-friendly UI text
+frontend/src/components/CartDrawer.jsx:306,en,Shipping,fine,Shipping,low,Clean farmer-friendly UI text
+frontend/src/components/CartDrawer.jsx:307,en,Free,fine,Free,low,Clean farmer-friendly UI text
+frontend/src/components/CartDrawer.jsx:311,en,Total,fine,Total,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:41 (mr.heading),mr,तुमच्या फोटोचे विश्लेषण करत आहे,fine,तुमच्या फोटोचे विश्लेषण करत आहे,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:42 (mr.subheading),mr,आमचे AI निदान मॉडेल आणि कृषी तज्ज्ञ प्रणाली तुमच्या पिकाच्या पानांची तपासणी करत आहेत.,fine,आमचे AI निदान मॉडेल आणि कृषी तज्ज्ञ प्रणाली तुमच्या पिकाच्या पानांची तपासणी करत आहेत.,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:43 (mr.photoQuality),mr,फोटो गुणवत्ता तपासणी,fine,फोटो गुणवत्ता तपासणी,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:44 (mr.cropId),mr,पीक ओळख,fine,पीक ओळख,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:45 (mr.diseaseAnalysis),mr,रोग निदान आणि विश्लेषण,fine,रोग निदान आणि विश्लेषण,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:46 (mr.weatherCheck),mr,स्थानिक हवामान तपासणी,fine,स्थानिक हवामान तपासणी,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:47 (mr.treatmentAdvice),mr,उपचार आणि व्यवस्थापन सल्ला,fine,उपचार आणि व्यवस्थापन सल्ला,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:48 (mr.pending),mr,प्रतीक्षेत,fine,प्रतीक्षेत,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:49 (mr.active),mr,प्रगतीपथावर,fine,प्रगतीपथावर,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:50 (mr.done),mr,पूर्ण झाले,fine,पूर्ण झाले,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:51 (mr.skipped),mr,वगळले,fine,वगळले,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:52 (mr.failed),mr,अयशस्वी,fine,अयशस्वी,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:53 (mr.elapsed),mr,वेळ,fine,वेळ,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:54 (mr.cancel),mr,विश्लेषण रद्द करा,fine,विश्लेषण रद्द करा,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:55 (mr.workingOnIt),mr,काम सुरू आहे...,fine,काम सुरू आहे...,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:56 (mr.honestFallbackNote),mr,निदान प्रणालीशी जोडत आहे. थेट टप्पा प्रगती लवकरच दिसेल.,fine,निदान प्रणालीशी जोडत आहे. थेट टप्पा प्रगती लवकरच दिसेल.,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:57 (mr.slowWarning),mr,अजूनही काम सुरू आहे. मंद इंटरनेट कनेक्शन किंवा व्यस्त सर्व्हरमुळे वेळ लागू शकतो.,fine,अजूनही काम सुरू आहे. मंद इंटरनेट कनेक्शन किंवा व्यस्त सर्व्हरमुळे वेळ लागू शकतो.,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:58 (mr.timedOut),mr,विश्लेषण वेळेत पूर्ण झाले नाही (६० सेकंद). कृपया इंटरनेट तपासा किंवा पुन्हा प्रयत्न करा.,fine,विश्लेषण वेळेत पूर्ण झाले नाही (६० सेकंद). कृपया इंटरनेट तपासा किंवा पुन्हा प्रयत्न करा.,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:59 (mr.retry),mr,पुन्हा प्रयत्न करा,fine,पुन्हा प्रयत्न करा,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:60 (mr.useDifferentPhoto),mr,दुसरा फोटो वापरा,fine,दुसरा फोटो वापरा,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:61 (mr.retrying),mr,पुन्हा सुरू करत आहे...,fine,पुन्हा सुरू करत आहे...,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:62 (mr.escHint),mr,रद्द करण्यासाठी Esc दाबा,fine,रद्द करण्यासाठी Esc दाबा,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:65 (hi.heading),hi,आपकी फोटो का विश्लेषण किया जा रहा है,fine,आपकी फोटो का विश्लेषण किया जा रहा है,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:66 (hi.subheading),hi,हमारा AI डायग्नोस्टिक पाइपलाइन और कृषि विशेषज्ञ सिस्टम आपकी पत्ती की जांच कर रहा है।,fine,हमारा AI डायग्नोस्टिक पाइपलाइन और कृषि विशेषज्ञ सिस्टम आपकी पत्ती की जांच कर रहा है।,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:67 (hi.photoQuality),hi,फोटो गुणवत्ता जांच,fine,फोटो गुणवत्ता जांच,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:68 (hi.cropId),hi,फसल की पहचान,fine,फसल की पहचान,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:69 (hi.diseaseAnalysis),hi,रोग निदान और विश्लेषण,fine,रोग निदान और विश्लेषण,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:70 (hi.weatherCheck),hi,स्थानीय मौसम जांच,fine,स्थानीय मौसम जांच,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:71 (hi.treatmentAdvice),hi,उपचार और प्रबंधन सलाह,fine,उपचार और प्रबंधन सलाह,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:72 (hi.pending),hi,प्रतीक्षारत,fine,प्रतीक्षारत,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:73 (hi.active),hi,प्रगति पर,fine,प्रगति पर,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:74 (hi.done),hi,पूर्ण हुआ,fine,पूर्ण हुआ,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:75 (hi.skipped),hi,छोड़ा गया,fine,छोड़ा गया,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:76 (hi.failed),hi,विफल,fine,विफल,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:77 (hi.elapsed),hi,बीता समय,fine,बीता समय,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:78 (hi.cancel),hi,विश्लेषण रद्द करें,fine,विश्लेषण रद्द करें,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:79 (hi.workingOnIt),hi,काम जारी है...,fine,काम जारी है...,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:80 (hi.honestFallbackNote),hi,डायग्नोस्टिक इंजन से जुड़ रहे हैं। लाइव चरण प्रगति जल्द दिखाई देगी।,fine,डायग्नोस्टिक इंजन से जुड़ रहे हैं। लाइव चरण प्रगति जल्द दिखाई देगी।,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:81 (hi.slowWarning),hi,अभी भी काम जारी है। धीमे इंटरनेट कनेक्शन या व्यस्त सर्वर पर अधिक समय लग सकता है।,fine,अभी भी काम जारी है। धीमे इंटरनेट कनेक्शन या व्यस्त सर्वर पर अधिक समय लग सकता है।,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:82 (hi.timedOut),hi,विश्लेषण में अपेक्षा से अधिक समय लग रहा है (60s)। कृपया कनेक्शन जांचें या पुनः प्रयास करें।,fine,विश्लेषण में अपेक्षा से अधिक समय लग रहा है (60s)। कृपया कनेक्शन जांचें या पुनः प्रयास करें।,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:83 (hi.retry),hi,पुनः प्रयास करें,fine,पुनः प्रयास करें,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:84 (hi.useDifferentPhoto),hi,दूसरी फोटो चुनें,fine,दूसरी फोटो चुनें,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:85 (hi.retrying),hi,पुनः प्रयास जारी है...,fine,पुनः प्रयास जारी है...,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:86 (hi.escHint),hi,रद्द करने के लिए Esc दबाएं,fine,रद्द करने के लिए Esc दबाएं,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:17 [heading],en,Analyzing your photo,fine,Analyzing your photo,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:18 [subheading],en,Our AI diagnostic pipeline and agronomic engines are assessing your crop leaf.,technical,Our assistant is checking your photo and reviewing crop advice.,high,Contains technical model/framework/system jargon: pipeline
+frontend/src/components/DiagnosisThinkingModal.jsx:41 [heading],en,तुमच्या फोटोचे विश्लेषण करत आहे,fine,तुमच्या फोटोचे विश्लेषण करत आहे,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:42 [subheading],en,आमचे AI निदान मॉडेल आणि कृषी तज्ज्ञ प्रणाली तुमच्या पिकाच्या पानांची तपासणी करत आहेत.,fine,आमचे AI निदान मॉडेल आणि कृषी तज्ज्ञ प्रणाली तुमच्या पिकाच्या पानांची तपासणी करत आहेत.,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:65 [heading],en,आपकी फोटो का विश्लेषण किया जा रहा है,fine,आपकी फोटो का विश्लेषण किया जा रहा है,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:66 [subheading],en,हमारा AI डायग्नोस्टिक पाइपलाइन और कृषि विशेषज्ञ सिस्टम आपकी पत्ती की जांच कर रहा है।,fine,हमारा AI डायग्नोस्टिक पाइपलाइन और कृषि विशेषज्ञ सिस्टम आपकी पत्ती की जांच कर रहा है।,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:279 [alt],en,Submitted leaf thumbnail,fine,Submitted leaf thumbnail,low,Clean farmer-friendly UI text
+frontend/src/components/DiagnosisThinkingModal.jsx:622,en,Analysis Warning,must-stay,Analysis Warning,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/components/FarmerVoiceChatbot.jsx:600,en,Field Intake,fine,Field Intake,low,Clean farmer-friendly UI text
+frontend/src/components/FarmerVoiceChatbot.jsx:629,en,English,fine,English,low,Clean farmer-friendly UI text
+frontend/src/components/FarmerVoiceChatbot.jsx:630,en,हिंदी,fine,हिंदी,low,Clean farmer-friendly UI text
+frontend/src/components/FarmerVoiceChatbot.jsx:631,en,मराठी,fine,मराठी,low,Clean farmer-friendly UI text
+frontend/src/components/FarmerVoiceChatbot.jsx:663 [title],en,New Conversation,fine,New Conversation,low,Clean farmer-friendly UI text
+frontend/src/components/FarmerVoiceChatbot.jsx:719,en,Diagnosis Linked:,fine,Diagnosis Linked:,low,Clean farmer-friendly UI text
+frontend/src/components/FarmerVoiceChatbot.jsx:750,en,Save anonymized crop context (Consent),fine,Save anonymized crop context (Consent),low,Clean farmer-friendly UI text
+frontend/src/components/FarmerVoiceChatbot.jsx:942,en,Verified:,fine,Verified:,low,Clean farmer-friendly UI text
+frontend/src/components/FarmerVoiceChatbot.jsx:1294 [title],en,Send Message,fine,Send Message,low,Clean farmer-friendly UI text
+frontend/src/components/FeatureBand.jsx:18 [title],en,Evidence-Ranked Recommendations,fine,Evidence-Ranked Recommendations,low,Clean farmer-friendly UI text
+frontend/src/components/FeatureBand.jsx:19 [desc],en,Treatments derived strictly from peer-reviewed ICAR field trials and registered CIBRC regulatory standards.,technical,Treatments derived strictly from peer-reviewed ICAR field trials and registered government-approved pesticide list regulatory standards.,medium,Contains technical model/framework/system jargon: cibrc
+frontend/src/components/FeatureBand.jsx:23 [title],en,Meteorological Risk Telemetry,fine,Meteorological Risk Telemetry,low,Clean farmer-friendly UI text
+frontend/src/components/FeatureBand.jsx:24 [desc],en,Anticipates foliar moisture and thermal spikes before pathogen lesions manifest visibly across the canopy.,fine,Anticipates foliar moisture and thermal spikes before pathogen lesions manifest visibly across the canopy.,low,Clean farmer-friendly UI text
+frontend/src/components/FeatureBand.jsx:28 [title],en,Human-in-the-Loop Expert Fallback,must-stay,Help from Agricultural Experts,high,Mixes critical safety/certainty message with technical terms: fallback
+frontend/src/components/FeatureBand.jsx:29 [desc],en,Automatic escalation to university pathologists whenever diagnostic confidence falls below 70%.,must-stay,Automatic escalation to university pathologists whenever diagnostic confidence falls below 70%.,medium,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/components/Footer.jsx:46,en,- AGRI,fine,- AGRI,low,Clean farmer-friendly UI text
+frontend/src/components/Footer.jsx:47,en,AI,fine,AI,low,Clean farmer-friendly UI text
+frontend/src/components/Footer.jsx:63 [label],en,Disease Detection,fine,Disease Detection,low,Clean farmer-friendly UI text
+frontend/src/components/Footer.jsx:64 [label],en,Risk Analysis,fine,Risk Analysis,low,Clean farmer-friendly UI text
+frontend/src/components/Footer.jsx:65 [label],en,Treatment Guidance,fine,Treatment Guidance,low,Clean farmer-friendly UI text
+frontend/src/components/Footer.jsx:66 [label],en,Agri Marketplace,fine,Agri Marketplace,low,Clean farmer-friendly UI text
+frontend/src/components/Footer.jsx:67 [label],en,Expert Consultation,must-stay,Expert Consultation,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/components/Footer.jsx:102 [label],en,Knowledge Hub,fine,Knowledge Hub,low,Clean farmer-friendly UI text
+frontend/src/components/Footer.jsx:103 [label],en,About Agri AI,fine,About Agri AI,low,Clean farmer-friendly UI text
+frontend/src/components/Footer.jsx:104 [label],en,Regional Field Insights,fine,Regional Field Insights,low,Clean farmer-friendly UI text
+frontend/src/components/Footer.jsx:147,en,© 2026 Agri AI (Tech Coders). Department of Computer Science & Engineering.,fine,© 2026 Agri AI (Tech Coders). Department of Computer Science & Engineering.,low,Clean farmer-friendly UI text
+frontend/src/components/Footer.jsx:148,en,B.Tech Capstone Project · Guided by Prof. Mrs. Amruta A. Chitari,fine,B.Tech Capstone Project · Guided by Prof. Mrs. Amruta A. Chitari,low,Clean farmer-friendly UI text
+frontend/src/components/ModuleGrid.jsx:14 [title],en,AI Crop Diagnosis,fine,AI Crop Diagnosis,low,Clean farmer-friendly UI text
+frontend/src/components/ModuleGrid.jsx:15 [desc],en,Dual-stage CNN pathogen classification & YOLO lesion localization with automatic confidence gating.,must-stay,Smart plant disease detection and leaf damage analysis with expert verification.,high,"Mixes critical safety/certainty message with technical terms: cnn, yolo, dual-stage"
+frontend/src/components/ModuleGrid.jsx:22 [title],en,Environmental Risk,fine,Environmental Risk,low,Clean farmer-friendly UI text
+frontend/src/components/ModuleGrid.jsx:23 [desc],en,NASA POWER satellite weather telemetry ingested into XGBoost microclimate outbreak models.,technical,weather forecast satellite weather telemetry ingested into XGBoost microclimate outbreak models.,medium,Contains technical model/framework/system jargon: nasa power
+frontend/src/components/ModuleGrid.jsx:30 [title],en,Smart Guidance,fine,Smart Guidance,low,Clean farmer-friendly UI text
+frontend/src/components/ModuleGrid.jsx:31 [desc],en,"CIBRC-approved organic, biological, and conventional management options ranked by field efficacy.",technical,"government-approved pesticide list-approved organic, biological, and conventional management options ranked by field efficacy.",medium,Contains technical model/framework/system jargon: cibrc
+frontend/src/components/ModuleGrid.jsx:38 [title],en,Agri Marketplace,fine,Agri Marketplace,low,Clean farmer-friendly UI text
+frontend/src/components/ModuleGrid.jsx:39 [desc],en,Direct catalog strictly mapped to validated guidance. Compare multi-seller prices and delivery.,fine,Direct catalog strictly mapped to validated guidance. Compare multi-seller prices and delivery.,low,Clean farmer-friendly UI text
+frontend/src/components/ModuleGrid.jsx:46 [title],en,Expert Connect,must-stay,Expert Connect,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/components/ModuleGrid.jsx:47 [desc],en,Low-confidence diagnostic specimens escalate to certified agronomists with complete triage records.,must-stay,Low-confidence diagnostic specimens escalate to certified agronomists with complete triage records.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/components/ModuleGrid.jsx:136,en,Explore,fine,Explore,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:40 [label],en,Home,fine,Home,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:41 [label],en,Diagnose,fine,Diagnose,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:42 [label],en,Mandi Prices,fine,Mandi Prices,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:43 [label],en,Coverage,technical,Coverage,medium,Contains technical model/framework/system jargon: rag
+frontend/src/components/Navbar.jsx:44 [label],en,Marketplace,fine,Marketplace,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:45 [label],en,Knowledge,fine,Knowledge,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:46 [label],en,Experts,fine,Experts,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:47 [label],en,About,fine,About,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:64,en,- AGRI,fine,- AGRI,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:65,en,AI,fine,AI,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:72 [aria-label],en,Main Navigation,fine,Main Navigation,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:95 [title],en,Ask Kisan AI (Voice & Chat),fine,Ask Kisan AI (Voice & Chat),low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:96 [aria-label],en,Kisan AI Chatbot,fine,Kisan AI Chatbot,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:111 [title],en,Search knowledge & products,fine,Search knowledge & products,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:112 [aria-label],en,Search,fine,Search,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:126,en,Cart,fine,Cart,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:138 [aria-label],en,Profile,fine,Profile,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:154 [aria-label],en,Toggle menu,fine,Toggle menu,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:196 [aria-label],en,Mobile Bottom Navigation,fine,Mobile Bottom Navigation,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:203,en,Home,fine,Home,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:212,en,Diagnose,fine,Diagnose,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:221,en,Shop,fine,Shop,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:230,en,Learn,fine,Learn,low,Clean farmer-friendly UI text
+frontend/src/components/Navbar.jsx:239,en,Experts,fine,Experts,low,Clean farmer-friendly UI text
+frontend/src/components/PhotoCarousel.jsx:88 [aria-label],en,Previous crop,fine,Previous crop,low,Clean farmer-friendly UI text
+frontend/src/components/PhotoCarousel.jsx:110 [aria-label],en,Next crop,fine,Next crop,low,Clean farmer-friendly UI text
+frontend/src/components/PostCard.jsx:109,en,Read Clinical Guide,fine,Read Clinical Guide,low,Clean farmer-friendly UI text
+frontend/src/context/AppContext.jsx:161 [toast],en,Logged out successfully.,fine,Logged out successfully.,low,Clean farmer-friendly UI text
+frontend/src/pages/AboutPage.jsx:71 [alt],en,Farmer holding tablet in modern field,fine,Farmer holding tablet in modern field,low,Clean farmer-friendly UI text
+frontend/src/pages/AboutPage.jsx:206,en,Prof. Mrs. Amruta A. Chitari,fine,Prof. Mrs. Amruta A. Chitari,low,Clean farmer-friendly UI text
+frontend/src/pages/ContactPage.jsx:76,en,Help & Contact,fine,Help & Contact,low,Clean farmer-friendly UI text
+frontend/src/pages/ContactPage.jsx:77,en,COMMUNICATION & ESCALATION CHANNELS,fine,COMMUNICATION & ESCALATION CHANNELS,low,Clean farmer-friendly UI text
+frontend/src/pages/ContactPage.jsx:112,en,AGRONOMIC TRIAGE,fine,AGRONOMIC TRIAGE,low,Clean farmer-friendly UI text
+frontend/src/pages/ContactPage.jsx:137,en,Launch Expert Connect,must-stay,Launch Expert Connect,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/ContactPage.jsx:155,en,CAPSTONE RESEARCH LAB,fine,CAPSTONE RESEARCH LAB,low,Clean farmer-friendly UI text
+frontend/src/pages/ContactPage.jsx:170,en,Prof. Mrs. Amruta A. Chitari,fine,Prof. Mrs. Amruta A. Chitari,low,Clean farmer-friendly UI text
+frontend/src/pages/ContactPage.jsx:174,en,smartagriculture.capstone@gmail.com,fine,smartagriculture.capstone@gmail.com,low,Clean farmer-friendly UI text
+frontend/src/pages/ContactPage.jsx:184,en,Email Capstone Team,fine,Email Capstone Team,low,Clean farmer-friendly UI text
+frontend/src/pages/ContactPage.jsx:193,en,Direct Inquiries,fine,Direct Inquiries,low,Clean farmer-friendly UI text
+frontend/src/pages/ContactPage.jsx:249,en,Send Direct Mail,fine,Send Direct Mail,low,Clean farmer-friendly UI text
+frontend/src/pages/ContactPage.jsx:259,en,Clarifications & Methodologies,fine,Clarifications & Methodologies,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:181,en,Supported Crops,fine,Supported Crops,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:215,en,Beta Models,fine,Beta Models,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:249,en,Total Tracked Crops,fine,Total Tracked Crops,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:283,en,Agro-Climatic Zones,fine,Agro-Climatic Zones,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:335,en,Diagnostic Model Matrix,fine,Diagnostic Model Matrix,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:356,en,Sowing & Crop Calendars,fine,Sowing & Crop Calendars,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:377,en,Farmer Review Queue,fine,Farmer Review Queue,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:441 [placeholder],en,Search crop or Marathi name...,fine,Search crop or Marathi name...,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:476,en,Clinical Diagnostic Safety Standard:,must-stay,Clinical Diagnostic Safety Standard:,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/CoveragePage.jsx:476,en,Crops tagged as,fine,Crops tagged as,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:476,en,Supported,fine,Supported,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:478,en,Unsupported,must-stay,Unsupported,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/CoveragePage.jsx:554,en,Disease Classes:,fine,Disease Classes:,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:558,en,Dataset Samples:,fine,Dataset Samples:,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:564,en,Measured Accuracy:,technical,Measured Accuracy:,medium,Contains technical model/framework/system jargon: technical metric
+frontend/src/pages/CoveragePage.jsx:570,en,Architecture:,fine,Architecture:,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:605,en,Diagnose Foliar Leaf,fine,Diagnose Foliar Leaf,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:628,en,Connect with Agronomist,must-stay,Connect with Agronomist,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/CoveragePage.jsx:658,en,Crop,fine,Crop,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:659,en,Season,fine,Season,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:660,en,Optimal Sowing Window,fine,Optimal Sowing Window,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:661,en,Harvest Window,must-stay,Harvest Window,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/CoveragePage.jsx:662,en,Recommended Cultivars,fine,Recommended Cultivars,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:775 [placeholder],en,e.g. Tomato,fine,e.g. Tomato,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:788 [placeholder],en,e.g. Chilli / Sugarcane,fine,e.g. Chilli / Sugarcane,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:803 [placeholder],en,e.g. Early Blight,fine,e.g. Early Blight,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:815 [placeholder],en,e.g. Leaf Curl Virus,fine,e.g. Leaf Curl Virus,low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:829 [placeholder],en,"Describe leaf symptoms, field conditions, or why the diagnosis was inaccurate...",fine,"Describe leaf symptoms, field conditions, or why the diagnosis was inaccurate...",low,Clean farmer-friendly UI text
+frontend/src/pages/CoveragePage.jsx:842,en,Explicit Consent:,fine,Explicit Consent:,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:46,en,Design Reference,fine,Design Reference,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:47,en,SPECIFICATION V1.0,fine,SPECIFICATION V1.0,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:62,en,01. Chromatic Foundations,fine,01. Chromatic Foundations,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:63,en,Tailored Color Palette,fine,Tailored Color Palette,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:106,en,02. Editorial Hierarchy,fine,02. Editorial Hierarchy,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:107,en,Display & Body Typography,fine,Display & Body Typography,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:112,en,"Page Display Title — clamp(3.5rem, 9vw, 8rem)",fine,"Page Display Title — clamp(3.5rem, 9vw, 8rem)",low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:119,en,"Tracked Labels & Buttons — Uppercase, letter-spacing 0.25em",fine,"Tracked Labels & Buttons — Uppercase, letter-spacing 0.25em",low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:121,en,PHYTOPHTHORA INFESTANS,fine,PHYTOPHTHORA INFESTANS,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:122,en,CIBRC REGISTERED OPTION,technical,government-approved pesticide list REGISTERED OPTION,medium,Contains technical model/framework/system jargon: cibrc
+frontend/src/pages/DesignSystemShowcasePage.jsx:123,en,SATELLITE TELEMETRY,fine,SATELLITE TELEMETRY,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:128,en,"Body Text — Inter 400 & 700, 16px minimum",fine,"Body Text — Inter 400 & 700, 16px minimum",low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:139,en,03. Interactive Controls,fine,03. Interactive Controls,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:140,en,Button System,fine,Button System,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:169,en,Start,fine,Start,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:170,en,Diagnosis,fine,Diagnosis,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:173,en,Circular CTA Button,fine,Circular CTA Button,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:185,en,04. Classification & Audit Flags,fine,04. Classification & Audit Flags,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:186,en,Badges & Simulation Badges,fine,Badges & Simulation Badges,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:193,en,Grade A Efficacy,fine,Grade A Efficacy,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:194,en,Organic Certified,fine,Organic Certified,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:195,en,Severe Outbreak,fine,Severe Outbreak,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:196,en,Moderate Risk,fine,Moderate Risk,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:199,en,Audit Policy:,fine,Audit Policy:,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:199,en,"Every simulated value produced by untrained models carries a visible Amber ""Simulated"" badge in the UI and",must-stay,"Every simulated value produced by untrained models carries a visible Amber ""Simulated"" badge in the UI and",low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/DesignSystemShowcasePage.jsx:199,en,is_simulated: true,fine,is_simulated: true,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:207,en,05. Diagnostic Telemetry,fine,05. Diagnostic Telemetry,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:208,en,ConfidenceRing Component,fine,ConfidenceRing Component,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:216,en,Automated Threshold Routing,fine,Automated Threshold Routing,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:228,en,06. Inputs & Selectors,fine,06. Inputs & Selectors,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:229,en,Form Elements,fine,Form Elements,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:236 [placeholder],en,"e.g. 18.5204° N, 73.8567° E",fine,"e.g. 18.5204° N, 73.8567° E",low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:245 [label],en,Tomato (Solanum lycopersicum),fine,Tomato (Solanum lycopersicum),low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:246 [label],en,Potato (Solanum tuberosum),fine,Potato (Solanum tuberosum),low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:247 [label],en,Pepper Bell (Capsicum annuum),fine,Pepper Bell (Capsicum annuum),low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:257,en,07. Services Section Mapping,fine,07. Services Section Mapping,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:258,en,ModuleGrid (01 — 05),fine,ModuleGrid (01 — 05),low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:266,en,08. About Section Mapping,fine,08. About Section Mapping,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:267,en,FeatureBand,fine,FeatureBand,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:275,en,09. Services-2 Section Mapping,fine,09. Services-2 Section Mapping,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:276,en,PhotoCarousel (Crops We Cover),fine,PhotoCarousel (Crops We Cover),low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:284,en,10. Recent Posts Mapping,technical,10. Recent Posts Mapping,medium,Contains technical model/framework/system jargon: ece
+frontend/src/pages/DesignSystemShowcasePage.jsx:285,en,PostCard (Knowledge Hub),fine,PostCard (Knowledge Hub),low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:290 [title],en,Early Blight Management: Concentric Lesion Diagnostic Guide,fine,Early Blight Management: Concentric Lesion Diagnostic Guide,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:296 [title],en,Phytophthora infestans Outbreak Forecasting with NASA POWER,technical,Phytophthora infestans Outbreak Forecasting with weather forecast,medium,Contains technical model/framework/system jargon: nasa power
+frontend/src/pages/DesignSystemShowcasePage.jsx:302 [title],en,Xanthomonas campestris: Copper Hydroxide vs Bacillus subtilis,fine,Xanthomonas campestris: Copper Hydroxide vs Bacillus subtilis,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:312,en,11. Commerce Catalog Card,fine,11. Commerce Catalog Card,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:313,en,ProductCard (Hover Scale & Rising Quick Add),fine,ProductCard (Hover Scale & Rising Quick Add),low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:346,en,12. Floating & Parallax Geometry,fine,12. Floating & Parallax Geometry,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:347,en,FloatingImage (3rem Corners),fine,FloatingImage (3rem Corners),low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:362,en,@keyframes float + Parallax,fine,@keyframes float + Parallax,low,Clean farmer-friendly UI text
+frontend/src/pages/DesignSystemShowcasePage.jsx:364,en,prefers-reduced-motion,fine,prefers-reduced-motion,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:260 [toast],en,Could not load sample leaf.,must-stay,Could not load sample leaf.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/DiagnosisPage.jsx:274 [toast],en,Analysis cancelled.,fine,Analysis cancelled.,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:311 [label],en,Photo quality check,fine,Photo quality check,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:312 [label],en,Crop identification,fine,Crop identification,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:313 [label],en,Disease analysis,fine,Disease analysis,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:314 [label],en,Local weather check,fine,Local weather check,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:315 [label],en,Treatment advice,fine,Treatment advice,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:353 [toast],en,Analysis complete!,fine,Analysis complete!,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:383 [toast],en,Clinical diagnosis complete!,fine,Clinical diagnosis complete!,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:421 [toast],en,Clinical diagnosis complete!,fine,Clinical diagnosis complete!,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:478,en,Results,fine,Results,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:491,en,Diagnose Another Leaf,fine,Diagnose Another Leaf,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:528 [alt],en,Analyzed leaf specimen,fine,Analyzed leaf specimen,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:577 [alt],en,Crop angle,fine,Crop angle,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:604,en,Field Photo Check:,fine,Field Photo Check:,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:725,en,-- All Supported Crops --,fine,-- All Supported Crops --,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:813,en,Diagnostic Confidence:,must-stay,Diagnostic Confidence:,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/DiagnosisPage.jsx:835,en,Low Diagnostic Confidence:,must-stay,Low Diagnostic Confidence:,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/DiagnosisPage.jsx:843,en,Severity Level,fine,Severity Level,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:854,en,Crop Risk Level,fine,Crop Risk Level,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:882,en,Preference Filter,fine,Preference Filter,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:960,en,Weather & Spray Safety Window,must-stay,Weather & Spray Safety Window,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/DiagnosisPage.jsx:962,en,Kolhapur / Maharashtra,fine,Kolhapur / Maharashtra,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:966,en,Temp,fine,Temp,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:967,en,28°C,fine,28°C,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:970,en,Humidity,fine,Humidity,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:971,en,72%,fine,72%,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:974,en,Rain Probability,fine,Rain Probability,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:975,en,15% (Low),must-stay,15% (Low),medium,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/DiagnosisPage.jsx:980,en,Safe Foliar Spray Window: Low rain probability in next 24h. No rain washoff hazard.,must-stay,Safe Foliar Spray Window: Low rain probability in next 24h. No rain washoff hazard.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/DiagnosisPage.jsx:986,en,"Verified against ICAR Package of Practices, CIB&RC Chemical Registry & Bharat GAP standards",technical,Advice follows agricultural university guidance and approved government lists.,medium,"Contains technical model/framework/system jargon: package of practices, cib&rc, bharat gap"
+frontend/src/pages/DiagnosisPage.jsx:1002,en,VIEW TREATMENT RECOMMENDATIONS,fine,VIEW TREATMENT RECOMMENDATIONS,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:1057,en,ASK KISAN AI ABOUT THIS DIAGNOSIS (VOICE & CHAT),fine,ASK KISAN AI ABOUT THIS DIAGNOSIS (VOICE & CHAT),low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:1111,en,Supported Crops Notice:,fine,Supported Crops Notice:,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:1111,en,Current vision model currently supports,fine,Current vision model currently supports,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:1111,en,"Pepper, Potato, and Tomato",fine,"Pepper, Potato, and Tomato",low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:1174,en,"Take close-up photos of leaves showing symptoms (spots, wilting, discoloration).",fine,"Take close-up photos of leaves showing symptoms (spots, wilting, discoloration).",low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:1175,en,Ensure good daytime lighting and avoid heavy shadows or glare.,technical,Ensure good daytime lighting and avoid heavy shadows or glare.,medium,Contains technical model/framework/system jargon: ood
+frontend/src/pages/DiagnosisPage.jsx:1176,en,Keep the leaf centered and in sharp focus.,fine,Keep the leaf centered and in sharp focus.,low,Clean farmer-friendly UI text
+frontend/src/pages/DiagnosisPage.jsx:1177,en,"Supported formats: JPG, PNG, WEBP up to 5MB.",fine,"Supported formats: JPG, PNG, WEBP up to 5MB.",low,Clean farmer-friendly UI text
+frontend/src/pages/ExpertConnectPage.jsx:146 [placeholder],en,Search experts...,fine,Search experts...,low,Clean farmer-friendly UI text
+frontend/src/pages/ExpertConnectPage.jsx:367 [placeholder],en,Ask your agricultural question...,fine,Ask your agricultural question...,low,Clean farmer-friendly UI text
+frontend/src/pages/HomePage.jsx:34 [title],en,Disease Detection,fine,Disease Detection,low,Clean farmer-friendly UI text
+frontend/src/pages/HomePage.jsx:35 [desc],en,Upload image and identify diseases,fine,Upload image and identify diseases,low,Clean farmer-friendly UI text
+frontend/src/pages/HomePage.jsx:41 [title],en,Risk Analysis,fine,Risk Analysis,low,Clean farmer-friendly UI text
+frontend/src/pages/HomePage.jsx:42 [desc],en,Predict crop risk and yield impact,fine,Predict crop risk and yield impact,low,Clean farmer-friendly UI text
+frontend/src/pages/HomePage.jsx:48 [title],en,Treatment Guidance,fine,Treatment Guidance,low,Clean farmer-friendly UI text
+frontend/src/pages/HomePage.jsx:49 [desc],en,Get scientific recommendations,technical,Get scientific recommendations,medium,Contains technical model/framework/system jargon: technical metric
+frontend/src/pages/HomePage.jsx:55 [title],en,Agri Marketplace,fine,Agri Marketplace,low,Clean farmer-friendly UI text
+frontend/src/pages/HomePage.jsx:56 [desc],en,"Buy fertilizers, seeds and more",fine,"Buy fertilizers, seeds and more",low,Clean farmer-friendly UI text
+frontend/src/pages/HomePage.jsx:62 [title],en,Expert Consultation,must-stay,Expert Consultation,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/HomePage.jsx:63 [desc],en,Connect with agriculture experts,fine,Connect with agriculture experts,low,Clean farmer-friendly UI text
+frontend/src/pages/HomePage.jsx:158,en,DIAGNOSE MY CROP,fine,DIAGNOSE MY CROP,low,Clean farmer-friendly UI text
+frontend/src/pages/HomePage.jsx:197 [alt],en,Farmer in healthy sunlit crop field,fine,Farmer in healthy sunlit crop field,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:195 [label],en,Moderate,fine,Moderate,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:196 [label],en,High,must-stay,High,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/InsightsPage.jsx:197 [label],en,Critical,fine,Critical,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:198 [label],en,High,must-stay,High,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/InsightsPage.jsx:199 [label],en,Moderate,fine,Moderate,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:200 [label],en,Low,must-stay,Low,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/InsightsPage.jsx:209 [label],en,Moderate,fine,Moderate,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:210 [label],en,High,must-stay,High,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/InsightsPage.jsx:211 [label],en,Critical,fine,Critical,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:212 [label],en,Critical,fine,Critical,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:213 [label],en,High,must-stay,High,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/InsightsPage.jsx:214 [label],en,Moderate,fine,Moderate,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:223 [label],en,High,must-stay,High,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/InsightsPage.jsx:224 [label],en,Critical,fine,Critical,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:225 [label],en,Critical,fine,Critical,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:226 [label],en,Critical,fine,Critical,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:227 [label],en,High,must-stay,High,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/InsightsPage.jsx:228 [label],en,Moderate,fine,Moderate,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:237 [label],en,Low,must-stay,Low,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/InsightsPage.jsx:238 [label],en,Moderate,fine,Moderate,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:239 [label],en,High,must-stay,High,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/InsightsPage.jsx:240 [label],en,Moderate,fine,Moderate,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:241 [label],en,Low,must-stay,Low,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/InsightsPage.jsx:242 [label],en,Low,must-stay,Low,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/InsightsPage.jsx:251 [label],en,Low,must-stay,Low,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/InsightsPage.jsx:252 [label],en,Low,must-stay,Low,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/InsightsPage.jsx:253 [label],en,Low,must-stay,Low,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/InsightsPage.jsx:254 [label],en,Low,must-stay,Low,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/InsightsPage.jsx:255 [label],en,Low,must-stay,Low,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/InsightsPage.jsx:256 [label],en,Low,must-stay,Low,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/InsightsPage.jsx:366,en,Field Epidemiology,fine,Field Epidemiology,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:367,en,[ 14 / REGIONAL PATHOLOGY & OUTBREAK TELEMETRY ],fine,[ 14 / REGIONAL PATHOLOGY & OUTBREAK TELEMETRY ],low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:479,en,Kharif 2026 (Live),fine,Kharif 2026 (Live),low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:480,en,Rabi 2025-26 (Archive),fine,Rabi 2025-26 (Archive),low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:481,en,Summer 2026 (Forecast),fine,Summer 2026 (Forecast),low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:521,en,+18.4% MoM (ResNet-50 Inference),technical,+18.4% MoM (our AI Inference),high,"Contains technical model/framework/system jargon: resnet, resnet-50, inference"
+frontend/src/pages/InsightsPage.jsx:621,en,Incidence Breakdown,fine,Incidence Breakdown,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:622,en,VISION MODEL DIAGNOSTIC FREQUENCY,fine,VISION MODEL DIAGNOSTIC FREQUENCY,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:773,en,Clinical Focus,fine,Clinical Focus,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:930,en,Outbreak Heatmap,fine,Outbreak Heatmap,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:931,en,MULTI-ZONE 6-WEEK EPIDEMIOLOGY MATRIX,fine,MULTI-ZONE 6-WEEK EPIDEMIOLOGY MATRIX,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:941,en,Low Risk (&le;40%),must-stay,Low Risk (&le;40%),medium,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/InsightsPage.jsx:945,en,Moderate Risk (41-70%),fine,Moderate Risk (41-70%),low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:949,en,Critical Risk (&gt;70%),fine,Critical Risk (&gt;70%),low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:1041,en,Microclimate Risk Trigger Logic:,fine,Microclimate Risk Trigger Logic:,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:1135,en,Export Telemetry,fine,Export Telemetry,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:1290,en,"Biological (Trichoderma, Bacillus)",fine,"Biological (Trichoderma, Bacillus)",low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:1291,en,44.8%,fine,44.8%,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:1300,en,"Organic (Neem NSKE, Copper)",fine,"Organic (Neem NSKE, Copper)",low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:1301,en,31.4%,fine,31.4%,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:1310,en,Conventional Synthetic Chemical,fine,Conventional Synthetic Chemical,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:1311,en,23.8%,fine,23.8%,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:1342,en,Real-Time Surveillance,fine,Real-Time Surveillance,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:1343,en,FIELD TELEMETRY AUDIT TRAIL,fine,FIELD TELEMETRY AUDIT TRAIL,low,Clean farmer-friendly UI text
+frontend/src/pages/InsightsPage.jsx:1354 [placeholder],en,"Search district, pathogen, ID...",fine,"Search district, pathogen, ID...",low,Clean farmer-friendly UI text
+frontend/src/pages/KnowledgePage.jsx:38 [title],en,Common Tomato Diseases and Their Solutions,fine,Common Tomato Diseases and Their Solutions,low,Clean farmer-friendly UI text
+frontend/src/pages/KnowledgePage.jsx:55 [title],en,Early Blight in Potato: Identification and Control,fine,Early Blight in Potato: Identification and Control,low,Clean farmer-friendly UI text
+frontend/src/pages/KnowledgePage.jsx:72 [title],en,Rice Cultivation Best Practices,fine,Rice Cultivation Best Practices,low,Clean farmer-friendly UI text
+frontend/src/pages/KnowledgePage.jsx:89 [title],en,Organic Farming Guide for Beginners,fine,Organic Farming Guide for Beginners,low,Clean farmer-friendly UI text
+frontend/src/pages/KnowledgePage.jsx:106 [title],en,ICAR Package of Practices: Organic Bio-Formulations,technical,Agricultural university guidance: Organic Bio-Formulations,medium,Contains technical model/framework/system jargon: package of practices
+frontend/src/pages/KnowledgePage.jsx:123 [title],en,Bharat GAP Standards: Export Quality & Residue Safety,must-stay,Safe Farming Practices: Crop Quality & Residue Safety,high,Mixes critical safety/certainty message with technical terms: bharat gap
+frontend/src/pages/KnowledgePage.jsx:176,en,Back to Knowledge,fine,Back to Knowledge,low,Clean farmer-friendly UI text
+frontend/src/pages/KnowledgePage.jsx:390 [placeholder],en,Search articles...,fine,Search articles...,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:198 [toast],en,Sync attempted. Showing latest verified APMC rates.,fine,Sync attempted. Showing latest verified APMC rates.,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:201 [toast],en,Live sync unavailable. Preserved cached benchmark data.,fine,Live sync unavailable. Preserved cached benchmark data.,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:265 [toast],en,No records available to export,fine,No records available to export,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:385 [title],en,Calculated by dividing quintal rate by 100,fine,Calculated by dividing quintal rate by 100,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:387,en,(calculated),fine,(calculated),low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:435,en,Notice:,fine,Notice:,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:435,en,Showing verified APMC market arrivals from,fine,Showing verified APMC market arrivals from,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:575,en,All States,fine,All States,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:606,en,All Districts,fine,All Districts,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:636,en,All Markets,fine,All Markets,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:667,en,All Commodities,fine,All Commodities,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:697,en,All Varieties,fine,All Varieties,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:714 [placeholder],en,Market or commodity...,fine,Market or commodity...,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:788,en,Loading verified APMC Mandi rates...,fine,Loading verified APMC Mandi rates...,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:831,en,District & State,fine,District & State,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:837,en,Variety / Grade,fine,Variety / Grade,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:999,en,20 per page,fine,20 per page,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:1000,en,50 per page,fine,50 per page,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:1001,en,100 per page,fine,100 per page,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:1064,en,No data to compare,fine,No data to compare,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:1161,en,Agmarknet & Open Government Data License (OGDL) Compliance,fine,Agmarknet & Open Government Data License (OGDL) Compliance,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:1163,en,9ef84268-d588-465a-a308-a864a43d0070,fine,9ef84268-d588-465a-a308-a864a43d0070,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:1163,en,). All data is licensed under the,fine,). All data is licensed under the,low,Clean farmer-friendly UI text
+frontend/src/pages/MandiPage.jsx:1163,en,Open Government Data License – India (OGDL),fine,Open Government Data License – India (OGDL),low,Clean farmer-friendly UI text
+frontend/src/pages/MarketplacePage.jsx:106 [title],en,Neem Oil (Organic),fine,Neem Oil (Organic),low,Clean farmer-friendly UI text
+frontend/src/pages/MarketplacePage.jsx:112 [description],en,"Cold-pressed 100% pure organic neem oil concentrate with high azadirachtin content. Provides powerful natural protection against sucking pests, mites, and foliar fungal spores.",must-stay,"Cold-pressed 100% pure organic neem oil concentrate with high azadirachtin content. Provides powerful natural protection against sucking pests, mites, and foliar fungal spores.",medium,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/MarketplacePage.jsx:120 [title],en,Organic Fertilizer for Plants,fine,Organic Fertilizer for Plants,low,Clean farmer-friendly UI text
+frontend/src/pages/MarketplacePage.jsx:127 [description],en,Organic fertilizer enriched with essential macro and micro nutrients for healthy plant growth. Formulated with humic acid and mycorrhizal fungi for vibrant root expansion.,fine,Organic fertilizer enriched with essential macro and micro nutrients for healthy plant growth. Formulated with humic acid and mycorrhizal fungi for vibrant root expansion.,low,Clean farmer-friendly UI text
+frontend/src/pages/MarketplacePage.jsx:135 [title],en,Trichoderma Bio Fungicide,fine,Trichoderma Bio Fungicide,low,Clean farmer-friendly UI text
+frontend/src/pages/MarketplacePage.jsx:142 [description],en,"Antagonistic fungal bio-control formulation (Trichoderma harzianum 2x10^9 CFU/g). Shields root zones and foliar tissue from Rhizoctonia, Fusarium, and Alternaria.",fine,"Antagonistic fungal bio-control formulation (Trichoderma harzianum 2x10^9 CFU/g). Shields root zones and foliar tissue from Rhizoctonia, Fusarium, and Alternaria.",low,Clean farmer-friendly UI text
+frontend/src/pages/MarketplacePage.jsx:150 [title],en,NPK Water Soluble Fertilizer,fine,NPK Water Soluble Fertilizer,low,Clean farmer-friendly UI text
+frontend/src/pages/MarketplacePage.jsx:157 [description],en,"Balanced 19:19:19 100% water-soluble nutrient complex. Provides rapid vegetative surge, lush green foliar expansion, and balanced chlorophyll development.",fine,"Balanced 19:19:19 100% water-soluble nutrient complex. Provides rapid vegetative surge, lush green foliar expansion, and balanced chlorophyll development.",low,Clean farmer-friendly UI text
+frontend/src/pages/MarketplacePage.jsx:165 [title],en,Copper Oxychloride 50% WP,fine,Copper Oxychloride 50% WP,low,Clean farmer-friendly UI text
+frontend/src/pages/MarketplacePage.jsx:172 [description],en,"Broad-spectrum protective copper fungicide and bactericide. Prevents Early Blight, Late Blight, and Bacterial Leaf Spot across solanaceous fields.",must-stay,"Broad-spectrum protective copper fungicide and bactericide. Prevents Early Blight, Late Blight, and Bacterial Leaf Spot across solanaceous fields.",low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/MarketplacePage.jsx:180 [title],en,Hybrid F1 Tomato Seeds,fine,Hybrid F1 Tomato Seeds,low,Clean farmer-friendly UI text
+frontend/src/pages/MarketplacePage.jsx:187 [description],en,"Premium determinate hybrid tomato seeds with dual resistance to Tomato Leaf Curl Virus (ToLCV) and Bacterial Wilt. Produces firm, glossy red fruit.",fine,"Premium determinate hybrid tomato seeds with dual resistance to Tomato Leaf Curl Virus (ToLCV) and Bacterial Wilt. Produces firm, glossy red fruit.",low,Clean farmer-friendly UI text
+frontend/src/pages/MarketplacePage.jsx:195 [title],en,Agricultural Battery Sprayer (16L),fine,Agricultural Battery Sprayer (16L),low,Clean farmer-friendly UI text
+frontend/src/pages/MarketplacePage.jsx:202 [description],en,16-liter heavy duty knapsack battery sprayer with 12V 12Ah lithium rechargeable battery. Provides continuous high-pressure fine droplet misting for 6 hours.,must-stay,16-liter heavy duty knapsack battery sprayer with 12V 12Ah lithium rechargeable battery. Provides continuous high-pressure fine droplet misting for 6 hours.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/MarketplacePage.jsx:210 [title],en,Sticky Insect Trap Cards (Pack of 20),fine,Sticky Insect Trap Cards (Pack of 20),low,Clean farmer-friendly UI text
+frontend/src/pages/MarketplacePage.jsx:217 [description],en,"Weatherproof double-sided yellow and blue sticky traps. Non-toxic monitoring and mass trapping of whiteflies, aphids, thrips, and leaf miners.",must-stay,"Weatherproof double-sided yellow and blue sticky traps. Non-toxic monitoring and mass trapping of whiteflies, aphids, thrips, and leaf miners.",low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/MarketplacePage.jsx:299,en,Back to Marketplace,fine,Back to Marketplace,low,Clean farmer-friendly UI text
+frontend/src/pages/MarketplacePage.jsx:349 [alt],en,Thumbnail angle,fine,Thumbnail angle,low,Clean farmer-friendly UI text
+frontend/src/pages/MarketplacePage.jsx:556 [placeholder],en,Search for products...,fine,Search for products...,low,Clean farmer-friendly UI text
+frontend/src/pages/OrdersPage.jsx:99 [label],en,RFQ Submitted,fine,RFQ Submitted,low,Clean farmer-friendly UI text
+frontend/src/pages/OrdersPage.jsx:99 [desc],en,Dispatched to dealer,fine,Dispatched to dealer,low,Clean farmer-friendly UI text
+frontend/src/pages/OrdersPage.jsx:100 [label],en,Confirmed by Dealer,fine,Confirmed by Dealer,low,Clean farmer-friendly UI text
+frontend/src/pages/OrdersPage.jsx:100 [desc],en,Batch reserved in store,fine,Batch reserved in store,low,Clean farmer-friendly UI text
+frontend/src/pages/OrdersPage.jsx:101 [label],en,Out for Dispatch,fine,Out for Dispatch,low,Clean farmer-friendly UI text
+frontend/src/pages/OrdersPage.jsx:101 [desc],en,Transit or ready for pickup,fine,Transit or ready for pickup,low,Clean farmer-friendly UI text
+frontend/src/pages/OrdersPage.jsx:102 [label],en,Fulfilled & Applied,fine,Fulfilled & Applied,low,Clean farmer-friendly UI text
+frontend/src/pages/OrdersPage.jsx:102 [desc],en,Completed on farm,fine,Completed on farm,low,Clean farmer-friendly UI text
+frontend/src/pages/OrdersPage.jsx:115 [toast],en,Order not found on server. Showing local demo records.,must-stay,Order not found on server. Showing local demo records.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/OrdersPage.jsx:127,en,Order Management,fine,Order Management,low,Clean farmer-friendly UI text
+frontend/src/pages/OrdersPage.jsx:128,en,DEALER DISPATCH TRACKING,fine,DEALER DISPATCH TRACKING,low,Clean farmer-friendly UI text
+frontend/src/pages/OrdersPage.jsx:142,en,Catalog & New Quote,fine,Catalog & New Quote,low,Clean farmer-friendly UI text
+frontend/src/pages/OrdersPage.jsx:162 [placeholder],en,Lookup Order Reference (e.g. RFQ-2026-9814)...,fine,Lookup Order Reference (e.g. RFQ-2026-9814)...,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:48 [title],en,Post-Harvest Canopy Sanitation & Pruning,must-stay,Post-Harvest Canopy Sanitation & Pruning,high,Mixes critical safety/certainty message with technical terms: internal metrics
+frontend/src/pages/RecommendationsPage.jsx:49 [desc],en,"In August–September (after harvest), prune dead wood, dried inflorescence stalks, and criss-cross branches to admit sunlight into the inner canopy. Paint cut branch surfaces immediately with 10% Bordeaux paste or Copper Oxychloride paste (50 g/L).",must-stay,"In August–September (after harvest), prune dead wood, dried inflorescence stalks, and criss-cross branches to admit sunlight into the inner canopy. Paint cut branch surfaces immediately with 10% Bordeaux paste or Copper Oxychloride paste (50 g/L).",high,Mixes critical safety/certainty message with technical terms: ood
+frontend/src/pages/RecommendationsPage.jsx:53 [title],en,Protect Vegetative Flush & Panicle Emergence,fine,Protect Vegetative Flush & Panicle Emergence,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:54 [desc],en,Foliar spray Copper Oxychloride 50% WP @ 2.5–3.0 g/L or Azoxystrobin 23% SC @ 1.0 mL/L at the onset of new vegetative flush (Sept–Oct) and early panicle emergence before flowers open.,fine,Foliar spray Copper Oxychloride 50% WP @ 2.5–3.0 g/L or Azoxystrobin 23% SC @ 1.0 mL/L at the onset of new vegetative flush (Sept–Oct) and early panicle emergence before flowers open.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:58 [title],en,Blossom & Young Fruitlet Protection,fine,Blossom & Young Fruitlet Protection,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:59 [desc],en,Apply Carbendazim 50% WP @ 1.0 g/L or Difenoconazole 25% EC @ 0.5 mL/L during panicle elongation and marble-sized fruit stages. Strictly withhold chemical sprays during peak morning hours (8 AM–11 AM) to safeguard honeybee pollination.,fine,Apply Carbendazim 50% WP @ 1.0 g/L or Difenoconazole 25% EC @ 0.5 mL/L during panicle elongation and marble-sized fruit stages. Strictly withhold chemical sprays during peak morning hours (8 AM–11 AM) to safeguard honeybee pollination.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:63 [title],en,Post-Harvest Hot Water Treatment (HWT),must-stay,Post-Harvest Hot Water Treatment (HWT),high,Mixes critical safety/certainty message with technical terms: internal metrics
+frontend/src/pages/RecommendationsPage.jsx:64 [desc],en,"Immerse harvested mangoes in hot water at 52°C for 10 minutes to eradicate latent anthracnose mycelium and spores, preventing post-harvest circular black rot during fruit ripening and export storage.",must-stay,"Immerse harvested mangoes in hot water at 52°C for 10 minutes to eradicate latent anthracnose mycelium and spores, preventing post-harvest circular black rot during fruit ripening and export storage.",high,Mixes critical safety/certainty message with technical terms: rag
+frontend/src/pages/RecommendationsPage.jsx:69 [title],en,Bordeaux Mixture (1.0%),fine,Bordeaux Mixture (1.0%),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:71 [dosage],en,1% foliar spray suspension (10 g/L),fine,1% foliar spray suspension (10 g/L),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:72 [timing],en,"Spray immediately following post-harvest pruning in August–September, and once prior to blossom opening.",must-stay,"Spray immediately following post-harvest pruning in August–September, and once prior to blossom opening.",high,Mixes critical safety/certainty message with technical terms: internal metrics
+frontend/src/pages/RecommendationsPage.jsx:74 [source],en,Dr. BSKKV Dapoli Package of Practices for Alphonso Mango,technical,Dr. BSKKV Dapoli agricultural university guidance for Alphonso Mango,medium,Contains technical model/framework/system jargon: package of practices
+frontend/src/pages/RecommendationsPage.jsx:75 [benefits],en,Dual fungicidal and bactericidal protection; leaves a protective barrier on young flushes.,must-stay,Dual fungicidal and bactericidal protection; leaves a protective barrier on young flushes.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/RecommendationsPage.jsx:78 [title],en,Cold-Pressed Neem Seed Kernel Extract (NSKE 5%),fine,Cold-Pressed Neem Seed Kernel Extract (NSKE 5%),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:80 [dosage],en,3.0–5.0 mL/L water (foliar spray),fine,3.0–5.0 mL/L water (foliar spray),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:81 [timing],en,Apply at vegetative flush and early panicle emergence during late afternoon hours.,fine,Apply at vegetative flush and early panicle emergence during late afternoon hours.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:83 [source],en,ICAR-CISH Mango Organic Cultivation Guide,fine,ICAR-CISH Mango Organic Cultivation Guide,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:84 [benefits],en,Suppresses fungal mycelial growth while deterring mango hopper nymphs.,fine,Suppresses fungal mycelial growth while deterring mango hopper nymphs.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:87 [title],en,Trichoderma harzianum Bio-Fungicide,fine,Trichoderma harzianum Bio-Fungicide,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:89 [dosage],en,5.0 g/L water foliar spray,fine,5.0 g/L water foliar spray,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:90 [timing],en,Spray during overcast weather or late afternoon to establish antagonistic colonization.,fine,Spray during overcast weather or late afternoon to establish antagonistic colonization.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:92 [source],en,ICAR Bio-Control Standard Bulletin #42,fine,ICAR Bio-Control Standard Bulletin #42,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:93 [benefits],en,Hyperparasitizes Colletotrichum fungal spores and induces systemic tree resistance.,fine,Hyperparasitizes Colletotrichum fungal spores and induces systemic tree resistance.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:96 [title],en,Pseudomonas fluorescens Talc Formulation,fine,Pseudomonas fluorescens Talc Formulation,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:98 [dosage],en,5.0 g/L water foliar spray,fine,5.0 g/L water foliar spray,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:99 [timing],en,Spray at panicle emergence and initial fruit set.,fine,Spray at panicle emergence and initial fruit set.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:101 [source],en,CIB&RC Registered Bio-pesticides Standard,technical,Approved bio-pesticides guidance,medium,Contains technical model/framework/system jargon: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:102 [benefits],en,Produces phenazine siderophores that starve foliar fungal spores.,fine,Produces phenazine siderophores that starve foliar fungal spores.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:107 [title],en,Copper Oxychloride 50% WP,fine,Copper Oxychloride 50% WP,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:109 [dosage],en,2.5–3.0 g/L water (500–600 g/acre in 200 L water),fine,2.5–3.0 g/L water (500–600 g/acre in 200 L water),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:110 [timing],en,Protectant spray applied at vegetative flush and flower bud swelling stage.,fine,Protectant spray applied at vegetative flush and flower bud swelling stage.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:112 [source],en,CIB&RC Registered Schedule for Mango,technical,Government-approved schedule for Mango,medium,Contains technical model/framework/system jargon: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:113 [precautions],en,Do not tank-mix with acidic chemicals or organophosphates.,fine,Do not tank-mix with acidic chemicals or organophosphates.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:116 [title],en,Azoxystrobin 23% SC,fine,Azoxystrobin 23% SC,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:118 [dosage],en,1.0 mL/L water (200 mL/acre in 200 L water),fine,1.0 mL/L water (200 mL/acre in 200 L water),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:119 [timing],en,Apply at panicle emergence and fruitlet development. Do not spray during peak bee pollination.,fine,Apply at panicle emergence and fruitlet development. Do not spray during peak bee pollination.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:121 [source],en,CIB&RC Approved Schedule for Mango Anthracnose,technical,government-approved pesticide list Approved Schedule for Mango Anthracnose,medium,Contains technical model/framework/system jargon: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:122 [precautions],en,Maximum 2 consecutive sprays to avoid strobilurin fungal resistance development.,fine,Maximum 2 consecutive sprays to avoid strobilurin fungal resistance development.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:125 [title],en,Difenoconazole 25% EC,fine,Difenoconazole 25% EC,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:127 [dosage],en,0.5 mL/L water (100 mL/acre in 200 L water),fine,0.5 mL/L water (100 mL/acre in 200 L water),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:128 [timing],en,Apply when active necrotic lesions appear on panicles or developing pea-sized fruits.,fine,Apply when active necrotic lesions appear on panicles or developing pea-sized fruits.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:130 [source],en,CIB&RC Approved Schedule for Mango,technical,government-approved pesticide list Approved Schedule for Mango,medium,Contains technical model/framework/system jargon: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:131 [precautions],en,Use fine mist nozzle for uniform canopy coverage.,technical,Use fine mist nozzle for uniform canopy coverage.,medium,Contains technical model/framework/system jargon: rag
+frontend/src/pages/RecommendationsPage.jsx:144 [title],en,Bordeaux Paste & Copper WP,fine,Bordeaux Paste & Copper WP,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:144 [desc],en,CIB&RC certified multi-site protectant for orchard wash & wound seal.,technical,Government-approved protective fungicide for orchard wash & wound seal.,medium,Contains technical model/framework/system jargon: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:145 [title],en,"Cold-Pressed Neem Oil (NSKE 10,000 ppm)",fine,"Cold-Pressed Neem Oil (NSKE 10,000 ppm)",low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:145 [desc],en,Botanical foliar anti-sporulant for panicle emergence.,fine,Botanical foliar anti-sporulant for panicle emergence.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:146 [title],en,Trichoderma harzianum Bio-Fungicide,fine,Trichoderma harzianum Bio-Fungicide,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:146 [desc],en,Antagonistic fungal culture (2x10^6 CFU/g) for canopy health.,fine,Antagonistic fungal culture (2x10^6 CFU/g) for canopy health.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:147 [title],en,Azoxystrobin 23% SC Systemic,fine,Azoxystrobin 23% SC Systemic,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:147 [desc],en,Translaminar strobilurin for blossom & fruitlet protection.,fine,Translaminar strobilurin for blossom & fruitlet protection.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:161 [title],en,Procure Certified Disease-Free Seed Setts,fine,Procure Certified Disease-Free Seed Setts,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:162 [desc],en,"Plant only certified, heat-treated seed setts from registered nurseries. Select red-rot resistant varieties recommended for Maharashtra (Co 86032, CoM 0265, CoVSI 9805).",fine,"Plant only certified, heat-treated seed setts from registered nurseries. Select red-rot resistant varieties recommended for Maharashtra (Co 86032, CoM 0265, CoVSI 9805).",low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:166 [title],en,Thermal Sett Therapy (HWT / AST),fine,Thermal Sett Therapy (HWT / AST),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:167 [desc],en,Subject seed setts to Hot Water Treatment (HWT) at 52°C for 30 minutes or Aerated Steam Therapy (AST) at 54°C for 2 hours to eliminate internal latent mycelium.,fine,Subject seed setts to Hot Water Treatment (HWT) at 52°C for 30 minutes or Aerated Steam Therapy (AST) at 54°C for 2 hours to eliminate internal latent mycelium.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:171 [title],en,Fungicidal Sett Dip Prior to Planting,fine,Fungicidal Sett Dip Prior to Planting,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:172 [desc],en,Dip two- or three-budded setts in Carbendazim 50% WP @ 1.0 g/L or Thiophanate Methyl 70% WP @ 1.5 g/L solution for 15–20 minutes before furrow placement.,fine,Dip two- or three-budded setts in Carbendazim 50% WP @ 1.0 g/L or Thiophanate Methyl 70% WP @ 1.5 g/L solution for 15–20 minutes before furrow placement.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:176 [title],en,Destroy Infected Stubble & Strict Crop Rotation,fine,Destroy Infected Stubble & Strict Crop Rotation,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:177 [desc],en,Strictly avoid taking ratoon crops from infected fields. Uproot and burn diseased clumps immediately. Rotate fields for 2–3 seasons with wetland paddy or green manure crops (Dhaincha/Sunn hemp).,fine,Strictly avoid taking ratoon crops from infected fields. Uproot and burn diseased clumps immediately. Rotate fields for 2–3 seasons with wetland paddy or green manure crops (Dhaincha/Sunn hemp).,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:182 [title],en,Trichoderma viride Bio-Control Enrichment,fine,Trichoderma viride Bio-Control Enrichment,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:184 [dosage],en,2.5 kg mixed with 250 kg Farm Yard Manure (FYM) per acre,fine,2.5 kg mixed with 250 kg Farm Yard Manure (FYM) per acre,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:185 [timing],en,Apply in planting furrows at sett sowing time.,fine,Apply in planting furrows at sett sowing time.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:187 [source],en,ICAR-Sugarcane Breeding Institute (SBI) Coimbatore,fine,ICAR-Sugarcane Breeding Institute (SBI) Coimbatore,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:188 [benefits],en,Competitively excludes soil-borne fungal hyphae in rhizosphere.,fine,Competitively excludes soil-borne fungal hyphae in rhizosphere.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:191 [title],en,Jeevamrut Sett Soaking,fine,Jeevamrut Sett Soaking,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:193 [dosage],en,10% aqueous solution,fine,10% aqueous solution,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:194 [timing],en,Soak healthy setts for 30 minutes before furrow placement.,fine,Soak healthy setts for 30 minutes before furrow placement.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:196 [source],en,Maharashtra Natural Farming Protocol,fine,Maharashtra Natural Farming Protocol,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:197 [benefits],en,Coats setts with beneficial endophytic bacteria.,fine,Coats setts with beneficial endophytic bacteria.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:202 [title],en,Carbendazim 50% WP Sett Dip,fine,Carbendazim 50% WP Sett Dip,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:204 [dosage],en,1.0 g/L water (sett soaking for 15 minutes),fine,1.0 g/L water (sett soaking for 15 minutes),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:205 [timing],en,Mandatory seed cane prophylactic dip at planting time.,fine,Mandatory seed cane prophylactic dip at planting time.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:207 [source],en,CIB&RC Registered Standard for Sugarcane Setts,technical,government-approved pesticide list Registered Standard for Sugarcane Setts,medium,Contains technical model/framework/system jargon: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:208 [precautions],en,Dip setts completely; use rubber gloves during handling.,must-stay,Dip setts completely; use rubber gloves during handling.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/RecommendationsPage.jsx:211 [title],en,Thiophanate Methyl 70% WP,fine,Thiophanate Methyl 70% WP,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:213 [dosage],en,1.5 g/L water sett treatment,fine,1.5 g/L water sett treatment,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:214 [timing],en,Prophylactic sett immersion prior to trench planting.,fine,Prophylactic sett immersion prior to trench planting.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:216 [source],en,CIB&RC Approved Schedule for Sugarcane,technical,government-approved pesticide list Approved Schedule for Sugarcane,medium,Contains technical model/framework/system jargon: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:217 [precautions],en,Ensure full immersion of cut sett ends.,fine,Ensure full immersion of cut sett ends.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:227 [title],en,Carbendazim 50% WP Sett Dip,fine,Carbendazim 50% WP Sett Dip,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:227 [desc],en,Standard seed sett prophylactic disinfectant.,fine,Standard seed sett prophylactic disinfectant.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:228 [title],en,Trichoderma viride Soil Formulation,fine,Trichoderma viride Soil Formulation,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:228 [desc],en,Rhizosphere antagonist against sett and soil rot.,fine,Rhizosphere antagonist against sett and soil rot.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:229 [title],en,Copper Oxychloride 50% WP,fine,Copper Oxychloride 50% WP,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:229 [desc],en,Protective contact drench for early infection foci.,must-stay,Protective contact drench for early infection foci.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/RecommendationsPage.jsx:243 [title],en,Resistant Cultivars & Certified Seeds,fine,Resistant Cultivars & Certified Seeds,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:244 [desc],en,"Sow certified seeds of anthracnose-tolerant Sorghum hybrids/varieties developed by MPKV and ICAR-IIMR (e.g., CSH-14, CSH-16, CSV-216R, Phule Anuradha).",fine,"Sow certified seeds of anthracnose-tolerant Sorghum hybrids/varieties developed by MPKV and ICAR-IIMR (e.g., CSH-14, CSH-16, CSV-216R, Phule Anuradha).",low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:248 [title],en,Biological Seed Treatment,fine,Biological Seed Treatment,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:249 [desc],en,Treat seeds with Trichoderma harzianum @ 4 g/kg seed or Pseudomonas fluorescens @ 10 g/kg seed prior to sowing to suppress soil and seed-borne fungal structures.,fine,Treat seeds with Trichoderma harzianum @ 4 g/kg seed or Pseudomonas fluorescens @ 10 g/kg seed prior to sowing to suppress soil and seed-borne fungal structures.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:253 [title],en,Targeted Foliar Spray at Whorl Stage,fine,Targeted Foliar Spray at Whorl Stage,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:254 [desc],en,"At initial spot appearance (30–45 days after sowing), spray Mancozeb 75% WP @ 2.5 g/L or Carbendazim 50% WP @ 1.0 g/L in 200 L water per acre.",fine,"At initial spot appearance (30–45 days after sowing), spray Mancozeb 75% WP @ 2.5 g/L or Carbendazim 50% WP @ 1.0 g/L in 200 L water per acre.",low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:258 [title],en,Crop Rotation & Stubble Sanitation,fine,Crop Rotation & Stubble Sanitation,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:259 [desc],en,"Perform deep summer ploughing to bury sorghum stubble. Rotate fields for 1–2 seasons with non-graminaceous pulses (Pigeonpea/Tur, Chickpea, Moong) or oilseeds (Soybean, Sunflower).",fine,"Perform deep summer ploughing to bury sorghum stubble. Rotate fields for 1–2 seasons with non-graminaceous pulses (Pigeonpea/Tur, Chickpea, Moong) or oilseeds (Soybean, Sunflower).",low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:264 [title],en,Neem Seed Kernel Extract (NSKE 5%),fine,Neem Seed Kernel Extract (NSKE 5%),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:266 [dosage],en,50 mL per 10 L water (1.0 L/acre in 200 L water),fine,50 mL per 10 L water (1.0 L/acre in 200 L water),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:267 [timing],en,Apply at 30 and 45 days after sowing upon observing early foliar spotting.,fine,Apply at 30 and 45 days after sowing upon observing early foliar spotting.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:269 [source],en,ICAR-IIMR Hyderabad Package of Practices,technical,ICAR-IIMR Hyderabad agricultural university guidance,medium,Contains technical model/framework/system jargon: package of practices
+frontend/src/pages/RecommendationsPage.jsx:270 [benefits],en,Inhibits spore germination and repels shoot fly/stem borer moths.,fine,Inhibits spore germination and repels shoot fly/stem borer moths.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:273 [title],en,Trichoderma harzianum Seed Dressing,fine,Trichoderma harzianum Seed Dressing,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:275 [dosage],en,4.0 g/kg seed dressing before sowing,fine,4.0 g/kg seed dressing before sowing,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:276 [timing],en,Pre-sowing seed coating with jaggery gum slurry.,fine,Pre-sowing seed coating with jaggery gum slurry.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:278 [source],en,MPKV Rahuri Millets Standard,fine,MPKV Rahuri Millets Standard,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:279 [benefits],en,Protects emerging whorls from seedling collar anthracnose.,fine,Protects emerging whorls from seedling collar anthracnose.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:284 [title],en,Mancozeb 75% WP,fine,Mancozeb 75% WP,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:286 [dosage],en,2.5 g/L water (500 g/acre in 200 L water),fine,2.5 g/L water (500 g/acre in 200 L water),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:287 [timing],en,Protective spray at early vegetative stage; repeat after 12–14 days if humid overcast weather persists.,must-stay,Protective spray at early vegetative stage; repeat after 12–14 days if humid overcast weather persists.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/RecommendationsPage.jsx:289 [source],en,CIB&RC Registered Schedule for Sorghum Anthracnose,technical,Government-approved schedule for Sorghum Anthracnose,medium,Contains technical model/framework/system jargon: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:290 [precautions],en,Ensure thorough coverage of both upper and lower leaf surfaces.,technical,Ensure thorough coverage of both upper and lower leaf surfaces.,medium,Contains technical model/framework/system jargon: rag
+frontend/src/pages/RecommendationsPage.jsx:293 [title],en,Carbendazim 50% WP,fine,Carbendazim 50% WP,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:295 [dosage],en,1.0 g/L water (200 g/acre in 200 L water),fine,1.0 g/L water (200 g/acre in 200 L water),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:296 [timing],en,Curative spray when foliar spotting spreads to upper leaves prior to boot stage.,fine,Curative spray when foliar spotting spreads to upper leaves prior to boot stage.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:298 [source],en,CIB&RC Approved Schedule for Sorghum,technical,government-approved pesticide list Approved Schedule for Sorghum,medium,Contains technical model/framework/system jargon: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:299 [precautions],en,Do not exceed 2 sprays per crop season.,fine,Do not exceed 2 sprays per crop season.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:308 [title],en,Mancozeb 75% WP Protectant,fine,Mancozeb 75% WP Protectant,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:308 [desc],en,Broad-spectrum contact protectant against whorl leaf spot.,fine,Broad-spectrum contact protectant against whorl leaf spot.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:309 [title],en,Trichoderma Seed Treatment Bio-pack,fine,Trichoderma Seed Treatment Bio-pack,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:309 [desc],en,Pre-sowing seed protectant against soil and seed fungal inoculum.,fine,Pre-sowing seed protectant against soil and seed fungal inoculum.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:310 [title],en,"Cold-Pressed Neem Oil (NSKE 10,000 ppm)",fine,"Cold-Pressed Neem Oil (NSKE 10,000 ppm)",low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:310 [desc],en,Organic botanical formulation for eco-friendly foliar spray.,fine,Organic botanical formulation for eco-friendly foliar spray.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:324 [title],en,Resistant Cultivars & Certified Seeds,fine,Resistant Cultivars & Certified Seeds,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:325 [desc],en,"Use certified pathogen-free seeds of resistant or tolerant soybean varieties (e.g., JS 335, JS 93-05, MAUS 71, Phule Sangam, Phule Agrani).",fine,"Use certified pathogen-free seeds of resistant or tolerant soybean varieties (e.g., JS 335, JS 93-05, MAUS 71, Phule Sangam, Phule Agrani).",low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:329 [title],en,Bio-Fungicidal Seed Treatment,fine,Bio-Fungicidal Seed Treatment,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:330 [desc],en,Treat seeds before sowing with Trichoderma viride @ 5 g/kg seed or Carbendazim + Mancozeb (1:2) @ 3 g/kg seed to prevent seed-to-seed transmission.,fine,Treat seeds before sowing with Trichoderma viride @ 5 g/kg seed or Carbendazim + Mancozeb (1:2) @ 3 g/kg seed to prevent seed-to-seed transmission.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:334 [title],en,Targeted Foliar Spray at Flowering / Podding (R1–R3),fine,Targeted Foliar Spray at Flowering / Podding (R1–R3),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:335 [desc],en,Apply Carbendazim 12% + Mancozeb 63% WP @ 2.0 g/L (400 g/acre in 200 L water) or Pyraclostrobin 20% WG @ 1.0 g/L at first appearance of frogeye lesions during R1–R3 stages.,fine,Apply Carbendazim 12% + Mancozeb 63% WP @ 2.0 g/L (400 g/acre in 200 L water) or Pyraclostrobin 20% WG @ 1.0 g/L at first appearance of frogeye lesions during R1–R3 stages.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:339 [title],en,Post-Harvest Deep Tillage & Rotation,must-stay,Post-Harvest Deep Tillage & Rotation,high,Mixes critical safety/certainty message with technical terms: internal metrics
+frontend/src/pages/RecommendationsPage.jsx:340 [desc],en,"Incorporate infected soybean residues deeply with a mouldboard plough immediately after harvest. Rotate with non-host crops (Jowar, Maize, Cotton, Sugarcane) for at least one season.",must-stay,"Incorporate infected soybean residues deeply with a mouldboard plough immediately after harvest. Rotate with non-host crops (Jowar, Maize, Cotton, Sugarcane) for at least one season.",low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/RecommendationsPage.jsx:345 [title],en,Cold-Pressed Neem Seed Kernel Extract (NSKE 5%),fine,Cold-Pressed Neem Seed Kernel Extract (NSKE 5%),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:347 [dosage],en,50 mL per 10 L water (1.0 L/acre in 200 L water),fine,50 mL per 10 L water (1.0 L/acre in 200 L water),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:348 [timing],en,Apply at vegetative stage (R1) at early symptom onset.,fine,Apply at vegetative stage (R1) at early symptom onset.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:350 [source],en,ICAR-IISR Indore Soybean POP,technical,ICAR-IISR Indore Soybean university guidance,medium,Contains technical model/framework/system jargon: pop
+frontend/src/pages/RecommendationsPage.jsx:351 [benefits],en,Natural anti-sporulant reducing lesion expansion.,fine,Natural anti-sporulant reducing lesion expansion.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:354 [title],en,Trichoderma viride Bio-Fungicide,fine,Trichoderma viride Bio-Fungicide,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:356 [dosage],en,5.0 g/L water foliar spray,fine,5.0 g/L water foliar spray,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:357 [timing],en,Spray during overcast morning or late afternoon hours.,fine,Spray during overcast morning or late afternoon hours.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:359 [source],en,ICAR Bio-Control Guidelines,fine,ICAR Bio-Control Guidelines,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:360 [benefits],en,Biological colonizer against foliar fungal pathogens.,fine,Biological colonizer against foliar fungal pathogens.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:365 [title],en,Carbendazim 12% + Mancozeb 63% WP,fine,Carbendazim 12% + Mancozeb 63% WP,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:367 [dosage],en,2.0 g/L water (400 g/acre in 200 L water),fine,2.0 g/L water (400 g/acre in 200 L water),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:368 [timing],en,Apply at first detection of frogeye lesions during R1–R3 reproductive stages.,fine,Apply at first detection of frogeye lesions during R1–R3 reproductive stages.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:370 [source],en,CIB&RC Registered Standard for Soybean,technical,government-approved pesticide list Registered Standard for Soybean,medium,Contains technical model/framework/system jargon: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:371 [precautions],en,Ensure full canopy penetration using hollow cone nozzle.,fine,Ensure full canopy penetration using hollow cone nozzle.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:374 [title],en,Pyraclostrobin 20% WG,fine,Pyraclostrobin 20% WG,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:376 [dosage],en,1.0 g/L water (200 g/acre in 200 L water),fine,1.0 g/L water (200 g/acre in 200 L water),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:377 [timing],en,Apply at pod development (R3–R4) under persistent humid weather.,fine,Apply at pod development (R3–R4) under persistent humid weather.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:379 [source],en,CIB&RC Approved Schedule for Soybean,technical,government-approved pesticide list Approved Schedule for Soybean,medium,Contains technical model/framework/system jargon: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:380 [precautions],en,Do not apply more than once per season.,fine,Do not apply more than once per season.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:389 [title],en,Companion Dual Fungicide (Carbendazim+Mancozeb),fine,Companion Dual Fungicide (Carbendazim+Mancozeb),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:389 [desc],en,Systemic & contact combination for soybean frogeye leaf spot.,fine,Systemic & contact combination for soybean frogeye leaf spot.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:390 [title],en,Pyraclostrobin 20% WG Strobilurin,fine,Pyraclostrobin 20% WG Strobilurin,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:390 [desc],en,High-potency plant health and frogeye protectant.,must-stay,High-potency plant health and frogeye protectant.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/RecommendationsPage.jsx:391 [title],en,Rhizobium + Trichoderma Dual Inoculant,fine,Rhizobium + Trichoderma Dual Inoculant,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:391 [desc],en,Nitrogen fixation + root defense seed coating.,fine,Nitrogen fixation + root defense seed coating.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:405 [title],en,Remove Infected Lower Leaves,fine,Remove Infected Lower Leaves,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:406 [desc],en,Prune and destroy severely infected lower leaves up to 30 cm from the ground to prevent splash-dispersal of fungal spores to upper canopy tiers.,fine,Prune and destroy severely infected lower leaves up to 30 cm from the ground to prevent splash-dispersal of fungal spores to upper canopy tiers.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:410 [title],en,Organic or Bio-Protectant Spray,fine,Organic or Bio-Protectant Spray,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:411 [desc],en,Apply Neem oil (NSKE 5%) @ 5 mL/L or Copper Oxychloride 50% WP @ 2.5 g/L during early morning or late afternoon hours upon initial leaf spot observation.,fine,Apply Neem oil (NSKE 5%) @ 5 mL/L or Copper Oxychloride 50% WP @ 2.5 g/L during early morning or late afternoon hours upon initial leaf spot observation.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:415 [title],en,Improve Canopy Ventilation & Drip Irrigation,fine,Improve Canopy Ventilation & Drip Irrigation,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:416 [desc],en,"Stake indeterminate plants, maintain 60 cm × 45 cm spacing, and use drip irrigation to avoid wet foliar microclimates.",fine,"Stake indeterminate plants, maintain 60 cm × 45 cm spacing, and use drip irrigation to avoid wet foliar microclimates.",low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:420 [title],en,Follow 3-Year Non-Solanaceous Crop Rotation,fine,Follow 3-Year Non-Solanaceous Crop Rotation,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:421 [desc],en,"Avoid planting solanaceous crops (Tomato, Potato, Chilli, Brinjal) in the same soil plot consecutively for at least 2–3 seasons. Rotate with cereals, millets, or pulses.",fine,"Avoid planting solanaceous crops (Tomato, Potato, Chilli, Brinjal) in the same soil plot consecutively for at least 2–3 seasons. Rotate with cereals, millets, or pulses.",low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:426 [title],en,Cold-Pressed Neem Seed Kernel Extract (NSKE 5%),fine,Cold-Pressed Neem Seed Kernel Extract (NSKE 5%),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:428 [dosage],en,50 mL per 10 L water (1.0 L/acre in 200 L water),fine,50 mL per 10 L water (1.0 L/acre in 200 L water),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:429 [timing],en,Apply at first appearance of chlorotic spots; repeat at 10-day intervals.,fine,Apply at first appearance of chlorotic spots; repeat at 10-day intervals.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:431 [source],en,ICAR Vegetable Package of Practices,technical,Agricultural university guidance,medium,Contains technical model/framework/system jargon: package of practices
+frontend/src/pages/RecommendationsPage.jsx:432 [benefits],en,Botanical broad-spectrum antifungal spray.,fine,Botanical broad-spectrum antifungal spray.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:435 [title],en,Bordeaux Mixture (1.0%),fine,Bordeaux Mixture (1.0%),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:437 [dosage],en,1% foliar spray suspension,fine,1% foliar spray suspension,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:438 [timing],en,Spray immediately after cloudy/humid spells on dry foliage.,fine,Spray immediately after cloudy/humid spells on dry foliage.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:440 [source],en,MPKV Rahuri Vegetable Cultivation Guide,fine,MPKV Rahuri Vegetable Cultivation Guide,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:441 [benefits],en,Multi-site contact protective shield against spore germination.,must-stay,Multi-site contact protective shield against spore germination.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/RecommendationsPage.jsx:446 [title],en,Mancozeb 75% WP,fine,Mancozeb 75% WP,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:448 [dosage],en,2.0–2.5 g/L water (500–600 g/acre in 200 L water),fine,2.0–2.5 g/L water (500–600 g/acre in 200 L water),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:449 [timing],en,Protective contact spray at disease onset; repeat once after 10–12 days if wet weather continues.,must-stay,Protective contact spray at disease onset; repeat once after 10–12 days if wet weather continues.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/RecommendationsPage.jsx:451 [source],en,CIB&RC Approved Schedule #3842 for Tomato,technical,government-approved pesticide list Approved Schedule #3842 for Tomato,medium,Contains technical model/framework/system jargon: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:452 [precautions],en,Do not spray under high heat or direct midday sun.,must-stay,Do not spray under high heat or direct midday sun.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/RecommendationsPage.jsx:455 [title],en,Azoxystrobin 18.2% + Difenoconazole 11.4% SC,fine,Azoxystrobin 18.2% + Difenoconazole 11.4% SC,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:457 [dosage],en,1.0 mL/L water (200 mL/acre in 200 L water),fine,1.0 mL/L water (200 mL/acre in 200 L water),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:458 [timing],en,Apply when foliar necrosis exceeds 15% (Moderate to High severity). Maximum 2 sprays per season.,must-stay,Apply when foliar necrosis exceeds 15% (Moderate to High severity). Maximum 2 sprays per season.,medium,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/RecommendationsPage.jsx:460 [source],en,CIB&RC Approved Product Schedule for Tomato,technical,government-approved pesticide list Approved Product Schedule for Tomato,medium,Contains technical model/framework/system jargon: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:461 [precautions],en,Do not apply more than two consecutive sprays.,fine,Do not apply more than two consecutive sprays.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:470 [title],en,Copper Fungicide 50% WP,fine,Copper Fungicide 50% WP,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:470 [desc],en,Contact protective copper spray for tomato foliar blights.,must-stay,Contact protective copper spray for tomato foliar blights.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/RecommendationsPage.jsx:471 [title],en,"Organic Neem Oil (NSKE 10,000 ppm)",fine,"Organic Neem Oil (NSKE 10,000 ppm)",low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:471 [desc],en,Pure cold-pressed botanical fungicide and insect repellent.,fine,Pure cold-pressed botanical fungicide and insect repellent.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:472 [title],en,Trichoderma Bio-Fungicide,fine,Trichoderma Bio-Fungicide,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:472 [desc],en,Soil drench and foliar bio-antagonist.,fine,Soil drench and foliar bio-antagonist.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:484 [title],en,Certified Resistant Hybrids,fine,Certified Resistant Hybrids,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:484 [desc],en,Plant tolerant Bt-cotton hybrids recommended by MPKV Rahuri & CICR Nagpur.,fine,Plant tolerant Bt-cotton hybrids recommended by MPKV Rahuri & CICR Nagpur.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:485 [title],en,Acid Delinting & Seed Treatment,fine,Acid Delinting & Seed Treatment,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:485 [desc],en,Acid delint seeds followed by treatment with Streptocycline (1 g/kg seed) + Copper Oxychloride (2 g/kg).,fine,Acid delint seeds followed by treatment with Streptocycline (1 g/kg seed) + Copper Oxychloride (2 g/kg).,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:486 [title],en,Targeted Bactericide Spray,fine,Targeted Bactericide Spray,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:486 [desc],en,Spray Copper Oxychloride 50% WP @ 2.5 g/L + Streptocycline @ 0.1 g/L (1 g in 10 L water) at initial angular spotting.,fine,Spray Copper Oxychloride 50% WP @ 2.5 g/L + Streptocycline @ 0.1 g/L (1 g in 10 L water) at initial angular spotting.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:487 [title],en,Crop Residue Destruction,fine,Crop Residue Destruction,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:487 [desc],en,Collect and burn infected cotton stalks after final picking; do not leave stalks standing in the field.,fine,Collect and burn infected cotton stalks after final picking; do not leave stalks standing in the field.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:490 [title],en,Cow Urine (Gomutra) 10% Foliar Spray,fine,Cow Urine (Gomutra) 10% Foliar Spray,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:490 [dosage],en,100 mL/L water,fine,100 mL/L water,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:490 [timing],en,Foliar spray at 15-day intervals during overcast spells.,fine,Foliar spray at 15-day intervals during overcast spells.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:490 [source],en,CICR Nagpur Organic Cotton POP,technical,CICR Nagpur Organic Cotton university guidance,medium,Contains technical model/framework/system jargon: pop
+frontend/src/pages/RecommendationsPage.jsx:490 [benefits],en,Suppresses bacterial multiplication.,fine,Suppresses bacterial multiplication.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:491 [title],en,Pseudomonas fluorescens 1% WP,fine,Pseudomonas fluorescens 1% WP,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:491 [dosage],en,5.0 g/L water foliar spray,fine,5.0 g/L water foliar spray,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:491 [timing],en,Apply at square formation.,fine,Apply at square formation.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:491 [source],en,CIB&RC Registered Bio-pesticides,technical,Government-approved bio-pesticides,medium,Contains technical model/framework/system jargon: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:491 [benefits],en,Induces systemic acquired resistance.,fine,Induces systemic acquired resistance.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:494 [title],en,Copper Oxychloride 50% WP + Streptocycline,fine,Copper Oxychloride 50% WP + Streptocycline,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:494 [dosage],en,500 g COC + 20 g Streptocycline per acre in 200 L water,fine,500 g COC + 20 g Streptocycline per acre in 200 L water,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:494 [timing],en,Apply at first appearance of angular water-soaked lesions.,fine,Apply at first appearance of angular water-soaked lesions.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:494 [source],en,CIB&RC Registered Schedule for Cotton,technical,Government-approved schedule for Cotton,medium,Contains technical model/framework/system jargon: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:494 [precautions],en,Ensure fresh preparation of streptocycline solution.,fine,Ensure fresh preparation of streptocycline solution.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:498 [title],en,Copper Oxychloride 50% WP,fine,Copper Oxychloride 50% WP,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:498 [desc],en,Contact bactericide and fungicide protectant.,fine,Contact bactericide and fungicide protectant.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:499 [title],en,Streptocycline Bactericide (9:1),fine,Streptocycline Bactericide (9:1),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:499 [desc],en,Potent agricultural antibiotic for bacterial leaf blight.,fine,Potent agricultural antibiotic for bacterial leaf blight.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:511 [title],en,Maintain Balanced Irrigation & Nutrition,fine,Maintain Balanced Irrigation & Nutrition,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:511 [desc],en,Follow recommended N:P:K fertigation according to current phenological growth stage. Avoid water stress or stagnation.,fine,Follow recommended N:P:K fertigation according to current phenological growth stage. Avoid water stress or stagnation.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:512 [title],en,Prophylactic Organic Shield,fine,Prophylactic Organic Shield,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:512 [desc],en,Apply prophylactic foliar sprays of fermented Jeevamrut (10%) or Panchagavya (3%) once every 15–20 days to support foliar microflora.,fine,Apply prophylactic foliar sprays of fermented Jeevamrut (10%) or Panchagavya (3%) once every 15–20 days to support foliar microflora.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:513 [title],en,Routine Canopy Scouting,fine,Routine Canopy Scouting,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:513 [desc],en,"Inspect underside of lower leaves weekly for early signs of sucking pests (aphids, thrips, mites) or spore infection foci.",fine,"Inspect underside of lower leaves weekly for early signs of sucking pests (aphids, thrips, mites) or spore infection foci.",low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:514 [title],en,Weed & Sanitation Management,fine,Weed & Sanitation Management,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:514 [desc],en,Keep field borders and inter-row spaces free of alternative host weeds to prevent pest buildup.,fine,Keep field borders and inter-row spaces free of alternative host weeds to prevent pest buildup.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:517 [title],en,Jeevamrut Microbial Foliar Spray,fine,Jeevamrut Microbial Foliar Spray,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:517 [dosage],en,100 mL/L water (20 L/acre),fine,100 mL/L water (20 L/acre),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:517 [timing],en,Spray during morning or evening hours once every 15 days.,fine,Spray during morning or evening hours once every 15 days.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:517 [source],en,Maharashtra Natural Farming Guide,fine,Maharashtra Natural Farming Guide,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:517 [benefits],en,Boosts plant immunity and foliar chlorophyll density.,fine,Boosts plant immunity and foliar chlorophyll density.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:518 [title],en,Panchagavya (3% Solution),fine,Panchagavya (3% Solution),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:518 [dosage],en,30 mL/L water,fine,30 mL/L water,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:518 [timing],en,Spray at vegetative flush or pre-flowering stage.,fine,Spray at vegetative flush or pre-flowering stage.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:518 [source],en,ICAR Organic Farming POP,technical,ICAR Organic Farming university guidance,medium,Contains technical model/framework/system jargon: pop
+frontend/src/pages/RecommendationsPage.jsx:518 [benefits],en,Promotes vigorous branching and uniform flowering.,fine,Promotes vigorous branching and uniform flowering.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:521 [title],en,Zero Synthetic Fungicide Required,fine,Zero Synthetic Fungicide Required,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:521 [dosage],en,None,fine,None,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:521 [timing],en,Prohibited on healthy tissue to preserve natural phyllosphere microbiome and avoid unnecessary chemical costs.,technical,Do not spray chemicals on healthy leaves. This protects good microbes and saves money.,medium,Contains technical model/framework/system jargon: ece
+frontend/src/pages/RecommendationsPage.jsx:521 [source],en,Bharat GAP Standard Guidelines,technical,Good agricultural practices,medium,Contains technical model/framework/system jargon: bharat gap
+frontend/src/pages/RecommendationsPage.jsx:521 [precautions],en,Do not spray chemical fungicides on healthy leaves.,fine,Do not spray chemical fungicides on healthy leaves.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:525 [title],en,Organic Seaweed Bio-Stimulant,fine,Organic Seaweed Bio-Stimulant,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:525 [desc],en,Natural organic growth booster and root strengthener.,fine,Natural organic growth booster and root strengthener.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:526 [title],en,Neem-Based Prophylactic Spray (1500 ppm),fine,Neem-Based Prophylactic Spray (1500 ppm),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:526 [desc],en,Preventative botanical foliar shield against insect pests.,fine,Preventative botanical foliar shield against insect pests.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:631 [title],en,Inspect and Isolate Affected Foliage,fine,Inspect and Isolate Affected Foliage,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:631 [desc],en,Prune visibly blighted plant parts using sanitized tools and dispose away from the field.,fine,Prune visibly blighted plant parts using sanitized tools and dispose away from the field.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:632 [title],en,Apply Protective Biological Formulation,must-stay,Apply Protective Biological Formulation,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/RecommendationsPage.jsx:632 [desc],en,Spray Trichoderma harzianum or Pseudomonas fluorescens formulation during evening hours.,fine,Spray Trichoderma harzianum or Pseudomonas fluorescens formulation during evening hours.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:633 [title],en,Targeted CIB&RC Chemical Spray,technical,Approved chemical spray if needed,medium,Contains technical model/framework/system jargon: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:633 [desc],en,Apply approved systemic/contact fungicide as per label rates if infection exceeds economic threshold.,must-stay,Apply approved systemic/contact fungicide as per label rates if infection exceeds economic threshold.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/RecommendationsPage.jsx:634 [title],en,Field Drainage & Sanitation,fine,Field Drainage & Sanitation,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:634 [desc],en,"Improve soil aeration, avoid waterlogging, and practice sanitation to break pest lifecycle.",fine,"Improve soil aeration, avoid waterlogging, and practice sanitation to break pest lifecycle.",low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:637 [title],en,Neem Seed Kernel Extract (NSKE 5%),fine,Neem Seed Kernel Extract (NSKE 5%),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:637 [dosage],en,50 mL per 10 L water,fine,50 mL per 10 L water,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:637 [timing],en,Foliar spray at 10-day intervals,fine,Foliar spray at 10-day intervals,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:637 [source],en,ICAR Package of Practices,technical,Agricultural university guidance,medium,Contains technical model/framework/system jargon: package of practices
+frontend/src/pages/RecommendationsPage.jsx:637 [benefits],en,Suppresses fungal sporulation.,fine,Suppresses fungal sporulation.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:638 [title],en,Trichoderma Bio-Fungicide,fine,Trichoderma Bio-Fungicide,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:638 [dosage],en,5.0 g/L water,fine,5.0 g/L water,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:638 [timing],en,Spray during humid evening hours,fine,Spray during humid evening hours,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:638 [source],en,CIB&RC Registered Bio-pesticides,technical,Government-approved bio-pesticides,medium,Contains technical model/framework/system jargon: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:638 [benefits],en,Rhizosphere and foliar antagonist.,fine,Rhizosphere and foliar antagonist.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:641 [title],en,Copper Oxychloride 50% WP,fine,Copper Oxychloride 50% WP,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:641 [dosage],en,2.5 g/L water,fine,2.5 g/L water,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:641 [timing],en,Foliar spray at early disease onset,fine,Foliar spray at early disease onset,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:641 [source],en,CIB&RC Registered Schedule,technical,Government-approved schedule,medium,Contains technical model/framework/system jargon: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:641 [precautions],en,Do not spray in bright midday sun.,fine,Do not spray in bright midday sun.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:649 [title],en,Copper Fungicide 50% WP,fine,Copper Fungicide 50% WP,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:649 [desc],en,Broad-spectrum contact protectant.,fine,Broad-spectrum contact protectant.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:650 [title],en,"Organic Neem Oil (NSKE 10,000 ppm)",fine,"Organic Neem Oil (NSKE 10,000 ppm)",low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:650 [desc],en,Botanical foliar shield.,fine,Botanical foliar shield.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:686 [title],en,Copper Fungicide 50% WP,fine,Copper Fungicide 50% WP,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:690 [desc],en,CIB&RC certified multi-site protectant fungicide.,technical,Government-approved protective fungicide fungicide.,medium,Contains technical model/framework/system jargon: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:694 [title],en,"Cold-Pressed Neem Oil (NSKE 10,000 ppm)",fine,"Cold-Pressed Neem Oil (NSKE 10,000 ppm)",low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:698 [desc],en,Certified organic botanical formulation for foliar protection.,fine,Certified organic botanical formulation for foliar protection.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:702 [title],en,Trichoderma Bio-Fungicide,fine,Trichoderma Bio-Fungicide,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:706 [desc],en,Beneficial fungal antagonist formulation for foliar spray.,fine,Beneficial fungal antagonist formulation for foliar spray.,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:788,en,Treatment,fine,Treatment,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:810 [label],en,Sugarcane (Red Rot),fine,Sugarcane (Red Rot),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:811 [label],en,Jowar (Anthracnose),fine,Jowar (Anthracnose),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:812 [label],en,Soybean (Frogeye),fine,Soybean (Frogeye),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:813 [label],en,Mango (Anthracnose),fine,Mango (Anthracnose),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:814 [label],en,Tomato (Early Blight),fine,Tomato (Early Blight),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:815 [label],en,Cotton (Blight),fine,Cotton (Blight),low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:816 [label],en,Healthy Leaf,fine,Healthy Leaf,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:957,en,Pathogen:,fine,Pathogen:,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:957,en,Yield Impact:,fine,Yield Impact:,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:1041,en,Active Ingredient:,fine,Active Ingredient:,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:1042,en,Dosage & Application:,fine,Dosage & Application:,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:1043,en,Application Timing:,fine,Application Timing:,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:1044,en,Agronomic Benefit:,fine,Agronomic Benefit:,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:1077,en,CIB&RC Pollinator Safety Rule:,must-stay,Bee Safety Rule:,high,Mixes critical safety/certainty message with technical terms: cib&rc
+frontend/src/pages/RecommendationsPage.jsx:1103,en,Active Ingredient & FRAC Code:,fine,Active Ingredient & FRAC Code:,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:1104,en,Label Dosage:,must-stay,Label Dosage:,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/RecommendationsPage.jsx:1105,en,Spray Timing:,fine,Spray Timing:,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:1106,en,Precautions:,fine,Precautions:,low,Clean farmer-friendly UI text
+frontend/src/pages/RecommendationsPage.jsx:1197,en,• Pack Size:,fine,• Pack Size:,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:66 [dosage],en,"Split dose: 50 kg/acre as basal dose during land preparation, remaining 50 kg/acre top-dressed at 30-45 days after sowing.",fine,"Split dose: 50 kg/acre as basal dose during land preparation, remaining 50 kg/acre top-dressed at 30-45 days after sowing.",low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:166,en,Satellite Disease Risk (NASA POWER),technical,Satellite Disease Risk (weather forecast),medium,Contains technical model/framework/system jargon: nasa power
+frontend/src/pages/RiskDashboard.jsx:175,en,Smart Soil & Fertilizer Recommender (99.8% ML),fine,Smart Soil & Fertilizer Recommender (99.8% ML),low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:211,en,Kolhapur (Sugarcane / Jowar Belt),fine,Kolhapur (Sugarcane / Jowar Belt),low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:212,en,Pune (Vegetables / Wheat / Tomato),fine,Pune (Vegetables / Wheat / Tomato),low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:213,en,Sangli (Turmeric / Grapes / Jowar),fine,Sangli (Turmeric / Grapes / Jowar),low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:214,en,Satara (Groundnut / Soybean),fine,Satara (Groundnut / Soybean),low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:215,en,Solapur (Cotton / Pomegranate / Jowar),fine,Solapur (Cotton / Pomegranate / Jowar),low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:229,en,Black Soil (Regur - High Moisture Retention),must-stay,Black Soil (Regur - High Moisture Retention),low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/RiskDashboard.jsx:230,en,Medium Brown Loam,must-stay,Medium Brown Loam,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+frontend/src/pages/RiskDashboard.jsx:231,en,Reddish Brown Loam,fine,Reddish Brown Loam,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:232,en,Dark Brown Clay,fine,Dark Brown Clay,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:233,en,Red Sandy Loam,fine,Red Sandy Loam,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:240,en,Nitrogen (N),fine,Nitrogen (N),low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:256,en,Phosphorus (P),fine,Phosphorus (P),low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:272,en,Potassium (K),fine,Potassium (K),low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:288,en,Soil pH,fine,Soil pH,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:331,en,soil in,fine,soil in,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:390,en,Biological Enrichment:,fine,Biological Enrichment:,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:390,en,Apply 200 L/acre Jeevamrut with drip irrigation every 15 days to rebuild humus.,fine,Apply 200 L/acre Jeevamrut with drip irrigation every 15 days to rebuild humus.,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:394,en,Root Protection:,fine,Root Protection:,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:394,en,Seed/soil treatment with Trichoderma viride (1% WP @ 5g/L) against collar rot.,fine,Seed/soil treatment with Trichoderma viride (1% WP @ 5g/L) against collar rot.,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:398,en,Residue Compliance:,fine,Residue Compliance:,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:398,en,Observe strict 7-14 day Pre-Harvest Intervals (PHI) before final harvest per Bharat GAP.,must-stay,"Wait at least 7 to 14 days after spraying before harvesting crops, as stated on the product label.",high,Mixes critical safety/certainty message with technical terms: bharat gap
+frontend/src/pages/RiskDashboard.jsx:435,en,Tomato,fine,Tomato,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:436,en,Potato,fine,Potato,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:437,en,Chilli / Pepper,fine,Chilli / Pepper,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:438,en,Rice,fine,Rice,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:439,en,Cotton,fine,Cotton,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:454,en,Maharashtra (Pune / Nashik),fine,Maharashtra (Pune / Nashik),low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:455,en,Karnataka (Belagavi / Hubli),fine,Karnataka (Belagavi / Hubli),low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:456,en,Gujarat (Surat / Anand),fine,Gujarat (Surat / Anand),low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:457,en,Punjab (Ludhiana / Bathinda),fine,Punjab (Ludhiana / Bathinda),low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:472,en,Kharif 2026,fine,Kharif 2026,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:473,en,Rabi 2025-26,fine,Rabi 2025-26,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:474,en,Summer 2026,fine,Summer 2026,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:538,en,Risk Level:,fine,Risk Level:,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:643,en,Regular monitoring,fine,Regular monitoring,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:647,en,Preventive spraying,fine,Preventive spraying,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:651,en,Improve drainage,fine,Improve drainage,low,Clean farmer-friendly UI text
+frontend/src/pages/RiskDashboard.jsx:655,en,Use resistant varieties,fine,Use resistant varieties,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:85,en,"- direct_answer: Clear, concise direct clinical verdict explaining what visible symptoms led to the diagnosis.\n",fine,"- direct_answer: Clear, concise direct clinical verdict explaining what visible symptoms led to the diagnosis.\n",low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:208,en,photo_quality,fine,photo_quality,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:215,en,photo_quality,fine,photo_quality,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:216,en,Skipped due to low image quality,must-stay,Skipped due to low image quality,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+backend/app/services/diagnosis_service.py:217,en,disease_analysis,fine,disease_analysis,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:217,en,Skipped due to low image quality,must-stay,Skipped due to low image quality,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+backend/app/services/diagnosis_service.py:218,en,weather_check,fine,weather_check,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:218,en,Skipped due to low image quality,must-stay,Skipped due to low image quality,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+backend/app/services/diagnosis_service.py:219,en,treatment_advice,fine,treatment_advice,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:219,en,Skipped due to low image quality,must-stay,Skipped due to low image quality,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+backend/app/services/diagnosis_service.py:229,en,Photo could not be verified: ,fine,Photo could not be verified: ,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:229,en,.join(gate_eval[,fine,.join(gate_eval[,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:239,en,.join(gate_eval[,fine,.join(gate_eval[,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:253,en,photo_quality,fine,photo_quality,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:320,en,Non-plant or out-of-distribution subject detected.,technical,Non-plant or out-of-distribution subject detected.,medium,Contains technical model/framework/system jargon: out-of-distribution
+backend/app/services/diagnosis_service.py:321,en,disease_analysis,fine,disease_analysis,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:321,en,Skipped due to non-plant rejection.,fine,Skipped due to non-plant rejection.,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:322,en,weather_check,fine,weather_check,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:322,en,Skipped due to non-plant rejection.,fine,Skipped due to non-plant rejection.,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:323,en,treatment_advice,fine,treatment_advice,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:323,en,Skipped due to non-plant rejection.,fine,Skipped due to non-plant rejection.,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:333,en,"Uploaded image was identified as a non-plant object, background clutter, or non-agricultural subject.",fine,"Uploaded image was identified as a non-plant object, background clutter, or non-agricultural subject.",low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:343,en,Non-plant or out-of-distribution image rejected by botanical verification gate.,technical,Non-plant or out-of-distribution image rejected by botanical verification gate.,medium,Contains technical model/framework/system jargon: out-of-distribution
+backend/app/services/diagnosis_service.py:357,en,Identified: {crop_display},fine,Identified: {crop_display},low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:358,en,disease_analysis,fine,disease_analysis,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:383,en,direct_answer,fine,direct_answer,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:383,en,Diagnosis confirmed for {crop_display}.,fine,Diagnosis confirmed for {crop_display}.,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:412,en,direct_answer,fine,direct_answer,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:412,en,Diagnosis confirmed for {crop_display}.,fine,Diagnosis confirmed for {crop_display}.,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:543,en,direct_answer,fine,direct_answer,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:543,en,Diagnosis confirmed for {crop_display}.,fine,Diagnosis confirmed for {crop_display}.,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:708,en,disease_analysis,fine,disease_analysis,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:708,en,Condition: {disease_display},fine,Condition: {disease_display},low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:709,en,weather_check,fine,weather_check,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:717,en,weather_check,fine,weather_check,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:717,en,Microclimate assessed,fine,Microclimate assessed,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:718,en,treatment_advice,fine,treatment_advice,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:751,en,treatment_advice,fine,treatment_advice,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:751,en,Escalated to human agronomist review; chemical dosage safely withheld.,must-stay,Escalated to human agronomist review; chemical dosage safely withheld.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+backend/app/services/diagnosis_service.py:756,en,treatment_advice,fine,treatment_advice,low,Clean farmer-friendly UI text
+backend/app/services/diagnosis_service.py:756,en,Treatment advice synthesized from ICAR Package of Practices.,technical,Treatment advice prepared from agricultural university guidance.,medium,Contains technical model/framework/system jargon: package of practices
+backend/app/services/ai_treatment_service.py:185,en,2.5 {unit_display} [SAFETY CLAMPED: High dose of {val} {unit_display} detected; clamped to standard CIB&RC rate of 2.0-2.5 {unit_display} to prevent crop phytotoxicity],must-stay,2.5 {unit_display} [Adjusted to standard safe application rate to protect crops],high,Mixes critical safety/certainty message with technical terms: cib&rc
+backend/app/services/ai_treatment_service.py:462,en,safety_instructions,fine,safety_instructions,low,Clean farmer-friendly UI text
+backend/app/services/ai_treatment_service.py:462,en,Safety or withholding note,must-stay,Safety or withholding note,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+backend/app/services/ai_treatment_service.py:466,en,source_citation,fine,source_citation,low,Clean farmer-friendly UI text
+backend/app/services/ai_treatment_service.py:466,en,Authoritative citation title,fine,Authoritative citation title,low,Clean farmer-friendly UI text
+backend/app/services/ai_treatment_service.py:471,en,disclaimers,fine,disclaimers,low,Clean farmer-friendly UI text
+backend/app/services/ai_treatment_service.py:471,en,Statutory agricultural advisory disclaimer,fine,Statutory agricultural advisory disclaimer,low,Clean farmer-friendly UI text
+backend/app/services/ai_treatment_service.py:541,en,source_citation,fine,source_citation,low,Clean farmer-friendly UI text
+backend/app/services/ai_treatment_service.py:541,en,ICAR / Maharashtra Agricultural Universities Package of Practices,technical,Maharashtra Agricultural University Guidance,medium,Contains technical model/framework/system jargon: package of practices
+backend/app/services/ai_treatment_service.py:548,en,Unverified Option - Source Not Found in Retrieved PoP Passages,must-stay,Advice Not Verified - Could not verify with agricultural university guidance,high,Mixes critical safety/certainty message with technical terms: pop
+backend/app/services/ai_treatment_service.py:565,en,safety_instructions,fine,safety_instructions,low,Clean farmer-friendly UI text
+backend/app/services/ai_treatment_service.py:606,en,disclaimers,fine,disclaimers,low,Clean farmer-friendly UI text
+backend/app/services/ai_treatment_service.py:607,en,disclaimers,fine,disclaimers,low,Clean farmer-friendly UI text
+backend/app/services/ai_treatment_service.py:660,en,Incinerate or bury infected crop residues outside the farm borders.,fine,Incinerate or bury infected crop residues outside the farm borders.,low,Clean farmer-friendly UI text
+backend/app/services/ai_treatment_service.py:664,en,ICAR & Maharashtra SAU Package of Practices (PoP),technical,Agricultural university guidance,medium,"Contains technical model/framework/system jargon: package of practices, pop"
+backend/app/services/ai_treatment_service.py:686,en,Organic-certified formulation; safe for pollinators.,must-stay,Organic-certified formulation; safe for pollinators.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+backend/app/services/ai_treatment_service.py:690,en,ICAR Vegetable Package of Practices,technical,Agricultural university guidance,medium,Contains technical model/framework/system jargon: package of practices
+backend/app/services/ai_treatment_service.py:712,en,Apply during overcast hours to preserve microbial viability.,fine,Apply during overcast hours to preserve microbial viability.,low,Clean farmer-friendly UI text
+backend/app/services/ai_treatment_service.py:716,en,ICAR Bio-Control Bulletin,fine,ICAR Bio-Control Bulletin,low,Clean farmer-friendly UI text
+backend/app/services/ai_treatment_service.py:738,en,safety_instructions,fine,safety_instructions,low,Clean farmer-friendly UI text
+backend/app/services/ai_treatment_service.py:738,en,Wear PPE and observe PHI.,must-stay,Wear protective clothing and observe the waiting period before harvest.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+backend/app/services/ai_treatment_service.py:743,en,CIB&RC Registered Fungicide Schedule,technical,Government-approved fungicide schedule,medium,Contains technical model/framework/system jargon: cib&rc
+backend/app/services/chat_service.py:324,en,Prompt injection attempt detected in user message.,fine,Prompt injection attempt detected in user message.,low,Clean farmer-friendly UI text
+backend/app/services/chat_service.py:380,en,"{request.message} {getattr(request, ",fine,"{request.message} {getattr(request, ",low,Clean farmer-friendly UI text
+backend/app/services/chat_service.py:380,en,"} {getattr(request, ",fine,"} {getattr(request, ",low,Clean farmer-friendly UI text
+backend/app/services/crop_health_service.py:134,en,direct_answer,fine,direct_answer,low,Clean farmer-friendly UI text
+backend/app/services/crop_health_service.py:134,en,Foliage of {final_crop} shows healthy vegetative growth with zero active lesions.,fine,Foliage of {final_crop} shows healthy vegetative growth with zero active lesions.,low,Clean farmer-friendly UI text
+backend/app/services/crop_health_service.py:281,en,direct_answer,fine,direct_answer,low,Clean farmer-friendly UI text
+backend/app/services/rag_knowledge_service.py:137,en,Safety: {chem.get(,must-stay,Safety: {chem.get(,high,Mixes critical safety/certainty message with technical terms: internal metrics
+backend/app/services/rag_knowledge_service.py:137,en,)}. CIB&RC Reg: {chem.get(,technical,)}. Official Approval No: {chem.get(,medium,Contains technical model/framework/system jargon: cib&rc
+backend/app/services/rag_knowledge_service.py:137,en,)}. Source: {chem.get(,technical,)}. Source: {chem.get(,medium,Contains technical model/framework/system jargon: technical metric
+backend/app/services/treatment_knowledge_engine.py:349,en,The system never invents treatments for unverified conditions.,must-stay,The system never invents treatments for unverified conditions.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+backend/app/services/treatment_knowledge_engine.py:392,en,Follow standard farm hygiene and personal safety precautions.,must-stay,Follow standard farm hygiene and personal safety precautions.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+backend/app/services/treatment_knowledge_engine.py:396,en,NIPHM AESA-based IPM Package (Page {item.page}): \,fine,NIPHM AESA-based IPM Package (Page {item.page}): \,low,Clean farmer-friendly UI text
+backend/app/services/treatment_knowledge_engine.py:436,en,Wear PPE (chemical-resistant gloves and face shield). Strictly observe withholding period.,must-stay,Wear PPE (chemical-resistant gloves and face shield). Strictly observe withholding period.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+backend/app/services/treatment_knowledge_engine.py:441,en,CIB&RC Major Uses of Pesticides (Page {crow.page}): \,technical,Government-approved pesticide schedule (Page {crow.page}): \,medium,Contains technical model/framework/system jargon: cib&rc
+backend/app/services/region_service.py:771,en,Correction logged to expert review queue. Thank you for contributing to agricultural data quality.,must-stay,Correction logged to expert review queue. Thank you for contributing to agricultural data quality.,low,"Safety warning, uncertainty notice, expert consultation advice, or demo badge"
+backend/app/api/routes/mandi.py:296,en,Agmarknet live portal timed out. Refreshed with latest verified Maharashtra APMC daily records.,fine,Agmarknet live portal timed out. Refreshed with latest verified Maharashtra APMC daily records.,low,Clean farmer-friendly UI text
+backend/app/api/routes/chatbot.py:75,en,Feedback recorded. Thank you!,fine,Feedback recorded. Thank you!,low,Clean farmer-friendly UI text
+backend/app/api/routes/voice.py:223,en,Farmer insight permanently deleted per privacy policy.,fine,Farmer insight permanently deleted per privacy policy.,low,Clean farmer-friendly UI text

@@ -7,7 +7,7 @@ import { Sprout } from 'lucide-react';
  * Clean, dark forest green footer matching the Agri AI design system
  */
 export const Footer = () => {
-  const { setActiveTab } = useApp();
+  const { setActiveTab, setIsCreditsOpen, showTechnicalDetails } = useApp();
 
   return (
     <footer
@@ -48,23 +48,23 @@ export const Footer = () => {
               <Sprout size={20} color="var(--color-accent-green)" />
             </div>
 
-            <p style={{ fontSize: '0.9rem', color: 'rgba(255, 255, 255, 0.75)', lineHeight: 1.6, maxWidth: '360px' }}>
-              Smart Agriculture AI Assistant. Dual-stage deep learning vision diagnostics, microclimate risk forecasting, and evidence-grounded treatment plans for sustainable, high-yield farming.
+            <p style={{ fontSize: '0.9rem', color: 'rgba(255, 255, 255, 0.85)', lineHeight: 1.6, maxWidth: '360px' }}>
+              Helping farmers spot crop problems early, check local weather, and choose safe treatments for healthy crops.
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <div style={{ fontSize: '0.85rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1.25rem', color: 'var(--color-accent-green)' }}>
-              Core Modules
+            <div style={{ fontSize: '0.85rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1.25rem', color: 'var(--color-footer-accent, #86efac)' }}>
+              Core Features
             </div>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
               {[
-                { label: 'Disease Detection', tab: 'diagnosis' },
-                { label: 'Risk Analysis', tab: 'risk' },
-                { label: 'Treatment Guidance', tab: 'recommendations' },
-                { label: 'Agri Marketplace', tab: 'marketplace' },
-                { label: 'Expert Consultation', tab: 'experts' },
+                { label: 'Disease Check', tab: 'diagnosis' },
+                { label: 'Weather & Outbreak Risk', tab: 'risk' },
+                { label: 'Safe Crop Advice', tab: 'recommendations' },
+                { label: 'Farmer Marketplace', tab: 'marketplace' },
+                { label: 'Consult Agricultural Experts', tab: 'experts' },
               ].map((item) => (
                 <li key={item.tab}>
                   <button
@@ -76,14 +76,14 @@ export const Footer = () => {
                     style={{
                       background: 'none',
                       border: 'none',
-                      color: 'rgba(255, 255, 255, 0.8)',
+                      color: 'rgba(255, 255, 255, 0.85)',
                       fontSize: '0.875rem',
                       cursor: 'pointer',
                       padding: 0,
                       transition: 'color 0.2s',
                     }}
                     onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255, 255, 255, 0.8)')}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255, 255, 255, 0.85)')}
                   >
                     {item.label}
                   </button>
@@ -94,15 +94,14 @@ export const Footer = () => {
 
           {/* Academic & Project Details */}
           <div>
-            <div style={{ fontSize: '0.85rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1.25rem', color: 'var(--color-accent-green)' }}>
-              Information
+            <div style={{ fontSize: '0.85rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1.25rem', color: 'var(--color-footer-accent, #86efac)' }}>
+              Information & Credits
             </div>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
               {[
-                { label: 'Knowledge Hub', tab: 'knowledge' },
-                { label: 'About Agri AI', tab: 'about' },
-                { label: 'Engineering Architecture', tab: 'modules' },
-                { label: 'Regional Field Insights', tab: 'insights' },
+                { label: 'Knowledge Guide', tab: 'knowledge' },
+                { label: 'About Us', tab: 'about' },
+                { label: 'Field Insights', tab: 'insights' },
               ].map((item) => (
                 <li key={item.tab}>
                   <button
@@ -114,19 +113,67 @@ export const Footer = () => {
                     style={{
                       background: 'none',
                       border: 'none',
-                      color: 'rgba(255, 255, 255, 0.8)',
+                      color: 'rgba(255, 255, 255, 0.85)',
                       fontSize: '0.875rem',
                       cursor: 'pointer',
                       padding: 0,
                       transition: 'color 0.2s',
                     }}
                     onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255, 255, 255, 0.8)')}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255, 255, 255, 0.85)')}
                   >
                     {item.label}
                   </button>
                 </li>
               ))}
+
+              {/* Credits & Data Sources Modal Trigger */}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setIsCreditsOpen(true)}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: 'var(--color-footer-accent, #86efac)',
+                    fontSize: '0.875rem',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    padding: 0,
+                    textDecoration: 'underline',
+                    transition: 'color 0.2s',
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-footer-accent, #86efac)')}
+                >
+                  Credits & Data Sources
+                </button>
+              </li>
+
+              {/* Technical Inspection View Link (when active) */}
+              {showTechnicalDetails && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab('technical');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      color: '#38bdf8',
+                      fontSize: '0.875rem',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      padding: 0,
+                      textDecoration: 'underline',
+                    }}
+                  >
+                    System Architecture & Models (Tech Mode)
+                  </button>
+                </li>
+              )}
             </ul>
           </div>
         </div>

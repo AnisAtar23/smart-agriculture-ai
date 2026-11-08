@@ -1,13 +1,50 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { fetchCart, fetchCurrentUser } from '../api';
+import { getMandiCommodityForCrop } from '../utils/cropCommodityMap';
 
 const AppContext = createContext();
 
 export const AppProvider = ({ children }) => {
+  // Check technical details flag (?tech=1 URL query, sessionStorage, or env flag)
+  const getInitialTechDetails = () => {
+    try {
+      if (typeof window !== 'undefined') {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('tech') === '1') {
+          sessionStorage.setItem('agri_show_tech_details', 'true');
+          return true;
+        }
+        if (sessionStorage.getItem('agri_show_tech_details') === 'true') {
+          return true;
+        }
+      }
+      return import.meta.env?.VITE_SHOW_TECH_DETAILS === 'true';
+    } catch {
+      return false;
+    }
+  };
+
+  const [showTechnicalDetails, setShowTechnicalDetailsState] = useState(getInitialTechDetails);
+
+  const setShowTechnicalDetails = (val) => {
+    setShowTechnicalDetailsState(Boolean(val));
+    try {
+      if (typeof window !== 'undefined') {
+        sessionStorage.setItem('agri_show_tech_details', val ? 'true' : 'false');
+      }
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const [isCreditsOpen, setIsCreditsOpen] = useState(false);
+
   const getInitialTab = () => {
     const path = typeof window !== 'undefined' ? window.location.pathname.replace(/^\//, '') : '';
     if (path === 'design-system') return 'design-system';
-    if (['diagnosis', 'risk', 'recommendations', 'marketplace', 'orders', 'experts', 'about', 'modules', 'knowledge', 'contact', 'insights', 'home'].includes(path)) {
+    if (path === 'technical') return 'technical';
+    if (path === 'credits') return 'credits';
+    if (['diagnosis', 'risk', 'recommendations', 'marketplace', 'orders', 'experts', 'about', 'knowledge', 'contact', 'insights', 'home', 'mandi', 'coverage'].includes(path)) {
       return path;
     }
     return 'home';
@@ -32,7 +69,72 @@ export const AppProvider = ({ children }) => {
   }, []);
 
   const [activeCrop, setActiveCrop] = useState('Tomato');
-  const [activeDiagnosis, setActiveDiagnosis] = useState(null);
+  
+  // Farmer location profile (defaults to Maharashtra)
+  const [farmerState, setFarmerState] = useState(() => {
+    try {
+      return localStorage.getItem('agri_farmer_state') || 'Maharashtra';
+    } catch {
+      return 'Maharashtra';
+    }
+  });
+
+  const [farmerDistrict, setFarmerDistrict] = useState(() => {
+    try {
+      return localStorage.getItem('agri_farmer_district') || '';
+    } catch {
+      return '';
+    }
+  });
+
+  const [mandiTargetCommodity, setMandiTargetCommodity] = useState('');
+
+  const navigateToMandi = (cropName) => {
+    const commodity = getMandiCommodityForCrop(cropName);
+    setMandiTargetCommodity(commodity);
+    setActiveTab('mandi');
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', `/mandi?commodity=${encodeURIComponent(commodity)}`);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  
+  // Multi-language support: English, Marathi, Hindi
+  const [language, setLanguageState] = useState(() => {
+    try {
+      return localStorage.getItem('agri_language') || 'English';
+    } catch {
+      return 'English';
+    }
+  });
+
+  const setLanguage = (lang) => {
+    setLanguageState(lang);
+    try {
+      localStorage.setItem('agri_language', lang);
+    } catch (err) {
+      console.warn('Could not persist language:', err);
+    }
+  };
+
+  // Persist active diagnosis so refreshing /recommendations retains the diagnosed crop & disease
+  const [activeDiagnosis, setActiveDiagnosisState] = useState(() => {
+    try {
+      const saved = localStorage.getItem('agri_active_diagnosis');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  const setActiveDiagnosis = (diag) => {
+    setActiveDiagnosisState(diag);
+    if (diag) {
+      localStorage.setItem('agri_active_diagnosis', JSON.stringify(diag));
+    } else {
+      localStorage.removeItem('agri_active_diagnosis');
+    }
+  };
 
   // Authentication State
   const [user, setUser] = useState(null);
@@ -102,6 +204,8 @@ export const AppProvider = ({ children }) => {
         setActiveTab,
         activeCrop,
         setActiveCrop,
+        language,
+        setLanguage,
         activeDiagnosis,
         setActiveDiagnosis,
         user,
@@ -119,6 +223,17 @@ export const AppProvider = ({ children }) => {
         setIsChatbotOpen,
         toast,
         showToast,
+        farmerState,
+        setFarmerState,
+        farmerDistrict,
+        setFarmerDistrict,
+        mandiTargetCommodity,
+        setMandiTargetCommodity,
+        navigateToMandi,
+        showTechnicalDetails,
+        setShowTechnicalDetails,
+        isCreditsOpen,
+        setIsCreditsOpen,
       }}
     >
       {children}

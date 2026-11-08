@@ -13,19 +13,29 @@ import { ExpertConnectPage } from './pages/ExpertConnectPage';
 import { InsightsPage } from './pages/InsightsPage';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
-import { ModulesPage } from './pages/ModulesPage';
 import { KnowledgePage } from './pages/KnowledgePage';
 import { ContactPage } from './pages/ContactPage';
 import { DesignSystemShowcasePage } from './pages/DesignSystemShowcasePage';
 import { CoveragePage } from './pages/CoveragePage';
+import { MandiPage } from './pages/MandiPage';
+import { TechnicalPage } from './pages/TechnicalPage';
+import { CreditsModal } from './components/CreditsModal';
 import { FarmerVoiceChatbot } from './components/FarmerVoiceChatbot';
 import { NoiseOverlay } from './components/NoiseOverlay';
-import { CheckCircle2, AlertCircle, Mic, Sprout } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Mic } from 'lucide-react';
 
 import { ErrorBoundary } from './components/ErrorBoundary';
 
 const MainLayout = () => {
-  const { activeTab, toast, isChatbotOpen, setIsChatbotOpen } = useApp();
+  const {
+    activeTab,
+    toast,
+    isChatbotOpen,
+    setIsChatbotOpen,
+    showTechnicalDetails,
+    isCreditsOpen,
+    setIsCreditsOpen,
+  } = useApp();
 
   const renderActivePage = () => {
     switch (activeTab) {
@@ -33,16 +43,18 @@ const MainLayout = () => {
         return <HomePage />;
       case 'about':
         return <AboutPage />;
-      case 'modules':
-        return <ModulesPage />;
       case 'knowledge':
         return <KnowledgePage />;
       case 'contact':
         return <ContactPage />;
       case 'design-system':
         return <DesignSystemShowcasePage />;
+      case 'technical':
+        return showTechnicalDetails ? <TechnicalPage /> : <HomePage />;
       case 'diagnosis':
         return <DiagnosisPage />;
+      case 'mandi':
+        return <MandiPage />;
       case 'coverage':
         return <CoveragePage />;
       case 'risk':
@@ -76,6 +88,7 @@ const MainLayout = () => {
       <Footer />
       <CartDrawer />
       <AuthModal />
+      <CreditsModal isOpen={isCreditsOpen} onClose={() => setIsCreditsOpen(false)} />
 
       {/* Floating Kisan AI Chatbot & Voice Assistant Launcher */}
       <button

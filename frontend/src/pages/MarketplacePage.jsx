@@ -11,8 +11,70 @@ import {
   CheckCircle2,
   ShieldCheck,
   Tag,
-  ArrowRight
+  ArrowRight,
+  FlaskConical,
+  Leaf,
+  Sprout
 } from 'lucide-react';
+
+/**
+ * Safe Product Image Component
+ * Renders high-res photograph if valid, or a rich botanical gradient card on error.
+ * Guaranteed to NEVER show broken image icons!
+ */
+const SafeProductImage = ({ src, alt, category, title, style, opacity = 1 }) => {
+  const [error, setError] = useState(false);
+
+  if (error || !src) {
+    const isChem = category?.toLowerCase().includes('pesticide') || title?.toLowerCase().includes('copper');
+    const isBio = category?.toLowerCase().includes('organic') || title?.toLowerCase().includes('tricho') || title?.toLowerCase().includes('neem');
+    const isFert = category?.toLowerCase().includes('fertilizer');
+    const isSeed = category?.toLowerCase().includes('seed');
+
+    const bg = isChem ? '#e0f2fe' : isBio ? '#dcfce7' : isFert ? '#fef3c7' : isSeed ? '#fce7f3' : '#f1f5f9';
+    const color = isChem ? '#0369a1' : isBio ? '#15803d' : isFert ? '#b45309' : isSeed ? '#be185d' : '#475569';
+    const Icon = isChem ? FlaskConical : isBio ? Leaf : isFert ? Sprout : isSeed ? Sprout : ShoppingBag;
+
+    return (
+      <div
+        style={{
+          width: '100%',
+          height: '100%',
+          backgroundColor: bg,
+          color: color,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '0.4rem',
+          padding: '0.75rem',
+          textAlign: 'center',
+          borderRadius: 'inherit',
+          ...style,
+        }}
+      >
+        <Icon size={32} />
+        <span style={{ fontSize: '0.75rem', fontWeight: 800, lineHeight: 1.2 }}>{title}</span>
+        <span style={{ fontSize: '0.65rem', opacity: 0.85 }}>{category}</span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      onError={() => setError(true)}
+      style={{
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        opacity,
+        ...style,
+      }}
+    />
+  );
+};
 
 /**
  * Screen 6: Marketplace Page (/marketplace)
@@ -46,7 +108,7 @@ export const MarketplacePage = () => {
       price: 299,
       rating: 4.8,
       reviews: 120,
-      image: 'https://images.unsplash.com/photo-1585336261026-621516e537e9?auto=format&fit=crop&w=400&q=80',
+      image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=400&q=80',
       description: 'Cold-pressed 100% pure organic neem oil concentrate with high azadirachtin content. Provides powerful natural protection against sucking pests, mites, and foliar fungal spores.',
       tags: ['Organic', 'Eco-friendly'],
       suitable: 'Suitable for all vegetables & fruit crops',
@@ -76,7 +138,7 @@ export const MarketplacePage = () => {
       price: 320,
       rating: 4.7,
       reviews: 75,
-      image: 'https://images.unsplash.com/photo-1592417817098-8f3d69106093?auto=format&fit=crop&w=400&q=80',
+      image: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=400&q=80',
       description: 'Antagonistic fungal bio-control formulation (Trichoderma harzianum 2x10^9 CFU/g). Shields root zones and foliar tissue from Rhizoctonia, Fusarium, and Alternaria.',
       tags: ['Biological', 'ICAR Certified'],
       suitable: 'Tomato, Potato, Chilli, and Pulses',
@@ -91,7 +153,7 @@ export const MarketplacePage = () => {
       price: 650,
       rating: 4.5,
       reviews: 60,
-      image: 'https://images.unsplash.com/photo-1588880331179-bc9b93a8cb5e?auto=format&fit=crop&w=400&q=80',
+      image: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=400&q=80',
       description: 'Balanced 19:19:19 100% water-soluble nutrient complex. Provides rapid vegetative surge, lush green foliar expansion, and balanced chlorophyll development.',
       tags: ['High Yield', 'Fast Acting'],
       suitable: 'All horticultural and cereal crops',
@@ -106,7 +168,7 @@ export const MarketplacePage = () => {
       price: 380,
       rating: 4.7,
       reviews: 88,
-      image: 'https://images.unsplash.com/photo-1592417817098-8f3d69106093?auto=format&fit=crop&w=400&q=80',
+      image: 'https://images.unsplash.com/photo-1563514227147-6d2ff665a6a0?auto=format&fit=crop&w=400&q=80',
       description: 'Broad-spectrum protective copper fungicide and bactericide. Prevents Early Blight, Late Blight, and Bacterial Leaf Spot across solanaceous fields.',
       tags: ['Preventative', 'CIBRC Approved'],
       suitable: 'Tomato, Potato, Grapes, and Vegetables',
@@ -260,10 +322,11 @@ export const MarketplacePage = () => {
                   marginBottom: '1rem',
                 }}
               >
-                <img
+                <SafeProductImage
                   src={selectedProduct.image}
                   alt={selectedProduct.title}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  category={selectedProduct.category}
+                  title={selectedProduct.title}
                 />
               </div>
 
@@ -281,10 +344,12 @@ export const MarketplacePage = () => {
                       cursor: 'pointer',
                     }}
                   >
-                    <img
+                    <SafeProductImage
                       src={selectedProduct.image}
                       alt="Thumbnail angle"
-                      style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: idx === 1 ? 1 : 0.6 }}
+                      category={selectedProduct.category}
+                      title={selectedProduct.title}
+                      opacity={idx === 1 ? 1 : 0.6}
                     />
                   </div>
                 ))}
@@ -560,10 +625,11 @@ export const MarketplacePage = () => {
                       marginBottom: '1rem',
                     }}
                   >
-                    <img
+                    <SafeProductImage
                       src={p.image}
                       alt={p.title}
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      category={p.category}
+                      title={p.title}
                     />
                     <button
                       type="button"
@@ -617,8 +683,8 @@ export const MarketplacePage = () => {
                       ₹{p.price}
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.78rem', color: '#d97706', marginBottom: '1rem' }}>
-                      <Star size={13} fill="#f59e0b" color="#f59e0b" />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.78rem', color: '#92400e', marginBottom: '1rem' }}>
+                      <Star size={13} fill="#92400e" color="#92400e" />
                       <span style={{ fontWeight: 700 }}>{p.rating}</span>
                       <span style={{ color: 'var(--text-muted)' }}>({p.reviews})</span>
                     </div>

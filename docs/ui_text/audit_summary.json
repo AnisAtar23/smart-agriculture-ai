@@ -1,0 +1,260 @@
+{
+  "total_strings": 823,
+  "counts_by_category": {
+    "technical": 55,
+    "must-stay": 85,
+    "fine": 683
+  },
+  "counts_by_risk": {
+    "high": 17,
+    "medium": 58,
+    "low": 748
+  },
+  "mixed_safety_count": 10,
+  "backend_changes_count": 10,
+  "mixed_safety_tech_samples": [
+    {
+      "file_line": "frontend/index.html:8",
+      "language": "en",
+      "current_text": "AI Crop Disease Diagnosis, NASA POWER Environmental Outbreak Prediction, Evidence-Ranked Guidance, Verified Agri Marketplace, and Expert Consultation.",
+      "category": "must-stay",
+      "proposed_plain_text": "Smart crop care, weather-based outbreak forecasts, safe university treatment advice, and direct expert help.",
+      "risk": "high",
+      "why": "Mixes critical safety/certainty message with technical terms: nasa power",
+      "banned": [
+        "nasa power"
+      ]
+    },
+    {
+      "file_line": "frontend/src/components/FeatureBand.jsx:28 [title]",
+      "language": "en",
+      "current_text": "Human-in-the-Loop Expert Fallback",
+      "category": "must-stay",
+      "proposed_plain_text": "Help from Agricultural Experts",
+      "risk": "high",
+      "why": "Mixes critical safety/certainty message with technical terms: fallback",
+      "banned": [
+        "fallback"
+      ]
+    },
+    {
+      "file_line": "frontend/src/components/ModuleGrid.jsx:15 [desc]",
+      "language": "en",
+      "current_text": "Dual-stage CNN pathogen classification & YOLO lesion localization with automatic confidence gating.",
+      "category": "must-stay",
+      "proposed_plain_text": "Smart plant disease detection and leaf damage analysis with expert verification.",
+      "risk": "high",
+      "why": "Mixes critical safety/certainty message with technical terms: cnn, yolo, dual-stage",
+      "banned": [
+        "cnn",
+        "yolo",
+        "dual-stage"
+      ]
+    },
+    {
+      "file_line": "frontend/src/pages/KnowledgePage.jsx:123 [title]",
+      "language": "en",
+      "current_text": "Bharat GAP Standards: Export Quality & Residue Safety",
+      "category": "must-stay",
+      "proposed_plain_text": "Safe Farming Practices: Crop Quality & Residue Safety",
+      "risk": "high",
+      "why": "Mixes critical safety/certainty message with technical terms: bharat gap",
+      "banned": [
+        "bharat gap"
+      ]
+    },
+    {
+      "file_line": "frontend/src/pages/RecommendationsPage.jsx:49 [desc]",
+      "language": "en",
+      "current_text": "In August\u2013September (after harvest), prune dead wood, dried inflorescence stalks, and criss-cross branches to admit sunlight into the inner canopy. Paint cut branch surfaces immediately with 10% Bordeaux paste or Copper Oxychloride paste (50 g/L).",
+      "category": "must-stay",
+      "proposed_plain_text": "In August\u2013September (after harvest), prune dead wood, dried inflorescence stalks, and criss-cross branches to admit sunlight into the inner canopy. Paint cut branch surfaces immediately with 10% Bordeaux paste or Copper Oxychloride paste (50 g/L).",
+      "risk": "high",
+      "why": "Mixes critical safety/certainty message with technical terms: ood",
+      "banned": [
+        "ood"
+      ]
+    },
+    {
+      "file_line": "frontend/src/pages/RecommendationsPage.jsx:64 [desc]",
+      "language": "en",
+      "current_text": "Immerse harvested mangoes in hot water at 52\u00b0C for 10 minutes to eradicate latent anthracnose mycelium and spores, preventing post-harvest circular black rot during fruit ripening and export storage.",
+      "category": "must-stay",
+      "proposed_plain_text": "Immerse harvested mangoes in hot water at 52\u00b0C for 10 minutes to eradicate latent anthracnose mycelium and spores, preventing post-harvest circular black rot during fruit ripening and export storage.",
+      "risk": "high",
+      "why": "Mixes critical safety/certainty message with technical terms: rag",
+      "banned": [
+        "rag"
+      ]
+    },
+    {
+      "file_line": "frontend/src/pages/RecommendationsPage.jsx:1077",
+      "language": "en",
+      "current_text": "CIB&RC Pollinator Safety Rule:",
+      "category": "must-stay",
+      "proposed_plain_text": "Bee Safety Rule:",
+      "risk": "high",
+      "why": "Mixes critical safety/certainty message with technical terms: cib&rc",
+      "banned": [
+        "cib&rc"
+      ]
+    },
+    {
+      "file_line": "frontend/src/pages/RiskDashboard.jsx:398",
+      "language": "en",
+      "current_text": "Observe strict 7-14 day Pre-Harvest Intervals (PHI) before final harvest per Bharat GAP.",
+      "category": "must-stay",
+      "proposed_plain_text": "Wait at least 7 to 14 days after spraying before harvesting crops, as stated on the product label.",
+      "risk": "high",
+      "why": "Mixes critical safety/certainty message with technical terms: bharat gap",
+      "banned": [
+        "bharat gap"
+      ]
+    },
+    {
+      "file_line": "backend/app/services/ai_treatment_service.py:185",
+      "language": "en",
+      "current_text": "2.5 {unit_display} [SAFETY CLAMPED: High dose of {val} {unit_display} detected; clamped to standard CIB&RC rate of 2.0-2.5 {unit_display} to prevent crop phytotoxicity]",
+      "category": "must-stay",
+      "proposed_plain_text": "2.5 {unit_display} [Adjusted to standard safe application rate to protect crops]",
+      "risk": "high",
+      "why": "Mixes critical safety/certainty message with technical terms: cib&rc",
+      "banned": [
+        "cib&rc"
+      ]
+    },
+    {
+      "file_line": "backend/app/services/ai_treatment_service.py:548",
+      "language": "en",
+      "current_text": "Unverified Option - Source Not Found in Retrieved PoP Passages",
+      "category": "must-stay",
+      "proposed_plain_text": "Advice Not Verified - Could not verify with agricultural university guidance",
+      "risk": "high",
+      "why": "Mixes critical safety/certainty message with technical terms: pop",
+      "banned": [
+        "pop"
+      ]
+    }
+  ],
+  "backend_changes": [
+    {
+      "file_line": "backend/app/services/diagnosis_service.py:756",
+      "language": "en",
+      "current_text": "Treatment advice synthesized from ICAR Package of Practices.",
+      "category": "technical",
+      "proposed_plain_text": "Treatment advice prepared from agricultural university guidance.",
+      "risk": "medium",
+      "why": "Contains technical model/framework/system jargon: package of practices",
+      "banned": [
+        "package of practices"
+      ]
+    },
+    {
+      "file_line": "backend/app/services/ai_treatment_service.py:185",
+      "language": "en",
+      "current_text": "2.5 {unit_display} [SAFETY CLAMPED: High dose of {val} {unit_display} detected; clamped to standard CIB&RC rate of 2.0-2.5 {unit_display} to prevent crop phytotoxicity]",
+      "category": "must-stay",
+      "proposed_plain_text": "2.5 {unit_display} [Adjusted to standard safe application rate to protect crops]",
+      "risk": "high",
+      "why": "Mixes critical safety/certainty message with technical terms: cib&rc",
+      "banned": [
+        "cib&rc"
+      ]
+    },
+    {
+      "file_line": "backend/app/services/ai_treatment_service.py:541",
+      "language": "en",
+      "current_text": "ICAR / Maharashtra Agricultural Universities Package of Practices",
+      "category": "technical",
+      "proposed_plain_text": "Maharashtra Agricultural University Guidance",
+      "risk": "medium",
+      "why": "Contains technical model/framework/system jargon: package of practices",
+      "banned": [
+        "package of practices"
+      ]
+    },
+    {
+      "file_line": "backend/app/services/ai_treatment_service.py:548",
+      "language": "en",
+      "current_text": "Unverified Option - Source Not Found in Retrieved PoP Passages",
+      "category": "must-stay",
+      "proposed_plain_text": "Advice Not Verified - Could not verify with agricultural university guidance",
+      "risk": "high",
+      "why": "Mixes critical safety/certainty message with technical terms: pop",
+      "banned": [
+        "pop"
+      ]
+    },
+    {
+      "file_line": "backend/app/services/ai_treatment_service.py:664",
+      "language": "en",
+      "current_text": "ICAR & Maharashtra SAU Package of Practices (PoP)",
+      "category": "technical",
+      "proposed_plain_text": "Agricultural university guidance",
+      "risk": "medium",
+      "why": "Contains technical model/framework/system jargon: package of practices, pop",
+      "banned": [
+        "package of practices",
+        "pop"
+      ]
+    },
+    {
+      "file_line": "backend/app/services/ai_treatment_service.py:690",
+      "language": "en",
+      "current_text": "ICAR Vegetable Package of Practices",
+      "category": "technical",
+      "proposed_plain_text": "Agricultural university guidance",
+      "risk": "medium",
+      "why": "Contains technical model/framework/system jargon: package of practices",
+      "banned": [
+        "package of practices"
+      ]
+    },
+    {
+      "file_line": "backend/app/services/ai_treatment_service.py:738",
+      "language": "en",
+      "current_text": "Wear PPE and observe PHI.",
+      "category": "must-stay",
+      "proposed_plain_text": "Wear protective clothing and observe the waiting period before harvest.",
+      "risk": "low",
+      "why": "Safety warning, uncertainty notice, expert consultation advice, or demo badge",
+      "banned": []
+    },
+    {
+      "file_line": "backend/app/services/ai_treatment_service.py:743",
+      "language": "en",
+      "current_text": "CIB&RC Registered Fungicide Schedule",
+      "category": "technical",
+      "proposed_plain_text": "Government-approved fungicide schedule",
+      "risk": "medium",
+      "why": "Contains technical model/framework/system jargon: cib&rc",
+      "banned": [
+        "cib&rc"
+      ]
+    },
+    {
+      "file_line": "backend/app/services/rag_knowledge_service.py:137",
+      "language": "en",
+      "current_text": ")}. CIB&RC Reg: {chem.get(",
+      "category": "technical",
+      "proposed_plain_text": ")}. Official Approval No: {chem.get(",
+      "risk": "medium",
+      "why": "Contains technical model/framework/system jargon: cib&rc",
+      "banned": [
+        "cib&rc"
+      ]
+    },
+    {
+      "file_line": "backend/app/services/treatment_knowledge_engine.py:441",
+      "language": "en",
+      "current_text": "CIB&RC Major Uses of Pesticides (Page {crow.page}): \\",
+      "category": "technical",
+      "proposed_plain_text": "Government-approved pesticide schedule (Page {crow.page}): \\",
+      "risk": "medium",
+      "why": "Contains technical model/framework/system jargon: cib&rc",
+      "banned": [
+        "cib&rc"
+      ]
+    }
+  ]
+}

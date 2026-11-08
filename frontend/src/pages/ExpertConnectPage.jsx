@@ -165,6 +165,11 @@ export const ExpertConnectPage = () => {
         </div>
       </div>
 
+      {/* Section Heading to ensure valid heading hierarchy: h1 -> h2 -> h3 */}
+      <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-forest)', marginBottom: '1.25rem' }}>
+        Available Specialists & Agronomists
+      </h2>
+
       {/* 2x2 Grid of Expert Cards (Screen 10) */}
       <div
         style={{
@@ -215,8 +220,8 @@ export const ExpertConnectPage = () => {
                 <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
                   {exp.experience}
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.78rem', color: '#d97706' }}>
-                  <Star size={13} fill="#f59e0b" color="#f59e0b" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.78rem', color: '#92400e' }}>
+                  <Star size={13} fill="#92400e" color="#92400e" />
                   <span style={{ fontWeight: 800 }}>{exp.rating}</span>
                   <span style={{ color: 'var(--text-muted)' }}>({exp.reviews})</span>
                 </div>
@@ -228,6 +233,7 @@ export const ExpertConnectPage = () => {
               type="button"
               className="btn-agri-primary btn-agri-sm"
               onClick={() => handleStartChat(exp)}
+              aria-label={`Chat now with ${exp.name}, ${exp.role}`}
               style={{ padding: '0.55rem 1.25rem', whiteSpace: 'nowrap' }}
             >
               CHAT NOW
