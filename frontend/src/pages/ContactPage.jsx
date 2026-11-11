@@ -42,28 +42,28 @@ export const ContactPage = () => {
 
   const faqs = [
     {
-      q: 'How accurate is the foliar disease classification model?',
-      a: 'The deployed PyTorch ResNet-50 vision classifier is trained on normalized RGB foliar datasets across 15 agricultural classes (Tomato, Potato, Bell Pepper). It executes real forward-pass tensor inference on our local GPU. When diagnostic confidence meets or exceeds 70%, evidence-graded recommendations are unlocked. If confidence is below 70%, chemical advice is strictly withheld to prevent crop damage.',
+      q: 'How accurate is the leaf problem check?',
+      a: 'Our AI is trained on thousands of crop photos for supported crops (Tomato, Potato, Pepper, Cotton, and Sugarcane). When we are sure about the problem, we share safe treatment steps. When we are not sure, we do not show chemical sprays and advise checking with an agricultural expert.',
     },
     {
-      q: 'Why do certain modules display an Amber "Simulated" badge?',
-      a: 'In accordance with our capstone engineering audit and academic integrity standards, only the ResNet-50 CNN classifier is fully trained and deployed. The YOLOv8 foliar lesion bounding box detector and XGBoost satellite microclimate risk model are currently functional prototypes awaiting multi-region agricultural field telemetry. Every simulated output carries an is_simulated flag in API payloads and a visible badge in the UI.',
+      q: 'Why do some boxes say "Estimated (Demo data)" or "Simulated"?',
+      a: 'Some features, such as the disease spot box and early weather risk forecast, use estimated demo data. Whenever a number is estimated rather than measured directly in the field, we show a clear label so you always know what is verified.',
     },
     {
-      q: 'What training datasets and agronomic standards are utilized?',
-      a: 'The computer vision pipeline trains on PlantVillage laboratory imagery and the PlantDoc in-the-wild dataset. Treatment recommendations are indexed directly against the Central Insecticide Board & Registration Committee (CIBRC) approved product schedules and Indian Council of Agricultural Research (ICAR) bio-control trials.',
+      q: 'Where does the treatment advice come from?',
+      a: 'Treatment steps come from trusted agricultural university guidance and government-approved lists of safe products. Organic and safe care methods are always listed first.',
     },
     {
-      q: 'Can farmers buy pesticides and agrochemicals directly online?',
-      a: 'AgriVision intentionally does NOT process financial transactions or online payments. Agrochemicals are tightly regulated substances. Instead, our marketplace functions as a Request for Quote (RFQ) network, comparing prices across verified local retail dealers within your district and preparing a verified pickup/inquiry voucher.',
+      q: 'Can I buy seeds or treatments directly on the website?',
+      a: 'This app does not take online payments. Instead, you can compare prices from verified local shops in your district and prepare a pickup inquiry for the items you need.',
     },
     {
-      q: 'How does automated agronomist triage work?',
-      a: 'When an uploaded image exhibits low diagnostic certainty (< 70%) or complex multiple necrotic symptoms, farmers can trigger the "Escalate to Agronomist" button. This auto-packages the leaf photo, ResNet probability distribution, localized weather conditions, and creates a triage ticket for review by agricultural extension scientists.',
+      q: 'How does talking with an expert work?',
+      a: 'If the app is not sure about your photo, or if your plant has several problems at once, you can tap "Talk to an Expert". Your photo, crop details, and local weather are shared with an agricultural specialist who can guide you.',
     },
     {
-      q: 'Can I test the system with real camera photos?',
-      a: 'Yes! The Diagnose module accepts live camera captures from smartphones and webcams as well as local file uploads (JPG/PNG). For optimal inference accuracy, photograph a single diseased leaflet against a neutral background under bright, indirect natural sunlight.',
+      q: 'Can I use photos from my phone camera?',
+      a: 'Yes. You can take a fresh photo with your phone camera or upload an image from your gallery. For the best check, photograph one leaf in bright daylight without heavy shadows.',
     },
   ];
 
@@ -74,13 +74,13 @@ export const ContactPage = () => {
         <div style={{ marginBottom: '3.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
             <span className="badge-fs badge-forest">Help & Contact</span>
-            <span className="label-tracked">COMMUNICATION & ESCALATION CHANNELS</span>
+            <span className="label-tracked">HELP & SUPPORT CHANNELS</span>
           </div>
           <h1 className="text-page-title" style={{ marginBottom: '1rem' }}>
-            Support & Inquiry
+            Support & Help
           </h1>
           <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', maxWidth: '820px', lineHeight: 1.6 }}>
-            Connect directly with the research team, review frequently asked technical questions, or escalate urgent crop pathology queries to human agronomists.
+            Talk with an agricultural specialist, read common questions and answers, or email our project team.
           </p>
         </div>
       </Reveal>
@@ -109,7 +109,7 @@ export const ContactPage = () => {
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
                 <MessageSquare size={20} color="var(--color-sage)" />
-                <span className="label-tracked-light">AGRONOMIC TRIAGE</span>
+                <span className="label-tracked-light">EXPERT HELP</span>
               </div>
               <h2
                 style={{
@@ -121,10 +121,10 @@ export const ContactPage = () => {
                   marginBottom: '1rem',
                 }}
               >
-                Need Specialist Verification?
+                Need Help from an Expert?
               </h2>
               <p style={{ fontSize: '0.975rem', color: 'var(--color-cream)', opacity: 0.9, lineHeight: 1.6, marginBottom: '2rem' }}>
-                If you are dealing with aggressive crop blights or ambiguous leaf symptoms, do not risk unverified treatments. Connect directly with agricultural extension officers and pathology researchers.
+                If you are dealing with severe crop damage or unclear leaf spots, do not guess. Connect directly with agricultural experts for guidance.
               </p>
             </div>
 
@@ -256,7 +256,7 @@ export const ContactPage = () => {
       {/* 4. Interactive FAQ Accordions */}
       <section style={{ marginBottom: '5rem' }}>
         <div style={{ marginBottom: '2.5rem' }}>
-          <span className="label-tracked">Clarifications & Methodologies</span>
+          <span className="label-tracked">Common Questions</span>
           <h2
             style={{
               fontFamily: 'var(--font-display)',
@@ -270,7 +270,7 @@ export const ContactPage = () => {
             Frequently Asked Questions
           </h2>
           <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', marginTop: '0.5rem' }}>
-            Transparent explanations of model evaluation, prototype simulation, and agronomic guidelines.
+            Clear answers about how the app works, safety badges, and treatment guidance.
           </p>
         </div>
 

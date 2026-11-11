@@ -46,7 +46,7 @@ export const HomePage = () => {
     {
       num: '03',
       title: 'Treatment Guidance',
-      desc: 'Get scientific recommendations',
+      desc: 'Get university-backed treatment advice',
       tab: 'recommendations',
       icon: <ShieldCheck size={20} color="var(--color-forest)" />,
     },
@@ -278,10 +278,10 @@ export const HomePage = () => {
             </div>
             <div>
               <div style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--color-forest)', lineHeight: 1.1 }}>
-                10K+
+                5 Crops
               </div>
               <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                Farmers Supported
+                Supported with verified advice
               </div>
             </div>
           </div>
@@ -303,10 +303,10 @@ export const HomePage = () => {
             </div>
             <div>
               <div style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--color-forest)', lineHeight: 1.1 }}>
-                20+
+                36 Districts
               </div>
               <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                Crops Covered
+                Maharashtra market &amp; crop info
               </div>
             </div>
           </div>
@@ -324,21 +324,21 @@ export const HomePage = () => {
                 justifyContent: 'center',
               }}
             >
-              <Star size={22} color="#d97706" />
+              <Star size={22} color="#92400e" />
             </div>
             <div>
               <div style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--color-forest)', lineHeight: 1.1 }}>
-                95%
+                3 Languages
               </div>
               <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                Satisfaction Rate
+                English, Marathi &amp; Hindi
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. "OUR MODULES" Section (Screen 1 in reference mockup) */}
+      {/* 2. "FARMER SERVICES" Section */}
       <section
         style={{
           maxWidth: '1240px',
@@ -356,7 +356,7 @@ export const HomePage = () => {
               letterSpacing: '-0.01em',
             }}
           >
-            OUR MODULES
+            HOW WE CAN HELP
           </h2>
         </div>
 

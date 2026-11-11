@@ -7,26 +7,26 @@ import { ShieldCheck, CloudSun, UserCheck } from 'lucide-react';
  * and title + 3 icon rows on the other side.
  */
 export const FeatureBand = ({
-  title = 'Why Verified Guidance Matters',
-  subtitle = 'Scientific Validation & Ground Truth',
-  imageSrc = 'https://images.unsplash.com/photo-1592417817098-8f3d6910985c?auto=format&fit=crop&w=800&q=80',
+  title = 'Why Trustworthy Guidance Matters',
+  subtitle = 'Field Tested & Farmer Focused',
+  imageSrc = 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80',
   imageAlt = 'Agronomic field inspection',
 }) => {
   const features = [
     {
       icon: ShieldCheck,
       title: 'Evidence-Ranked Recommendations',
-      desc: 'Treatments derived strictly from peer-reviewed ICAR field trials and registered CIBRC regulatory standards.',
+      desc: 'Treatments derived from agricultural university field trials and government-approved lists.',
     },
     {
       icon: CloudSun,
-      title: 'Meteorological Risk Telemetry',
-      desc: 'Anticipates foliar moisture and thermal spikes before pathogen lesions manifest visibly across the canopy.',
+      title: 'Weather-Based Disease Alerts',
+      desc: 'Checks moisture and temperature changes to warn you before diseases spread across crops.',
     },
     {
       icon: UserCheck,
-      title: 'Human-in-the-Loop Expert Fallback',
-      desc: 'Automatic escalation to university pathologists whenever diagnostic confidence falls below 70%.',
+      title: 'Direct Specialist Support',
+      desc: 'Connects directly with agricultural specialists whenever an issue needs human review.',
     },
   ];
 

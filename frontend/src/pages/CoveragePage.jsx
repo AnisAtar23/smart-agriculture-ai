@@ -26,6 +26,7 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { TechDetail } from '../components/TechDetail';
 
 export const CoveragePage = () => {
   const { setActiveTab } = useApp();
@@ -154,8 +155,8 @@ export const CoveragePage = () => {
           Maharashtra Crop Coverage & AI Diagnostic Readiness
         </h1>
         <p style={{ fontSize: '1rem', color: '#475569', maxWidth: '850px', lineHeight: 1.6, margin: 0 }}>
-          Live matrix of supported deep learning diagnostic heads, beta multi-crop models, and upcoming roadmap crops.
-          Evaluated against ground-truth field data from MPKV Rahuri, PDKV Akola, VNMKV Parbhani, and BSKKV Dapoli.
+          See which crops are supported today, which are in early testing, and what is coming next.
+          Verified against field guidance from Maharashtra agricultural universities (MPKV Rahuri, PDKV Akola, VNMKV Parbhani, and BSKKV Dapoli).
         </p>
       </div>
 
@@ -198,7 +199,7 @@ export const CoveragePage = () => {
             {coverageData?.supported_crops_count || 10}
           </div>
           <p style={{ margin: '4px 0 0 0', fontSize: '0.78rem', color: '#166534' }}>
-            Calibrated heads • $\ge$96% accuracy (ECE &lt;3.5%)
+            Full Support • High certainty
           </p>
         </div>
 
@@ -212,7 +213,7 @@ export const CoveragePage = () => {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-            <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#64748b' }}>Beta Models</span>
+            <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#64748b' }}>Early Support Crops</span>
             <span
               style={{
                 width: '32px',
@@ -232,7 +233,7 @@ export const CoveragePage = () => {
             {coverageData?.beta_crops_count || 6}
           </div>
           <p style={{ margin: '4px 0 0 0', fontSize: '0.78rem', color: '#92400e' }}>
-            Generic multi-crop classifier • Field validation active
+            Basic guidance • Check with expert
           </p>
         </div>
 
@@ -300,7 +301,7 @@ export const CoveragePage = () => {
             9
           </div>
           <p style={{ margin: '4px 0 0 0', fontSize: '0.78rem', color: '#1e40af' }}>
-            36 Districts with weather-calibrated priors
+            36 Districts with weather forecasts
           </p>
         </div>
       </div>
@@ -472,12 +473,13 @@ export const CoveragePage = () => {
             }}
           >
             <Info size={20} color="#2563eb" style={{ flexShrink: 0, marginTop: '2px' }} />
-            <div style={{ fontSize: '0.85rem', color: '#1e3a8a', lineHeight: 1.5 }}>
-              <strong>Clinical Diagnostic Safety Standard:</strong> Crops tagged as <em>Supported</em> utilize
-              calibrated deep learning disease heads with temperature-scaled Platt calibration (ECE &lt;3.5%) and
-              100% out-of-distribution rejection. For crops tagged as <em>Unsupported</em>, the system intentionally
-              suppresses commercial synthetic pesticide prescriptions to safeguard against phytotoxicity, issuing only
-              cultural hygiene advice and providing instant referral to an accredited KVK agronomist.
+            <div style={{ fontSize: '0.85rem', color: '#1e3a8a', lineHeight: 1.5, width: '100%' }}>
+              <strong>Safety Standard:</strong> For crops marked <em>Supported</em>, our AI checks leaf photos carefully and follows agricultural university guidance. For crops marked <em>Coming Soon</em>, we share safe general care tips and connect you with a local expert rather than suggesting chemical sprays.
+              <TechDetail title="Calibration & Validation Metrics">
+                <div style={{ fontSize: '0.75rem', marginTop: '0.4rem' }}>
+                  Supported disease heads use temperature-scaled Platt calibration (ECE &lt;3.5%) and out-of-distribution botanical rejection.
+                </div>
+              </TechDetail>
             </div>
           </div>
 
@@ -537,42 +539,41 @@ export const CoveragePage = () => {
                       </span>
                     </div>
 
-                    {/* Technical Metric Pills */}
+                    {/* Farmer-Friendly Status Summary */}
                     <div
                       style={{
-                        display: 'grid',
-                        gridTemplateColumns: '1fr 1fr',
-                        gap: '8px',
-                        marginBottom: '1rem',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        marginBottom: '0.75rem',
                         backgroundColor: '#f8fafc',
-                        padding: '10px',
+                        padding: '10px 14px',
                         borderRadius: '10px',
-                        fontSize: '0.78rem',
+                        fontSize: '0.82rem',
                       }}
                     >
                       <div>
-                        <span style={{ color: '#64748b', display: 'block' }}>Disease Classes:</span>
+                        <span style={{ color: '#64748b', fontSize: '0.74rem', display: 'block' }}>Status:</span>
+                        <strong style={{ color: isSupported ? '#15803d' : isBeta ? '#92400e' : '#64748b' }}>
+                          {isSupported ? 'Supported (High Certainty)' : isBeta ? 'Early Support' : 'Planned / Upcoming'}
+                        </strong>
+                      </div>
+                      <div style={{ textAlign: 'right' }}>
+                        <span style={{ color: '#64748b', fontSize: '0.74rem', display: 'block' }}>Tracked Problems:</span>
                         <strong style={{ color: '#0f172a' }}>{crop.classes_count} conditions</strong>
                       </div>
-                      <div>
-                        <span style={{ color: '#64748b', display: 'block' }}>Dataset Samples:</span>
-                        <strong style={{ color: '#0f172a' }}>
-                          {crop.dataset_images > 0 ? `${crop.dataset_images.toLocaleString()} images` : 'Roadmap pending'}
-                        </strong>
-                      </div>
-                      <div>
-                        <span style={{ color: '#64748b', display: 'block' }}>Measured Accuracy:</span>
-                        <strong style={{ color: isSupported ? '#15803d' : '#0f172a' }}>
-                          {crop.measured_accuracy_pct !== null ? `${crop.measured_accuracy_pct}%` : 'N/A (Protocol)'}
-                        </strong>
-                      </div>
-                      <div>
-                        <span style={{ color: '#64748b', display: 'block' }}>Architecture:</span>
-                        <strong style={{ color: '#0f172a', fontSize: '0.74rem' }}>
-                          {isSupported ? 'Calibrated Head' : isBeta ? 'Generic Classifier' : 'Human Routing'}
-                        </strong>
-                      </div>
                     </div>
+
+                    {/* Evaluator Technical Details (Hidden for farmers) */}
+                    <TechDetail
+                      title="Technical model metrics"
+                      metrics={[
+                        { label: 'Classes', value: `${crop.classes_count} conditions` },
+                        { label: 'Samples', value: crop.dataset_images > 0 ? `${crop.dataset_images.toLocaleString()} images` : 'Roadmap pending' },
+                        { label: 'Measured Accuracy', value: crop.measured_accuracy_pct !== null ? `${crop.measured_accuracy_pct}%` : 'N/A' },
+                        { label: 'Architecture', value: isSupported ? 'Calibrated Head' : isBeta ? 'Stage 1 Classifier' : 'Human Routing' },
+                      ]}
+                    />
 
                     {/* Clinical / Operational Notes */}
                     <p style={{ fontSize: '0.8rem', color: '#475569', lineHeight: 1.5, margin: '0 0 1rem 0' }}>
@@ -715,8 +716,7 @@ export const CoveragePage = () => {
               Submit Crop / Disease Correction
             </h2>
             <p style={{ fontSize: '0.85rem', color: '#64748b', margin: 0 }}>
-              Did our model misidentify your leaf or crop? Report the true label here. Submissions are queued for
-              human agronomist review and are never automatically retrained into active models.
+              Did we get your crop or problem wrong? Tell us the correct name here. Submissions are reviewed by an agricultural expert to improve future guidance.
             </p>
           </div>
 

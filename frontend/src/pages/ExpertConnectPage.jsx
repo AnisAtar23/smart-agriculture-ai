@@ -41,7 +41,7 @@ export const ExpertConnectPage = () => {
       rating: 4.8,
       reviews: 120,
       image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
-      initialMessage: 'Namaste! I specialize in Solanaceous fungal diseases and leaf blights. How can I assist your crop today?',
+      initialMessage: 'Namaste. I specialize in vegetable crop diseases and leaf blights. How can I help your crop today?',
     },
     {
       id: 2,
@@ -51,7 +51,7 @@ export const ExpertConnectPage = () => {
       rating: 4.9,
       reviews: 95,
       image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80',
-      initialMessage: 'Hello! I can advise on soil pH, organic matter enrichment, and micronutrient deficiencies.',
+      initialMessage: 'Namaste. I can advise on soil health, organic compost, and plant nutrients.',
     },
     {
       id: 3,
@@ -61,7 +61,7 @@ export const ExpertConnectPage = () => {
       rating: 4.7,
       reviews: 80,
       image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
-      initialMessage: 'Greetings! Let me know if you need guidance on natural pest repellents, Jeevamrutha, or bio-fungicides.',
+      initialMessage: 'Namaste. Let me know if you need guidance on natural pest sprays, Jeevamrut, or organic care.',
     },
     {
       id: 4,
@@ -71,7 +71,7 @@ export const ExpertConnectPage = () => {
       rating: 4.8,
       reviews: 110,
       image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80',
-      initialMessage: 'Welcome! I assist with hybrid varietal selection, weather-linked pest resistance, and yield optimization.',
+      initialMessage: 'Namaste. I assist with seed variety choices, weather care, and improving crop yield.',
     },
   ];
 

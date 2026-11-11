@@ -169,8 +169,8 @@ export const MarketplacePage = () => {
       rating: 4.7,
       reviews: 88,
       image: 'https://images.unsplash.com/photo-1563514227147-6d2ff665a6a0?auto=format&fit=crop&w=400&q=80',
-      description: 'Broad-spectrum protective copper fungicide and bactericide. Prevents Early Blight, Late Blight, and Bacterial Leaf Spot across solanaceous fields.',
-      tags: ['Preventative', 'CIBRC Approved'],
+      description: 'Broad-spectrum protective copper fungicide and bactericide. Prevents Early Blight, Late Blight, and Bacterial Leaf Spot across vegetable fields.',
+      tags: ['Preventative', 'Government Approved'],
       suitable: 'Tomato, Potato, Grapes, and Vegetables',
       benefits: ['Forms a resilient protective copper barrier', 'Low risk of pathogen resistance build-up', 'Controls bacterial blight complex'],
       howToUse: 'Mix 2.5g to 3g per liter water. Spray thoroughly before continuous rain spells.',
@@ -493,7 +493,7 @@ export const MarketplacePage = () => {
             {/* Tab content */}
             {activeDetailTab === 'Description' && (
               <p style={{ fontSize: '0.925rem', color: 'var(--text-secondary)', lineHeight: 1.7 }}>
-                {selectedProduct.description} This formulation is specifically tested under Indian agro-climatic conditions and complies with Central Insecticide Board & Registration Committee (CIBRC) standards.
+                {selectedProduct.description} This product is tested for Indian farming conditions and follows government-approved safety standards. Always follow the product label.
               </p>
             )}
 

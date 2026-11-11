@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
+import { SimulatedBadge } from '../components/Badge';
+import { TechDetail } from '../components/TechDetail';
 import {
   Droplets,
   Thermometer,
@@ -138,7 +140,7 @@ export const RiskDashboard = () => {
         alternatives: alts,
         videoLink: 'https://youtu.be/2t5Am0xLTOo'
       });
-      showToast(`Model evaluated 4,513 records: Optimal crop is ${predCrop}`);
+      showToast(`Recommended crop for your soil: ${predCrop}`);
     }, 400);
   };
 
@@ -150,7 +152,7 @@ export const RiskDashboard = () => {
           Crop Risk & Soil Advisory
         </h1>
         <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)' }}>
-          Real-time satellite micro-climate alerts and AI soil-to-crop recommendation engine.
+          Weather-based disease forecasts and recommended crops for your soil.
         </p>
       </div>
 
@@ -163,7 +165,7 @@ export const RiskDashboard = () => {
           style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.65rem 1.25rem' }}
         >
           <CloudRain size={16} />
-          <span>Satellite Disease Risk (NASA POWER)</span>
+          <span>Outbreak Risk Forecast</span>
         </button>
         <button
           type="button"
@@ -172,7 +174,7 @@ export const RiskDashboard = () => {
           style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.65rem 1.25rem' }}
         >
           <Sprout size={16} />
-          <span>Smart Soil & Fertilizer Recommender (99.8% ML)</span>
+          <span>Soil & Fertilizer Advisory</span>
         </button>
       </div>
 
@@ -186,16 +188,23 @@ export const RiskDashboard = () => {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
               <div>
                 <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-forest)', marginBottom: '0.25rem' }}>
-                  Soil Testing & Micro-Nutrient Input
+                  Soil Nutrients & Crop Advisory
                 </h3>
                 <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>
-                  Trained on 4,513 soil samples across Maharashtra agricultural clusters (Kolhapur, Pune, Sangli, Satara, Solapur).
+                  Enter your soil test values to find the best crop and fertilizer for your district.
                 </p>
               </div>
-              <span className="badge-expert" style={{ backgroundColor: '#e8f5e9', color: '#166534', border: '1px solid #bbf7d0', padding: '0.4rem 0.85rem' }}>
-                Random Forest • 99.89% Accuracy
-              </span>
+              <SimulatedBadge label="Estimated (Demo Guide)" />
             </div>
+
+            <TechDetail
+              title="Soil Recommendation Model Details"
+              metrics={[
+                { label: 'Model Type', value: 'Random Forest Classifier' },
+                { label: 'Training Dataset', value: '4,513 Maharashtra soil samples' },
+                { label: 'Test Accuracy', value: '99.89%' },
+              ]}
+            />
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
               {/* District */}
@@ -308,7 +317,7 @@ export const RiskDashboard = () => {
                 disabled={loading}
                 style={{ padding: '0.75rem 2rem' }}
               >
-                {loading ? 'Evaluating Model...' : 'PREDICT OPTIMAL CROP & FERTILIZER ->'}
+                {loading ? 'Checking Soil...' : 'GET CROP & FERTILIZER ADVICE ->'}
               </button>
             </div>
           </div>
@@ -320,7 +329,7 @@ export const RiskDashboard = () => {
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
                 <Sprout size={20} color="var(--color-accent-green)" />
                 <span style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
-                  Predicted High-Yield Crop
+                  Best Suited Crop
                 </span>
               </div>
 
@@ -328,19 +337,25 @@ export const RiskDashboard = () => {
                 {soilResult.crop}
               </div>
               <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
-                Optimized for <strong>{soilColor}</strong> soil in <strong>{soilDistrict}</strong> district with N:P:K ({nitrogen}:{phosphorus}:{potassium}).
+                Suitable for <strong>{soilColor}</strong> soil in <strong>{soilDistrict}</strong> district.
               </div>
 
               <div style={{ borderTop: '1px solid var(--color-card-border)', paddingTop: '1rem' }}>
                 <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
-                  Top Model Alternatives:
+                  Other Good Options:
                 </div>
                 {soilResult.alternatives.map((a, i) => (
                   <div key={i} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', marginBottom: '0.35rem' }}>
                     <span style={{ fontWeight: 600, color: 'var(--color-forest)' }}>{a.crop}</span>
-                    <span style={{ fontWeight: 700, color: 'var(--color-accent-green)' }}>{a.prob}</span>
+                    <span style={{ fontWeight: 700, color: 'var(--color-accent-green)' }}>
+                      {parseFloat(a.prob) >= 80 ? 'High Match' : parseFloat(a.prob) >= 10 ? 'Good Option' : 'Low Match'}
+                    </span>
                   </div>
                 ))}
+                <TechDetail
+                  title="Model Alternative Probabilities"
+                  metrics={soilResult.alternatives.map(a => ({ label: a.crop, value: a.prob }))}
+                />
               </div>
             </div>
 
@@ -362,7 +377,7 @@ export const RiskDashboard = () => {
 
               <div style={{ borderTop: '1px solid var(--color-card-border)', paddingTop: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                  Certified Bharat GAP & ICAR Schedule
+                  Approved University Schedule
                 </span>
                 <button
                   type="button"
@@ -375,27 +390,27 @@ export const RiskDashboard = () => {
               </div>
             </div>
 
-            {/* Card 3: ICAR Package of Practices Guidelines */}
+            {/* Card 3: Agricultural University Guidance */}
             <div className="agri-card" style={{ padding: '1.75rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
                 <CheckCircle2 size={20} color="var(--color-accent-green)" />
                 <span style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
-                  Official ICAR & Bharat GAP Advice
+                  Agricultural University Guidance
                 </span>
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
                   <CheckCircle2 size={16} color="var(--color-accent-green)" style={{ flexShrink: 0, marginTop: '2px' }} />
-                  <span><strong>Biological Enrichment:</strong> Apply 200 L/acre Jeevamrut with drip irrigation every 15 days to rebuild humus.</span>
+                  <span><strong>Biological Enrichment:</strong> Apply 200 L/acre Jeevamrut with drip irrigation every 15 days to rebuild healthy soil life.</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
                   <CheckCircle2 size={16} color="var(--color-accent-green)" style={{ flexShrink: 0, marginTop: '2px' }} />
-                  <span><strong>Root Protection:</strong> Seed/soil treatment with Trichoderma viride (1% WP @ 5g/L) against collar rot.</span>
+                  <span><strong>Root Protection:</strong> Seed or soil treatment with Trichoderma viride (1% WP @ 5g/L) against collar rot.</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
                   <CheckCircle2 size={16} color="var(--color-accent-green)" style={{ flexShrink: 0, marginTop: '2px' }} />
-                  <span><strong>Residue Compliance:</strong> Observe strict 7-14 day Pre-Harvest Intervals (PHI) before final harvest per Bharat GAP.</span>
+                  <span><strong>Harvest Safety:</strong> Wait at least 7 to 14 days after spraying before harvesting so your produce is safe to eat.</span>
                 </div>
               </div>
             </div>
@@ -498,9 +513,12 @@ export const RiskDashboard = () => {
         {/* Column 1: Risk Prediction Gauge */}
         <div className="agri-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div>
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--color-forest)', marginBottom: '1.5rem' }}>
-              Risk Prediction
-            </h3>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', gap: '0.5rem' }}>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--color-forest)', margin: 0 }}>
+                Risk Prediction
+              </h3>
+              <SimulatedBadge label="Estimated (Demo Data)" />
+            </div>
 
             {/* Semicircle Gauge Graphic (Screen 5) */}
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: '1rem' }}>

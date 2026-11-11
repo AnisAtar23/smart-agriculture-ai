@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { diagnoseCropImage, createDiagnosisJob, getDiagnosisJob, cancelDiagnosisJob } from '../api';
 import { DiagnosisThinkingModal } from '../components/DiagnosisThinkingModal';
+import { TechDetail } from '../components/TechDetail';
 import {
   UploadCloud,
   ChevronRight,
@@ -223,14 +224,14 @@ export const DiagnosisPage = () => {
       status_type: d.status_type || (isHealthy ? 'healthy' : 'disease'),
       is_healthy: isHealthy,
       direct_answer: d.direct_answer || data.direct_answer || (isHealthy
-        ? 'Crop foliage is completely healthy with optimal chlorophyll density. Zero fungal or bacterial lesions detected.'
+        ? 'Crop foliage is completely healthy. No signs of disease or pests found.'
         : `Active ${diseaseName} infection identified on ${d.crop_name || 'crop'}.`),
       treatment: d.treatment || data.treatment || (isHealthy
-        ? 'No chemical fungicide or pesticide required. Maintain standard balanced irrigation.'
-        : 'Apply recommended biological or approved chemical treatment as per ICAR Package of Practices.'),
+        ? 'No chemical spray required. Maintain standard watering and care.'
+        : 'Apply recommended organic care or approved treatment as per agricultural university guidance.'),
       needs_expert: needsExpert,
       needs_expert_review: data.needs_expert_review || false,
-      review_reason: data.review_reason || (needsExpert ? 'Diagnostic confidence is below 65% clinical certainty threshold.' : null),
+      review_reason: data.review_reason || (needsExpert ? 'We are not sure about this diagnosis. Please check with an agricultural expert before spraying.' : null),
       supported: data.supported ?? false,
       decision: data.decision || (needsExpert ? 'route_to_expert' : 'accept'),
       supported_crops_notice: data.supported_crops_notice || '',
@@ -304,8 +305,8 @@ export const DiagnosisPage = () => {
         risk_level: 'Medium',
         status_type: 'disease',
         is_healthy: false,
-        direct_answer: `Clinical diagnosis for ${sampleInfo.name}: Confirmed active ${sampleInfo.disease} caused by ${sampleInfo.pathogen}.`,
-        treatment: 'Apply recommended fungicide spray and follow field sanitation protocols as per ICAR vegetable manual.'
+        direct_answer: `Check result for ${sampleInfo.name}: Found ${sampleInfo.disease}.`,
+        treatment: 'Spray an approved protective treatment and remove badly spotted leaves, following agricultural university guidance.'
       };
 
       const stagesSequence = [
@@ -334,14 +335,14 @@ export const DiagnosisPage = () => {
       setTimeout(() => {
         stagesSequence[2].state = 'done';
         stagesSequence[3].state = 'active';
-        stagesSequence[3].details = 'Microclimate assessed';
+        stagesSequence[3].details = 'Local weather checked';
         setJobData({ status: 'processing', stage: 'weather_check', stages: [...stagesSequence] });
       }, 1100);
 
       setTimeout(() => {
         stagesSequence[3].state = 'done';
         stagesSequence[4].state = 'done';
-        stagesSequence[4].details = 'ICAR guidelines synthesized';
+        stagesSequence[4].details = 'University care advice ready';
         setJobData({ status: 'completed', stage: 'treatment_advice', stages: [...stagesSequence] });
 
         setTimeout(() => {
@@ -351,7 +352,7 @@ export const DiagnosisPage = () => {
           setConfirmedCrop(sampleInfo.name.split(' ')[0]);
           setIsConfirmed(false);
           setActiveDiagnosis(sampleObj);
-          showToast('Analysis complete!');
+          showToast('Leaf check complete.');
           setLoading(false);
         }, 400);
       }, 1450);
@@ -381,12 +382,13 @@ export const DiagnosisPage = () => {
                 setConfirmedCrop(mapped.crop_name || 'Crop');
                 setIsConfirmed(Boolean(cropHint));
                 setActiveDiagnosis(mapped);
-                showToast('Clinical diagnosis complete!');
+                showToast('Leaf check complete.');
               }
             }, 450);
           } else if (updated.status === 'failed') {
             clearTimers();
-            setErrorReason(updated.error || 'Diagnostic analysis could not be completed.');
+            console.warn('Diagnosis failed detail:', updated.error);
+            setErrorReason('We could not check this photo. Please take a clear photo of one leaf in bright daylight.');
             setLoading(false);
           }
         } catch (pollErr) {
@@ -419,15 +421,15 @@ export const DiagnosisPage = () => {
             setConfirmedCrop(mapped.crop_name || 'Crop');
             setIsConfirmed(Boolean(cropHint));
             setActiveDiagnosis(mapped);
-            showToast('Clinical diagnosis complete!');
+            showToast('Leaf check complete.');
           }, 350);
         }
       } catch (syncErr) {
         clearTimers();
         setIsThinkingOpen(false);
         setLoading(false);
-        const reason = syncErr.response?.data?.detail || 'Diagnosis service connection error. Please ensure backend is running.';
-        showToast(reason, 'error');
+        console.warn('Sync diagnosis error detail:', syncErr);
+        showToast('We could not check your photo right now. Please try again in a moment.', 'error');
       }
     }
   };
@@ -526,7 +528,7 @@ export const DiagnosisPage = () => {
                 {previewUrl ? (
                   <img
                     src={previewUrl}
-                    alt="Analyzed leaf specimen"
+                    alt="Uploaded crop leaf photo"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                 ) : (
@@ -555,7 +557,7 @@ export const DiagnosisPage = () => {
                   }}
                 >
                   <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: result.is_healthy ? '#16a34a' : (result.status_type === 'pest' ? '#d97706' : '#ef4444') }} />
-                  <span>{result.is_healthy ? 'Healthy Leaf' : (result.status_type === 'pest' ? 'Insect Damage' : 'Pathogen Detected')}</span>
+                  <span>{result.is_healthy ? 'Healthy Leaf' : (result.status_type === 'pest' ? 'Insect Damage' : 'Disease Found')}</span>
                 </div>
               </div>
 
@@ -584,9 +586,9 @@ export const DiagnosisPage = () => {
               </div>
             </div>
 
-            {/* Right Column: Detected Disease, Confidence, Severity/Risk bars, Direct Clinical Assessment */}
+            {/* Right Column: Detected Disease, Certainty, Severity/Risk bars, Direct Assessment */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-              {/* Photo-Quality Advisory Warning (Phase 6) */}
+              {/* Photo-Quality Advisory Tip */}
               <div
                 style={{
                   backgroundColor: '#fffbeb',
@@ -602,7 +604,7 @@ export const DiagnosisPage = () => {
               >
                 <AlertTriangle size={16} color="#d97706" style={{ flexShrink: 0 }} />
                 <span>
-                  <strong>Field Photo Check:</strong> Lighting and foliar resolution verified. For highest accuracy, capture single leaf in natural daylight without motion blur.
+                  <strong>Photo Tip:</strong> For the best result, take a clear photo of one leaf in bright daylight without blurry shadows.
                 </span>
               </div>
 
@@ -640,14 +642,14 @@ export const DiagnosisPage = () => {
                           }}
                         >
                           {(supportedCropsList.includes(confirmedCrop) && result?.confidence >= 0.65)
-                            ? '✓ Supported Model'
+                            ? '✓ Supported Crop'
                             : '⚠️ Crop Verification Recommended'}
                         </span>
                       </div>
                       <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
                         {supportedCropsList.includes(confirmedCrop)
-                          ? 'Calibrated Deep Learning & Commercial Pathology Engine'
-                          : 'Foliar pathology diagnosed. Please select your exact crop below (e.g. Mango, Tomato, Sugarcane) for tailored agronomic remedies.'}
+                          ? 'Our AI checked this leaf with our crop database.'
+                          : 'Plant problem diagnosed. Please select your exact crop below (e.g. Mango, Tomato, Sugarcane) for tailored advice.'}
                       </span>
                     </div>
                   </div>
@@ -775,7 +777,7 @@ export const DiagnosisPage = () => {
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
                   <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                    Diagnostic Identification
+                    What We Found
                   </div>
                   <span style={{
                     fontSize: '0.75rem',
@@ -810,15 +812,45 @@ export const DiagnosisPage = () => {
                   ({result.pathogen || 'Normal Plant Tissue'})
                 </div>
 
-                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-forest)', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span>Diagnostic Confidence:</span>
-                  <span style={{ color: (result.confidence || 0) < 0.65 ? '#d97706' : 'var(--color-accent-green)', fontWeight: 800 }}>
-                    {Math.round((result.confidence || 0.95) * 100)}%
-                  </span>
-                  <span style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>
-                    • {result.diagnostic_engine || 'Calibrated Head'}
-                  </span>
-                </div>
+                {/* Plain-Language Certainty Rating */}
+                {(() => {
+                  const conf = result.confidence || 0.95;
+                  const certaintyLabel = conf >= 0.85 ? 'High' : (conf >= 0.65 ? 'Medium' : 'Low');
+                  const certaintyColor = conf >= 0.85 ? '#166534' : (conf >= 0.65 ? '#92400e' : '#b91c1c');
+                  const certaintyBg = conf >= 0.85 ? '#dcfce7' : (conf >= 0.65 ? '#fef3c7' : '#fee2e2');
+                  const barWidth = conf >= 0.85 ? '92%' : (conf >= 0.65 ? '65%' : '35%');
+
+                  return (
+                    <div style={{ marginBottom: '1.25rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
+                        <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-forest)' }}>
+                          How sure we are:
+                        </span>
+                        <span style={{
+                          fontSize: '0.78rem',
+                          fontWeight: 800,
+                          padding: '2px 10px',
+                          borderRadius: '999px',
+                          backgroundColor: certaintyBg,
+                          color: certaintyColor,
+                        }}>
+                          {certaintyLabel}
+                        </span>
+                      </div>
+                      <div style={{ height: '8px', backgroundColor: '#e2e8d8', borderRadius: '4px', overflow: 'hidden' }}>
+                        <div style={{ width: barWidth, height: '100%', backgroundColor: certaintyColor, borderRadius: '4px', transition: 'width 0.3s ease' }} />
+                      </div>
+
+                      <TechDetail title="Model Architecture & Exact Metrics">
+                        <div style={{ fontSize: '0.75rem', lineHeight: 1.5, marginTop: '0.5rem' }}>
+                          <p><strong>Calculated Confidence:</strong> {Math.round(conf * 100)}%</p>
+                          <p><strong>Diagnostic Engine:</strong> {result.diagnostic_engine || 'Calibrated Dual-stage CNN'}</p>
+                          <p><strong>Verified Crop:</strong> {confirmedCrop || 'Foliar Specimen'}</p>
+                        </div>
+                      </TechDetail>
+                    </div>
+                  );
+                })()}
 
                 {(result?.confidence < 0.65 || result?.needs_expert) && (
                   <div style={{
@@ -833,7 +865,7 @@ export const DiagnosisPage = () => {
                   }}>
                     <AlertTriangle size={18} color="#d97706" style={{ flexShrink: 0 }} />
                     <span style={{ fontSize: '0.8rem', color: '#92400e', lineHeight: 1.4 }}>
-                      <strong>Low Diagnostic Confidence:</strong> Symptom patterns could not be verified with high certainty. Use "Change Crop" above if the crop was misidentified, or connect with an agricultural specialist. Synthetic chemicals are safely withheld.
+                      <strong>Not sure about this photo:</strong> We cannot be certain of this crop problem. Use "Change Crop" above if the crop was misidentified, or talk with an agricultural specialist. For your safety, chemical sprays are not shown.
                     </span>
                   </div>
                 )}
@@ -877,7 +909,7 @@ export const DiagnosisPage = () => {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       <Sparkles size={18} color="var(--color-accent-green)" />
                       <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--color-forest)', margin: 0 }}>
-                        Treatment Plan & Clinical Actions
+                        Treatment Plan & Simple Steps
                       </h3>
                     </div>
                     <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Preference Filter</span>
@@ -930,17 +962,17 @@ export const DiagnosisPage = () => {
                 {/* Immediate Prescribed Treatment (Filtered by Preference) */}
                 <div style={{ marginBottom: '1.25rem' }}>
                   <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.35rem' }}>
-                    Prescribed Immediate Action ({treatmentPreference}):
+                    Suggested First Steps ({treatmentPreference}):
                   </div>
                   <div style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                     {treatmentPreference === 'Organic'
-                      ? 'Apply Trichoderma viride @ 5g/L water or Neem Seed Kernel Extract (NSKE 5%). Ensure zero synthetic pesticides are applied.'
+                      ? 'Apply bio-fungicide like Trichoderma viride @ 5g/L water or Neem Seed Kernel Extract (NSKE 5%). Avoid synthetic chemical sprays.'
                       : treatmentPreference === 'Biological'
                       ? 'Apply Pseudomonas fluorescens 10g/L or Bacillus subtilis as preventive bio-fungicide.'
                       : treatmentPreference === 'Chemical'
-                      ? 'Apply CIB&RC approved Mancozeb 75% WP @ 2.5g/L water or Copper Oxychloride 50% WP @ 3g/L. Observe strict 7-day PHI.'
+                      ? 'Apply approved Mancozeb 75% WP @ 2.5g/L water or Copper Oxychloride 50% WP @ 3g/L. Observe strict 7-day waiting period before harvest.'
                       : treatmentPreference === 'IPM'
-                      ? 'Combine cultural field sanitation and yellow sticky traps with targeted bio-fungicide at economic threshold.'
+                      ? 'Combine field sanitation and yellow sticky traps with targeted bio-fungicide at economic threshold.'
                       : (result.treatment || 'Maintain regular crop monitoring and standard field sanitation.')}
                   </div>
                 </div>
@@ -978,13 +1010,13 @@ export const DiagnosisPage = () => {
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', color: '#166534', fontWeight: 600 }}>
                     <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#22c55e' }} />
-                    <span>Safe Foliar Spray Window: Low rain probability in next 24h. No rain washoff hazard.</span>
+                    <span>Good time to spray: Low chance of rain in the next 24 hours, so spray will not wash off.</span>
                   </div>
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                   <ShieldCheck size={14} color="var(--color-accent-green)" />
-                  <span>Verified against ICAR Package of Practices, CIB&RC Chemical Registry & Bharat GAP standards</span>
+                  <span>Advice follows agricultural university guidance and approved government lists.</span>
                 </div>
               </div>
 
@@ -1109,7 +1141,7 @@ export const DiagnosisPage = () => {
             >
               <AlertCircle size={18} style={{ flexShrink: 0, color: '#2563eb' }} />
               <div>
-                <strong>Supported Crops Notice:</strong> Current vision model currently supports <strong>Pepper, Potato, and Tomato</strong>. For other crops, results are unverified — consult an expert.
+                <strong>Supported Crops:</strong> Full crop care advice is currently available for <strong>Pepper, Potato, and Tomato</strong>. For other crops, results are early estimates — please check with an expert.
               </div>
             </div>
 

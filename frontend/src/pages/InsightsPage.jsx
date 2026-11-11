@@ -5,6 +5,7 @@ import { Button } from '../components/Button';
 import { Badge, SimulatedBadge } from '../components/Badge';
 import { Reveal } from '../components/Reveal';
 import { Input } from '../components/Input';
+import { TechDetail } from '../components/TechDetail';
 import {
   BarChart3,
   TrendingUp,
@@ -44,7 +45,7 @@ import {
  * - Extension agronomist advisory directives
  */
 export const InsightsPage = () => {
-  const { setActiveTab } = useApp();
+  const { setActiveTab, showTechnicalDetails } = useApp();
 
   // Filter States
   const [selectedDistrict, setSelectedDistrict] = useState('All');
@@ -363,10 +364,10 @@ export const InsightsPage = () => {
         <div style={{ marginBottom: '3.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <span className="badge-fs badge-forest">Field Epidemiology</span>
-              <span className="label-tracked">[ 14 / REGIONAL PATHOLOGY & OUTBREAK TELEMETRY ]</span>
+              <span className="badge-fs badge-forest">Regional Crop Health</span>
+              <span className="label-tracked">CROP & WEATHER ALERTS</span>
             </div>
-            <SimulatedBadge label="Simulated Agro-Telemetry & Risk Models" />
+            <SimulatedBadge label="Estimated (Demo Data)" />
           </div>
 
           <h1 className="text-page-title" style={{ marginBottom: '1.25rem' }}>
@@ -374,7 +375,7 @@ export const InsightsPage = () => {
           </h1>
 
           <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', maxWidth: '860px', lineHeight: 1.6 }}>
-            Macro-level plant pathology surveillance across Maharashtra&apos;s horticultural clusters. Cross-referencing 15-class ResNet-50 vision diagnoses with NASA POWER microclimate telemetry to detect early infection vectors before widespread crop devastation.
+            Tracking common crop problems and local weather across Maharashtra districts to warn farmers early before outbreaks spread.
           </p>
         </div>
       </Reveal>
@@ -518,7 +519,7 @@ export const InsightsPage = () => {
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', marginTop: '0.75rem', fontSize: '0.85rem', color: 'var(--color-forest)', fontWeight: 600 }}>
               <TrendingUp size={15} />
-              <span>+18.4% MoM (ResNet-50 Inference)</span>
+              <span>+18.4% from last month</span>
             </div>
           </div>
 
@@ -747,8 +748,8 @@ export const InsightsPage = () => {
                     </div>
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '0.45rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                      <span>{item.samples.toLocaleString()} field records</span>
-                      <span>ResNet-50 Avg Conf: {item.avgConfidence}%</span>
+                      <span>{item.samples.toLocaleString()} farmer photos</span>
+                      <span>Certainty: {item.avgConfidence >= 85 ? 'High' : 'Medium'}</span>
                     </div>
                   </div>
                 );
@@ -796,20 +797,28 @@ export const InsightsPage = () => {
 
                     <div style={{ backgroundColor: '#ffffff', padding: '1rem', borderRadius: '1rem', border: '1px solid rgba(163, 177, 138, 0.3)' }}>
                       <span className="label-tracked" style={{ fontSize: '0.65rem' }}>
-                        Model Precision
+                        How Sure We Are
                       </span>
                       <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', color: 'var(--color-forest)' }}>
-                        {selectedPathogen.avgConfidence}%
+                        {selectedPathogen.avgConfidence >= 85 ? 'High' : 'Medium'}
                       </div>
                       <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                        ResNet-50 test macro-F1
+                        Field verified checks
                       </span>
                     </div>
                   </div>
 
+                  <TechDetail
+                    title="Model Precision Metrics"
+                    metrics={[
+                      { label: 'Average Confidence', value: `${selectedPathogen.avgConfidence}%` },
+                      { label: 'Evaluation Metric', value: 'ResNet-50 test macro-F1' },
+                    ]}
+                  />
+
                   <div style={{ marginBottom: '1.5rem' }}>
                     <span className="label-tracked" style={{ fontSize: '0.7rem', display: 'block', marginBottom: '0.35rem' }}>
-                      Immediate Extension Protocol:
+                      Immediate Care Steps:
                     </span>
                     <p style={{ fontSize: '0.875rem', color: 'var(--color-forest)', lineHeight: 1.5, backgroundColor: '#ffffff', padding: '1rem', borderRadius: '1rem', border: '1px solid rgba(163, 177, 138, 0.3)' }}>
                       {selectedPathogen.action}
@@ -1083,40 +1092,42 @@ export const InsightsPage = () => {
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#10b981', display: 'inline-block' }} />
                 <span className="label-tracked-light" style={{ fontSize: '0.72rem' }}>
-                  TELEMETRY PIPELINE: ACTIVE
+                  REGIONAL MONITORING: ACTIVE
                 </span>
               </div>
               <span style={{ color: 'rgba(204, 213, 174, 0.4)' }}>|</span>
               <span style={{ fontSize: '0.8rem', color: 'var(--color-sage)' }}>
-                PostgreSQL DW · Synced 12m ago · Latency 0.38s
+                Updated 12 minutes ago
               </span>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <button
-                type="button"
-                onClick={() => setShowSqlModal(!showSqlModal)}
-                style={{
-                  backgroundColor: 'rgba(204, 213, 174, 0.15)',
-                  border: '1px solid rgba(204, 213, 174, 0.3)',
-                  color: 'var(--color-cream)',
-                  borderRadius: 'var(--radius-pill)',
-                  padding: '0.4rem 0.9rem',
-                  fontSize: '0.75rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.35rem',
-                }}
-              >
-                <Database size={14} />
-                <span>{showSqlModal ? 'Hide SQL' : 'View Data Pipeline SQL'}</span>
-              </button>
+              {showTechnicalDetails && (
+                <button
+                  type="button"
+                  onClick={() => setShowSqlModal(!showSqlModal)}
+                  style={{
+                    backgroundColor: 'rgba(204, 213, 174, 0.15)',
+                    border: '1px solid rgba(204, 213, 174, 0.3)',
+                    color: 'var(--color-cream)',
+                    borderRadius: 'var(--radius-pill)',
+                    padding: '0.4rem 0.9rem',
+                    fontSize: '0.75rem',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.35rem',
+                  }}
+                >
+                  <Database size={14} />
+                  <span>{showSqlModal ? 'Hide SQL' : 'View Query'}</span>
+                </button>
+              )}
 
               <button
                 type="button"
-                onClick={() => alert('Simulated GeoJSON / CSV spatial export initiated.')}
+                onClick={() => alert('Sample CSV regional report export initiated.')}
                 style={{
                   backgroundColor: 'var(--color-sage)',
                   border: 'none',
@@ -1132,13 +1143,13 @@ export const InsightsPage = () => {
                 }}
               >
                 <Download size={14} />
-                <span>Export Telemetry</span>
+                <span>Export Report</span>
               </button>
             </div>
           </div>
 
-          {/* Optional SQL Pipeline Modal / Tray */}
-          {showSqlModal && (
+          {/* Optional SQL Modal / Tray (Technical mode only) */}
+          {showTechnicalDetails && showSqlModal && (
             <div
               style={{
                 backgroundColor: 'rgba(0, 40, 24, 0.85)',
@@ -1153,7 +1164,7 @@ export const InsightsPage = () => {
               }}
             >
               <div style={{ color: 'var(--color-cream)', fontWeight: 'bold', marginBottom: '0.5rem' }}>
-                -- Automated Diagnostic Aggregation Pipeline (PostgreSQL Materialized View):
+                -- Diagnostic Aggregation View (PostgreSQL Materialized View):
               </div>
               <div>
                 SELECT district_id, crop_species, predicted_class, COUNT(*) as scan_volume,
@@ -1175,9 +1186,9 @@ export const InsightsPage = () => {
             </div>
           )}
 
-          {/* 3 Telemetry Analytics Cards inside Embedded Dashboard */}
+          {/* 3 Monitoring Cards inside Embedded Dashboard */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
-            {/* Widget 1: Disease Triangle Envelope */}
+            {/* Widget 1: Weather Risk Conditions */}
             <div
               style={{
                 backgroundColor: 'rgba(254, 250, 224, 0.05)',
@@ -1187,10 +1198,10 @@ export const InsightsPage = () => {
               }}
             >
               <span className="label-tracked-light" style={{ fontSize: '0.68rem', display: 'block', marginBottom: '0.35rem' }}>
-                PATHOLOGY ENVELOPE
+                WEATHER CONDITIONS
               </span>
               <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', color: 'var(--color-cream)', marginBottom: '1rem' }}>
-                Fungal Sporulation Triangle
+                Humidity & Heat Risk
               </h4>
 
               {/* Graphical Polygon Representation */}
@@ -1213,7 +1224,7 @@ export const InsightsPage = () => {
               </div>
 
               <div style={{ fontSize: '0.8rem', color: 'rgba(204, 213, 174, 0.85)', lineHeight: 1.4 }}>
-                Current field readings (23.4°C / 89% RH) lie directly inside the acute sporulation envelope for Phytophthora infestans.
+                Current warm and humid weather (23.4°C, 89% humidity) favors rapid blight spread.
               </div>
             </div>
 
@@ -1227,10 +1238,10 @@ export const InsightsPage = () => {
               }}
             >
               <span className="label-tracked-light" style={{ fontSize: '0.68rem', display: 'block', marginBottom: '0.35rem' }}>
-                INGESTION VELOCITY
+                FARMER CHECKS
               </span>
               <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', color: 'var(--color-cream)', marginBottom: '1rem' }}>
-                Weekly Scan Volume
+                Weekly Photos Checked
               </h4>
 
               {/* Bar Chart Bars */}
@@ -1339,11 +1350,11 @@ export const InsightsPage = () => {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
-                <span className="badge-fs badge-forest">Real-Time Surveillance</span>
-                <span className="label-tracked">FIELD TELEMETRY AUDIT TRAIL</span>
+                <span className="badge-fs badge-forest">Recent Activity</span>
+                <span className="label-tracked">RECENT FARMER CHECKS</span>
               </div>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', color: 'var(--color-forest)', textTransform: 'uppercase' }}>
-                Field Diagnostic Records
+                Field Check Records
               </h2>
             </div>
 
@@ -1351,7 +1362,7 @@ export const InsightsPage = () => {
             <div style={{ minWidth: '260px' }}>
               <Input
                 type="text"
-                placeholder="Search district, pathogen, ID..."
+                placeholder="Search district or disease..."
                 value={searchLog}
                 onChange={(e) => setSearchLog(e.target.value)}
                 style={{
@@ -1369,22 +1380,22 @@ export const InsightsPage = () => {
               <thead>
                 <tr style={{ borderBottom: '2px solid rgba(163, 177, 138, 0.3)' }}>
                   <th style={{ padding: '0.85rem 1rem', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--text-muted)' }}>
-                    Record ID / Date
+                    Record / Date
                   </th>
                   <th style={{ padding: '0.85rem 1rem', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--text-muted)' }}>
                     Location & Crop
                   </th>
                   <th style={{ padding: '0.85rem 1rem', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--text-muted)' }}>
-                    Diagnosed Condition
+                    Problem Found
                   </th>
                   <th style={{ padding: '0.85rem 1rem', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--text-muted)' }}>
-                    Model Conf.
+                    How Sure We Are
                   </th>
                   <th style={{ padding: '0.85rem 1rem', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--text-muted)' }}>
-                    Regional Risk
+                    Area Risk
                   </th>
                   <th style={{ padding: '0.85rem 1rem', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--text-muted)' }}>
-                    Mitigation Action
+                    Care Advice
                   </th>
                 </tr>
               </thead>
@@ -1425,7 +1436,7 @@ export const InsightsPage = () => {
 
                     <td style={{ padding: '1rem', whiteSpace: 'nowrap' }}>
                       <span style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--color-forest)' }}>
-                        {log.confidence}
+                        {showTechnicalDetails ? log.confidence : (parseFloat(log.confidence) >= 85 ? 'High' : 'Medium')}
                       </span>
                     </td>
 
@@ -1533,10 +1544,10 @@ export const InsightsPage = () => {
               Farmer Action Plan
             </span>
             <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', color: 'var(--color-forest)', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-              Run Live Specimen Diagnosis
+              Check a Crop Leaf Photo
             </h3>
             <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.55, marginBottom: '1.5rem' }}>
-              Spotting unfamiliar foliar chlorosis or water-soaked necrotic lesions? Capture a leaf photo with your mobile camera for real-time PyTorch ResNet-50 inference and immediate localized treatment recommendations.
+              Do your plant leaves show yellow spots or dark patches? Take a clear photo with your phone to find the problem and get safe treatment steps.
             </p>
             <Button
               variant="primary"
@@ -1544,7 +1555,7 @@ export const InsightsPage = () => {
               onClick={() => setActiveTab('diagnosis')}
               icon={<ChevronRight size={16} />}
             >
-              Start Leaf Diagnosis
+              Check Leaf Photo
             </Button>
           </div>
         </div>

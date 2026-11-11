@@ -119,8 +119,8 @@ export const DesignSystemShowcasePage = () => {
               <div className="label-tracked" style={{ marginBottom: '0.5rem' }}>Tracked Labels & Buttons — Uppercase, letter-spacing 0.25em</div>
               <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
                 <span className="label-tracked">PHYTOPHTHORA INFESTANS</span>
-                <span className="label-tracked">CIBRC REGISTERED OPTION</span>
-                <span className="label-tracked">SATELLITE TELEMETRY</span>
+                <span className="label-tracked">GOVERNMENT-APPROVED OPTION</span>
+                <span className="label-tracked">WEATHER TELEMETRY</span>
               </div>
             </div>
 
@@ -188,15 +188,15 @@ export const DesignSystemShowcasePage = () => {
 
           <Card surface="white" style={{ padding: '2.25rem' }}>
             <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '1.5rem' }}>
-              <SimulatedBadge label="SIMULATED YOLO DETECTION" />
-              <SimulatedBadge label="SIMULATED XGBOOST RISK" />
+              <SimulatedBadge label="SIMULATED DETECTION (DEMO)" />
+              <SimulatedBadge label="SIMULATED OUTBREAK RISK (DEMO)" />
               <Badge variant="forest">Grade A Efficacy</Badge>
               <Badge variant="sage">Organic Certified</Badge>
               <Badge variant="clay">Severe Outbreak</Badge>
               <Badge variant="amber">Moderate Risk</Badge>
             </div>
             <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>
-              <strong>Audit Policy:</strong> Every simulated value produced by untrained models carries a visible Amber "Simulated" badge in the UI and <code>is_simulated: true</code> in the API payload. Real CNN predictions never display this flag.
+              <strong>Audit Policy:</strong> Every simulated value produced by untrained models carries a visible Amber "Simulated" badge in the UI and <code>is_simulated: true</code> in the API payload. Verified AI predictions never display this flag.
             </p>
           </Card>
         </section>
@@ -210,7 +210,7 @@ export const DesignSystemShowcasePage = () => {
 
           <Card surface="white" style={{ padding: '2.5rem' }}>
             <div style={{ display: 'flex', gap: '3rem', flexWrap: 'wrap', alignItems: 'center' }}>
-              <ConfidenceRing confidence={0.94} size={130} label="High Confidence (ResNet50)" />
+              <ConfidenceRing confidence={0.94} size={130} label="High Confidence" />
               <ConfidenceRing confidence={0.62} size={130} label="Escalation Trigger (<70%)" />
               <div style={{ maxWidth: '420px' }}>
                 <h4 style={{ fontSize: '1.15rem', marginBottom: '0.35rem' }}>Automated Threshold Routing</h4>
@@ -293,8 +293,8 @@ export const DesignSystemShowcasePage = () => {
             />
             <PostCard
               crop="Potato"
-              title="Phytophthora infestans Outbreak Forecasting with NASA POWER"
-              evidence="Grade A Meteorological Study"
+              title="Phytophthora infestans Outbreak Forecasting with Weather Forecast"
+              evidence="Grade A Weather Study"
               readTime="7 min"
             />
             <PostCard
@@ -348,7 +348,7 @@ export const DesignSystemShowcasePage = () => {
           </div>
           <div style={{ display: 'flex', gap: '3rem', flexWrap: 'wrap', alignItems: 'center' }}>
             <FloatingImage
-              src="https://images.unsplash.com/photo-1592417817098-8f3d6910985c?auto=format&fit=crop&w=400&q=80"
+              src="https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=400&q=80"
               width="240px"
               height="240px"
             />

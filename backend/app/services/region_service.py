@@ -460,21 +460,21 @@ class RegionService:
                 "images": 3120,
                 "acc": 99.70,
                 "model": "MobileNetV3 Backbone + Calibrated ResNet50 Head (ECE 2.1%)",
-                "notes": "Red Rot, Whip Smut, Grassy Shoot, Pokkah Boeng, Healthy. Calibrated on Maharashtra cultivars.",
+                "notes": "Red Rot, Whip Smut, Grassy Shoot, Pokkah Boeng, Healthy. Checked on Maharashtra crop varieties.",
             },
             "Cotton": {
                 "classes": 5,
                 "images": 3480,
                 "acc": 99.40,
                 "model": "MobileNetV3 Backbone + Calibrated ResNet50 Head (ECE 2.3%)",
-                "notes": "Bacterial Blight, Grey Mildew, Boll Rot, Leaf Curl, Healthy. Validated across Vidarbha soils.",
+                "notes": "Bacterial Blight, Grey Mildew, Boll Rot, Leaf Curl, Healthy. Checked on Vidarbha farms.",
             },
             "Soybean": {
                 "classes": 5,
                 "images": 3310,
                 "acc": 99.20,
                 "model": "MobileNetV3 Backbone + Calibrated ResNet50 Head (ECE 2.8%)",
-                "notes": "Yellow Mosaic, Charcoal Rot, Rust, Cercospora, Healthy. High field recall in Marathwada.",
+                "notes": "Yellow Mosaic, Charcoal Rot, Rust, Cercospora, Healthy. Checked across Marathwada crops.",
             },
             "Tomato": {
                 "classes": 10,
@@ -597,9 +597,58 @@ class RegionService:
                     measured_accuracy_pct=None,
                     status="Unsupported",
                     model_architecture="Unverified Suggestion (Routes to Human Agronomist)",
-                    clinical_notes="Dataset collection protocol active. No chemical dosages issued.",
+                    clinical_notes="Collecting more photos for this crop. For safety, chemical spray doses are not shown yet.",
                 )
             )
+
+        # 4. Dynamic Treatment Knowledge Engine Coverage (Live Database)
+        treatment_kb_data = None
+        try:
+            from app.db.session import SessionLocal
+            from app.db.models.treatment_knowledge import Problem, ChemicalRegistryRow, ManagementItem
+            from app.db.models.knowledge import Crop as DbCrop
+            db = SessionLocal()
+            try:
+                db_crops = db.query(DbCrop).all()
+                crop_stats = []
+                total_db_problems = db.query(Problem).count()
+                total_cibrc_rows = db.query(ChemicalRegistryRow).count()
+                total_mgmt_items = db.query(ManagementItem).count()
+                tier_a_items = db.query(ManagementItem).filter(ManagementItem.review_status == "approved").count()
+                tier_b_items = db.query(ManagementItem).filter(ManagementItem.review_status == "needs_review").count()
+
+                for c in db_crops:
+                    prob_count = db.query(Problem).filter(Problem.crop_id == c.id).count()
+                    chem_count = db.query(ChemicalRegistryRow).filter(ChemicalRegistryRow.crop.ilike(f"%{c.name}%")).count()
+                    mgmt_count = (
+                        db.query(ManagementItem)
+                        .join(Problem)
+                        .filter(Problem.crop_id == c.id)
+                        .count()
+                    )
+                    crop_tier = "Tier B (Source-Backed)" if (mgmt_count > 0 or chem_count > 0) else "Tier C/D"
+                    crop_stats.append({
+                        "crop_name": c.name,
+                        "problems_covered": prob_count,
+                        "cibrc_chemical_rows": chem_count,
+                        "management_items": mgmt_count,
+                        "evidence_tier": crop_tier,
+                    })
+
+                treatment_kb_data = {
+                    "total_crops": len(db_crops),
+                    "total_problems": total_db_problems,
+                    "total_cibrc_rows": total_cibrc_rows,
+                    "total_management_items": total_mgmt_items,
+                    "tier_a_reviewed_items": tier_a_items,
+                    "tier_b_source_backed_items": tier_b_items,
+                    "uncovered_policy": "Explicit Tier D with differential diagnostic cause and Expert Connect referral. Zero invented agronomy.",
+                    "crop_breakdown": crop_stats,
+                }
+            finally:
+                db.close()
+        except Exception as e:
+            logger.warning(f"Could not compute treatment_kb_coverage from DB: {e}")
 
         return CoverageDashboardResponse(
             state="Maharashtra",
@@ -608,6 +657,7 @@ class RegionService:
             beta_crops_count=beta_count,
             unsupported_crops_count=unsupported_count,
             crops=items,
+            treatment_kb_coverage=treatment_kb_data,
             last_updated=datetime.now(timezone.utc),
         )
 

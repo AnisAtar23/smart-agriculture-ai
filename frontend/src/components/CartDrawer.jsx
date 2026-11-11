@@ -65,7 +65,7 @@ export const CartDrawer = () => {
     setCheckoutDone(true);
     setTimeout(() => {
       setCart({ items: [], total_amount: 0, item_count: 0 });
-      showToast('Order confirmed! Dealer coordination dispatched.');
+      showToast('Your order request is saved. A local shop will contact you soon.');
     }, 1200);
   };
 
@@ -212,8 +212,9 @@ export const CartDrawer = () => {
                         }}
                       >
                         <img
-                          src={item.image || 'https://images.unsplash.com/photo-1585336261026-621516e537e9?auto=format&fit=crop&w=150&q=80'}
+                          src={item.image || 'https://images.unsplash.com/photo-1622383563227-04401ab4e5ea?auto=format&fit=crop&w=150&q=80'}
                           alt={item.name}
+                          onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1622383563227-04401ab4e5ea?auto=format&fit=crop&w=150&q=80'; }}
                           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                         />
                       </div>

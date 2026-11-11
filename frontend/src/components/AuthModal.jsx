@@ -33,7 +33,8 @@ export const AuthModal = () => {
         setIsAuthOpen(false);
       }
     } catch (err) {
-      showToast(err.response?.data?.detail || 'Authentication failed.', 'error');
+      console.warn('Sign-in error:', err);
+      showToast('Could not sign in. Please check your email and password and try again.', 'error');
     } finally {
       setLoading(false);
     }
