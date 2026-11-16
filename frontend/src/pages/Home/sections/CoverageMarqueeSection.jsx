@@ -37,7 +37,7 @@ export const CoverageMarqueeSection = () => {
         }
       })
       .catch(() => {
-        // Graceful fallback to verified static data
+        // Safe default to verified static data
       });
     return () => { mounted = false; };
   }, []);

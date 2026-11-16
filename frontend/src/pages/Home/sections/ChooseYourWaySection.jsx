@@ -34,7 +34,7 @@ export const ChooseYourWaySection = () => {
       icon: <FlaskConical size={24} color="#b45309" aria-hidden="true" />,
       accentBg: '#fef3c7',
       borderAccent: '#fde68a',
-      badge: 'Official CIBRC List Only',
+      badge: 'Official Approved List Only',
     },
     {
       id: 'mixed',

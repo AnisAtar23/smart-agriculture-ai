@@ -193,7 +193,7 @@ export const SeasonalTipsSection = () => {
                   }}
                 >
                   <CheckCircle size={13} />
-                  <span>University Recommended Package of Practices</span>
+                  <span>University Recommended Crop Guidance</span>
                 </div>
               </div>
             </Reveal>

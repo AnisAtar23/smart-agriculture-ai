@@ -25,7 +25,7 @@ export const SafetyPromiseSection = () => {
       icon: <ShieldCheck size={26} color="#15803d" aria-hidden="true" />,
       accentBg: '#dcfce7',
       borderAccent: '#bbf7d0',
-      enforcedBy: 'Enforced by government CIBRC list validation filter',
+      enforcedBy: 'Enforced by government approved list validation filter',
     },
     {
       id: 'waiting-periods',
