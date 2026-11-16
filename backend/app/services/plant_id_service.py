@@ -242,8 +242,8 @@ class PlantIdService:
                 confidence = is_healthy_prob
                 severity = "None"
                 severity_pct = 0.0
-                direct_ans = f"Verified healthy {crop_name} foliage with normal physiological vigor. Zero pathogenic lesions detected."
-                treatment_ans = "Maintain balanced fertilization, standard drip irrigation, and routine crop scout monitoring."
+                direct_ans = f"{crop_name} leaves look healthy and green. No disease spots found."
+                treatment_ans = "Keep balanced fertilizer, regular watering, and check leaves weekly."
                 status_type = "healthy"
                 top3.append({"label": disease_name, "confidence": round(confidence, 4)})
             else:
@@ -292,8 +292,8 @@ class PlantIdService:
                 else:
                     disease_name = raw_disease_name
                     pathogen = details.get("cause") or raw_disease_name
-                    direct_ans = f"Active {disease_name} symptoms identified on {crop_name}. Diagnosed with high clinical certainty."
-                    treatment_ans = "Consult ICAR/SAU recommended management plan."
+                    direct_ans = f"Found signs of {disease_name} on {crop_name}."
+                    treatment_ans = "Please follow agricultural university care guidance or check with a local expert."
                     severity = "Moderate"
                     severity_pct = 20.0
 

@@ -956,7 +956,7 @@ export const DiagnosisPage = () => {
                     fontWeight: 500,
                   }}
                 >
-                  {result.direct_answer || 'Foliage analyzed with botanical classification model.'}
+                  {result.direct_answer || 'Leaf photo checked by our AI.'}
                 </div>
 
                 {/* Immediate Prescribed Treatment (Filtered by Preference) */}

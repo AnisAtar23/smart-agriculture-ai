@@ -333,11 +333,12 @@ class AITreatmentService:
                 {
                     "role": "system",
                     "content": (
-                        "You are an expert agronomist at Mahatma Phule Krishi Vidyapeeth (MPKV), Rahuri and ICAR. "
-                        "You advise farmers strictly based on the provided official Package of Practices passages. "
+                        "You are a helpful farming advisor talking to farmers in simple everyday words (grade 6 reading level). "
+                        "Use only the provided crop care passages and never use technical jargon like ICAR, PoP, Package of Practices, CIB&RC, Bharat GAP, PHI, or model names. "
+                        "Say 'agricultural university guidance', 'government-approved pesticide list', and 'waiting days before harvest'. "
                         "Respond ONLY in valid, parseable JSON conforming exactly to the requested schema. "
                         "Do not output markdown code blocks (```json) or conversational filler. Start directly with { and end with }. "
-                        "Never hallucinate unlisted chemicals or doses. Observe the farmer's treatment preference strictly."
+                        "Never invent unlisted chemicals or doses. Observe the farmer's treatment preference strictly."
                     ),
                 },
                 {"role": "user", "content": prompt},
@@ -377,7 +378,7 @@ class AITreatmentService:
                     "parts": [
                         {
                             "text": (
-                                "You are an ICAR and Maharashtra SAU Agronomist. Respond in strict JSON only.\n\n"
+                                "You are a helpful farming advisor writing simple plain-language advice without technical jargon or exclamation marks. Respond in strict JSON only.\n\n"
                                 f"{prompt}"
                             )
                         }
@@ -585,14 +586,14 @@ Produce a single JSON object with the following keys:
 
         # Extract textual fields from LLM or deterministic fallback
         summary = ""
-        conf_note = f"Diagnosis of {req.disease_name} in {req.crop_name} validated with {req.confidence * 100:.1f}% calibrated model confidence."
+        conf_note = f"Care plan prepared for {req.disease_name} on {req.crop_name}."
         immediate_actions = []
         prevention = []
-        when_to_call = "Consult local Taluka Agronomist or Krishi Vigyan Kendra (KVK) if symptoms expand rapidly after 5 days."
+        when_to_call = "Ask your local agriculture officer or Krishi Vigyan Kendra (KVK) if spots spread quickly after 5 days."
         disclaimers = [
-            "All recommendations adhere to Indian Council of Agricultural Research (ICAR) Package of Practices and CIB&RC statutory regulations.",
-            "Always follow label safety withholding periods (PHI) before harvesting edible produce.",
-            "Wear recommended protective gloves and face mask during application.",
+            "All steps follow agricultural university guidance and the government-approved pesticide list.",
+            "Always follow the waiting days shown on the product label before harvesting crops.",
+            "Wear protective gloves and a face mask while mixing and spraying.",
         ]
 
         if raw_llm_data:

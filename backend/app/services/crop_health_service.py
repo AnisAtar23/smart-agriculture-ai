@@ -118,7 +118,7 @@ class CropHealthService:
                 elif "mango" in all_text or "mangifera" in all_text:
                     detected_crop = "Mango"
 
-            final_crop = detected_crop or "Crop"
+            final_crop = detected_crop or "Unidentified Crop"
 
             top3 = []
             if not diseases:
@@ -155,16 +155,16 @@ class CropHealthService:
             disease_name = raw_disease.title()
             pathogen = top_disease.get("details", {}).get("cause") or top_sci or disease_name
 
-            direct_ans = f"Active {disease_name} identified on {final_crop}."
-            treatment_ans = "Follow ICAR/State Agricultural University recommended management plan."
+            direct_ans = f"Found signs of {disease_name} on {final_crop}."
+            treatment_ans = "Please follow agricultural university care guidance or check with a local expert."
 
             if final_crop == "Sugarcane":
                 if "anthracnose" in raw_lower or "colletotrichum" in top_sci_lower:
                     disease_name = "Red Rot (Colletotrichum falcatum)"
                     pathogen = "Colletotrichum falcatum Went"
                     is_healthy = False
-                    direct_ans = "Characteristic reddish-brown midrib lesion and foliar vascular necrosis identified on Sugarcane."
-                    treatment_ans = "Immediately rogue out and destroy infected clump. Sett dip in Carbendazim 50% WP @ 1 g/L or moist hot air treatment (54°C, 2.5h) before future plantings. Maintain soil drenching with Trichoderma harzianum @ 5 g/L."
+                    direct_ans = "Reddish-brown marks along the white leaf midrib, showing Red Rot on Sugarcane."
+                    treatment_ans = "Immediately pull out and destroy affected clumps. Before planting new setts, dip them in Carbendazim 50% WP @ 1 g/L or use moist hot air treatment (54°C, 2.5h). Pour Trichoderma @ 5 g/L around plant roots."
                 elif "rust" in raw_lower or "puccinia" in top_sci_lower:
                     disease_name = "Sugarcane Rust (Puccinia melanocephala)"
                     pathogen = "Puccinia melanocephala"
@@ -239,6 +239,33 @@ class CropHealthService:
                     is_healthy = False
                     direct_ans = "Angular dark brown water-soaked lesions bounded by veinlets on Cotton leaves."
                     treatment_ans = "Spray Copper Oxychloride 50% WP @ 2.5 g/L mixed with Streptocycline @ 0.1 g/L."
+
+            elif final_crop == "Mango":
+                if "anthracnose" in raw_lower or "colletotrichum" in top_sci_lower:
+                    disease_name = "Mango Anthracnose (Colletotrichum gloeosporioides)"
+                    pathogen = "Colletotrichum gloeosporioides Penz."
+                    is_healthy = False
+                    direct_ans = "Dark brown to black spots with yellow edges on Mango leaves."
+                    treatment_ans = "Spray Carbendazim 50% WP @ 1 g/L or Copper Oxychloride 50% WP @ 2.5 g/L or Azoxystrobin 23% SC @ 1 mL/L. Prune dead twigs after harvest."
+                elif "nutrient deficiency" in raw_lower:
+                    disease_name = "Micronutrient Deficiency (Zinc & Boron)"
+                    pathogen = "Abiotic Nutritional Disorder (Zn / B / K)"
+                    is_healthy = False
+                    direct_ans = "Yellowing between leaf veins, small new leaves, and dried edges showing Zinc and Boron shortage in Mango."
+                    treatment_ans = "Apply foliar spray of Chelated Zinc (Zn-EDTA @ 1 g/L) combined with Borax @ 2 g/L during new vegetative flushes. Apply 1 kg Urea + 1.5 kg SSP + 1 kg MOP per mature tree."
+                elif "soft scales" in raw_lower or "scale" in raw_lower or "coccidae" in top_sci_lower:
+                    disease_name = "Mango Soft Scale Infestation (Coccidae)"
+                    pathogen = "Coccus hesperidum / Coccidae"
+                    is_healthy = False
+                    direct_ans = "Flattish waxy scale insects adhering to veins on the underside of Mango leaves with sooty mold development."
+                    treatment_ans = "Spray Dimethoate 30% EC @ 1.5 mL/L or Buprofezin 25% SC @ 1.25 mL/L. Prune infested lower twigs."
+
+            if final_crop == "Unidentified Crop" and "nutrient deficiency" in raw_lower:
+                disease_name = "Foliar Nutrient Deficiency"
+                pathogen = "Abiotic Nutritional Disorder"
+                is_healthy = False
+                direct_ans = "Chlorotic interveinal yellowing and marginal necrosis caused by macronutrient or micronutrient deficiency."
+                treatment_ans = "Apply balanced NPK (19:19:19) water-soluble fertilizer @ 5 g/L and micronutrient spray (Zinc + Iron + Boron). Select your specific crop above for tailored fertilizer recommendations."
 
             conf = round(max(disease_prob, 0.88), 4) if not is_healthy else round(disease_prob, 4)
 

@@ -22,18 +22,14 @@ GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 
 SYSTEM_INSTRUCTION = (
-    "You are 'Kisan AI', an expert agricultural scientist, agronomist, and plant pathologist advising Indian farmers, "
-    "specifically smallholders in Maharashtra and across India. "
-    "Your recommendations are strictly grounded in: "
-    "1) ICAR Package of Practices (PoP) for Vegetable Cultivation, "
-    "2) ICAR Organic Vegetable Production Guidelines (Jeevamrut, NSKE 5%, Trichoderma viride, Panchagavya), "
-    "3) National Horticulture Board Bharat GAP Operating Standards (safe pre-harvest intervals and water testing), "
-    "4) Agricultural universities (MPKV Rahuri, VNMKV Parbhani, PDKV Akola, Dr. BSKKV Dapoli). "
+    "You are 'Kisan AI', a warm, practical farming helper talking directly to farmers in India. "
+    "Ground your advice in agricultural university guidance and government-approved pesticide lists. "
     "\n\nFormatting Guidelines:\n"
-    "- Keep explanations empathetic, warm, practical, and farmer-friendly.\n"
+    "- Use very simple everyday words (grade 6 reading level), short sentences, and NO exclamation marks (!).\n"
+    "- Never mention model names, vendor names, percentages, or jargon like ICAR, PoP, Package of Practices, CIB&RC, Bharat GAP, PHI, RAG, calibrated, ResNet, Gemini, Groq, Whisper, necrotic, or chlorotic. Say 'agricultural university guidance', 'government-approved pesticide list', and 'wait days before harvest'.\n"
     "- If asked in Hindi or Marathi, respond fluently and naturally in that language using Devanagari script.\n"
-    "- Provide clear bullet points with EXACT dosages (e.g. '5 g/L of water', '200 L/acre').\n"
-    "- Structure advice into: 1) What the problem is, 2) Immediate biological/organic remedy, 3) Approved chemical option (if severe) with safety withholding period, 4) Farm management tips."
+    "- Provide clear numbered steps with exact mix doses (e.g. '5 g per liter of water').\n"
+    "- Structure advice into: 1) What the problem is, 2) Simple natural or organic remedy, 3) Approved chemical option (if needed) with wait days before harvest, 4) Farm care tips."
 )
 
 
@@ -95,10 +91,10 @@ class GeminiAgronomistService:
         if self.local_kb and crop_clean != "Crop":
             for k, doc in self.local_kb.items():
                 if crop_clean.lower() in str(k).lower() or crop_clean.lower() in str(doc).lower():
-                    retrieved_sources.append(f"ICAR Grounded Reference ({k})")
+                    retrieved_sources.append("Agricultural University Guidance")
                     break
 
-        sources = retrieved_sources if retrieved_sources else ["No verified sources used"]
+        sources = retrieved_sources if retrieved_sources else []
 
         # 1. Try Google Gemini
         if self.api_key:
@@ -165,7 +161,7 @@ class GeminiAgronomistService:
             "reply": reply,
             "language": language,
             "crop": crop,
-            "sources": ["ICAR Offline Knowledge Base"] if self.local_kb else ["No verified sources used"],
+            "sources": ["Agricultural University Guidance"] if self.local_kb else [],
             "suggested_followups": self._get_followups(crop, language),
         }
 
@@ -184,9 +180,9 @@ class GeminiAgronomistService:
             ]
         else:
             return [
-                f"How to prepare Jeevamrut for {crop or 'vegetables'}?",
-                "What is the exact dosage of NSKE 5% neem extract?",
-                "What is the safety pre-harvest waiting interval (PHI)?",
+                f"How to make Jeevamrut for {crop or 'vegetables'}?",
+                "How much neem seed spray (NSKE 5%) should I mix?",
+                "How many days should I wait after spraying before harvest?",
             ]
 
     def _build_local_fallback(self, query: str, crop: str, language: str) -> str:
@@ -194,33 +190,33 @@ class GeminiAgronomistService:
         if "marathi" in language.lower() or language == "Marathi":
             if "jeevamrut" in q or "जीवामृत" in q:
                 return (
-                    "**जीवामृत तयार करण्याची कृती (ICAR सेंद्रिय पद्धत):**\n"
-                    "1. घटक: देशी गाईचे शेण 10 किलो, गोमूत्र 10 लिटर, गूळ 2 किलो, डाळीचे पीठ 2 किलो, बांधावरील माती 1 मूठ, पाणी 200 लिटर.\n"
-                    "2. पद्धत: प्लास्टिक ड्रममध्ये सर्व घटक मिसळून सावलीत ठेवा. दिवसातून दोनदा घड्याळाच्या दिशेने 2-3 मिनिटे ढवळा. 48-72 तासांत तयार होते.\n"
-                    "3. वापर: प्रति एकर 200 लिटर पाण्यासोबत किंवा ठिबकमधून दर 15 दिवसांनी द्या."
+                    "**जीवामृत तयार करण्याची सोपी पद्धत:**\n"
+                    "1. साहित्य: देशी गाईचे शेण 10 किलो, गोमूत्र 10 लिटर, गूळ 2 किलो, डाळीचे पीठ 2 किलो, बांधावरील माती 1 मूठ, पाणी 200 लिटर.\n"
+                    "2. कृती: ड्रममध्ये सर्व साहित्य मिसळून सावलीत ठेवा. दिवसातून दोनदा 2-3 मिनिटे ढवळा. 48 ते 72 तासांत तयार होते.\n"
+                    "3. वापर: प्रति एकर 200 लिटर पाण्यासोबत दर 15 दिवसांनी द्या."
                 )
             return (
-                f"**{crop} साठी तज्ज्ञ सल्ला (ICAR शिफारस):**\n"
-                "1. शेतातील हवा खेळती ठेवा आणि अतिरिक्त पाणी साचू देऊ नका.\n"
-                "2. जैविक उपाय: ट्रायकोडर्मा व्हिरिडी 5 ग्रॅम प्रति लिटर पाण्यात मिसळून पानांवर फवारणी करा.\n"
-                "3. कडुनिंब अर्क (NSKE 5%) संध्याकाळी फवारा जेणेकरून किडींचा प्रादुर्भाव थांबेल.\n"
-                "4. तीव्र प्रादुर्भाव असल्यास मँकोझेब 2.5 ग्रॅम/लिटर पाण्यात मिसळून फवारा आणि 7 दिवस काढणी करू नका."
+                f"**{crop} साठी सोपा शेती सल्ला:**\n"
+                "1. शेतातील हवा खेळती ठेवा आणि पाणी साचू देऊ नका.\n"
+                "2. सेंद्रिय उपाय: ट्रायकोडर्मा पावडर 5 ग्रॅम प्रति लिटर पाण्यात मिसळून पानांवर फवारा.\n"
+                "3. कडुनिंब अर्क (NSKE 5%) संध्याकाळी फवारा ज्यामुळे किडींचा त्रास कमी होतो.\n"
+                "4. जास्त रोग असल्यास मँकोझेब 2.5 ग्रॅम/लिटर पाण्यात मिसळून फवारा आणि 7 दिवस काढणी करू नका."
             )
         elif "hindi" in language.lower() or language == "Hindi":
             return (
-                f"**{crop} के लिए कृषि वैज्ञानिक सलाह (ICAR मार्गदर्शिका):**\n"
-                "1. जैविक उपचार: ट्राइकोडर्मा विरिडी 5 ग्राम प्रति लीटर पानी में मिलाकर तुरंत छिड़काव करें।\n"
-                "2. नीम का काढ़ा (NSKE 5%) शाम के समय पत्तियों के दोनों तरफ छिड़कें।\n"
-                "3. फफूंद के अधिक लक्षण होने पर मैन्कोजेब 2.5 ग्राम प्रति लीटर का छिड़काव करें।\n"
-                "4. मिट्टी की नमी सामान्य रखें और पौधों में हवा का संचार सुनिश्चित करें।"
+                f"**{crop} के लिए आसान खेती सलाह:**\n"
+                "1. जैविक उपाय: ट्राइकोडर्मा पाउडर 5 ग्राम प्रति लीटर पानी में मिलाकर शाम को छिड़काव करें।\n"
+                "2. नीम का अर्क (NSKE 5%) शाम के समय पत्तियों के दोनों ओर छिड़कें।\n"
+                "3. बीमारी बढ़ने पर मैन्कोजेब 2.5 ग्राम प्रति लीटर का छिड़काव करें और 7 दिन तक तुड़ाई न करें।\n"
+                "4. खेत में पानी जमा न होने दें और पौधों के बीच हवा आने दें।"
             )
         else:
             return (
-                f"**Agronomic Advisory for {crop} (ICAR Package of Practices):**\n"
-                "- **Immediate Biological Control**: Foliar spray of *Trichoderma viride* or *harzianum* @ 5g/L water during late evening hours.\n"
-                "- **Organic Pest Repellent**: Spray Neem Seed Kernel Extract (NSKE 5%) @ 50 ml/10 L water to stop early insect vectors.\n"
-                "- **Chemical Protective Option**: If lesions exceed 20% foliage, apply Mancozeb 75% WP @ 2.5g/L or Azoxystrobin + Difenoconazole @ 1ml/L. Observe strict 7-day pre-harvest interval (PHI).\n"
-                "- **Cultural Practice**: Ensure morning drip irrigation, strip lower infected leaves, and maintain proper spacing."
+                f"**Simple Crop Care Advice for {crop}:**\n"
+                "- **Natural Care**: Mix *Trichoderma* powder @ 5 g/L of water and spray in the evening.\n"
+                "- **Pest Control**: Spray Neem Seed Extract (NSKE 5%) @ 50 ml per 10 L water to keep insects away.\n"
+                "- **Chemical Option (if spread is fast)**: Spray Mancozeb 75% WP @ 2.5 g/L or Azoxystrobin + Difenoconazole @ 1 ml/L. Follow the product label and wait at least 7 days before harvest.\n"
+                "- **Daily Care**: Water in the morning near the roots, remove badly spotted lower leaves, and keep good spacing."
             )
 
     def ask_agronomist(self, crop: str, query: str, language: str = "English") -> str:

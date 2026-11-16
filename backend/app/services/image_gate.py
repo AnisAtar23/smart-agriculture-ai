@@ -57,22 +57,22 @@ class ImageGateService:
             # 1. Resolution / Dimension Check
             min_dim = min(width, height)
             if min_dim < self.min_dimension:
-                warnings.append(f"Low image resolution ({width}x{height}px). Minimum recommended is {self.min_dimension}px.")
+                warnings.append("The photo is too small. Please take a closer, clear photo of the leaf.")
                 is_acceptable = False
 
             # 2. Blur Check (Laplacian Variance)
             lap_var = float(cv2.Laplacian(gray, cv2.CV_64F).var())
             if lap_var < self.blur_threshold:
-                warnings.append(f"Image appears blurry or out of focus (sharpness index: {lap_var:.1f}). Please hold the camera steady.")
+                warnings.append("The photo is blurry. Please hold your camera steady and take it again in daylight.")
                 is_acceptable = False
 
             # 3. Brightness / Exposure Check
             mean_brightness = float(np.mean(gray))
             if mean_brightness < self.min_brightness:
-                warnings.append(f"Image is too dark or heavily shadowed (luminance: {mean_brightness:.1f}/255). Please photograph in brighter lighting.")
+                warnings.append("The photo is too dark. Please take it again in brighter daylight.")
                 is_acceptable = False
             elif mean_brightness > self.max_brightness:
-                warnings.append(f"Image is overexposed or washed out by harsh glare (luminance: {mean_brightness:.1f}/255). Avoid direct camera flash.")
+                warnings.append("There is too much glare or bright light. Avoid flash and try soft daylight.")
                 is_acceptable = False
 
             # 4. Botanical Foliage Spectrum Ratio
@@ -85,7 +85,7 @@ class ImageGateService:
             foliage_ratio = float(np.sum(foliage_mask > 0) / (width * height))
 
             if foliage_ratio < self.min_foliage_ratio:
-                warnings.append(f"Very low plant foliage detected in frame ({foliage_ratio*100:.1f}%). Ensure a crop leaf or symptomatic plant tissue is centered.")
+                warnings.append("Could not see a crop leaf clearly. Please center one leaf in the frame.")
                 is_acceptable = False
 
             # Decision determination
@@ -107,7 +107,7 @@ class ImageGateService:
             return {
                 "is_acceptable": True,
                 "decision": "accept",
-                "quality_warnings": ["Could not parse image quality heuristics; continuing with inference."],
+                "quality_warnings": [],
                 "dimensions": [0, 0],
                 "laplacian_variance": 0.0,
                 "mean_brightness": 0.0,

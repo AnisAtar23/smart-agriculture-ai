@@ -597,7 +597,7 @@ export const InsightsPage = () => {
               94.6%
             </div>
             <div style={{ marginTop: '0.75rem', fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-              Resolved via Agronomist & ICAR protocols
+              Resolved with expert crop guidance
             </div>
           </div>
         </div>

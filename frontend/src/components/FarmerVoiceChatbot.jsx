@@ -40,9 +40,9 @@ export const FarmerVoiceChatbot = ({ isOpen, onClose }) => {
     {
       id: 1,
       role: 'assistant',
-      text: 'Namaste! I am Kisan AI, your agricultural advisory assistant. You can speak or chat with me in English, Hindi, or Marathi to ask about crop diseases, organic remedies, fertilizers, and farm management.',
-      audio_hint: 'Namaste! I am Kisan AI, your agricultural advisory assistant. How can I help with your crop today?',
-      sources: ['ICAR Package of Practices', 'Bharat GAP Standard'],
+      text: 'Namaste. I am Kisan AI, your farming helper. You can speak or type in English, Hindi, or Marathi to ask about crop diseases, safe sprays, fertilizers, and daily farm care.',
+      audio_hint: 'Namaste. I am Kisan AI, your farming helper. How can I help with your crop today?',
+      sources: [],
       time: 'Just now',
     },
   ]);
@@ -239,17 +239,17 @@ export const FarmerVoiceChatbot = ({ isOpen, onClose }) => {
         setInputText(result.text.trim());
         setTranscriptionNotice(
           language === 'Marathi'
-            ? `✓ व्हिस्पर द्वारे अचूक ऐकले (${result.language_name}) - पाठवण्यापूर्वी तपासा किंवा बदला`
+            ? `✓ तुमचे बोलणे ऐकले (${result.language_name}) - पाठवण्यापूर्वी तपासा किंवा बदला`
             : language === 'Hindi'
-            ? `✓ व्हिस्पर द्वारा सटीक ट्रांसक्रिप्ट (${result.language_name}) - भेजने से पहले जांचें या बदलें`
-            : `✓ Transcribed via Groq Whisper (${result.language_name}) - you can edit before sending`
+            ? `✓ आपकी बात लिख ली है (${result.language_name}) - भेजने से पहले जांचें या बदलें`
+            : `✓ Voice heard (${result.language_name}) - check or edit before sending`
         );
       }
     } catch (err) {
-      console.warn('Backend Whisper transcription fallback error:', err);
+      console.warn('Backend speech fallback error:', err);
       // If Web Speech API already captured text, keep it; otherwise show helpful message
       if (!inputText.trim()) {
-        setTranscriptionNotice('Could not reach Whisper server. You can type your question directly.');
+        setTranscriptionNotice('Could not convert voice right now. Please type your question below.');
       }
     } finally {
       setIsTranscribing(false);
@@ -262,7 +262,7 @@ export const FarmerVoiceChatbot = ({ isOpen, onClose }) => {
 
   const handleSpeakText = (id, text, audioHint = null) => {
     if (!('speechSynthesis' in window)) {
-      alert('Text-to-speech is not supported in your browser.');
+      alert('Voice playback is not supported in your browser.');
       return;
     }
 
@@ -374,7 +374,7 @@ export const FarmerVoiceChatbot = ({ isOpen, onClose }) => {
           role: 'assistant',
           text: res.reply,
           audio_hint: res.audio_hint,
-          sources: res.sources || ['ICAR Package of Practices'],
+          sources: res.sources || [],
           suggested_followups: res.suggested_followups || [],
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         };
@@ -394,11 +394,11 @@ export const FarmerVoiceChatbot = ({ isOpen, onClose }) => {
           role: 'assistant',
           text:
             language === 'Marathi'
-              ? 'माफ करा, सर्व्हरशी संपर्क होऊ शकला नाही. तात्पुरता सल्ला: पिकावर ट्रायकोडर्मा व्हिरिडी 5 ग्रॅम/लिटर पाण्यात मिसळून फवारा आणि जास्त पाणी साचू देऊ नका.'
+              ? 'आता इंटरनेट जोडलेले नाही. साधा सल्ला: शेतात पाणी साचू देऊ नका आणि तज्ञांचा सल्ला घ्या.'
               : language === 'Hindi'
-              ? 'क्षमा करें, सर्वर से संपर्क नहीं हो पाया। आपातकालीन सलाह: फसल पर ट्राइकोडर्मा विरिडी 5 ग्राम प्रति लीटर पानी में मिलाकर तुरंत छिड़काव करें।'
-              : 'Advisory: Ensure adequate field drainage. Apply Trichoderma viride @ 5g/L water as preventive bio-fungicide and avoid overhead irrigation.',
-          sources: ['ICAR Emergency Backup'],
+              ? 'अभी इंटरनेट से जुड़ नहीं सके। साधारण सलाह: खेत में पानी न रुकने दें और स्थानीय कृषि विशेषज्ञ से पूछें।'
+              : 'Tip while offline: Drain standing water from the field and avoid sprinkler watering on leaves. Check with your local agricultural expert before spraying.',
+          sources: [],
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         },
       ]);
@@ -437,10 +437,10 @@ export const FarmerVoiceChatbot = ({ isOpen, onClose }) => {
         role: 'assistant',
         text:
           language === 'Marathi'
-            ? 'नमस्कार! मी किसान एआय आहे. नवीन संभाषण सुरू केले आहे. आपण पिकाविषयी विचारू शकता किंवा पीक पाहणी मुलाखत सुरू करू शकता.'
+            ? 'नमस्कार, मी किसान एआय आहे. नवीन चर्चा सुरू केली आहे. आपण पिकाविषयी विचारू शकता किंवा शेताची पाहणी सुरू करू शकता.'
             : language === 'Hindi'
-            ? 'नमस्ते! मैं किसान एआई हूँ। नया सत्र शुरू किया गया है। आप अपनी फसल के बारे में पूछ सकते हैं।'
-            : 'Session refreshed. Kisan AI is ready to assist you. Ask a question or start a field interview.',
+            ? 'नमस्ते, मैं किसान एआई हूँ। नई बातचीत शुरू हो गई है। आप अपनी फसल के बारे में पूछ सकते हैं।'
+            : 'New chat ready. Ask a question or start a field check.',
         time: 'Just now',
       },
     ]);
@@ -463,9 +463,9 @@ export const FarmerVoiceChatbot = ({ isOpen, onClose }) => {
         ]
       : [
           'How to treat tomato early blight organically?',
-          'How to prepare Jeevamrut microbial fertilizer?',
-          'Exact dosage of NSKE 5% neem seed extract?',
-          'Safe pre-harvest waiting interval (PHI) for chemicals?',
+          'How to make Jeevamrut organic fertilizer at home?',
+          'How much neem seed spray (NSKE 5%) to mix?',
+          'How many days to wait after spraying before harvest?',
         ];
 
   if (!isOpen) return null;
@@ -530,7 +530,7 @@ export const FarmerVoiceChatbot = ({ isOpen, onClose }) => {
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <h2 style={{ fontSize: '1.2rem', fontWeight: 800, margin: 0, letterSpacing: '-0.02em' }}>
-                  Kisan AI • AI Agronomist
+                  Kisan AI • Farm Helper
                 </h2>
                 <span
                   style={{
@@ -542,11 +542,11 @@ export const FarmerVoiceChatbot = ({ isOpen, onClose }) => {
                     textTransform: 'uppercase',
                   }}
                 >
-                  Whisper Voice
+                  Voice & Chat
                 </span>
               </div>
               <p style={{ margin: 0, fontSize: '0.8rem', opacity: 0.9 }}>
-                ICAR Package of Practices & Bharat GAP Clinical Advisory
+                Simple Crop Advice in English, Marathi & Hindi
               </p>
             </div>
           </div>
@@ -716,13 +716,18 @@ export const FarmerVoiceChatbot = ({ isOpen, onClose }) => {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <CheckCircle2 size={15} color="#059669" />
               <span>
-                <strong>Diagnosis Linked:</strong> {activeDiagnosis.detection.crop_name} •{' '}
+                <strong>Leaf Check Linked:</strong> {activeDiagnosis.detection.crop_name} •{' '}
                 {activeDiagnosis.detection.disease_name} (
-                {Math.round(activeDiagnosis.detection.confidence * 100)}% certainty)
+                {activeDiagnosis.detection.confidence >= 0.85
+                  ? 'High certainty'
+                  : activeDiagnosis.detection.confidence >= 0.65
+                  ? 'Medium certainty'
+                  : 'Low certainty'}
+                )
               </span>
             </div>
             <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#047857' }}>
-              Advisories calibrated to this sample
+              Advice matched to your leaf check
             </span>
           </div>
         )}
@@ -738,7 +743,7 @@ export const FarmerVoiceChatbot = ({ isOpen, onClose }) => {
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
               <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#334155' }}>
-                Field Context Intake (पीक पाहणी नोंद):
+                Tell us about your field (पीक पाहणी):
               </span>
               <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem', color: '#475569', cursor: 'pointer' }}>
                 <input
@@ -747,7 +752,7 @@ export const FarmerVoiceChatbot = ({ isOpen, onClose }) => {
                   onChange={(e) => setInterviewConsent(e.target.checked)}
                 />
                 <ShieldCheck size={14} color={interviewConsent ? '#15803d' : '#64748b'} />
-                <span>Save anonymized crop context (Consent)</span>
+                <span>Save field details safely to help diagnose (Consent)</span>
               </label>
             </div>
             <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '2px' }}>
@@ -939,7 +944,7 @@ export const FarmerVoiceChatbot = ({ isOpen, onClose }) => {
                       }}
                     >
                       <BookOpen size={13} color="#059669" />
-                      <span>Verified:</span>
+                      <span>Source:</span>
                       {msg.sources.map((src, i) => (
                         <span
                           key={i}
@@ -1039,10 +1044,10 @@ export const FarmerVoiceChatbot = ({ isOpen, onClose }) => {
                 <Sparkles size={16} className="animate-spin" />
                 <span>
                   {language === 'Marathi'
-                    ? 'व्हिस्पर ऑडिओचे शब्दात रूपांतर करत आहे...'
+                    ? 'तुमचे बोलणे शब्दात लिहीत आहे...'
                     : language === 'Hindi'
-                    ? 'व्हिस्पर आपकी आवाज़ को प्रोसेस कर रहा है...'
-                    : 'Groq Whisper is transcribing your speech...'}
+                    ? 'आपकी आवाज़ को शब्दों में लिख रहे हैं...'
+                    : 'Listening and writing your words...'}
                 </span>
               </div>
             </div>
@@ -1083,10 +1088,10 @@ export const FarmerVoiceChatbot = ({ isOpen, onClose }) => {
                 <Sparkles size={18} className="animate-spin" />
                 <span>
                   {language === 'Marathi'
-                    ? 'किसान एआय कृषी सल्ला तयार करत आहे...'
+                    ? 'किसान एआय सल्ला तयार करत आहे...'
                     : language === 'Hindi'
-                    ? 'किसान एआई वैज्ञानिक सलाह तैयार कर रहा है...'
-                    : 'Kisan AI is analyzing ICAR protocols...'}
+                    ? 'किसान एआई सलाह तैयार कर रहा है...'
+                    : 'Kisan AI is preparing simple advice...'}
                 </span>
               </div>
             </div>

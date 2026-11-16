@@ -556,27 +556,27 @@ class VoiceService:
             updated_state.is_complete = True
             if lang_detected == "Marathi":
                 reply = (
-                    f"उत्तम! आपल्या {updated_state.crop} पिकाची सर्व आवश्यक माहिती नोंदवली आहे: "
+                    f"धन्यवाद. आपल्या {updated_state.crop} पिकाची सर्व माहिती नोंदवली आहे: "
                     f"अवस्था: {updated_state.crop_stage or 'नोंद नाही'}, "
                     f"लक्षणे: {updated_state.symptom_onset_days or 0} दिवसांपूर्वी, "
                     f"प्रादुर्भाव: {updated_state.symptom_spread_pct or 0}%. "
-                    f"आता आपण रोगनिदान आणि हवामान-आधारित फवारणी सल्ल्याकडे जाऊ शकता."
+                    f"आता आपण पानांचा फोटो तपासून आजच्या हवामानानुसार फवारणीचा सल्ला पाहू शकता."
                 )
             elif lang_detected == "Hindi":
                 reply = (
-                    f"बहुत बढ़िया! आपकी {updated_state.crop} फसल की आवश्यक जानकारी दर्ज कर ली गई है: "
+                    f"धन्यवाद। आपकी {updated_state.crop} फसल की जरूरी जानकारी दर्ज कर ली गई है: "
                     f"अवस्था: {updated_state.crop_stage or 'दर्ज नहीं'}, "
                     f"लक्षण: {updated_state.symptom_onset_days or 0} दिन पहले, "
-                    f"प्रसार: {updated_state.symptom_spread_pct or 0}%. "
-                    f"अब आप रोग निदान और मौसम-आधारित उपचार सलाह देख सकते हैं।"
+                    f"फैलाव: {updated_state.symptom_spread_pct or 0}%। "
+                    f"अब आप पत्ती की फोटो जांचकर आज के मौसम के अनुसार छिड़काव की सलाह देख सकते हैं।"
                 )
             else:
                 reply = (
-                    f"Great! Essential field context for your {updated_state.crop} has been gathered: "
+                    f"Thank you. Your {updated_state.crop} field details are saved: "
                     f"Stage: {updated_state.crop_stage or 'N/A'}, "
-                    f"Onset: {updated_state.symptom_onset_days or 0} days ago, "
+                    f"Started: {updated_state.symptom_onset_days or 0} days ago, "
                     f"Spread: {updated_state.symptom_spread_pct or 0}%. "
-                    f"You may now proceed to photo diagnosis and weather-calibrated spray advice."
+                    f"Now check a leaf photo and see safe spray timing for today's weather."
                 )
             next_q = None
 

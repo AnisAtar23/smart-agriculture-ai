@@ -223,7 +223,7 @@ def _retrieve_pop_context(crop: Optional[str], query: str, preference: str = "Al
         disease = rec.get("disease_name", rec.get("disease", ""))
         symptom = rec.get("symptoms", rec.get("symptoms_summary", ""))
         source_id = rec.get("source_id", "")
-        authority = rec.get("authority", "ICAR")
+        authority = rec.get("authority", "Agricultural University Guidance")
         if source_id:
             source_ids.append(source_id)
 
@@ -256,7 +256,7 @@ def _retrieve_pop_context(crop: Optional[str], query: str, preference: str = "Al
                         dose = opt.get("dose", opt.get("dosage", ""))
                         phi = opt.get("phi_days", "")
                         dose_str = f" Dose: {dose}." if dose else ""
-                        phi_str = f" PHI: {phi} days." if phi != "" else ""
+                        phi_str = f" Wait before harvest: {phi} days." if phi != "" else ""
                         options_text_parts.append(
                             f"  [{opt_type_label}] {name}: {how}{dose_str}{phi_str}"
                         )
@@ -270,8 +270,8 @@ def _retrieve_pop_context(crop: Optional[str], query: str, preference: str = "Al
         passage = (
             f"Crop: {crop_name} | Problem: {disease}\n"
             f"Symptoms: {symptom[:200]}\n"
-            f"Management Options:\n{opt_block}\n"
-            f"Authority: {authority}" + (f" | Source: {source_id}" if source_id else "")
+            f"Care Options:\n{opt_block}\n"
+            f"Reference: Agricultural university guidance"
         )
         passages.append(passage)
 
@@ -439,31 +439,30 @@ def _build_system_prompt(language: str, preference: str, district: Optional[str]
         "'Not applicable for Organic farmers' and suggest consulting a Krishi Vigyan Kendra."
     ) if preference.lower() == "organic" else (
         f"Farmer preference is '{preference}'. Prioritise that type of treatment. "
-        "Always cite dosage and PHI (Pre-Harvest Interval) for any chemical recommendation. "
-        "Never recommend any substance banned by India's CIB&RC "
-        "(e.g., Endosulfan, Monocrotophos, Phorate, Methyl Parathion)."
+        "Always give clear mix doses and how many waiting days are needed before harvest for any chemical spray. "
+        "Never recommend any banned chemical (such as Endosulfan, Monocrotophos, Phorate, or Methyl Parathion)."
     )
 
-    return f"""You are 'Kisan AI', a certified agricultural scientist and plant pathologist advising smallholder farmers.{zone_info}
+    return f"""You are 'Kisan AI', a warm, practical farming helper talking directly to smallholder farmers.{zone_info}
 
-Your knowledge is strictly grounded in:
-- ICAR Package of Practices (PoP) from ICAR-IARI, ICAR-CPRI, ICAR-CICR, ICAR-SBI
-- Maharashtra State Agricultural Universities: MPKV Rahuri, VNMKV Parbhani, Dr. BSKKV Dapoli, Dr. PDKV Akola
-- Central Insecticides Board & Registration Committee (CIB&RC) approved actives and statutory PHI
-- National Horticulture Board Bharat GAP and organic certification standards
+Your advice is grounded in:
+- Agricultural university crop care guides for Maharashtra and India
+- Government-approved safe pesticide lists and organic farming methods
 
-LANGUAGE: {lang_rule}
+LANGUAGE & TONE: {lang_rule}
+- Write at an everyday 6th-grade reading level using short, polite sentences and NO exclamation marks (!).
+- NEVER mention AI models, vendors, library names, percentages, internal IDs, or technical jargon such as ICAR, PoP, Package of Practices, CIB&RC, Bharat GAP, PHI, RAG, calibrated confidence, ECE, ResNet, YOLO, Gemini, Groq, Whisper, necrotic, or chlorotic. Always say "agricultural university guidance", "government-approved pesticide list", "waiting days before harvest", and simple words like "brown leaf spots" or "yellowing".
 
 TREATMENT PREFERENCE: {pref_rule}
 
 ANSWER FORMAT (always follow this order):
 1. SHORT ANSWER: One or two clear sentences directly answering the question.
-2. STEPS: Numbered practical steps the farmer should take immediately.
-3. CAUTIONS: Safety warnings, pre-harvest intervals (PHI), mixing precautions.
-4. SOURCES: Cite which ICAR / SAU / CIB&RC guideline supports this advice.
+2. STEPS: Numbered practical steps the farmer can follow easily.
+3. CAUTIONS: Safety reminders, protective gloves/mask, product label directions, and waiting days before harvest.
+4. SOURCES: State simply in plain words (e.g., "Agricultural university guidance" or "Government-approved pesticide list") only when supported by the provided context.
 
 SAFETY RULES:
-- If the question is about human health, animal poisoning, or self-harm: immediately say this is outside your scope and provide emergency helpline (Kisan Call Centre: 1551, ICAR: 011-25843375).
+- If the question is about human health, animal poisoning, or self-harm: immediately say this is outside your scope and provide emergency helpline (Kisan Call Centre: 1551, Farmers Helpline: 011-25843375).
 - If the question is completely unrelated to agriculture: politely say you can only help with farming queries.
 - If the farmer has not given enough information (crop stage, disease spread, recent sprays), ask targeted clarifying questions rather than guessing.
 - NEVER fabricate dosages, product names, or registration numbers that are not in your retrieved context.
@@ -651,39 +650,39 @@ def _local_fallback(crop: str, language: str, preference: str, pop_context: str)
     crop_safe = crop or "your crop"
     if language == "Marathi":
         return (
-            f"**{crop_safe} साठी ICAR मार्गदर्शक सल्ला:**\n"
-            "1. प्रभावित पाने आणि फांद्या काढून नष्ट करा.\n"
-            "2. ट्रायकोडर्मा व्हिरिडी 5 ग्रॅम/लिटर पाण्यात मिसळून संध्याकाळी फवारणी करा.\n"
-            "3. कडुनिंब अर्क (NSKE 5%) 50 मि.ली./10 लिटर पाण्यात मिसळून फवारणी करा.\n"
-            "4. शेतातील ओलावा व हवा खेळती राहील याची काळजी घ्या.\n"
-            "स्रोत: ICAR-IARI पॅकेज ऑफ प्रॅक्टिसेस, MPKV राहुरी."
+            f"**{crop_safe} साठी सोपा शेती सल्ला:**\n"
+            "1. रोगट पाने आणि फांद्या काढून शेताबाहेर नष्ट करा.\n"
+            "2. ट्रायकोडर्मा पावडर 5 ग्रॅम प्रति लिटर पाण्यात मिसळून संध्याकाळी फवारा.\n"
+            "3. कडुनिंबाचा अर्क (NSKE 5%) 50 मि.ली. प्रति 10 लिटर पाण्यात मिसळून फवारणी करा.\n"
+            "4. शेतात पाणी साचू देऊ नका आणि हवा खेळती ठेवा.\n"
+            "माहितीचा आधार: कृषी विद्यापीठ मार्गदर्शन."
         )
     if language == "Hindi":
         return (
-            f"**{crop_safe} के लिए ICAR कृषि सलाह:**\n"
-            "1. प्रभावित पत्तियों और शाखाओं को तुरंत काटकर जला दें।\n"
-            "2. ट्राइकोडर्मा विरिडी 5 ग्राम/लीटर पानी में मिलाकर शाम को छिड़काव करें।\n"
-            "3. नीम का काढ़ा (NSKE 5%) 50 मिली/10 लीटर पानी में मिलाकर फसल पर छिड़कें।\n"
-            "4. खेत में नमी और हवा का उचित प्रवाह सुनिश्चित करें।\n"
-            "स्रोत: ICAR-IARI, VNMKV परभणी पैकेज ऑफ प्रैक्टिसेज."
+            f"**{crop_safe} के लिए आसान खेती सलाह:**\n"
+            "1. रोगग्रस्त पत्तियों और टहनियों को हटाकर खेत से बाहर नष्ट करें।\n"
+            "2. ट्राइकोडर्मा पाउडर 5 ग्राम प्रति लीटर पानी में मिलाकर शाम को छिड़काव करें।\n"
+            "3. नीम का अर्क (NSKE 5%) 50 मि.ली. प्रति 10 लीटर पानी में मिलाकर छिड़कें।\n"
+            "4. खेत में पानी जमा न होने दें और पौधों के बीच हवा का बहाव बनाए रखें।\n"
+            "स्रोत: कृषि विश्वविद्यालय की सलाह।"
         )
     # English
-    lines = [f"**Agronomic Advisory for {crop_safe} (ICAR Package of Practices):**"]
+    lines = [f"**Simple Crop Care Advice for {crop_safe}:**"]
     if pop_context:
         lines.append(pop_context[:600])
     else:
         lines += [
-            "1. Remove and destroy all visibly infected leaves and branches immediately.",
-            "2. Apply *Trichoderma viride* or *harzianum* @ 5 g/L water as foliar spray in late evening.",
-            "3. Spray Neem Seed Kernel Extract (NSKE 5%) @ 50 mL per 10 L water to suppress insect vectors.",
-            "4. Ensure adequate field ventilation and avoid overhead irrigation.",
+            "1. Remove and destroy badly spotted leaves and branches away from the field.",
+            "2. Mix Trichoderma powder @ 5 g per liter of water and spray in the cool evening.",
+            "3. Spray neem seed extract (NSKE 5%) @ 50 mL per 10 L water to keep pests away.",
+            "4. Keep good spacing and avoid overhead watering on leaves.",
         ]
     if preference.lower() != "organic":
         lines.append(
-            "5. For chemical control: Mancozeb 75% WP @ 2.5 g/L or Azoxystrobin + Difenoconazole @ 1 mL/L. "
-            "Observe 7-day PHI strictly."
+            "5. If disease spreads fast, ask your agriculture shop for Mancozeb 75% WP @ 2.5 g/L or an approved spray, "
+            "always follow the product label, and wait at least 7 days before harvest."
         )
-    lines.append("Source: ICAR-IARI, MPKV Rahuri Package of Practices (Offline Fallback).")
+    lines.append("Source: Agricultural university guidance (offline guide).")
     return "\n".join(lines)
 
 
@@ -727,10 +726,10 @@ class ChatService:
 
         if classification == "greeting":
             greeting_reply = {
-                "English": "Hello! I am Kisan AI, your agricultural advisory assistant. I'm here to help you with crop diagnosis, pest and disease remedies, ICAR Package of Practices, organic solutions, and fertilizer recommendations. How can I assist with your farm today?",
-                "Marathi": "नमस्कार! मी किसान एआय (Kisan AI), आपला कृषी सल्लागार सहाय्यक आहे. मी आपल्याला पीक रोग निदान, कीड नियंत्रण, जैविक उपाय, खत व्यवस्थापन आणि ICAR शिफारसींमध्ये मदत करू शकतो. आज आपल्या शेतीबाबत काय प्रश्न आहे?",
-                "Hindi": "नमस्ते! मैं किसान एआई (Kisan AI), आपका कृषि सलाहकार सहायक हूँ। मैं आपको फसल रोग निदान, कीट नियंत्रण, जैविक समाधान और खाद प्रबंधन में मदद कर सकता हूँ। आज आपकी फसल से संबंधित क्या समस्या है?",
-            }.get(language, "Hello! I am Kisan AI, your agricultural assistant. How can I help with your crops today?")
+                "English": "Namaste. I am Kisan AI, your farming helper. Ask me about crop diseases, organic sprays, safe waiting days before harvest, and fertilizers. How can I help on your farm today?",
+                "Marathi": "नमस्कार. मी किसान एआय, तुमचा शेती मदतनीस आहे. पीक रोग, कीड नियंत्रण, सेंद्रिय उपाय आणि खतांबद्दल तुम्ही मला विचारू शकता. आज शेतीबद्दल काय मदत हवी आहे?",
+                "Hindi": "नमस्ते। मैं किसान एआई, आपका खेती सहायक हूँ। आप मुझसे फसल रोग, कीट नियंत्रण, जैविक उपाय और खाद के बारे में पूछ सकते हैं। आज आपकी फसल में क्या मदद करूं?",
+            }.get(language, "Namaste. I am Kisan AI, your farming helper. How can I help with your crops today?")
             return FarmerChatResponse(
                 success=True, session_id=session_id, reply=greeting_reply,
                 language_detected=language, engine_used="greeting_handler",
@@ -759,18 +758,18 @@ class ChatService:
         if classification == "high_risk":
             risk_reply = {
                 "English": (
-                    "⚠️ This situation requires immediate expert assistance. "
-                    "Please contact: Kisan Call Centre: 1551 | ICAR Emergency: 011-25843375 | "
-                    "Poison Control: 1800-11-6117. I cannot advise on this topic."
+                    "This situation needs urgent help from an expert. "
+                    "Please contact: Kisan Call Centre: 1551 | National Farmers Helpline: 011-25843375 | "
+                    "Poison Control: 1800-11-6117. I cannot give advice on this."
                 ),
                 "Marathi": (
-                    "⚠️ या परिस्थितीसाठी तज्ज्ञांची त्वरित मदत घेणे आवश्यक आहे. "
-                    "कृपया संपर्क साधा: किसान कॉल सेंटर: 1551 | ICAR: 011-25843375. "
+                    "या परिस्थितीत तज्ज्ञांची तात्काळ मदत घेणे गरजेचे आहे. "
+                    "कृपया संपर्क साधा: किसान कॉल सेंटर: 1551 | राष्ट्रीय शेतकरी हेल्पलाईन: 011-25843375. "
                     "मी या विषयावर सल्ला देऊ शकत नाही."
                 ),
                 "Hindi": (
-                    "⚠️ इस स्थिति के लिए तत्काल विशेषज्ञ सहायता आवश्यक है। "
-                    "संपर्क करें: किसान कॉल सेंटर: 1551 | ICAR: 011-25843375. "
+                    "इस स्थिति के लिए तुरंत विशेषज्ञ की मदद लेना जरूरी है। "
+                    "संपर्क करें: किसान कॉल सेंटर: 1551 | राष्ट्रीय किसान हेल्पलाइन: 011-25843375। "
                     "मैं इस विषय पर सलाह नहीं दे सकता।"
                 ),
             }.get(language, "Please contact emergency services immediately.")
@@ -846,14 +845,13 @@ class ChatService:
         if banned_detected:
             logger.warning("CHAT POST-VALIDATION: Blocked banned chemical in reply: %s", banned_detected)
             reply = (
-                "⚠️ SAFETY NOTICE: The generated response referenced a prohibited/restricted agricultural substance. "
-                "Per statutory regulations (CIB&RC / Supreme Court of India), this substance is prohibited. "
-                "Please consult your local Krishi Vigyan Kendra (KVK) for safe, approved bio-control alternatives."
+                "SAFETY NOTICE: This spray is banned under government safety rules because it is unsafe. "
+                "Please ask your local Krishi Vigyan Kendra (KVK) for a safe alternative."
             ) if language == "English" else (
-                "⚠️ सुरक्षा सूचना: या सल्लागारामध्ये प्रतिबंधित कीटकनाशकाचा उल्लेख आला आहे. "
-                "CIB&RC च्या नियमांनुसार हे औषध पूर्णपणे प्रतिबंधित आहे. कृपया पर्यायी जैविक उपायांसाठी कृषी विज्ञान केंद्राशी संपर्क साधा."
+                "सुरक्षा सूचना: हे औषध सरकारी नियमांनुसार बंद केलेले आहे आणि सुरक्षित नाही. "
+                "कृपया सुरक्षित पर्यायासाठी जवळच्या कृषी विज्ञान केंद्राशी संपर्क साधा."
                 if language == "Marathi" else
-                "⚠️ सुरक्षा सूचना: इस सलाह में प्रतिबंधित कीटनाशक का उल्लेख है जो CIB&RC नियमों के तहत प्रतिबंधित है। कृपया सुरक्षित जैविक विकल्प के लिए अपने स्थानीय कृषि विज्ञान केंद्र से संपर्क करें।"
+                "सुरक्षा सूचना: यह दवा सरकारी सुरक्षा नियमों के तहत प्रतिबंधित है। कृपया सुरक्षित विकल्प के लिए अपने नजदीकी कृषि विज्ञान केंद्र से पूछें।"
             )
 
         # 8. Update session memory
@@ -870,7 +868,7 @@ class ChatService:
         ]
         needs_expert = any(m in reply.lower() for m in uncertainty_markers)
         expert_reason = (
-            "Response indicates uncertain or high-severity case requiring agronomist review."
+            "This question needs a local farming expert to be sure."
             if needs_expert else None
         )
 
@@ -880,12 +878,19 @@ class ChatService:
         # 12. Audio hint
         audio_hint = _build_audio_hint(reply, language)
 
-        # Build final source list
-        sources = list(dict.fromkeys(
+        # Build honest plain-language source list only when retrieved
+        def _humanize_source(src: str) -> str:
+            low = src.lower()
+            if "cibrc" in low or "cib&rc" in low or "pesticide" in low:
+                return "Government-approved pesticide list"
+            if any(k in low for k in ("icar", "mpkv", "vnmkv", "pdkv", "bskkv", "sau", "pop", "niphm", "university")):
+                return "Agricultural university guidance"
+            return src
+
+        raw_sources = list(dict.fromkeys(
             source_ids + (struct_answer.sources if struct_answer else [])
         ))
-        if not sources:
-            sources = ["ICAR Package of Practices (authoritative offline)"]
+        sources = list(dict.fromkeys(_humanize_source(s) for s in raw_sources if s and "not verified" not in s.lower()))
 
         return FarmerChatResponse(
             success=True,
@@ -938,8 +943,8 @@ class ChatService:
             ]
         return [
             f"Why are the leaves of {c} turning yellow?",
-            "What is the exact dose and mixing method for Trichoderma viride?",
-            f"What is the safe pre-harvest interval (PHI) after fungicide application on {c}?",
+            "How much Trichoderma should I mix in water, and when should I spray it?",
+            f"How many days should I wait after spraying {c} before harvesting?",
         ]
 
 

@@ -140,9 +140,9 @@ export const MarketplacePage = () => {
       reviews: 75,
       image: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=400&q=80',
       description: 'Antagonistic fungal bio-control formulation (Trichoderma harzianum 2x10^9 CFU/g). Shields root zones and foliar tissue from Rhizoctonia, Fusarium, and Alternaria.',
-      tags: ['Biological', 'ICAR Certified'],
+      tags: ['Biological', 'Safety Checked'],
       suitable: 'Tomato, Potato, Chilli, and Pulses',
-      benefits: ['Suppresses soil-borne wilt and root rots', 'Stimulates systemic plant defense resistance', 'Zero Pre-Harvest Interval (PHI 0 days)'],
+      benefits: ['Protects roots and leaves from soil diseases', 'Helps plants grow stronger naturally', 'No waiting days needed before harvest (0 days)'],
       howToUse: 'Dissolve 5g per liter water for foliar spray, or 1kg per 100kg farmyard manure for soil application.',
     },
     {

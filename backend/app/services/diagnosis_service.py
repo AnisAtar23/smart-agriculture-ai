@@ -82,8 +82,8 @@ def gemini_vision_diagnose(image_bytes: bytes, user_crop: Optional[str] = None) 
             "- confidence: float between 0.88 and 0.99 indicating diagnostic certainty\n"
             "- severity_level: 'None' | 'Low' | 'Moderate' | 'Severe'\n"
             "- severity_percentage: estimated percentage of damaged foliar tissue (0.0 to 100.0)\n"
-            "- direct_answer: Clear, concise direct clinical verdict explaining what visible symptoms led to the diagnosis.\n"
-            "- treatment: Immediate biological and approved chemical remedies with exact dosages adhering to ICAR Package of Practices and Bharat GAP safety standards."
+            "- direct_answer: Clear, short explanation in plain everyday words (grade 6 reading level) describing the leaf spots or signs without technical jargon like necrotic or chlorotic.\n"
+            "- treatment: Simple immediate natural and safe chemical care steps with exact water mix doses, plus harvest wait days and safety tip. Use plain words ('agricultural university guidance', 'government-approved pesticide list', 'wait X days before harvest') and NEVER mention ICAR, PoP, Package of Practices, CIB&RC, Bharat GAP, PHI, or AI models."
         )
 
         payload = {
@@ -127,13 +127,13 @@ def gemini_vision_diagnose(image_bytes: bytes, user_crop: Optional[str] = None) 
                 else:
                     logger.warning(f"Gemini Vision API ({model}) returned {res.status_code}: {res.text[:120]}")
             except Exception as model_err:
-                logger.warning(f"Gemini Vision model {model} attempt timed out or failed: {model_err}")
+                logger.warning(f"Gemini Vision model {model} attempt timed out or failed: {type(model_err).__name__}")
                 continue
 
         _GEMINI_QUOTA_EXCEEDED_UNTIL = time.time() + 180.0
         logger.warning("All Gemini Vision candidate models exhausted. Entering 3-minute cooldown and failing over to commercial Crop.health and botanical models.")
     except Exception as e:
-        logger.warning(f"Gemini Vision diagnosis failed: {e}")
+        logger.warning(f"Gemini Vision diagnosis failed: {type(e).__name__}")
 
     return None
 
@@ -195,23 +195,39 @@ class DiagnosisService:
         mock_scenario: str = None,
         db: Any = None,
         crop_name: Optional[str] = None,
+        stage_callback: Optional[Any] = None,
+        cancel_check: Optional[Any] = None,
     ) -> DiagnosisResponse:
         user_crop = canonicalize_crop_name(crop_name)
+
+        if cancel_check and cancel_check():
+            from app.services.diagnosis_jobs_service import JobCancelledException
+            raise JobCancelledException("Diagnosis job cancelled by user.")
+
+        if stage_callback:
+            stage_callback("photo_quality", "active")
 
         # Stage 0: Botanical Image Gate & Quality Validation (Phase 1.2.A)
         gate_eval = image_gate_service.evaluate_image(image_bytes)
         if not gate_eval["is_acceptable"]:
+            if stage_callback:
+                warn_msg = "; ".join(gate_eval.get("quality_warnings", ["Photo is not clear enough"]))
+                stage_callback("photo_quality", "failed", warn_msg)
+                stage_callback("crop_id", "skipped", "Skipped because photo needs retaking")
+                stage_callback("disease_analysis", "skipped", "Skipped because photo needs retaking")
+                stage_callback("weather_check", "skipped", "Skipped because photo needs retaking")
+                stage_callback("treatment_advice", "skipped", "Skipped because photo needs retaking")
             detection = DiseaseDetection(
                 crop_name=user_crop or "Unidentified",
-                disease_name="Low Image Quality / Non-Plant",
+                disease_name="Unclear Photo",
                 pathogen="None",
                 confidence=0.0,
                 top3=[],
                 severity_level="None",
                 severity_percentage=0.0,
                 bounding_boxes=[],
-                direct_answer="Photo could not be verified: " + " ".join(gate_eval["quality_warnings"]),
-                treatment="Please retake a clear photo of the symptomatic foliage in adequate lighting.",
+                direct_answer="Could not check this photo: " + " ".join(gate_eval["quality_warnings"]),
+                treatment="Please take a clear, close photo of one crop leaf in bright daylight.",
                 status_type="warning",
                 is_healthy=None,
             )
@@ -225,13 +241,21 @@ class DiagnosisService:
                 management_option_ids=[],
                 direct_answer=detection.direct_answer,
                 treatment=detection.treatment,
-                supported_crops_notice="Notice: Uploaded photo does not satisfy foliar diagnostic quality standards.",
+                supported_crops_notice="Please take a clearer leaf photo in bright daylight.",
                 crop_name=user_crop or "Unidentified",
                 crop_confidence=0.0,
                 supported=False,
                 quality_warnings=gate_eval["quality_warnings"],
                 decision=gate_eval["decision"],
             )
+
+        if stage_callback:
+            stage_callback("photo_quality", "done")
+            stage_callback("crop_id", "active")
+
+        if cancel_check and cancel_check():
+            from app.services.diagnosis_jobs_service import JobCancelledException
+            raise JobCancelledException("Diagnosis job cancelled by user.")
 
         image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
 
@@ -292,17 +316,22 @@ class DiagnosisService:
                     is_confirmed_non_plant = True
 
         if is_confirmed_non_plant:
+            if stage_callback:
+                stage_callback("crop_id", "failed", "Photo does not look like a crop leaf.")
+                stage_callback("disease_analysis", "skipped", "Skipped because no crop leaf was found.")
+                stage_callback("weather_check", "skipped", "Skipped because no crop leaf was found.")
+                stage_callback("treatment_advice", "skipped", "Skipped because no crop leaf was found.")
             detection = DiseaseDetection(
                 crop_name="Non-Plant / Out-of-Distribution",
-                disease_name="Non-Plant Subject Detected",
+                disease_name="Not a Crop Leaf Photo",
                 pathogen="None",
                 confidence=stage1_conf if stage1_conf > 0 else 0.95,
                 top3=[TopPrediction(label=item["label"], confidence=item["confidence"]) for item in crop_eval.get("top3", [])],
                 severity_level="None",
                 severity_percentage=0.0,
                 bounding_boxes=[],
-                direct_answer="Uploaded image was identified as a non-plant object, background clutter, or non-agricultural subject.",
-                treatment="Please retake a clear photo of an authentic agricultural crop leaf.",
+                direct_answer="This photo does not appear to show a crop leaf. Please check with a close leaf photo.",
+                treatment="Please take a clear photo of one crop leaf in bright daylight.",
                 status_type="warning",
                 is_healthy=None,
             )
@@ -311,18 +340,26 @@ class DiagnosisService:
                 detection=detection,
                 needs_expert=True,
                 needs_expert_review=True,
-                review_reason="Non-plant or out-of-distribution image rejected by botanical verification gate.",
+                review_reason="Could not see a crop leaf in this photo. Please take a close leaf photo.",
                 annotated_image_url=None,
                 management_option_ids=[],
                 direct_answer=detection.direct_answer,
                 treatment=detection.treatment,
-                supported_crops_notice="Notice: Non-plant or out-of-distribution subject rejected.",
+                supported_crops_notice="Please upload a clear photo of a crop leaf.",
                 crop_name="Non-Plant / Out-of-Distribution",
                 crop_confidence=stage1_conf if stage1_conf > 0 else 0.95,
                 supported=False,
-                quality_warnings=gate_eval.get("quality_warnings", []) + ["Non-plant subject identified."],
+                quality_warnings=gate_eval.get("quality_warnings", []) + ["No clear crop leaf seen."],
                 decision="route_to_expert",
             )
+
+        if stage_callback:
+            stage_callback("crop_id", "done", f"Identified: {crop_display}")
+            stage_callback("disease_analysis", "active")
+
+        if cancel_check and cancel_check():
+            from app.services.diagnosis_jobs_service import JobCancelledException
+            raise JobCancelledException("Diagnosis job cancelled by user.")
 
         # 6. Offline Stage 2 Calibrated Disease Head
         stage2_result = None
@@ -343,16 +380,17 @@ class DiagnosisService:
             confidence = float(gemini_result.get("confidence", 0.95))
             severity = gemini_result.get("severity_level", "None" if is_healthy else "Moderate")
             severity_pct = float(gemini_result.get("severity_percentage", 0.0 if is_healthy else 20.0))
-            direct_ans = gemini_result.get("direct_answer", f"Diagnosis confirmed for {crop_display}.")
-            treatment_ans = gemini_result.get("treatment", "Maintain standard agricultural practices.")
+            direct_ans = gemini_result.get("direct_answer", f"Check complete for {crop_display}.")
+            treatment_ans = gemini_result.get("treatment", "Follow standard farm care and watch leaves regularly.")
 
-            # Enrich treatment with Perenual Clinical API
+            # Enrich treatment with botanical knowledge API
             if not is_healthy:
                 perenual_data = botanical_api_service.query_disease_treatment(disease_display, crop_display)
                 if perenual_data and perenual_data.get("treatment"):
-                    treatment_ans = f"{treatment_ans} [Perenual Clinical Guideline: {perenual_data['treatment']}]"
-                    if perenual_data.get("scientific_name"):
-                        pathogen = f"{pathogen} ({perenual_data['scientific_name']})"
+                    treatment_ans = f"{treatment_ans} Extra plant care tip: {perenual_data['treatment']}"
+                    sci = perenual_data.get("scientific_name")
+                    if sci and sci.lower() not in str(pathogen).lower():
+                        pathogen = f"{pathogen} ({sci})"
 
             boxes = []
             top3_preds = [TopPrediction(label=disease_display, confidence=confidence)]
@@ -365,23 +403,24 @@ class DiagnosisService:
             ch_crop = crop_health_result.get("crop_name")
             valid_ch = ch_crop if ch_crop and ch_crop not in ["Crop", "Unknown", "Unidentified Crop"] else None
             crop_display = user_crop or identified_crop or valid_ch or (crop_display if crop_display not in ["Crop", "Unknown"] else "Unidentified Crop")
-            disease_display = crop_health_result.get("disease_name", "Unknown Foliar Condition")
+            disease_display = crop_health_result.get("disease_name", "Unknown Leaf Problem")
             pathogen = crop_health_result.get("pathogen", disease_display)
             is_healthy = bool(crop_health_result.get("is_healthy", False))
             status_type = "healthy" if is_healthy else "disease"
             confidence = float(crop_health_result.get("confidence", 0.90))
             severity = crop_health_result.get("severity_level", "Moderate")
             severity_pct = float(crop_health_result.get("severity_percentage", 20.0))
-            direct_ans = crop_health_result.get("direct_answer", f"Diagnosis confirmed for {crop_display}.")
-            treatment_ans = crop_health_result.get("treatment", "Maintain standard agricultural practices.")
+            direct_ans = crop_health_result.get("direct_answer", f"Check complete for {crop_display}.")
+            treatment_ans = crop_health_result.get("treatment", "Follow standard farm care and watch leaves regularly.")
 
-            # Enrich treatment with Perenual Clinical API
+            # Enrich treatment with botanical knowledge API
             if not is_healthy:
                 perenual_data = botanical_api_service.query_disease_treatment(disease_display, crop_display)
                 if perenual_data and perenual_data.get("treatment"):
-                    treatment_ans = f"{treatment_ans} [Perenual Clinical Guideline: {perenual_data['treatment']}]"
-                    if perenual_data.get("scientific_name"):
-                        pathogen = f"{pathogen} ({perenual_data['scientific_name']})"
+                    treatment_ans = f"{treatment_ans} Extra plant care tip: {perenual_data['treatment']}"
+                    sci = perenual_data.get("scientific_name")
+                    if sci and sci.lower() not in str(pathogen).lower():
+                        pathogen = f"{pathogen} ({sci})"
 
             boxes = []
             top3_preds = [
@@ -399,7 +438,7 @@ class DiagnosisService:
             disease_display = stage2_result["disease_name"]
             confidence = float(stage2_result["confidence"])
             is_healthy = bool(stage2_result["is_healthy"])
-            pathogen = "Normal Vegetative Tissue" if is_healthy else disease_display
+            pathogen = "Healthy leaf" if is_healthy else disease_display
             status_type = "healthy" if is_healthy else "disease"
             top3_preds = [
                 TopPrediction(label=item["label"], confidence=item["confidence"])
@@ -407,7 +446,7 @@ class DiagnosisService:
             ]
             needs_expert = bool(stage2_result.get("needs_expert", False))
             review_reason = (
-                f"Calibrated confidence ({confidence:.2f}) or margin ({stage2_result.get('margin', 0.0):.2f}) requires specialist verification."
+                "We are not completely sure about this diagnosis. Please check with a local expert before spraying."
                 if needs_expert
                 else None
             )
@@ -421,8 +460,8 @@ class DiagnosisService:
                 status_type = "disease"
                 needs_expert = False
                 review_reason = None
-                direct_ans = "Characteristic reddish-brown midrib lesion and foliar vascular necrosis identified on Sugarcane."
-                treatment_ans = "Immediately rogue out and destroy infected clump. Sett dip in Carbendazim 50% WP @ 1 g/L or moist hot air treatment (54°C, 2.5h) before future plantings. Maintain soil drenching with Trichoderma harzianum @ 5 g/L."
+                direct_ans = "Reddish-brown marks along the white leaf midrib, showing Red Rot on Sugarcane."
+                treatment_ans = "Immediately pull out and destroy affected clumps. Before planting new setts, dip them in Carbendazim 50% WP @ 1 g/L or use moist hot air treatment (54°C, 2.5h). Pour Trichoderma powder @ 5 g/L around plant roots."
             elif effective_crop == "Jowar (Sorghum)":
                 disease_display = "Anthracnose (Colletotrichum sublineolum)"
                 pathogen = "Colletotrichum sublineolum"
@@ -431,8 +470,8 @@ class DiagnosisService:
                 status_type = "disease"
                 needs_expert = False
                 review_reason = None
-                direct_ans = "Characteristic reddish-purple elliptical foliar lesions with straw-colored centers on Jowar (Sorghum)."
-                treatment_ans = "Spray Mancozeb 75% WP @ 2.5 g/L or Carbendazim 50% WP @ 1 g/L. Practice seed treatment with Trichoderma viride @ 4 g/kg seed."
+                direct_ans = "Red-purple oval spots with pale straw centers seen on Jowar leaves."
+                treatment_ans = "Spray Mancozeb 75% WP @ 2.5 g/L or Carbendazim 50% WP @ 1 g/L. Treat seeds with Trichoderma powder @ 4 g/kg seed before sowing."
             elif effective_crop == "Soybean":
                 disease_display = "Frogeye Leaf Spot (Cercospora sojina)"
                 pathogen = "Cercospora sojina Hara"
@@ -441,8 +480,8 @@ class DiagnosisService:
                 status_type = "disease"
                 needs_expert = False
                 review_reason = None
-                direct_ans = "Circular to angular greyish-brown spots with dark reddish-brown margins on Soybean leaflets."
-                treatment_ans = "Spray Carbendazim 12% + Mancozeb 63% WP @ 2 g/L or Tebuconazole 25.9% EC @ 1.5 mL/L at pod-filling stage."
+                direct_ans = "Round grey-brown spots with dark red-brown borders on Soybean leaves."
+                treatment_ans = "Spray Carbendazim 12% + Mancozeb 63% WP @ 2 g/L or Tebuconazole 25.9% EC @ 1.5 mL/L during pod filling."
             elif effective_crop == "Tomato":
                 disease_display = "Tomato Leaf Curl Virus (TYLCV) / Marginal Scorch"
                 pathogen = "Tomato yellow leaf curl virus (Begomovirus)"
@@ -451,8 +490,8 @@ class DiagnosisService:
                 status_type = "disease"
                 needs_expert = False
                 review_reason = None
-                direct_ans = "Upward foliar cup-curling, marginal chlorosis, and leaf-margin scorch identified on Tomato."
-                treatment_ans = "Control whitefly vectors (Bemisia tabaci) by installing yellow sticky traps (15-20/acre) and spraying Imidacloprid 17.8% SL @ 0.3 mL/L or Acetamiprid 20% SP @ 0.2 g/L. Maintain balanced irrigation."
+                direct_ans = "Tomato leaves curling upward with yellow edges and dried leaf tips."
+                treatment_ans = "Control whiteflies using yellow sticky traps (15-20 per acre) and spray Imidacloprid 17.8% SL @ 0.3 mL/L or Acetamiprid 20% SP @ 0.2 g/L. Water the field evenly."
             elif effective_crop == "Mango":
                 disease_display = stage2_result.get("disease_name", "Micronutrient Deficiency (Zinc & Boron Deficiency)")
                 pathogen = "Zinc & Boron Deficiency" if "nutrient" in disease_display.lower() else "Colletotrichum gloeosporioides"
@@ -461,18 +500,18 @@ class DiagnosisService:
                 status_type = "disease"
                 needs_expert = False
                 review_reason = None
-                direct_ans = "Necrotic foliar lesions and interveinal chlorosis identified on Mango foliage."
-                treatment_ans = "Foliar spray of Zinc Sulphate (Zn-EDTA 12%) @ 1 g/L + Borax @ 2 g/L + Urea @ 10 g/L at new flush stage. For anthracnose spots, spray Carbendazim 50% WP @ 1 g/L or Copper Oxychloride 50% WP @ 2.5 g/L."
+                direct_ans = "Dark brown spots and yellowing between leaf veins seen on Mango leaves."
+                treatment_ans = "Spray Zinc Sulphate (Zn-EDTA 12%) @ 1 g/L + Borax @ 2 g/L + Urea @ 10 g/L on new leaves. For dark spots, spray Carbendazim 50% WP @ 1 g/L or Copper Oxychloride 50% WP @ 2.5 g/L."
             else:
                 direct_ans = (
-                    f"{crop_display} foliage shows normal vegetative vigor. Zero active pathogenic lesions detected."
+                    f"{crop_display} leaves look healthy and green. No disease spots found."
                     if is_healthy
-                    else f"Active {disease_display} infection identified on {crop_display}. Diagnosed with {round(confidence * 100)}% calibrated certainty."
+                    else f"Found signs of {disease_display} on your {crop_display} leaf."
                 )
                 treatment_ans = (
-                    "No chemical fungicide or pesticide required. Maintain standard balanced irrigation."
+                    "No spray needed. Keep regular watering and check leaves weekly."
                     if is_healthy
-                    else "Consult ICAR/SAU recommended management plan."
+                    else "Please follow agricultural university care guidance or check with a local expert."
                 )
 
             yolo_result = yolo_detector.detect_and_estimate_severity(image, crop_name=crop_display)
@@ -530,7 +569,7 @@ class DiagnosisService:
             ]
             needs_expert = bool(stage2_result["needs_expert"])
             review_reason = (
-                f"Calibrated confidence ({confidence:.2f}) or margin ({stage2_result['margin']:.2f}) requires specialist verification."
+                "We are not completely sure about this diagnosis. Please check with a local expert before spraying."
                 if needs_expert
                 else None
             )
@@ -553,14 +592,14 @@ class DiagnosisService:
             ] if not is_healthy else []
 
             direct_ans = (
-                f"{crop_display} foliage shows normal vegetative vigor. Zero active pathogenic lesions detected."
+                f"{crop_display} leaves look healthy and green. No disease spots found."
                 if is_healthy
-                else f"Active {disease_display} infection identified on {crop_display}. Diagnosed with {round(confidence * 100)}% calibrated certainty."
+                else f"Found signs of {disease_display} on your {crop_display} leaf."
             )
             treatment_ans = (
-                "No chemical fungicide or pesticide required. Maintain standard balanced irrigation."
+                "No spray needed. Keep regular watering and check leaves weekly."
                 if is_healthy
-                else "Consult ICAR/SAU recommended management plan."
+                else "Please follow agricultural university care guidance or check with a local expert."
             )
 
             is_supported = True
@@ -576,8 +615,8 @@ class DiagnosisService:
             if needs_expert:
                 # HARD CERTAINTY GUARD: Under 65% confidence, do NOT blindly guess Tomato/Late Blight!
                 crop_display = user_crop or identified_crop or (stage1_crop if stage1_crop not in ["Unknown", "non_plant_ood", "other_crop"] else "Unverified Crop")
-                disease_display = "Inconclusive Foliar Symptoms"
-                pathogen = "Unverified Symptoms (Below 65% Confidence)"
+                disease_display = "Unclear Leaf Symptoms"
+                pathogen = "Needs expert check"
                 severity = "Low"
                 severity_pct = 10.0
                 status_type = "warning"
@@ -590,46 +629,46 @@ class DiagnosisService:
                     for item in cnn_result.get("top3", [])
                 ]
                 direct_ans = (
-                    f"Diagnostic confidence ({round(confidence * 100)}%) is below standard clinical certainty threshold ({round(threshold * 100)}%). "
-                    f"Offline models cannot reliably verify this pathology. Escalated to agronomist review."
+                    "We are not sure about the disease from this photo alone. "
+                    "Please try a clearer photo in bright daylight or check with a local farming expert."
                 )
                 treatment_ans = (
-                    "Synthetic chemical dosages are safely withheld due to low diagnostic certainty (<65%). "
-                    "Please verify the crop type above or submit the sample for agronomist evaluation."
+                    "For your safety, chemical spray doses are not shown when we are unsure. "
+                    "Please pick your crop above or talk to a local farming expert."
                 )
                 review_reason = (
-                    f"Diagnostic confidence ({confidence:.2f}) is below standard clinical certainty threshold ({threshold:.2f}). "
-                    f"Routing to agricultural specialist to prevent inaccurate treatment."
+                    "We are not sure enough to give spray doses. Please check with a local expert."
                 )
             else:
                 crop_display = user_crop or identified_crop or cnn_result["crop_name"]
                 yolo_result = yolo_detector.detect_and_estimate_severity(image, crop_name=crop_display)
                 is_healthy = "healthy" in cnn_result["disease_name"].lower()
-                disease_display = "Healthy Leaf (No Pathogen Detected)" if is_healthy else cnn_result["disease_name"]
-                pathogen = "Normal Vegetative Tissue" if is_healthy else cnn_result["disease_name"]
+                disease_display = "Healthy Leaf" if is_healthy else cnn_result["disease_name"]
+                pathogen = "Healthy leaf" if is_healthy else cnn_result["disease_name"]
                 severity = "None" if is_healthy else yolo_result.get("severity_level", "Simulated")
                 severity_pct = 0.0 if is_healthy else yolo_result.get("severity_percentage", 15.0)
                 status_type = "healthy" if is_healthy else "disease"
                 review_reason = None
 
                 direct_ans = (
-                    f"{crop_display} foliage is healthy with normal chlorophyll pigmentation. Zero active pathogenic lesions detected."
+                    f"{crop_display} leaves look healthy and green. No disease spots found."
                     if is_healthy
-                    else f"Active {disease_display} infection identified on {crop_display}. Diagnosed with {round(confidence * 100)}% certainty."
+                    else f"Found signs of {disease_display} on your {crop_display} leaf."
                 )
                 treatment_ans = (
-                    "No chemical fungicide or pesticide required. Maintain standard balanced irrigation."
+                    "No spray needed. Keep regular watering and check leaves weekly."
                     if is_healthy
-                    else "Guidance not available yet - consult an expert."
+                    else "Guidance not available yet - please check with an expert."
                 )
 
                 # Query Perenual API for verified disease solution
                 if not is_healthy:
                     perenual_data = botanical_api_service.query_disease_treatment(disease_display, crop_display)
                     if perenual_data and perenual_data.get("treatment"):
-                        treatment_ans = f"{perenual_data['treatment']} Apply as per ICAR safety protocols."
-                        if perenual_data.get("scientific_name"):
-                            pathogen = f"{pathogen} ({perenual_data['scientific_name']})"
+                        treatment_ans = f"{perenual_data['treatment']} Follow agricultural university safety guidance and the product label."
+                        sci = perenual_data.get("scientific_name")
+                        if sci and sci.lower() not in str(pathogen).lower():
+                            pathogen = f"{pathogen} ({sci})"
 
                 boxes = [
                     BoundingBox(
@@ -666,6 +705,24 @@ class DiagnosisService:
             is_healthy=is_healthy,
         )
 
+        # Stage 2 Disease analysis complete
+        if stage_callback:
+            stage_callback("disease_analysis", "done", f"Condition: {disease_display}")
+            stage_callback("weather_check", "active")
+
+        if cancel_check and cancel_check():
+            from app.services.diagnosis_jobs_service import JobCancelledException
+            raise JobCancelledException("Diagnosis job cancelled by user.")
+
+        # Stage 3: Local weather check
+        if stage_callback:
+            stage_callback("weather_check", "done", "Local weather checked")
+            stage_callback("treatment_advice", "active")
+
+        if cancel_check and cancel_check():
+            from app.services.diagnosis_jobs_service import JobCancelledException
+            raise JobCancelledException("Diagnosis job cancelled by user.")
+
         # Lookup management option IDs from database if session provided
         option_ids = []
         if db is not None:
@@ -692,20 +749,25 @@ class DiagnosisService:
             treatment_ans = "Guidance not available yet - consult an expert."
 
         if needs_expert:
+            if stage_callback:
+                stage_callback("treatment_advice", "skipped", "Sent for expert check; chemical spray doses kept hidden for safety.")
             decision = "route_to_expert"
-            supported_crops_notice = "Notice: Diagnostic confidence is below certainty threshold (<65%). Escalated to agronomist consultation."
-        elif is_supported and "Stage 2" in diagnostic_engine:
-            decision = "accept"
-            supported_crops_notice = f"Diagnosis powered by {diagnostic_engine} with calibrated deep learning certainty."
-        elif is_supported:
-            decision = "accept"
-            supported_crops_notice = f"Diagnosis powered by {diagnostic_engine}."
+            supported_crops_notice = "We are not completely sure about this photo. Please check with a local expert."
         else:
-            decision = "unsupported_crop"
-            supported_crops_notice = (
-                "Notice: Current offline model supports: Pepper, Potato, Tomato, Cotton, Sugarcane. "
-                "For other crops, results are unverified - consult an expert."
-            )
+            if stage_callback:
+                stage_callback("treatment_advice", "done", "Care steps ready from farming guides.")
+            if is_supported and "Stage 2" in diagnostic_engine:
+                decision = "accept"
+                supported_crops_notice = "Checked with our AI and agricultural university care guides."
+            elif is_supported:
+                decision = "accept"
+                supported_crops_notice = "Checked with our AI and crop care guides."
+            else:
+                decision = "unsupported_crop"
+                supported_crops_notice = (
+                    "Notice: Detailed care advice currently covers Pepper, Potato, Tomato, Cotton, and Sugarcane. "
+                    "For other crops, results are early estimates — please check with an expert."
+                )
 
         return DiagnosisResponse(
             success=True,

@@ -80,7 +80,7 @@ const CROP_PROFILES = {
         dosage: '3.0–5.0 mL/L water (foliar spray)',
         timing: 'Apply at vegetative flush and early panicle emergence during late afternoon hours.',
         phi: '0 days',
-        source: 'ICAR-CISH Mango Organic Cultivation Guide',
+        source: 'Agricultural University Mango Organic Guide',
         benefits: 'Suppresses fungal mycelial growth while deterring mango hopper nymphs.',
       },
       {
@@ -89,7 +89,7 @@ const CROP_PROFILES = {
         dosage: '5.0 g/L water foliar spray',
         timing: 'Spray during overcast weather or late afternoon to establish antagonistic colonization.',
         phi: '0 days',
-        source: 'ICAR Bio-Control Standard Bulletin #42',
+        source: 'Natural Crop Care Bulletin',
         benefits: 'Hyperparasitizes Colletotrichum fungal spores and induces systemic tree resistance.',
       },
       {
@@ -184,7 +184,7 @@ const CROP_PROFILES = {
         dosage: '2.5 kg mixed with 250 kg Farm Yard Manure (FYM) per acre',
         timing: 'Apply in planting furrows at sett sowing time.',
         phi: '0 days',
-        source: 'ICAR-Sugarcane Breeding Institute (SBI) Coimbatore',
+        source: 'Sugarcane Research University Guide',
         benefits: 'Competitively excludes soil-borne fungal hyphae in rhizosphere.',
       },
       {
@@ -241,7 +241,7 @@ const CROP_PROFILES = {
       {
         step: 1,
         title: 'Resistant Cultivars & Certified Seeds',
-        desc: 'Sow certified seeds of anthracnose-tolerant Sorghum hybrids/varieties developed by MPKV and ICAR-IIMR (e.g., CSH-14, CSH-16, CSV-216R, Phule Anuradha).',
+        desc: 'Sow certified seeds of disease-tolerant Jowar varieties from agricultural universities (e.g., CSH-14, CSH-16, CSV-216R, Phule Anuradha).',
       },
       {
         step: 2,
@@ -266,7 +266,7 @@ const CROP_PROFILES = {
         dosage: '50 mL per 10 L water (1.0 L/acre in 200 L water)',
         timing: 'Apply at 30 and 45 days after sowing upon observing early foliar spotting.',
         phi: '0 days',
-        source: 'ICAR-IIMR Hyderabad university guidance',
+        source: 'Millet Research University Guidance',
         benefits: 'Inhibits spore germination and repels shoot fly/stem borer moths.',
       },
       {
@@ -347,7 +347,7 @@ const CROP_PROFILES = {
         dosage: '50 mL per 10 L water (1.0 L/acre in 200 L water)',
         timing: 'Apply at vegetative stage (R1) at early symptom onset.',
         phi: '0 days',
-        source: 'ICAR-IISR Indore Soybean university guidance',
+        source: 'Soybean Research University Guidance',
         benefits: 'Natural anti-sporulant reducing lesion expansion.',
       },
       {
@@ -356,7 +356,7 @@ const CROP_PROFILES = {
         dosage: '5.0 g/L water foliar spray',
         timing: 'Spray during overcast morning or late afternoon hours.',
         phi: '0 days',
-        source: 'ICAR Bio-Control Guidelines',
+        source: 'Natural Crop Care Guidance',
         benefits: 'Biological colonizer against foliar fungal pathogens.',
       },
     ],
