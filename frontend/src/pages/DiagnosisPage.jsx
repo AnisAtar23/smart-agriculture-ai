@@ -84,7 +84,7 @@ export const DiagnosisPage = () => {
   const fileInputRef = useRef(null);
   const cameraInputRef = useRef(null);
 
-  // 5 Sample crops matching Screen 2 in mockup
+  // 5 Sample crops matching Screen 2 in mockup with real field leaf images
   const sampleCrops = [
     {
       name: 'Tomato Leaf',
@@ -92,6 +92,7 @@ export const DiagnosisPage = () => {
       pathogen: 'Alternaria solani',
       color: '#d97706',
       variant: 'tomato_early_blight',
+      image: '/samples/tomato_leaf.webp',
     },
     {
       name: 'Potato Leaf',
@@ -99,6 +100,7 @@ export const DiagnosisPage = () => {
       pathogen: 'Phytophthora infestans',
       color: '#b91c1c',
       variant: 'potato_late_blight',
+      image: '/samples/potato_leaf.webp',
     },
     {
       name: 'Chilli Leaf',
@@ -106,6 +108,7 @@ export const DiagnosisPage = () => {
       pathogen: 'Xanthomonas campestris',
       color: '#c2410c',
       variant: 'chilli_bacterial_spot',
+      image: '/samples/chilli_leaf.webp',
     },
     {
       name: 'Mango Leaf',
@@ -113,6 +116,7 @@ export const DiagnosisPage = () => {
       pathogen: 'Colletotrichum gloeosporioides',
       color: '#4d7c0f',
       variant: 'mango_anthracnose',
+      image: '/samples/mango_leaf.webp',
     },
     {
       name: 'Rice Leaf',
@@ -120,6 +124,7 @@ export const DiagnosisPage = () => {
       pathogen: 'Xanthomonas oryzae',
       color: '#15803d',
       variant: 'rice_bacterial_blight',
+      image: '/samples/rice_leaf.webp',
     },
   ];
 
@@ -254,9 +259,17 @@ export const DiagnosisPage = () => {
     if (loading || isThinkingOpen) return;
     try {
       setLoading(true);
-      const file = await generateSampleLeafBlob(sample.variant);
+      let file;
+      if (sample.image) {
+        const resp = await fetch(sample.image);
+        const blob = await resp.blob();
+        file = new File([blob], `${sample.variant}.webp`, { type: 'image/webp' });
+        setPreviewUrl(sample.image);
+      } else {
+        file = await generateSampleLeafBlob(sample.variant);
+        setPreviewUrl(URL.createObjectURL(file));
+      }
       setSelectedFile(file);
-      setPreviewUrl(URL.createObjectURL(file));
       await executeDiagnosis(file, sample);
     } catch (err) {
       showToast('Could not load sample leaf.', 'error');
@@ -1329,16 +1342,16 @@ export const DiagnosisPage = () => {
                     e.currentTarget.style.boxShadow = 'var(--shadow-sm)';
                   }}
                 >
-                  {/* Circular Leaf Graphic */}
+                  {/* Circular Leaf Graphic with Real Image */}
                   <div
                     style={{
-                      width: '68px',
-                      height: '68px',
+                      width: '76px',
+                      height: '76px',
                       borderRadius: '50%',
                       margin: '0 auto 0.75rem',
-                      backgroundColor: '#e8f5e9',
-                      border: '2px solid #ffffff',
-                      boxShadow: '0 4px 10px rgba(13, 56, 35, 0.08)',
+                      backgroundColor: '#f3f4f6',
+                      border: '3px solid #ffffff',
+                      boxShadow: '0 4px 12px rgba(13, 56, 35, 0.12)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -1346,13 +1359,27 @@ export const DiagnosisPage = () => {
                       overflow: 'hidden',
                     }}
                   >
-                    <svg width="40" height="40" viewBox="0 0 100 100" fill="none">
-                      <path
-                        d="M50 15 C 80 35, 80 75, 50 90 C 20 75, 20 35, 50 15 Z"
-                        fill="#2d6a4f"
+                    {sample.image ? (
+                      <img
+                        src={sample.image}
+                        alt={sample.name}
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover',
+                          borderRadius: '50%',
+                        }}
+                        loading="lazy"
                       />
-                      <circle cx="45" cy="45" r="8" fill={sample.color} />
-                    </svg>
+                    ) : (
+                      <svg width="40" height="40" viewBox="0 0 100 100" fill="none">
+                        <path
+                          d="M50 15 C 80 35, 80 75, 50 90 C 20 75, 20 35, 50 15 Z"
+                          fill="#2d6a4f"
+                        />
+                        <circle cx="45" cy="45" r="8" fill={sample.color} />
+                      </svg>
+                    )}
                   </div>
 
                   <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--color-forest)' }}>
