@@ -11,7 +11,7 @@ import { MarketplacePage } from './pages/MarketplacePage';
 import { OrdersPage } from './pages/OrdersPage';
 import { ExpertConnectPage } from './pages/ExpertConnectPage';
 import { InsightsPage } from './pages/InsightsPage';
-import { HomePage } from './pages/HomePage';
+import { HomePage } from './pages/Home';
 import { AboutPage } from './pages/AboutPage';
 import { KnowledgePage } from './pages/KnowledgePage';
 import { ContactPage } from './pages/ContactPage';
@@ -21,7 +21,6 @@ import { MandiPage } from './pages/MandiPage';
 import { TechnicalPage } from './pages/TechnicalPage';
 import { CreditsModal } from './components/CreditsModal';
 import { FarmerVoiceChatbot } from './components/FarmerVoiceChatbot';
-import { NoiseOverlay } from './components/NoiseOverlay';
 import { CheckCircle2, AlertCircle, Mic } from 'lucide-react';
 
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -76,7 +75,6 @@ const MainLayout = () => {
 
   return (
     <div className="app-container">
-      <NoiseOverlay />
       <Navbar />
 
       <main className="main-content">
