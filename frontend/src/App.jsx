@@ -11,7 +11,7 @@ import { MarketplacePage } from './pages/MarketplacePage';
 import { OrdersPage } from './pages/OrdersPage';
 import { ExpertConnectPage } from './pages/ExpertConnectPage';
 import { InsightsPage } from './pages/InsightsPage';
-import { HomePage } from './pages/HomePage';
+import { HomePage } from './pages/Home';
 import { AboutPage } from './pages/AboutPage';
 import { KnowledgePage } from './pages/KnowledgePage';
 import { ContactPage } from './pages/ContactPage';
