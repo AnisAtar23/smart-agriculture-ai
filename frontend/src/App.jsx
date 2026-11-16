@@ -21,7 +21,6 @@ import { MandiPage } from './pages/MandiPage';
 import { TechnicalPage } from './pages/TechnicalPage';
 import { CreditsModal } from './components/CreditsModal';
 import { FarmerVoiceChatbot } from './components/FarmerVoiceChatbot';
-import { NoiseOverlay } from './components/NoiseOverlay';
 import { CheckCircle2, AlertCircle, Mic } from 'lucide-react';
 
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -76,7 +75,6 @@ const MainLayout = () => {
 
   return (
     <div className="app-container">
-      <NoiseOverlay />
       <Navbar />
 
       <main className="main-content">
