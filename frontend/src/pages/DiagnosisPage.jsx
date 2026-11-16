@@ -36,7 +36,7 @@ import {
 export const DiagnosisPage = () => {
   const { setActiveDiagnosis, setActiveTab, showToast, setIsChatbotOpen, language = 'English', navigateToMandi } = useApp();
 
-  const [activeTabSub, setActiveTabSub] = useState('upload'); // 'upload' | 'samples' | 'instructions'
+  const [activeTabSub, setActiveTabSub] = useState('upload'); // 'upload' | 'instructions'
   const [selectedFile, setSelectedFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -1145,7 +1145,7 @@ export const DiagnosisPage = () => {
               </div>
             </div>
 
-            {/* 3 Tabs: Upload Image, Sample Images, Instructions */}
+            {/* Tabs: Upload Image, Instructions */}
             <div style={{ display: 'inline-flex', gap: '0.5rem', backgroundColor: '#ffffff', padding: '0.35rem', borderRadius: 'var(--radius-pill)', border: '1px solid var(--color-card-border)' }}>
               <button
                 type="button"
@@ -1153,13 +1153,6 @@ export const DiagnosisPage = () => {
                 onClick={() => setActiveTabSub('upload')}
               >
                 Upload Image
-              </button>
-              <button
-                type="button"
-                className={`agri-tab-pill ${activeTabSub === 'samples' ? 'active' : ''}`}
-                onClick={() => setActiveTabSub('samples')}
-              >
-                Sample Images
               </button>
               <button
                 type="button"
