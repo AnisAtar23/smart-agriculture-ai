@@ -278,7 +278,7 @@ export const HomePage = () => {
             </div>
             <div>
               <div style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--color-forest)', lineHeight: 1.1 }}>
-                5 Crops
+                15+ Crops
               </div>
               <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>
                 Supported with verified advice

@@ -239,7 +239,7 @@ export function HeroSection({
           </div>
           <div>
             <div style={{ fontSize: "1.5rem", fontWeight: 900, color: "var(--color-forest)", lineHeight: 1.1 }}>
-              <CountUp to={5} /> Crops
+              <CountUp to={15} />+ Crops
             </div>
             <div style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: 600 }}>
               {t.statCrops}
