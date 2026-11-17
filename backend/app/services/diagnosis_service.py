@@ -360,8 +360,12 @@ class DiagnosisService:
         stage1_conf = float(crop_eval.get("crop_confidence", 0.0))
         is_stage1_non_plant = bool(crop_eval.get("is_non_plant", False)) or (stage1_crop == "non_plant_ood")
 
-        # Hard local gate rejection for non-plant OOD classes
-        if is_stage1_non_plant and not user_crop:
+        # Hard local gate rejection for non-plant OOD classes ONLY when foliage is confirmed absent
+        foliage_ratio = float(gate_eval.get("foliage_ratio", 0.0))
+        green_ratio = float(gate_eval.get("green_ratio", 0.0))
+        has_genuine_foliage = (foliage_ratio >= 0.25) or (green_ratio >= 0.25)
+
+        if is_stage1_non_plant and not has_genuine_foliage and not user_crop:
             if stage_callback:
                 stage_callback("crop_id", "failed", "Photo does not match any agricultural crop leaf.")
                 stage_callback("disease_analysis", "skipped", "Skipped because no crop leaf was found.")
