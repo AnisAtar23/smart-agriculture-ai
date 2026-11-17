@@ -71,11 +71,10 @@ def evaluate():
 
         if not s0["is_acceptable"]:
             is_accepted = False
-            rejection_reason = "stage0_quality_warning: " + "; ".join(s0["quality_warnings"])
+            rejection_reason = "stage0_quality_warning: " + "; ".join(s0.get("quality_warnings", []))
         else:
-            foliage_ratio = s0.get("foliage_ratio", 0.0)
-            is_s1_non_plant = bool(s1.get("is_non_plant", False))
-            if is_s1_non_plant and foliage_ratio < 0.05:
+            is_s1_non_plant = bool(s1.get("is_non_plant", False)) or (s1.get("crop_name") == "non_plant_ood")
+            if is_s1_non_plant:
                 is_accepted = False
                 rejection_reason = "stage1_confirmed_non_plant"
 

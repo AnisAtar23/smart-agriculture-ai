@@ -1,6 +1,6 @@
 # Current Gate Baseline Evaluation Report (Phase 1)
 
-**Date**: 2026-11-16 21:21:24
+**Date**: 2026-11-17 14:35:04
 **Evaluation Pack Path**: `C:\Users\anisa\Documents\gate_eval_pack`
 **Total Evaluation Images**: 275 (170 non-plant, 105 plant)
 
@@ -8,17 +8,17 @@
 
 | Metric | Count | Percentage |
 | :--- | :---: | :---: |
-| **Non-Plant False-Accept Rate (FAR)** | **65 / 170** | **38.2% (FAIL)** |
-| **Non-Plant Correct Rejection Rate** | 105 / 170 | 61.8% |
-| **Plant False-Reject Rate (FRR)** | **20 / 105** | **19.0%** |
-| **Plant Correct Acceptance Rate** | 85 / 105 | 81.0% |
+| **Non-Plant False-Accept Rate (FAR)** | **5 / 170** | **2.9% (FAIL)** |
+| **Non-Plant Correct Rejection Rate** | 165 / 170 | 97.1% |
+| **Plant False-Reject Rate (FRR)** | **71 / 105** | **67.6%** |
+| **Plant Correct Acceptance Rate** | 34 / 105 | 32.4% |
 
 ### Binary Confusion Matrix
 
 | Actual \ Predicted | Accepted as Plant | Rejected by Gate |
 | :--- | :---: | :---: |
-| **Actual Plant** | **85** (True Positive) | **20** (False Negative / Rejected Leaf) |
-| **Actual Non-Plant** | **65** (False Positive / Leak) | **105** (True Negative / Blocked) |
+| **Actual Plant** | **34** (True Positive) | **71** (False Negative / Rejected Leaf) |
+| **Actual Non-Plant** | **5** (False Positive / Leak) | **165** (True Negative / Blocked) |
 
 ---
 
@@ -26,17 +26,17 @@
 
 | Category | Total | Falsely Accepted | Correctly Rejected | False-Accept Rate (FAR) | Dominant Stage 1 Guess |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `animals_and_pets` | 15 | 7 | 8 | **46.7%** | `non_plant_ood` |
-| `blank_black_white_noise` | 10 | 4 | 6 | **40.0%** | `Sugarcane` |
+| `animals_and_pets` | 15 | 0 | 15 | **0.0%** | `None (All Rejected)` |
+| `blank_black_white_noise` | 10 | 0 | 10 | **0.0%** | `None (All Rejected)` |
 | `buildings` | 10 | 0 | 10 | **0.0%** | `None (All Rejected)` |
-| `faces_and_selfies` | 15 | 1 | 14 | **6.7%** | `Apple` |
-| `food` | 15 | 12 | 3 | **80.0%** | `Orange` |
-| `green_not_plant` | 15 | 15 | 0 | **100.0%** | `Rice` |
-| `group_photos` | 15 | 6 | 9 | **40.0%** | `non_plant_ood` |
+| `faces_and_selfies` | 15 | 0 | 15 | **0.0%** | `None (All Rejected)` |
+| `food` | 15 | 0 | 15 | **0.0%** | `None (All Rejected)` |
+| `green_not_plant` | 15 | 5 | 10 | **33.3%** | `Rice` |
+| `group_photos` | 15 | 0 | 15 | **0.0%** | `None (All Rejected)` |
 | `hands_arms_only` | 15 | 0 | 15 | **0.0%** | `None (All Rejected)` |
-| `memes` | 10 | 10 | 0 | **100.0%** | `non_plant_ood` |
+| `memes` | 10 | 0 | 10 | **0.0%** | `None (All Rejected)` |
 | `objects` | 15 | 0 | 15 | **0.0%** | `None (All Rejected)` |
-| `rooms` | 10 | 10 | 0 | **100.0%** | `Banana` |
+| `rooms` | 10 | 0 | 10 | **0.0%** | `None (All Rejected)` |
 | `screenshots_and_documents` | 15 | 0 | 15 | **0.0%** | `None (All Rejected)` |
 | `vehicles` | 10 | 0 | 10 | **0.0%** | `None (All Rejected)` |
 
@@ -47,10 +47,10 @@
 | Category | Total | Correctly Accepted | Falsely Rejected | False-Reject Rate (FRR) |
 | :--- | :---: | :---: | :---: | :---: |
 | `fruit_and_stem_closeups` | 10 | 10 | 0 | **0.0%** |
-| `leaf_held_in_hand` | 15 | 15 | 0 | **0.0%** |
-| `other_plants_unsupported` | 20 | 20 | 0 | **0.0%** |
-| `partial_and_multiple_leaves` | 15 | 15 | 0 | **0.0%** |
-| `supported_leaves_clear` | 25 | 25 | 0 | **0.0%** |
+| `leaf_held_in_hand` | 15 | 0 | 15 | **100.0%** |
+| `other_plants_unsupported` | 20 | 0 | 20 | **100.0%** |
+| `partial_and_multiple_leaves` | 15 | 0 | 15 | **100.0%** |
+| `supported_leaves_clear` | 25 | 24 | 1 | **4.0%** |
 | `supported_leaves_field` | 20 | 0 | 20 | **100.0%** |
 
 ---

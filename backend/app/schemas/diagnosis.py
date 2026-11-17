@@ -47,6 +47,8 @@ class DiagnosisResponse(BaseModel):
     crop_confidence: Optional[float] = None
     supported: bool = True
     quality_warnings: List[str] = []
-    decision: str = "accept"  # accept | ask_better_photo | route_to_expert | unsupported_crop
+    decision: str = "accept"  # accept | ask_better_photo | route_to_expert | unsupported_crop | reject
+    rejection_reason: Optional[str] = None
+    is_person: Optional[bool] = None
     diagnostic_engine: Optional[str] = None
 

@@ -214,31 +214,45 @@ export const DiagnosisPage = () => {
 
   const mapDiagnosisResponseToResult = (data, cropHint) => {
     const d = data.detection || data;
+    const isRejected = (data.decision === 'reject') || (data.success === false && data.decision !== 'accept') || (d.crop_name === 'Not a Plant Photo') || (data.crop_name === 'Not a Plant Photo') || (data.rejection_reason !== undefined && data.rejection_reason !== null);
+    const isPerson = Boolean(data.is_person || d.is_person || data.rejection_reason === 'person_photo');
+    const rejectionReason = data.rejection_reason || (isPerson ? 'person_photo' : (d.crop_name === 'Not a Plant Photo' ? 'not_a_plant' : null));
     const diseaseName = d.disease_name || d.predicted_class || 'Healthy';
-    const isHealthy = d.is_healthy ?? diseaseName.toLowerCase().includes('healthy');
-    const needsExpert = data.needs_expert ?? (d.confidence < 0.65);
+    const isHealthy = !isRejected && (d.is_healthy ?? diseaseName.toLowerCase().includes('healthy'));
+    const needsExpert = !isRejected && (data.needs_expert ?? (d.confidence < 0.65));
 
     return {
-      predicted_class: d.disease_name || d.predicted_class || (isHealthy ? 'Healthy Leaf (No Pathogen Detected)' : 'Active Foliar Disease'),
-      crop_name: d.crop_name || data.crop_name || 'Crop',
-      pathogen: d.pathogen || (isHealthy ? 'Normal Vegetative Tissue' : diseaseName),
-      confidence: d.confidence !== undefined ? d.confidence : 0.96,
-      severity_level: d.severity_level || (isHealthy ? 'None / Optimal' : 'Moderate'),
-      severity_percentage: d.severity_percentage || (isHealthy ? 0 : 20),
-      risk_level: isHealthy ? 'Low (0%)' : (d.severity_level === 'Severe' ? 'High' : 'Medium'),
-      status_type: d.status_type || (isHealthy ? 'healthy' : 'disease'),
-      is_healthy: isHealthy,
-      direct_answer: d.direct_answer || data.direct_answer || (isHealthy
-        ? 'Crop foliage is completely healthy. No signs of disease or pests found.'
-        : `Active ${diseaseName} infection identified on ${d.crop_name || 'crop'}.`),
-      treatment: d.treatment || data.treatment || (isHealthy
-        ? 'No chemical spray required. Maintain standard watering and care.'
-        : 'Apply recommended organic care or approved treatment as per agricultural university guidance.'),
+      is_rejected: isRejected,
+      is_person: isPerson,
+      rejection_reason: rejectionReason,
+      predicted_class: isRejected
+        ? (isPerson ? 'Person Detected' : (rejectionReason === 'not_a_plant' ? 'Not a Crop Leaf' : 'Photo Not Accepted'))
+        : (d.disease_name || d.predicted_class || (isHealthy ? 'Healthy Leaf (No Pathogen Detected)' : 'Active Foliar Disease')),
+      crop_name: isRejected ? 'Not a Plant Photo' : (d.crop_name || data.crop_name || 'Crop'),
+      pathogen: isRejected ? 'None' : (d.pathogen || (isHealthy ? 'Normal Vegetative Tissue' : diseaseName)),
+      confidence: isRejected ? 0.0 : (d.confidence !== undefined ? d.confidence : 0.96),
+      severity_level: isRejected ? 'None' : (d.severity_level || (isHealthy ? 'None / Optimal' : 'Moderate')),
+      severity_percentage: isRejected ? 0 : (d.severity_percentage || (isHealthy ? 0 : 20)),
+      risk_level: isRejected ? 'None' : (isHealthy ? 'Low (0%)' : (d.severity_level === 'Severe' ? 'High' : 'Medium')),
+      status_type: isRejected ? 'rejected' : (d.status_type || (isHealthy ? 'healthy' : 'disease')),
+      is_healthy: isRejected ? null : isHealthy,
+      direct_answer: d.direct_answer || data.direct_answer || (isRejected
+        ? (isPerson
+            ? 'This photo contains a person or face. For privacy and diagnostic accuracy, Agri AI only examines photos of crop leaves in daylight.'
+            : 'This photo does not appear to show a crop leaf. Agri AI only diagnoses leaves of agricultural crops.')
+        : (isHealthy
+            ? 'Crop foliage is completely healthy. No signs of disease or pests found.'
+            : `Active ${diseaseName} infection identified on ${d.crop_name || 'crop'}.`)),
+      treatment: isRejected
+        ? 'Please center one crop leaf in clear daylight.'
+        : (d.treatment || data.treatment || (isHealthy
+            ? 'No chemical spray required. Maintain standard watering and care.'
+            : 'Apply recommended organic care or approved treatment as per agricultural university guidance.')),
       needs_expert: needsExpert,
-      needs_expert_review: data.needs_expert_review || false,
-      review_reason: data.review_reason || (needsExpert ? 'We are not sure about this diagnosis. Please check with an agricultural expert before spraying.' : null),
-      supported: data.supported ?? false,
-      decision: data.decision || (needsExpert ? 'route_to_expert' : 'accept'),
+      needs_expert_review: isRejected ? false : (data.needs_expert_review || false),
+      review_reason: isRejected ? null : (data.review_reason || (needsExpert ? 'We are not sure about this diagnosis. Please check with an agricultural expert before spraying.' : null)),
+      supported: isRejected ? false : (data.supported ?? false),
+      decision: data.decision || (isRejected ? 'reject' : (needsExpert ? 'route_to_expert' : 'accept')),
       supported_crops_notice: data.supported_crops_notice || '',
       diagnostic_engine: d.diagnostic_engine || data.diagnostic_engine || '',
       quality_warnings: data.quality_warnings || [],
@@ -491,12 +505,14 @@ export const DiagnosisPage = () => {
               Diagnose
             </span>
             <ChevronRight size={14} />
-            <span style={{ color: 'var(--text-secondary)' }}>Results</span>
+            <span style={{ color: 'var(--text-secondary)' }}>
+              {result.is_rejected ? 'Photo Check' : 'Results'}
+            </span>
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem', flexWrap: 'wrap', gap: '1rem' }}>
             <h1 className="text-page-title" style={{ margin: 0 }}>
-              Analysis Results
+              {result.is_rejected ? 'Photo Check' : 'Analysis Results'}
             </h1>
             <button
               type="button"
@@ -504,19 +520,223 @@ export const DiagnosisPage = () => {
               onClick={handleReset}
             >
               <RefreshCw size={14} />
-              <span>Diagnose Another Leaf</span>
+              <span>{result.is_rejected ? 'Take Another Photo' : 'Diagnose Another Leaf'}</span>
             </button>
           </div>
 
-          {/* 2-Column Results Layout matching Screen 3 */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-              gap: '2.5rem',
-              alignItems: 'start',
-            }}
-          >
+          {result.is_rejected ? (
+            /* Dedicated Rejection & Farmer Guidance Card */
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                gap: '2.5rem',
+                alignItems: 'start',
+              }}
+            >
+              {/* Left Column: Uploaded Image with Rejection Badge */}
+              <div
+                style={{
+                  backgroundColor: '#ffffff',
+                  borderRadius: '20px',
+                  border: '1px solid var(--color-card-border)',
+                  padding: '1.5rem',
+                  boxShadow: 'var(--shadow-card)',
+                }}
+              >
+                <div
+                  style={{
+                    position: 'relative',
+                    width: '100%',
+                    aspectRatio: '1 / 1',
+                    borderRadius: '16px',
+                    overflow: 'hidden',
+                    backgroundColor: '#fff7ed',
+                  }}
+                >
+                  {previewUrl ? (
+                    <img
+                      src={previewUrl}
+                      alt="Uploaded photograph"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                  ) : (
+                    <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <AlertTriangle size={48} color="#d97706" />
+                    </div>
+                  )}
+
+                  {/* Warning Pill in top left corner */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: '12px',
+                      left: '12px',
+                      backgroundColor: '#fef2f2',
+                      color: '#b91c1c',
+                      border: '1px solid #fecaca',
+                      borderRadius: 'var(--radius-pill)',
+                      padding: '0.4rem 0.9rem',
+                      fontSize: '0.78rem',
+                      fontWeight: 800,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.4rem',
+                      boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
+                    }}
+                  >
+                    <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#dc2626' }} />
+                    <span>{result.is_person ? 'Person Detected' : 'Photo Not Accepted'}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Clear Farmer Guidance */}
+              <div
+                style={{
+                  backgroundColor: '#ffffff',
+                  borderRadius: '20px',
+                  border: '1px solid var(--color-card-border)',
+                  padding: '2rem',
+                  boxShadow: 'var(--shadow-card)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '1.5rem',
+                }}
+              >
+                <div>
+                  <div
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      fontSize: '0.75rem',
+                      fontWeight: 800,
+                      padding: '0.25rem 0.75rem',
+                      borderRadius: 'var(--radius-pill)',
+                      backgroundColor: '#fef3c7',
+                      color: '#b45309',
+                      marginBottom: '0.75rem',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.05em',
+                    }}
+                  >
+                    <AlertTriangle size={14} color="#b45309" />
+                    <span>Photo Check: No Crop Disease Diagnosed</span>
+                  </div>
+
+                  <h2
+                    style={{
+                      fontSize: '1.65rem',
+                      fontWeight: 900,
+                      color: 'var(--color-forest)',
+                      marginBottom: '0.6rem',
+                      lineHeight: 1.25,
+                    }}
+                  >
+                    {result.is_person
+                      ? 'Human photo detected'
+                      : (result.rejection_reason === 'not_a_plant'
+                          ? 'No crop leaf was detected'
+                          : 'Clear leaf photo needed')}
+                  </h2>
+
+                  <p
+                    style={{
+                      fontSize: '0.95rem',
+                      color: 'var(--text-secondary)',
+                      lineHeight: 1.6,
+                      margin: 0,
+                    }}
+                  >
+                    {result.direct_answer}
+                  </p>
+                </div>
+
+                {/* Practical Leaf Photography Tips Card */}
+                <div
+                  style={{
+                    backgroundColor: '#f0fdf4',
+                    border: '1px solid #bbf7d0',
+                    borderRadius: '14px',
+                    padding: '1.25rem',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '0.75rem' }}>
+                    <Sprout size={18} color="#15803d" />
+                    <strong style={{ fontSize: '0.9rem', color: '#166534' }}>
+                      How to take a photo for accurate AI diagnosis:
+                    </strong>
+                  </div>
+                  <ul
+                    style={{
+                      margin: 0,
+                      paddingLeft: '1.25rem',
+                      fontSize: '0.85rem',
+                      color: '#166534',
+                      lineHeight: 1.7,
+                    }}
+                  >
+                    <li>Hold your phone steady 15 to 20 cm from one leaf.</li>
+                    <li>Make sure the crop leaf fills most of the frame.</li>
+                    <li>Take the photo in clear daytime light without direct flash or glare.</li>
+                    <li>Keep people, faces, hands, and household objects out of the photo.</li>
+                  </ul>
+                </div>
+
+                {/* Actions */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginTop: '0.5rem' }}>
+                  <button
+                    type="button"
+                    className="btn-agri-primary"
+                    onClick={handleReset}
+                    style={{
+                      width: '100%',
+                      padding: '1rem',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '0.5rem',
+                    }}
+                  >
+                    <Camera size={18} />
+                    <span>TAKE A PHOTO OF A CROP LEAF</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    className="btn-agri-secondary"
+                    onClick={() => {
+                      handleReset();
+                      setTimeout(() => {
+                        window.scrollTo({ top: 400, behavior: 'smooth' });
+                      }, 50);
+                    }}
+                    style={{
+                      width: '100%',
+                      padding: '0.85rem',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '0.5rem',
+                    }}
+                  >
+                    <Leaf size={16} />
+                    <span>Try with real sample leaves below</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          ) : (
+            /* 2-Column Results Layout matching Screen 3 */
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                gap: '2.5rem',
+                alignItems: 'start',
+              }}
+            >
             {/* Left Column: Leaf Image with Simulated Tag & Gallery Strip */}
             <div
               style={{
@@ -1106,8 +1326,9 @@ export const DiagnosisPage = () => {
 
             </div>
           </div>
-        </div>
-      ) : (
+        )}
+      </div>
+    ) : (
         /* =========================================================================
             SCREEN 2: UPLOAD & DIAGNOSE INTERFACE (When No Result Yet)
            ========================================================================= */

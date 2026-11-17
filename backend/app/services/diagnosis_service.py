@@ -66,6 +66,9 @@ def gemini_vision_diagnose(image_bytes: bytes, user_crop: Optional[str] = None) 
         prompt = (
             f"You are an expert plant pathologist and agronomist in Maharashtra, India. {crop_hint_txt}"
             "Examine the plant foliage shown in this photograph (if within a screenshot or UI frame, focus on the plant leaf). "
+            "CRITICAL INTEGRITY INSTRUCTION: If the photograph does NOT show plant foliage or crop leaves (for example, if it shows a person, human face, animal, room, furniture, food, vehicle, screenshot, or blank surface), you MUST respond with: "
+            "crop_name: 'Non-Plant', disease_name: 'Not a Crop Leaf', pathogen: 'None', is_healthy: false, status_type: 'rejected', confidence: 0.0, "
+            "direct_answer: 'This photo does not appear to show a plant or crop leaf.', treatment: 'No treatment prescribed for non-plant photos.'\n\n"
             "CRITICAL DISTINCTIONS FOR MAHARASHTRA AGRICULTURE: "
             "- Distinguish Jowar / Sorghum (Sorghum bicolor, Marathi: Jowari) from Corn / Maize (Zea mays). "
             "  Elliptical reddish-purple spots with tan/straw centers on sorghum leaves are Jowar Anthracnose (Colletotrichum sublineolum). Do NOT confuse Jowar with Corn! "
@@ -74,12 +77,12 @@ def gemini_vision_diagnose(image_bytes: bytes, user_crop: Optional[str] = None) 
             "- Tomato: Deeply lobed compound leaves. Concentric target-board rings = Early Blight (Alternaria solani); curled/yellow margins = Tomato Yellow Leaf Curl Virus (TYLCV). "
             "- Cotton, Rice, Wheat, Chilli, Onion, Potato, Grapes, Pomegranate, Banana, Mango.\n\n"
             "Respond in strict JSON format with the following keys:\n"
-            "- crop_name: Common name of the crop (e.g. 'Jowar (Sorghum)', 'Sugarcane', 'Soybean', 'Tomato', 'Cotton', 'Rice', etc.)\n"
-            "- disease_name: Exact disease name or 'Healthy Leaf (No Pathogen Detected)' or specific pest damage\n"
-            "- pathogen: Causal pathogen scientific name (e.g. 'Colletotrichum sublineolum', 'Colletotrichum falcatum', 'Cercospora sojina', 'Alternaria solani', or 'Normal Vegetative Tissue')\n"
+            "- crop_name: Common name of the crop (e.g. 'Jowar (Sorghum)', 'Sugarcane', 'Soybean', 'Tomato', 'Cotton', 'Rice', etc.) or 'Non-Plant'\n"
+            "- disease_name: Exact disease name or 'Healthy Leaf (No Pathogen Detected)' or 'Not a Crop Leaf'\n"
+            "- pathogen: Causal pathogen scientific name (or 'None' / 'Normal Vegetative Tissue')\n"
             "- is_healthy: boolean (true if clean without pathogen/pest, else false)\n"
-            "- status_type: 'healthy' | 'disease' | 'pest'\n"
-            "- confidence: float between 0.88 and 0.99 indicating diagnostic certainty\n"
+            "- status_type: 'healthy' | 'disease' | 'pest' | 'rejected'\n"
+            "- confidence: float between 0.0 and 0.99 indicating diagnostic certainty\n"
             "- severity_level: 'None' | 'Low' | 'Moderate' | 'Severe'\n"
             "- severity_percentage: estimated percentage of damaged foliar tissue (0.0 to 100.0)\n"
             "- direct_answer: Clear, short explanation in plain everyday words (grade 6 reading level) describing the leaf spots or signs without technical jargon like necrotic or chlorotic.\n"
@@ -207,47 +210,139 @@ class DiagnosisService:
         if stage_callback:
             stage_callback("photo_quality", "active")
 
-        # Stage 0: Botanical Image Gate & Quality Validation (Phase 1.2.A)
+        # Stage 0: Botanical Image Gate & Quality Validation (Phase 2 Local Gate)
         gate_eval = image_gate_service.evaluate_image(image_bytes)
         if not gate_eval["is_acceptable"]:
-            if stage_callback:
+            is_person = bool(gate_eval.get("is_person", False)) or gate_eval.get("reason") == "person_photo"
+            reason = gate_eval.get("reason", "unknown")
+
+            if is_person:
+                if stage_callback:
+                    stage_callback("photo_quality", "failed", "Photo contains a person or face.")
+                    stage_callback("crop_id", "skipped", "Skipped for privacy: only plant leaves can be diagnosed.")
+                    stage_callback("disease_analysis", "skipped", "Skipped for privacy")
+                    stage_callback("weather_check", "skipped", "Skipped for privacy")
+                    stage_callback("treatment_advice", "skipped", "Skipped for privacy")
+                detection = DiseaseDetection(
+                    crop_name="Not a Plant Photo",
+                    disease_name="Photo Not Accepted",
+                    pathogen="None",
+                    confidence=0.0,
+                    top3=[],
+                    severity_level="None",
+                    severity_percentage=0.0,
+                    bounding_boxes=[],
+                    direct_answer="This photo contains a person or face. For privacy and diagnostic accuracy, Agri AI only examines photos of crop leaves in daylight.",
+                    treatment="Please take a photo of only the plant leaf.",
+                    status_type="rejected",
+                    is_healthy=None,
+                )
+                return DiagnosisResponse(
+                    success=False,
+                    detection=detection,
+                    needs_expert=False,
+                    needs_expert_review=False,
+                    review_reason=None,
+                    annotated_image_url=None,
+                    management_option_ids=[],
+                    direct_answer=detection.direct_answer,
+                    treatment=detection.treatment,
+                    supported_crops_notice="Agri AI only diagnoses crop leaves.",
+                    crop_name="Not a Plant Photo",
+                    crop_confidence=0.0,
+                    supported=False,
+                    quality_warnings=gate_eval.get("quality_warnings", []),
+                    decision="reject",
+                    rejection_reason="person_photo",
+                    is_person=True,
+                    diagnostic_engine="Local Privacy Gate (Face Detector)",
+                )
+
+            elif reason == "not_a_plant":
+                if stage_callback:
+                    stage_callback("photo_quality", "failed", "Photo does not appear to show a crop leaf.")
+                    stage_callback("crop_id", "skipped", "Skipped because no crop leaf was found.")
+                    stage_callback("disease_analysis", "skipped", "Skipped because no crop leaf was found.")
+                    stage_callback("weather_check", "skipped", "Skipped because no crop leaf was found.")
+                    stage_callback("treatment_advice", "skipped", "Skipped because no crop leaf was found.")
+                detection = DiseaseDetection(
+                    crop_name="Not a Plant Photo",
+                    disease_name="No Crop Leaf Found",
+                    pathogen="None",
+                    confidence=0.0,
+                    top3=[],
+                    severity_level="None",
+                    severity_percentage=0.0,
+                    bounding_boxes=[],
+                    direct_answer="This photo does not appear to show a crop leaf. Agri AI only examines leaves of agricultural crops.",
+                    treatment="Please center a crop leaf in the frame in clear daylight.",
+                    status_type="rejected",
+                    is_healthy=None,
+                )
+                return DiagnosisResponse(
+                    success=False,
+                    detection=detection,
+                    needs_expert=False,
+                    needs_expert_review=False,
+                    review_reason=None,
+                    annotated_image_url=None,
+                    management_option_ids=[],
+                    direct_answer=detection.direct_answer,
+                    treatment=detection.treatment,
+                    supported_crops_notice="Please take a photo of a crop leaf.",
+                    crop_name="Not a Plant Photo",
+                    crop_confidence=0.0,
+                    supported=False,
+                    quality_warnings=gate_eval.get("quality_warnings", []),
+                    decision="reject",
+                    rejection_reason="not_a_plant",
+                    is_person=False,
+                    diagnostic_engine="Local Botanical Gate",
+                )
+
+            else:
+                # Technical quality issue (blurry, dark, glare, decode)
                 warn_msg = "; ".join(gate_eval.get("quality_warnings", ["Photo is not clear enough"]))
-                stage_callback("photo_quality", "failed", warn_msg)
-                stage_callback("crop_id", "skipped", "Skipped because photo needs retaking")
-                stage_callback("disease_analysis", "skipped", "Skipped because photo needs retaking")
-                stage_callback("weather_check", "skipped", "Skipped because photo needs retaking")
-                stage_callback("treatment_advice", "skipped", "Skipped because photo needs retaking")
-            detection = DiseaseDetection(
-                crop_name=user_crop or "Unidentified",
-                disease_name="Unclear Photo",
-                pathogen="None",
-                confidence=0.0,
-                top3=[],
-                severity_level="None",
-                severity_percentage=0.0,
-                bounding_boxes=[],
-                direct_answer="Could not check this photo: " + " ".join(gate_eval["quality_warnings"]),
-                treatment="Please take a clear, close photo of one crop leaf in bright daylight.",
-                status_type="warning",
-                is_healthy=None,
-            )
-            return DiagnosisResponse(
-                success=False,
-                detection=detection,
-                needs_expert=True,
-                needs_expert_review=True,
-                review_reason="; ".join(gate_eval["quality_warnings"]),
-                annotated_image_url=None,
-                management_option_ids=[],
-                direct_answer=detection.direct_answer,
-                treatment=detection.treatment,
-                supported_crops_notice="Please take a clearer leaf photo in bright daylight.",
-                crop_name=user_crop or "Unidentified",
-                crop_confidence=0.0,
-                supported=False,
-                quality_warnings=gate_eval["quality_warnings"],
-                decision=gate_eval["decision"],
-            )
+                if stage_callback:
+                    stage_callback("photo_quality", "failed", warn_msg)
+                    stage_callback("crop_id", "skipped", "Skipped because photo needs retaking")
+                    stage_callback("disease_analysis", "skipped", "Skipped because photo needs retaking")
+                    stage_callback("weather_check", "skipped", "Skipped because photo needs retaking")
+                    stage_callback("treatment_advice", "skipped", "Skipped because photo needs retaking")
+                detection = DiseaseDetection(
+                    crop_name=user_crop or "Unclear Photo",
+                    disease_name="Photo Needs Retake",
+                    pathogen="None",
+                    confidence=0.0,
+                    top3=[],
+                    severity_level="None",
+                    severity_percentage=0.0,
+                    bounding_boxes=[],
+                    direct_answer="Could not check this photo: " + warn_msg,
+                    treatment="Please take a clear, close photo of one crop leaf in bright daylight.",
+                    status_type="warning",
+                    is_healthy=None,
+                )
+                return DiagnosisResponse(
+                    success=False,
+                    detection=detection,
+                    needs_expert=False,
+                    needs_expert_review=False,
+                    review_reason=warn_msg,
+                    annotated_image_url=None,
+                    management_option_ids=[],
+                    direct_answer=detection.direct_answer,
+                    treatment=detection.treatment,
+                    supported_crops_notice="Please take a clearer leaf photo in bright daylight.",
+                    crop_name=user_crop or "Unclear Photo",
+                    crop_confidence=0.0,
+                    supported=False,
+                    quality_warnings=gate_eval.get("quality_warnings", []),
+                    decision="ask_better_photo",
+                    rejection_reason=reason,
+                    is_person=False,
+                    diagnostic_engine="Local Quality Gate",
+                )
 
         if stage_callback:
             stage_callback("photo_quality", "done")
@@ -259,13 +354,55 @@ class DiagnosisService:
 
         image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
 
-        # 1. Stage 1: MobileNetV3 Crop Identification & Botanical Verification
+        # 1. Stage 1: MobileNetV3 Crop Identification & Negative Rejection
         crop_eval = multihead_classifier.predict_crop(image)
         stage1_crop = crop_eval.get("crop_name", "Unknown")
         stage1_conf = float(crop_eval.get("crop_confidence", 0.0))
-        is_stage1_non_plant = bool(crop_eval.get("is_non_plant", False))
+        is_stage1_non_plant = bool(crop_eval.get("is_non_plant", False)) or (stage1_crop == "non_plant_ood")
 
-        # 2. Invoke Commercial Crop Health & Botanical Engines with User API Keys
+        # Hard local gate rejection for non-plant OOD classes
+        if is_stage1_non_plant and not user_crop:
+            if stage_callback:
+                stage_callback("crop_id", "failed", "Photo does not match any agricultural crop leaf.")
+                stage_callback("disease_analysis", "skipped", "Skipped because no crop leaf was found.")
+                stage_callback("weather_check", "skipped", "Skipped because no crop leaf was found.")
+                stage_callback("treatment_advice", "skipped", "Skipped because no crop leaf was found.")
+            detection = DiseaseDetection(
+                crop_name="Not a Plant Photo",
+                disease_name="No Crop Leaf Found",
+                pathogen="None",
+                confidence=0.0,
+                top3=[TopPrediction(label=item["label"], confidence=item["confidence"]) for item in crop_eval.get("top3", [])],
+                severity_level="None",
+                severity_percentage=0.0,
+                bounding_boxes=[],
+                direct_answer="This image does not match any crop leaf. Agri AI only diagnoses leaves of agricultural crops.",
+                treatment="Please upload a photo of a crop leaf in clear daylight.",
+                status_type="rejected",
+                is_healthy=None,
+            )
+            return DiagnosisResponse(
+                success=False,
+                detection=detection,
+                needs_expert=False,
+                needs_expert_review=False,
+                review_reason=None,
+                annotated_image_url=None,
+                management_option_ids=[],
+                direct_answer=detection.direct_answer,
+                treatment=detection.treatment,
+                supported_crops_notice="Please upload a clear photo of a crop leaf.",
+                crop_name="Not a Plant Photo",
+                crop_confidence=stage1_conf,
+                supported=False,
+                quality_warnings=gate_eval.get("quality_warnings", []) + ["No clear crop leaf seen."],
+                decision="reject",
+                rejection_reason="not_a_plant",
+                is_person=False,
+                diagnostic_engine="Local Stage 1 Classifier",
+            )
+
+        # 2. Invoke Commercial Crop Health & Botanical Engines ONLY after local gate accepts
         crop_health_result = None
         if crop_health_service.is_configured():
             crop_health_result = crop_health_service.diagnose(image_bytes, user_crop=user_crop)
@@ -275,6 +412,43 @@ class DiagnosisService:
             plant_id_result = plant_id_service.diagnose(image_bytes, user_crop=user_crop)
 
         gemini_result = gemini_vision_diagnose(image_bytes, user_crop=user_crop)
+
+        # Handle Gemini explicit rejection if returned
+        if gemini_result and (gemini_result.get("crop_name") in ["Non-Plant", "Non-Crop"] or gemini_result.get("status_type") == "rejected"):
+            detection = DiseaseDetection(
+                crop_name="Not a Plant Photo",
+                disease_name="No Crop Leaf Found",
+                pathogen="None",
+                confidence=0.0,
+                top3=[],
+                severity_level="None",
+                severity_percentage=0.0,
+                bounding_boxes=[],
+                direct_answer=gemini_result.get("direct_answer", "This photo does not appear to show a crop leaf."),
+                treatment="Please upload a photo of a crop leaf in clear daylight.",
+                status_type="rejected",
+                is_healthy=None,
+            )
+            return DiagnosisResponse(
+                success=False,
+                detection=detection,
+                needs_expert=False,
+                needs_expert_review=False,
+                review_reason=None,
+                annotated_image_url=None,
+                management_option_ids=[],
+                direct_answer=detection.direct_answer,
+                treatment=detection.treatment,
+                supported_crops_notice="Please upload a clear photo of a crop leaf.",
+                crop_name="Not a Plant Photo",
+                crop_confidence=0.0,
+                supported=False,
+                quality_warnings=gate_eval.get("quality_warnings", []),
+                decision="reject",
+                rejection_reason="not_a_plant",
+                is_person=False,
+                diagnostic_engine="Botanical Vision Rejection",
+            )
 
         plantnet_species = None
         if not user_crop:
@@ -322,35 +496,38 @@ class DiagnosisService:
                 stage_callback("weather_check", "skipped", "Skipped because no crop leaf was found.")
                 stage_callback("treatment_advice", "skipped", "Skipped because no crop leaf was found.")
             detection = DiseaseDetection(
-                crop_name="Non-Plant / Out-of-Distribution",
-                disease_name="Not a Crop Leaf Photo",
+                crop_name="Not a Plant Photo",
+                disease_name="No Crop Leaf Found",
                 pathogen="None",
-                confidence=stage1_conf if stage1_conf > 0 else 0.95,
+                confidence=stage1_conf if stage1_conf > 0 else 0.0,
                 top3=[TopPrediction(label=item["label"], confidence=item["confidence"]) for item in crop_eval.get("top3", [])],
                 severity_level="None",
                 severity_percentage=0.0,
                 bounding_boxes=[],
-                direct_answer="This photo does not appear to show a crop leaf. Please check with a close leaf photo.",
-                treatment="Please take a clear photo of one crop leaf in bright daylight.",
-                status_type="warning",
+                direct_answer="This photo does not appear to show a crop leaf. Agri AI only diagnoses leaves of agricultural crops.",
+                treatment="Please center a crop leaf in the frame in clear daylight.",
+                status_type="rejected",
                 is_healthy=None,
             )
             return DiagnosisResponse(
                 success=False,
                 detection=detection,
-                needs_expert=True,
-                needs_expert_review=True,
-                review_reason="Could not see a crop leaf in this photo. Please take a close leaf photo.",
+                needs_expert=False,
+                needs_expert_review=False,
+                review_reason=None,
                 annotated_image_url=None,
                 management_option_ids=[],
                 direct_answer=detection.direct_answer,
                 treatment=detection.treatment,
                 supported_crops_notice="Please upload a clear photo of a crop leaf.",
-                crop_name="Non-Plant / Out-of-Distribution",
-                crop_confidence=stage1_conf if stage1_conf > 0 else 0.95,
+                crop_name="Not a Plant Photo",
+                crop_confidence=stage1_conf if stage1_conf > 0 else 0.0,
                 supported=False,
                 quality_warnings=gate_eval.get("quality_warnings", []) + ["No clear crop leaf seen."],
-                decision="route_to_expert",
+                decision="reject",
+                rejection_reason="not_a_plant",
+                is_person=False,
+                diagnostic_engine="Multi-stage Botanical Rejection",
             )
 
         if stage_callback:
@@ -371,7 +548,7 @@ class DiagnosisService:
             stage2_result = multihead_classifier.predict_disease(image, candidate_crop)
 
         # 6. Diagnosis Decision Pipeline
-        if gemini_result and gemini_result.get("crop_name") not in ["Non-Crop", "Not Applicable", "Non-Plant"]:
+        if gemini_result and gemini_result.get("crop_name") not in ["Non-Crop", "Not Applicable", "Non-Plant", "Unidentified Plant / Foliage", "Unidentified", "Unknown"] and gemini_result.get("status_type") != "rejected":
             crop_display = user_crop or identified_crop or gemini_result.get("crop_name", crop_display)
             disease_display = gemini_result.get("disease_name", "Unknown Foliar Condition")
             pathogen = gemini_result.get("pathogen", disease_display)
