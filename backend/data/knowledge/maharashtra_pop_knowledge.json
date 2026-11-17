@@ -158,7 +158,7 @@
         "rainfall_condition": "Warm driving rains with splashing water and high wind gusts promoting stomatal entry"
       },
       "cultural_options": [
-        "Use certified disease-free seeds; perform hot water seed treatment at 50\u00b0C for 25 minutes.",
+        "Use certified disease-free seeds; perform hot water seed treatment at 50°C for 25 minutes.",
         "Disinfect pruning tools with 70% alcohol or 1% sodium hypochlorite between rows.",
         "Avoid working in field rows when foliage is wet with dew."
       ],
@@ -264,7 +264,7 @@
         "temp_min_c": 12.0,
         "temp_max_c": 20.0,
         "humidity_min_pct": 85.0,
-        "rainfall_condition": "Continuous overcast sky, drizzling rain, temperature <20\u00b0C and RH >85%"
+        "rainfall_condition": "Continuous overcast sky, drizzling rain, temperature <20°C and RH >85%"
       },
       "cultural_options": [
         "Plant late blight resistant/tolerant cultivars (e.g. Kufri Pukhraj, Kufri Jyoti, Kufri Mohan).",
@@ -436,7 +436,7 @@
       },
       "cultural_options": [
         "Plant healthy disease-free setts from approved seed nurseries (tissue culture or three-tier seed program).",
-        "Moist hot water treatment (MHAT) of seed cane setts at 54\u00b0C for 2.5 hours or hot water treatment at 50\u00b0C for 2 hours.",
+        "Moist hot water treatment (MHAT) of seed cane setts at 54°C for 2.5 hours or hot water treatment at 50°C for 2 hours.",
         "Uproot and burn diseased clumps immediately with complete root system (rogueing).",
         "Do not ratoon severely infected sugarcane fields; rotate with paddy or green manure sunnhemp."
       ],
@@ -554,7 +554,7 @@
         "rainfall_condition": "Warm humid conditions with frequent rains and splashing water"
       },
       "cultural_options": [
-        "Treat chilli seeds with hot water at 50\u00b0C for 25 minutes or with Trichoderma viride before nursery bed sowing.",
+        "Treat chilli seeds with hot water at 50°C for 25 minutes or with Trichoderma viride before nursery bed sowing.",
         "Maintain 60 cm x 45 cm spacing to prevent dense overlapping canopy.",
         "Sanitize nursery beds with solarization or bio-agent enriched compost."
       ],
@@ -734,7 +734,7 @@
           "timing": "Preventive contact spray at first sign of symptoms; repeat at 7-10 day intervals.",
           "phi_days": 7,
           "cibrc_reg_no": "CIBRC-FUNG-M03-01",
-          "safety_instructions": "Do not spray during high temperatures (>35\u00b0C). Observe 7 days PHI.",
+          "safety_instructions": "Do not spray during high temperatures (>35°C). Observe 7 days PHI.",
           "source_id": "CIBRC-POP-FUNG-01",
           "source": "CIB&RC Registered Schedule of Protectant Fungicides"
         },
@@ -809,7 +809,7 @@
           "name": "Wettable Sulphur 80% WP",
           "active_ingredient": "Wettable Sulphur (FRAC M02 Multi-site Acaricide)",
           "dose": "2.5 - 3.0 g/L (500 - 600 g/acre in 200 L water)",
-          "timing": "Spray on undersides of foliage; avoid application when temperature exceeds 32\u00b0C.",
+          "timing": "Spray on undersides of foliage; avoid application when temperature exceeds 32°C.",
           "phi_days": 5,
           "cibrc_reg_no": "CIBRC-FUNG-SULF-14",
           "safety_instructions": "Do not mix or apply within 14 days of mineral oils.",
@@ -1043,7 +1043,7 @@
         }
       ],
       "prevention": [
-        "Use certified ToMV-resistant seeds treated with hot water (50\u00b0C for 25 minutes) or 10% TSP.",
+        "Use certified ToMV-resistant seeds treated with hot water (50°C for 25 minutes) or 10% TSP.",
         "Never compost infected tomato residues.",
         "Rotate with non-solanaceous crops (onion, sweet corn, cabbage)."
       ],
@@ -1410,10 +1410,217 @@
         }
       ],
       "prevention": [
-        "Use hot-water treated disease-free setts for future plantings (50\u00b0C for 2 hours).",
+        "Use hot-water treated disease-free setts for future plantings (50°C for 2 hours).",
         "Ensure drainage channels are functional in heavy black soils to prevent waterlogging."
       ],
       "when_to_call_expert": "If third or fourth leaf shows midrib blood-red discoloration with white transverse patches."
+    },
+    {
+      "crop": "Mango",
+      "disease_name": "Anthracnose",
+      "pathogen": "Colletotrichum gloeosporioides (Penz.) Penz. & Sacc.",
+      "symptoms": "Dark brown to black angular necrotic spots on tender foliage with tear-staining patterns; blossom and panicle blight causing flower drop; circular sunken dark brown rot lesions on ripening fruit.",
+      "favorable_weather": {
+        "temp_min_c": 24.0,
+        "temp_max_c": 32.0,
+        "humidity_min_pct": 80.0,
+        "rainfall_condition": "Intermittent monsoon rains, high morning humidity (>85%), or heavy dew during flowering and panicle emergence"
+      },
+      "cultural_options": [
+        "Post-harvest canopy sanitation in August-September: Prune diseased twigs, dead wood, and old inflorescence stalks to open the canopy to sunlight.",
+        "Paint cut branch surfaces immediately with 10% Bordeaux paste or Copper Oxychloride paste (50 g/L) to prevent fungal wound invasion.",
+        "Rake, collect, and burn fallen infected leaf litter and diseased fruit mummies under tree basins.",
+        "Maintain balanced tree nutrition; avoid excessive nitrogen application during pre-flowering vegetative flush."
+      ],
+      "organic_options": [
+        {
+          "name": "Cold-Pressed Neem Seed Kernel Extract (NSKE 5%)",
+          "active_ingredient": "Azadirachtin (10,000 ppm) + organic emulsifier",
+          "dose": "3.0 - 5.0 ml per L water ( foliar spray )",
+          "timing": "Apply at new vegetative flush and early panicle emergence before flower opening.",
+          "phi_days": 0,
+          "source_id": "ICAR-CISH-MANGO-01",
+          "source": "ICAR-CISH Lucknow & BSKKV Dapoli Mango Management Guide"
+        },
+        {
+          "name": "Bordeaux Mixture (1.0%)",
+          "active_ingredient": "Copper Sulphate (1 kg) + Quicklime (1 kg) in 100 L water",
+          "dose": "1% foliar spray suspension",
+          "timing": "Spray immediately after post-harvest pruning in August-September and prior to blossom opening.",
+          "phi_days": 3,
+          "source_id": "BSKKV-POP-MANGO-02",
+          "source": "Dr. BSKKV Dapoli Konkan Alphonso Mango Package of Practices"
+        }
+      ],
+      "biological_options": [
+        {
+          "name": "Trichoderma harzianum Bio-Fungicide",
+          "active_ingredient": "Trichoderma harzianum (min 2x10^6 CFU/g)",
+          "dose": "5.0 g/L water foliar spray",
+          "timing": "Apply during humid cloudy weather or late afternoon to suppress foliar spore germination.",
+          "phi_days": 0,
+          "source_id": "ICAR-BIO-CISH-03",
+          "source": "ICAR Bio-Control Bulletin for Subtropical Fruits"
+        },
+        {
+          "name": "Pseudomonas fluorescens Talc Formulation",
+          "active_ingredient": "Pseudomonas fluorescens (1% WP, min 1x10^8 CFU/g)",
+          "dose": "5.0 g/L water foliar spray",
+          "timing": "Apply at new vegetative flush (Sept-Oct) and panicle emergence.",
+          "phi_days": 0,
+          "source_id": "CIBRC-BIO-MANGO-04",
+          "source": "CIB&RC Registered Bio-pesticides Standard"
+        }
+      ],
+      "chemical_options": [
+        {
+          "name": "Copper Oxychloride 50% WP",
+          "active_ingredient": "Copper Oxychloride (FRAC M01)",
+          "dose": "2.5 - 3.0 g/L water foliar spray",
+          "timing": "Apply as protectant spray at vegetative flush and flower bud swelling stage.",
+          "phi_days": 7,
+          "source_id": "CIBRC-FUNG-M01-MANGO",
+          "source": "CIB&RC Approved Schedule for Mango"
+        },
+        {
+          "name": "Azoxystrobin 23% SC",
+          "active_ingredient": "Azoxystrobin (FRAC 11 - Strobilurin)",
+          "dose": "1.0 ml/L water foliar spray",
+          "timing": "Apply at panicle emergence and fruitlet development. Do not spray during peak morning bee pollination.",
+          "phi_days": 15,
+          "source_id": "CIBRC-FUNG-AZOX-MANGO",
+          "source": "CIB&RC Approved Schedule for Mango Anthracnose"
+        },
+        {
+          "name": "Difenoconazole 25% EC",
+          "active_ingredient": "Difenoconazole (FRAC 3 - Triazole systemic)",
+          "dose": "0.5 ml/L water foliar spray",
+          "timing": "Apply when active lesions appear on panicles or young pea-sized fruits.",
+          "phi_days": 14,
+          "source_id": "CIBRC-FUNG-DIFEN-MANGO",
+          "source": "CIB&RC Approved Schedule for Mango"
+        }
+      ]
+    },
+    {
+      "crop": "Jowar",
+      "disease_name": "Anthracnose",
+      "pathogen": "Colletotrichum sublineolum (Sacc. ex Trotter)",
+      "symptoms": "Circular to elliptical reddish-purple to tan necrotic lesions with prominent black borders and fruiting acervuli along foliar veins; red midrib discoloration and panicle blast in severe cases.",
+      "favorable_weather": {
+        "temp_min_c": 22.0,
+        "temp_max_c": 30.0,
+        "humidity_min_pct": 80.0,
+        "rainfall_condition": "Continuous overcast weather, high relative humidity, and frequent monsoon drizzle"
+      },
+      "cultural_options": [
+        "Deep summer ploughing to bury crop residues and destroy overwintering acervuli in the soil.",
+        "Practice 2-year crop rotation with non-host legumes (Chickpea, Pigeonpea, Green gram) or oilseeds (Soybean, Sunflower).",
+        "Use certified pathogen-free seeds of tolerant varieties (CSH-14, CSH-16, CSV-216R, Phule Anuradha).",
+        "Maintain 45 cm x 15 cm spacing to prevent high humidity in the crop canopy."
+      ],
+      "organic_options": [
+        {
+          "name": "Neem Seed Kernel Extract (NSKE 5%)",
+          "active_ingredient": "Azadirachtin (10,000 ppm)",
+          "dose": "50 ml per 10 L water (1.0 L/acre in 200 L water)",
+          "timing": "Foliar spray at 30 and 45 days after sowing at first lesion appearance.",
+          "phi_days": 0,
+          "source_id": "ICAR-IIMR-JOWAR-01",
+          "source": "ICAR-Indian Institute of Millets Research (IIMR) Hyderabad POP"
+        }
+      ],
+      "biological_options": [
+        {
+          "name": "Trichoderma harzianum Seed Treatment & Spray",
+          "active_ingredient": "Trichoderma harzianum (min 2x10^6 CFU/g)",
+          "dose": "4 g/kg seed treatment; 5 g/L foliar spray",
+          "timing": "Treat seeds before sowing; apply foliar spray at early vegetative stage.",
+          "phi_days": 0,
+          "source_id": "ICAR-BIO-JOWAR-02",
+          "source": "MPKV Rahuri & ICAR-IIMR Bio-control Guide"
+        }
+      ],
+      "chemical_options": [
+        {
+          "name": "Carbendazim 50% WP",
+          "active_ingredient": "Carbendazim (FRAC 1 - MBC)",
+          "dose": "1.0 g/L water (200 g/acre in 200 L water)",
+          "timing": "Apply at initial disease onset; repeat after 12-15 days if favorable humid conditions persist.",
+          "phi_days": 21,
+          "source_id": "CIBRC-FUNG-CARB-JOWAR",
+          "source": "CIB&RC Approved Schedule for Sorghum"
+        },
+        {
+          "name": "Mancozeb 75% WP",
+          "active_ingredient": "Mancozeb (FRAC M03 - dithiocarbamate)",
+          "dose": "2.5 g/L water (500 g/acre in 200 L water)",
+          "timing": "Protective foliar spray at boot leaf to heading stage.",
+          "phi_days": 14,
+          "source_id": "CIBRC-FUNG-MANC-JOWAR",
+          "source": "CIB&RC Approved Schedule for Sorghum Anthracnose"
+        }
+      ]
+    },
+    {
+      "crop": "Soybean",
+      "disease_name": "Frogeye Leaf Spot",
+      "pathogen": "Cercospora sojina Hara",
+      "symptoms": "Circular to angular foliar lesions with light gray to tan centers surrounded by narrow dark reddish-brown to purple borders on upper leaf surfaces. Lesions coalesce into blighted papery areas causing premature defoliation.",
+      "favorable_weather": {
+        "temp_min_c": 23.0,
+        "temp_max_c": 31.0,
+        "humidity_min_pct": 80.0,
+        "rainfall_condition": "Frequent monsoon showers and warm humid weather during flowering and pod development"
+      },
+      "cultural_options": [
+        "Crop rotation with non-host crops (Jowar, Maize, Cotton, Sugarcane) for at least 1-2 seasons.",
+        "Plant certified disease-free seeds of resistant varieties (JS 335, JS 93-05, MAUS 71, Phule Agrani, Phule Sangam).",
+        "Deep ploughing with mouldboard plough to bury infected crop residues beneath 15 cm soil.",
+        "Maintain 45 cm x 5 cm spacing to avoid dense canopies and microclimate humidity."
+      ],
+      "organic_options": [
+        {
+          "name": "Cold-Pressed Neem Seed Kernel Extract (NSKE 5%)",
+          "active_ingredient": "Azadirachtin (10,000 ppm)",
+          "dose": "50 ml per 10 L water (1.0 L/acre in 200 L water)",
+          "timing": "Apply at first appearance of lesions around R1-R2 flowering stage.",
+          "phi_days": 0,
+          "source_id": "ICAR-IISR-SOY-01",
+          "source": "ICAR-Indian Institute of Soybean Research (IISR) Indore POP"
+        }
+      ],
+      "biological_options": [
+        {
+          "name": "Trichoderma viride Formulation",
+          "active_ingredient": "Trichoderma viride (min 2x10^6 CFU/g)",
+          "dose": "5.0 g/kg seed treatment; 5.0 g/L foliar spray",
+          "timing": "Treat seeds before sowing; foliar spray at early vegetative stage.",
+          "phi_days": 0,
+          "source_id": "ICAR-BIO-SOY-02",
+          "source": "ICAR-IISR Bio-Control Standard"
+        }
+      ],
+      "chemical_options": [
+        {
+          "name": "Carbendazim 12% + Mancozeb 63% WP",
+          "active_ingredient": "Carbendazim + Mancozeb systemic & contact fungicide",
+          "dose": "2.0 g/L water (400 g/acre in 200 L water)",
+          "timing": "Apply at first detection of frogeye lesions during R1 to R3 stage.",
+          "phi_days": 15,
+          "source_id": "CIBRC-FUNG-COMB-SOY",
+          "source": "CIB&RC Approved Schedule for Soybean Diseases"
+        },
+        {
+          "name": "Pyraclostrobin 20% WG",
+          "active_ingredient": "Pyraclostrobin (FRAC 11 - Strobilurin)",
+          "dose": "1.0 g/L water (200 g/acre in 200 L water)",
+          "timing": "Apply at pod development stage (R3-R4) under high disease pressure. Maximum 1 spray per season.",
+          "phi_days": 21,
+          "source_id": "CIBRC-FUNG-PYRAC-SOY",
+          "source": "CIB&RC Approved Schedule for Soybean"
+        }
+      ]
     }
   ]
 }

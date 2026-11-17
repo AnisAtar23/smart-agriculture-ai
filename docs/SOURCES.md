@@ -108,3 +108,4 @@ To preserve strict scientific integrity, the following rules govern source quali
 3. **Maharashtra State Agricultural Universities Mandate**:
    - Published under the statutory extension education mandate of the Maharashtra Agricultural Universities Act, 1967.
    - Free non-commercial distribution for farmer education and public extension.
+

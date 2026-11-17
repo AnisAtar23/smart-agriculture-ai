@@ -1,13 +1,19 @@
 import apiClient from './client';
 
-// 1. AI Crop Diagnosis
-export const diagnoseCropImage = async (imageFile, mockScenario = null) => {
+// 1. AI Crop Diagnosis (Legacy Synchronous)
+export const diagnoseCropImage = async (imageFile, mockScenario = null, cropName = null) => {
   const formData = new FormData();
   formData.append('file', imageFile);
+  if (cropName) {
+    formData.append('crop_name', cropName);
+  }
 
   const params = {};
   if (mockScenario) {
     params.mock_scenario = mockScenario;
+  }
+  if (cropName) {
+    params.crop_name = cropName;
   }
 
   const response = await apiClient.post('/diagnosis', formData, {
@@ -17,6 +23,47 @@ export const diagnoseCropImage = async (imageFile, mockScenario = null) => {
     },
   });
   return response.data;
+};
+
+// 1.1 Asynchronous Background Diagnosis Jobs (Phase 1 Thinking Flow)
+export const createDiagnosisJob = async (imageFile, cropName = null, mockScenario = null, signal = null) => {
+  const formData = new FormData();
+  formData.append('file', imageFile);
+  if (cropName) {
+    formData.append('crop_name', cropName);
+  }
+
+  const params = {};
+  if (mockScenario) {
+    params.mock_scenario = mockScenario;
+  }
+  if (cropName) {
+    params.crop_name = cropName;
+  }
+
+  const response = await apiClient.post('/diagnosis/jobs', formData, {
+    params,
+    signal,
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  });
+  return response.data;
+};
+
+export const getDiagnosisJob = async (jobId, signal = null) => {
+  const response = await apiClient.get(`/diagnosis/jobs/${jobId}`, { signal });
+  return response.data;
+};
+
+export const cancelDiagnosisJob = async (jobId) => {
+  try {
+    const response = await apiClient.post(`/diagnosis/jobs/${jobId}/cancel`);
+    return response.data;
+  } catch (err) {
+    console.warn(`Could not cancel diagnosis job ${jobId}:`, err);
+    return null;
+  }
 };
 
 // 2. Environmental Outbreak Risk
@@ -219,6 +266,33 @@ export const fetchReviewQueue = async (params = {}) => {
   const response = await apiClient.get('/feedback/review-queue', { params });
   return response.data;
 };
+
+// 9. Mandi & APMC Commodity Prices (data.gov.in / Agmarknet)
+export const fetchMandiPrices = async (params = {}) => {
+  const response = await apiClient.get('/mandi/prices', { params });
+  return response.data;
+};
+
+export const fetchMandiFilters = async (params = {}) => {
+  const response = await apiClient.get('/mandi/filters', { params });
+  return response.data;
+};
+
+export const fetchMandiSummary = async () => {
+  const response = await apiClient.get('/mandi/summary');
+  return response.data;
+};
+
+export const fetchMandiTrend = async (params = {}) => {
+  const response = await apiClient.get('/mandi/trend', { params });
+  return response.data;
+};
+
+export const triggerMandiSync = async (params = {}) => {
+  const response = await apiClient.post('/mandi/sync', null, { params });
+  return response.data;
+};
+
 
 
 

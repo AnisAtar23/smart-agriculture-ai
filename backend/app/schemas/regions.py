@@ -78,6 +78,9 @@ class CoverageDashboardResponse(BaseModel):
     beta_crops_count: int
     unsupported_crops_count: int
     crops: List[CoverageItem]
+    treatment_kb_coverage: Optional[Dict[str, Any]] = Field(
+        None, description="Dynamic Treatment Knowledge Engine coverage: crops x problems x tier x CIB&RC rows"
+    )
     last_updated: datetime
 
 

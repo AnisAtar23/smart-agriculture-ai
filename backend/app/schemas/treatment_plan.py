@@ -22,6 +22,7 @@ class TreatmentPlanRequest(BaseModel):
     is_severity_simulated: bool = Field(True, description="True if estimated via visual proxy rather than multi-spectral camera")
     farmer_context: Optional[FarmerContext] = Field(default_factory=FarmerContext)
     farmer_preference: str = Field("IPM", description="Organic, Biological, Chemical, IPM, All")
+    preference: Optional[str] = Field(None, description="Alias for farmer_preference")
     latitude: Optional[float] = Field(19.0948, description="GPS Latitude")
     longitude: Optional[float] = Field(74.7480, description="GPS Longitude")
 
@@ -75,3 +76,8 @@ class TreatmentPlanResponse(BaseModel):
     llm_engine_used: str = Field(..., description="LLM model identifier used (e.g. Groq openai/gpt-oss-120b, Gemini 2.5-flash, or Deterministic KB)")
     retrieved_source_ids: List[str] = Field(..., description="All knowledge source IDs referenced in this plan")
     cached: bool = Field(False, description="True if served from sub-second cache")
+    evidence_tier: str = Field("Tier B", description="Computed evidence tier: Tier A (Reviewed), Tier B (Source-backed), Tier C (General guidance), Tier D (Not covered)")
+    evidence_tier_badge: str = Field("Tier B: Source-backed", description="User-facing badge label")
+    conflicts_detected: List[Dict[str, Any]] = Field(default_factory=list, description="Any conflicting chemical/cultural recommendations logged for agronomist review")
+    differential_diagnoses: List[str] = Field(default_factory=list, description="Differential diagnoses when symptom etiology is ambiguous")
+    clarifying_questions: List[str] = Field(default_factory=list, description="Targeted scouting questions when confidence is low or disorder is ambiguous")

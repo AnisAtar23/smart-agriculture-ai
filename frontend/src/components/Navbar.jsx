@@ -38,8 +38,8 @@ export const Navbar = () => {
 
   const navLinks = [
     { id: 'home', label: 'Home' },
-    { id: 'modules', label: 'Modules' },
     { id: 'diagnosis', label: 'Diagnose' },
+    { id: 'mandi', label: 'Mandi Prices' },
     { id: 'coverage', label: 'Coverage' },
     { id: 'marketplace', label: 'Marketplace' },
     { id: 'knowledge', label: 'Knowledge' },

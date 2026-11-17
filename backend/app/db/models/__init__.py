@@ -8,6 +8,14 @@ from app.db.models.order import Order, OrderItem
 from app.db.models.consultation import ConsultationRequest, ConsultationMessage
 from app.db.models.insight import FarmerInsight
 from app.db.models.review_queue import ReviewQueueItem
+from app.db.models.treatment_knowledge import (
+    Source,
+    Problem,
+    ManagementItem,
+    ChemicalRegistryRow,
+    Threshold,
+)
+from app.db.models.mandi_price import MandiPrice
 
 __all__ = [
     "User",
@@ -25,4 +33,10 @@ __all__ = [
     "ConsultationMessage",
     "FarmerInsight",
     "ReviewQueueItem",
+    "Source",
+    "Problem",
+    "ManagementItem",
+    "ChemicalRegistryRow",
+    "Threshold",
+    "MandiPrice",
 ]

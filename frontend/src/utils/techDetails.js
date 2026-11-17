@@ -101,3 +101,4 @@ export const getTechDetailsForCrop = (cropName) => {
   if (c.includes('sugar')) return TECH_DICTIONARY.models.stage2_sugarcane;
   return TECH_DICTIONARY.models.stage1;
 };
+

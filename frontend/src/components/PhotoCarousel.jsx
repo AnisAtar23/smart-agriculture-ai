@@ -12,7 +12,7 @@ export const PhotoCarousel = ({
       crop: 'Tomato',
       scientific: 'Solanum lycopersicum',
       diseases: 'Early Blight, Late Blight, Bacterial Spot',
-      image: 'https://images.unsplash.com/photo-1592417817098-8f3d6910985c?auto=format&fit=crop&w=600&q=80',
+      image: 'https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=600&q=80',
     },
     {
       crop: 'Potato',

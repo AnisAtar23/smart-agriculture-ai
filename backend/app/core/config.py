@@ -67,6 +67,11 @@ class Settings(BaseSettings):
     GROQ_MODEL: str = "openai/gpt-oss-120b"
     WEATHER_API_KEY: str = ""
 
+    # Open Government Data & Mandi API Settings
+    DATA_GOV_IN_API_KEY: str = ""
+    RAPIDAPI_KEY: str = ""
+    RAPIDAPI_HOST: str = ""
+
 
     # ML Model Checkpoint Paths
     MODELS_DIR: str = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../models"))

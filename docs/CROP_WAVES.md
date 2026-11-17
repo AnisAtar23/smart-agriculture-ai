@@ -107,3 +107,4 @@ $$\begin{array}{l|r|r|r}
 \end{array}$$
 
 *Note*: The cumulative 244.2 lakh hectares accounts for multiple cropping (Kharif + Rabi + Summer) across Maharashtra's 173.4 lakh hectares of Net Sown Area.
+

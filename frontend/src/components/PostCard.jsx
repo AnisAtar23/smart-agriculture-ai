@@ -11,7 +11,7 @@ export const PostCard = ({
   title = 'Managing Alternaria solani with Bio-Control Formulations',
   readTime = '4 min read',
   evidence = 'Grade A Field Trial',
-  imageUrl = 'https://images.unsplash.com/photo-1592417817098-8f3d6910985c?auto=format&fit=crop&w=600&q=80',
+  imageUrl = 'https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=600&q=80',
   onClick,
 }) => {
   return (
