@@ -76,8 +76,7 @@ def test_legitimate_leaf_accepted_by_gate():
     assert gate_eval["decision"] == "accept"
 
 
-@pytest.mark.anyio
-async def test_treatment_endpoint_safety_rejects_non_plant():
+def test_treatment_endpoint_safety_rejects_non_plant():
     """Verify /treatment/plan strictly refuses to generate plans for non-plant/rejected photos."""
     from app.api.routes.treatment import generate_treatment_plan
 
@@ -91,7 +90,11 @@ async def test_treatment_endpoint_safety_rejects_non_plant():
     )
 
     with pytest.raises(HTTPException) as exc_info:
-        await generate_treatment_plan(bad_request)
+        loop = asyncio.new_event_loop()
+        try:
+            loop.run_until_complete(generate_treatment_plan(bad_request))
+        finally:
+            loop.close()
 
     assert exc_info.value.status_code == 400
     assert "cannot be generated for non-plant" in exc_info.value.detail.lower()

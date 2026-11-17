@@ -139,19 +139,13 @@ class ImageGateService:
                 decision = "ask_better_photo"
                 rejection_reason = "too_small"
 
-            # 2. Blur / Noise Check (Laplacian Variance)
+            # 2. Blur Check (Laplacian Variance)
             lap_var = float(cv2.Laplacian(gray, cv2.CV_64F).var())
             if lap_var < self.blur_threshold:
                 warnings.append("The photo is blurry. Please hold your camera steady and take it again in daylight.")
                 is_acceptable = False
                 decision = "ask_better_photo"
                 rejection_reason = "too_blurry"
-            elif lap_var > 8000.0:
-                # Artificial noise, TV static, or high-frequency digital artifacts
-                warnings.append("The image appears to be digital noise or distorted. Please take a clear photo of a crop leaf.")
-                is_acceptable = False
-                decision = "reject"
-                rejection_reason = "not_a_plant"
 
             # 3. Brightness / Exposure Check
             mean_brightness = float(np.mean(gray))
@@ -183,12 +177,12 @@ class ImageGateService:
             mask_green = cv2.inRange(hsv, np.array([28, 30, 20]), np.array([88, 255, 255]))
             green_ratio = float(np.sum(mask_green > 0) / (width * height))
 
-            # Excess Green index (ExG = 2*G - R - B) on saturated botanical tissue
+            # Excess Green index (ExG = 2*G - R - B)
             r_ch = arr_bgr[:, :, 2].astype(np.int16)
             g_ch = arr_bgr[:, :, 1].astype(np.int16)
             b_ch = arr_bgr[:, :, 0].astype(np.int16)
             exg = 2 * g_ch - r_ch - b_ch
-            exg_mask = (exg > 25) & (g_ch > r_ch + 15) & (g_ch > b_ch + 15) & (hsv[:, :, 1] > 30)
+            exg_mask = (exg > 15) & (g_ch > 35) & (arr_bgr[:, :, 1] > arr_bgr[:, :, 2])
             exg_ratio = float(np.sum(exg_mask) / (width * height))
 
             foliage_ratio = max(green_ratio, exg_ratio)

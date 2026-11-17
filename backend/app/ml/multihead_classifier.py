@@ -296,8 +296,7 @@ class MultiHeadClassifier:
                 im_rgb = image.convert("RGB").resize((224, 224))
                 arr = np.array(im_rgb, dtype=np.float32) / 255.0
                 r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
-                # Genuine foliar excess green ratio
-                foliar_ratio = float(np.mean((2.0 * g - r - b > 0.10) & (g > 0.15)))
+                foliar_ratio = float(np.mean(2.0 * g - r - b > -0.05))
 
                 # Check for prominent longitudinal midrib characteristic of Sugarcane only on foliar tissue
                 if foliar_ratio > 0.20:
