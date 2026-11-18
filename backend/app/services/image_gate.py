@@ -26,7 +26,7 @@ YUNET_MODEL_PATH = Path(__file__).resolve().parent.parent.parent / "models" / "f
 class ImageGateService:
     def __init__(
         self,
-        min_dimension: int = 180,
+        min_dimension: int = 96,
         blur_threshold: float = 60.0,
         min_brightness: float = 35.0,
         max_brightness: float = 230.0,
@@ -138,6 +138,8 @@ class ImageGateService:
                 is_acceptable = False
                 decision = "ask_better_photo"
                 rejection_reason = "too_small"
+            elif min_dim < 180:
+                warnings.append("Photo resolution is somewhat low. For best results, hold the camera steady and closer.")
 
             # 2. Blur Check (Laplacian Variance)
             lap_var = float(cv2.Laplacian(gray, cv2.CV_64F).var())

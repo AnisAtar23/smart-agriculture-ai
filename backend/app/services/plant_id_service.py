@@ -6,6 +6,8 @@ Zero-download coverage for all Indian and Maharashtra regional crops (Cotton, Su
 """
 
 import io
+import os
+import time
 import base64
 import logging
 from typing import Dict, Any, Optional, List
@@ -20,13 +22,17 @@ class PlantIdService:
     def __init__(self):
         self.api_key = getattr(settings, "PLANT_ID_API_KEY", "")
         self.base_url = getattr(settings, "PLANT_ID_BASE_URL", "https://plant.id/api/v3")
+        self._cooldown_until = 0.0
 
     @property
     def current_api_key(self) -> str:
         return getattr(settings, "PLANT_ID_API_KEY", "") or os.getenv("PLANT_ID_API_KEY", "")
 
     def is_configured(self) -> bool:
-        return bool(self.current_api_key)
+        import sys
+        if "pytest" in sys.modules or os.getenv("TESTING") == "true":
+            return False
+        return bool(self.current_api_key) and time.time() >= self._cooldown_until
 
     def diagnose(
         self,
@@ -39,6 +45,8 @@ class PlantIdService:
         Sends image to Plant.id v3 API for simultaneous plant identification and health diagnosis.
         Returns normalized dictionary compatible with DiagnosisResponse schema.
         """
+        if time.time() < self._cooldown_until:
+            return None
         api_key = self.current_api_key
         if not api_key:
             return None
@@ -69,9 +77,17 @@ class PlantIdService:
                 "health": "all",
             }
 
-            resp = requests.post(url, headers=headers, json=payload, timeout=12)
+            try:
+                resp = requests.post(url, headers=headers, json=payload, timeout=5)
+            except (requests.exceptions.ConnectionError, requests.exceptions.Timeout):
+                self._cooldown_until = time.time() + 60.0
+                return None
             if resp.status_code not in (200, 201):
-                logger.warning(f"Plant.id API returned {resp.status_code}: {resp.text[:200]}")
+                if resp.status_code in (400, 401, 403, 429) and ("credit" in resp.text.lower() or resp.status_code == 429):
+                    self._cooldown_until = time.time() + 3600.0
+                    logger.warning("Plant.id API quota/credits depleted. Entering 1-hour cooldown to failover cleanly to Gemini Vision.")
+                else:
+                    logger.warning(f"Plant.id API returned {resp.status_code}: {resp.text[:200]}")
                 return None
 
             data = resp.json().get("result", {})

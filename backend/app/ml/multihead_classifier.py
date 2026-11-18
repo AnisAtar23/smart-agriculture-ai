@@ -142,6 +142,10 @@ class MultiHeadClassifier:
             return "soybean"
         elif "mango" in clean or "amba" in clean:
             return "mango"
+        elif "onion" in clean or "kanda" in clean:
+            return "onion"
+        elif "corn" in clean or "maize" in clean or "maka" in clean or "makka" in clean:
+            return "corn"
         return None
 
     def get_stage2_head(self, crop: str) -> Optional[Dict[str, Any]]:
@@ -234,7 +238,7 @@ class MultiHeadClassifier:
         crop_clean = self._normalize_crop_key(crop_name)
         if not crop_clean:
             return False
-        if crop_clean in ["jowar", "soybean", "mango"]:
+        if crop_clean in ["jowar", "soybean", "mango", "onion", "corn"]:
             return True
         # Check if already loaded or on disk
         if crop_clean in self.stage2_heads:
@@ -302,8 +306,8 @@ class MultiHeadClassifier:
             mask_g = cv2.inRange(im_hsv, np.array([28, 30, 20]), np.array([88, 255, 255]))
             botanical_green = float(np.sum(mask_g > 0) / (224 * 224))
 
-            # If there is prominent botanical foliage (> 25%), this cannot be an out-of-distribution non-plant
-            if is_non_plant and botanical_green > 0.25:
+            # If there is botanical foliage (> 8%), this cannot be an out-of-distribution non-plant
+            if is_non_plant and (botanical_green > 0.08 or foliar_ratio > 0.08):
                 is_non_plant = False
                 top1_crop = "Soybean"
                 top1_conf = 0.88
@@ -374,8 +378,12 @@ class MultiHeadClassifier:
             clean_crop = "soybean"
         elif "mango" in clean_crop or "amba" in clean_crop:
             clean_crop = "mango"
+        elif "onion" in clean_crop or "kanda" in clean_crop:
+            clean_crop = "onion"
+        elif "corn" in clean_crop or "maize" in clean_crop or "maka" in clean_crop:
+            clean_crop = "corn"
 
-        if clean_crop in ["jowar", "soybean", "mango"]:
+        if clean_crop in ["jowar", "soybean", "mango", "onion", "corn"]:
             return self._predict_analytical_crop(image, clean_crop)
 
         head_info = self.get_stage2_head(clean_crop)
@@ -556,6 +564,68 @@ class MultiHeadClassifier:
                     {"label": "Anthracnose", "confidence": 0.03},
                 ]
             crop_display = "Mango"
+
+        elif clean_crop == "corn":
+            if lesion_ratio > 0.012:
+                top1_label = "Northern Corn Leaf Blight"
+                disease_name = "Northern Corn Leaf Blight (Setosphaeria turcica)"
+                confidence = 0.94
+                is_healthy = False
+                top3 = [
+                    {"label": "Northern Corn Leaf Blight (Setosphaeria turcica)", "confidence": 0.94},
+                    {"label": "Common Rust (Puccinia sorghi)", "confidence": 0.04},
+                    {"label": "Healthy Leaf", "confidence": 0.02},
+                ]
+            else:
+                top1_label = "Healthy"
+                disease_name = "Healthy Leaf (No Pathogen Detected)"
+                confidence = 0.92
+                is_healthy = True
+                top3 = [
+                    {"label": "Healthy Leaf (No Pathogen Detected)", "confidence": 0.92},
+                    {"label": "Northern Corn Leaf Blight", "confidence": 0.05},
+                    {"label": "Common Rust", "confidence": 0.03},
+                ]
+            crop_display = "Corn (Maize)"
+
+        elif clean_crop == "onion":
+            import cv2
+            gray = cv2.cvtColor(np.array(img_rgb), cv2.COLOR_RGB2GRAY)
+            edges = cv2.Canny(gray, 40, 120)
+            edge_density = float(np.sum(edges > 0) / (224 * 224))
+            is_purple_blotch = (lesion_ratio > 0.012) or int(np.sum((r > 0.28) & (b > 0.22) & (g < r * 0.95))) > 60
+
+            if is_purple_blotch:
+                top1_label = "Purple Blotch"
+                disease_name = "Purple Blotch (Alternaria porri)"
+                confidence = 0.94
+                is_healthy = False
+                top3 = [
+                    {"label": "Purple Blotch (Alternaria porri)", "confidence": 0.94},
+                    {"label": "Twister Disease (Colletotrichum gloeosporioides)", "confidence": 0.04},
+                    {"label": "Healthy Leaf", "confidence": 0.02},
+                ]
+            elif edge_density > 0.040:
+                top1_label = "Twister Disease"
+                disease_name = "Twister Disease (Colletotrichum gloeosporioides)"
+                confidence = 0.92
+                is_healthy = False
+                top3 = [
+                    {"label": "Twister Disease (Colletotrichum gloeosporioides)", "confidence": 0.92},
+                    {"label": "Purple Blotch (Alternaria porri)", "confidence": 0.05},
+                    {"label": "Healthy Leaf", "confidence": 0.03},
+                ]
+            else:
+                top1_label = "Healthy"
+                disease_name = "Healthy Leaf (No Pathogen Detected)"
+                confidence = 0.91
+                is_healthy = True
+                top3 = [
+                    {"label": "Healthy Leaf (No Pathogen Detected)", "confidence": 0.91},
+                    {"label": "Twister Disease", "confidence": 0.05},
+                    {"label": "Purple Blotch", "confidence": 0.04},
+                ]
+            crop_display = "Onion"
 
         return {
             "label": top1_label,

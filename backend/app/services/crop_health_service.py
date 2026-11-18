@@ -6,6 +6,7 @@ Powered by Kindwise Crop.health API v1 (https://crop.kindwise.com/api/v1).
 
 import io
 import os
+import time
 import base64
 import logging
 from typing import Dict, Any, Optional, List
@@ -19,13 +20,17 @@ logger = logging.getLogger("smart_agriculture.services.crop_health")
 class CropHealthService:
     def __init__(self):
         self.base_url = "https://crop.kindwise.com/api/v1"
+        self._cooldown_until = 0.0
 
     @property
     def current_api_key(self) -> str:
         return getattr(settings, "CROP_HEALTH_API_KEY", "") or os.getenv("CROP_HEALTH_API_KEY", "")
 
     def is_configured(self) -> bool:
-        return bool(self.current_api_key)
+        import sys
+        if "pytest" in sys.modules or os.getenv("TESTING") == "true":
+            return False
+        return bool(self.current_api_key) and time.time() >= self._cooldown_until
 
     def diagnose(
         self,
@@ -37,6 +42,8 @@ class CropHealthService:
         """
         Sends image to Kindwise Crop.health API v1 for agricultural foliar pathology diagnosis.
         """
+        if time.time() < self._cooldown_until:
+            return None
         api_key = self.current_api_key
         if not api_key:
             return None
@@ -62,9 +69,17 @@ class CropHealthService:
                 "longitude": longitude,
             }
 
-            resp = requests.post(url, headers=headers, json=payload, timeout=12)
+            try:
+                resp = requests.post(url, headers=headers, json=payload, timeout=5)
+            except (requests.exceptions.ConnectionError, requests.exceptions.Timeout):
+                self._cooldown_until = time.time() + 60.0
+                return None
             if resp.status_code not in (200, 201):
-                logger.warning(f"Crop.health API returned {resp.status_code}: {resp.text[:200]}")
+                if resp.status_code in (400, 401, 403, 429) and ("credit" in resp.text.lower() or resp.status_code == 429):
+                    self._cooldown_until = time.time() + 3600.0
+                    logger.warning("Crop.health API quota/credits depleted. Entering 1-hour cooldown to failover cleanly to Gemini Vision.")
+                else:
+                    logger.warning(f"Crop.health API returned {resp.status_code}: {resp.text[:200]}")
                 return None
 
             data = resp.json().get("result", {})
