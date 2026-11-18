@@ -66,9 +66,10 @@ export function useHomeLiveStrip(savedDistrict = "Kolhapur", savedState = "Mahar
           sort_by: "arrival_date",
           order: "desc",
         });
-        if (isMounted && res && res.records && res.records.length > 0) {
-          setMandiPrices(res.records.slice(0, 4));
-          setMandiDate(res.records[0].arrival_date || res.latest_arrival_date || "");
+        const items = res?.items || res?.records || [];
+        if (isMounted && items.length > 0) {
+          setMandiPrices(items.slice(0, 4));
+          setMandiDate(items[0].arrival_date || res?.latest_arrival_date || "");
         } else if (isMounted) {
           setMandiPrices(null);
         }

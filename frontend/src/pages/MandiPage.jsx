@@ -7,7 +7,7 @@ import {
   fetchMandiTrend,
   triggerMandiSync,
 } from '../api';
-import { CROP_COMMODITY_MAP, getLocalizedCropName } from '../utils/cropCommodityMap';
+import { CROP_COMMODITY_MAP, getLocalizedCropName, getMandiCommodityForCrop } from '../utils/cropCommodityMap';
 import { TechDetail } from '../components/TechDetail';
 import {
   TrendingUp,
@@ -40,11 +40,23 @@ export const MandiPage = () => {
     showToast,
   } = useApp();
 
+  // Check URL params for deep-link / direct refresh
+  const getInitialParam = (key, fallback = '') => {
+    if (typeof window !== 'undefined') {
+      const p = new URLSearchParams(window.location.search).get(key);
+      if (p) return p;
+    }
+    return fallback;
+  };
+
   // Filters state
-  const [selectedState, setSelectedState] = useState(farmerState || 'Maharashtra');
-  const [selectedDistrict, setSelectedDistrict] = useState(farmerDistrict || '');
-  const [selectedMarket, setSelectedMarket] = useState('');
-  const [selectedCommodity, setSelectedCommodity] = useState(mandiTargetCommodity || '');
+  const [selectedState, setSelectedState] = useState(() => getInitialParam('state', farmerState || 'Maharashtra'));
+  const [selectedDistrict, setSelectedDistrict] = useState(() => getInitialParam('district', farmerDistrict || ''));
+  const [selectedMarket, setSelectedMarket] = useState(() => getInitialParam('market', ''));
+  const [selectedCommodity, setSelectedCommodity] = useState(() => {
+    const raw = mandiTargetCommodity || getInitialParam('commodity', '');
+    return raw ? (getMandiCommodityForCrop(raw) || raw) : '';
+  });
   const [selectedVariety, setSelectedVariety] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDate, setSelectedDate] = useState('');
@@ -73,7 +85,8 @@ export const MandiPage = () => {
   // Sync if target commodity changed from another page
   useEffect(() => {
     if (mandiTargetCommodity) {
-      setSelectedCommodity(mandiTargetCommodity);
+      const resolved = getMandiCommodityForCrop(mandiTargetCommodity) || mandiTargetCommodity;
+      setSelectedCommodity(resolved);
     }
   }, [mandiTargetCommodity]);
 
@@ -153,7 +166,12 @@ export const MandiPage = () => {
       if (searchQuery.trim()) params.search = searchQuery.trim();
 
       const data = await fetchMandiPrices(params);
-      setPricesData(data);
+      const items = data?.items || data?.records || [];
+      setPricesData({
+        ...data,
+        items,
+        total: data?.total ?? items.length,
+      });
     } catch (err) {
       console.error('Failed to load Mandi prices:', err);
       setErrorMessage(
