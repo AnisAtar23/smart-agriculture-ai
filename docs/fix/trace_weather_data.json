@@ -1,0 +1,226 @@
+{
+  "location_outputs": [
+    {
+      "location": "Pune",
+      "coordinates": [
+        18.5204,
+        73.8567
+      ],
+      "source": "NASA POWER Agroclimatological Baseline",
+      "temp_c": 26.8,
+      "rh_pct": 82.5,
+      "rain_prob_pct": 40.0,
+      "wind_kmh": 11.2,
+      "disease_score": 0.96,
+      "disease_level": "High",
+      "is_safe_to_spray": false,
+      "spray_reason": "High precipitation risk (40% in next 24h). Foliar chemicals or bio-agents will wash off before systemic absorption, causing chemical wastage and soil/groundwater runoff.",
+      "recommended_window": "Postpone foliar spraying until rain threat subsides and foliage is dry.",
+      "derived_impact": "High disease favorable microclimate detected; recommended urgent prophylactic protection and heightened field scouting. SPRAY POSTPONED: High precipitation risk (40% in next 24h). Foliar chemicals or bio-agents will wash off before systemic absorption, causing chemical wastage and soil/groundwater runoff."
+    },
+    {
+      "location": "Nashik",
+      "coordinates": [
+        19.9975,
+        73.7898
+      ],
+      "source": "NASA POWER Agroclimatological Baseline",
+      "temp_c": 26.8,
+      "rh_pct": 82.5,
+      "rain_prob_pct": 40.0,
+      "wind_kmh": 11.2,
+      "disease_score": 0.96,
+      "disease_level": "High",
+      "is_safe_to_spray": false,
+      "spray_reason": "High precipitation risk (40% in next 24h). Foliar chemicals or bio-agents will wash off before systemic absorption, causing chemical wastage and soil/groundwater runoff.",
+      "recommended_window": "Postpone foliar spraying until rain threat subsides and foliage is dry.",
+      "derived_impact": "High disease favorable microclimate detected; recommended urgent prophylactic protection and heightened field scouting. SPRAY POSTPONED: High precipitation risk (40% in next 24h). Foliar chemicals or bio-agents will wash off before systemic absorption, causing chemical wastage and soil/groundwater runoff."
+    },
+    {
+      "location": "Nagpur",
+      "coordinates": [
+        21.1458,
+        79.0882
+      ],
+      "source": "NASA POWER Agroclimatological Baseline",
+      "temp_c": 26.8,
+      "rh_pct": 82.5,
+      "rain_prob_pct": 40.0,
+      "wind_kmh": 11.2,
+      "disease_score": 0.96,
+      "disease_level": "High",
+      "is_safe_to_spray": false,
+      "spray_reason": "High precipitation risk (40% in next 24h). Foliar chemicals or bio-agents will wash off before systemic absorption, causing chemical wastage and soil/groundwater runoff.",
+      "recommended_window": "Postpone foliar spraying until rain threat subsides and foliage is dry.",
+      "derived_impact": "High disease favorable microclimate detected; recommended urgent prophylactic protection and heightened field scouting. SPRAY POSTPONED: High precipitation risk (40% in next 24h). Foliar chemicals or bio-agents will wash off before systemic absorption, causing chemical wastage and soil/groundwater runoff."
+    },
+    {
+      "location": "Latur",
+      "coordinates": [
+        18.4088,
+        76.5604
+      ],
+      "source": "NASA POWER Agroclimatological Baseline",
+      "temp_c": 26.8,
+      "rh_pct": 82.5,
+      "rain_prob_pct": 40.0,
+      "wind_kmh": 11.2,
+      "disease_score": 0.96,
+      "disease_level": "High",
+      "is_safe_to_spray": false,
+      "spray_reason": "High precipitation risk (40% in next 24h). Foliar chemicals or bio-agents will wash off before systemic absorption, causing chemical wastage and soil/groundwater runoff.",
+      "recommended_window": "Postpone foliar spraying until rain threat subsides and foliage is dry.",
+      "derived_impact": "High disease favorable microclimate detected; recommended urgent prophylactic protection and heightened field scouting. SPRAY POSTPONED: High precipitation risk (40% in next 24h). Foliar chemicals or bio-agents will wash off before systemic absorption, causing chemical wastage and soil/groundwater runoff."
+    },
+    {
+      "location": "Chhatrapati Sambhajinagar",
+      "coordinates": [
+        19.8762,
+        75.3433
+      ],
+      "source": "NASA POWER Agroclimatological Baseline",
+      "temp_c": 26.8,
+      "rh_pct": 82.5,
+      "rain_prob_pct": 40.0,
+      "wind_kmh": 11.2,
+      "disease_score": 0.96,
+      "disease_level": "High",
+      "is_safe_to_spray": false,
+      "spray_reason": "High precipitation risk (40% in next 24h). Foliar chemicals or bio-agents will wash off before systemic absorption, causing chemical wastage and soil/groundwater runoff.",
+      "recommended_window": "Postpone foliar spraying until rain threat subsides and foliage is dry.",
+      "derived_impact": "High disease favorable microclimate detected; recommended urgent prophylactic protection and heightened field scouting. SPRAY POSTPONED: High precipitation risk (40% in next 24h). Foliar chemicals or bio-agents will wash off before systemic absorption, causing chemical wastage and soil/groundwater runoff."
+    },
+    {
+      "location": "Kolhapur",
+      "coordinates": [
+        16.705,
+        74.2433
+      ],
+      "source": "NASA POWER Agroclimatological Baseline",
+      "temp_c": 26.8,
+      "rh_pct": 82.5,
+      "rain_prob_pct": 40.0,
+      "wind_kmh": 11.2,
+      "disease_score": 0.96,
+      "disease_level": "High",
+      "is_safe_to_spray": false,
+      "spray_reason": "High precipitation risk (40% in next 24h). Foliar chemicals or bio-agents will wash off before systemic absorption, causing chemical wastage and soil/groundwater runoff.",
+      "recommended_window": "Postpone foliar spraying until rain threat subsides and foliage is dry.",
+      "derived_impact": "High disease favorable microclimate detected; recommended urgent prophylactic protection and heightened field scouting. SPRAY POSTPONED: High precipitation risk (40% in next 24h). Foliar chemicals or bio-agents will wash off before systemic absorption, causing chemical wastage and soil/groundwater runoff."
+    }
+  ],
+  "fixture_outputs": [
+    {
+      "fixture": "Dry & Calm",
+      "crop": "Tomato",
+      "disease": "Early Blight (Alternaria solani)",
+      "temp_c": 26.0,
+      "rh_pct": 55.0,
+      "rain_prob": 5.0,
+      "wind_kmh": 6.0,
+      "disease_favorable_score": 0.73,
+      "disease_level": "Moderate",
+      "favorable_reasons": [
+        "Warm daytime temperature (26.0\u00b0C) accelerates fungal Alternaria conidial sporulation."
+      ],
+      "is_safe_to_spray": true,
+      "spray_reason": "Favorable meteorological window: Rain probability is low (5%) and wind speed is gentle (6.0 km/h), allowing excellent droplet deposition without drift or wash-off.",
+      "recommended_window": "Tomorrow morning 6:30 AM - 9:00 AM (or late afternoon 4:30 PM - 6:30 PM). Avoid spraying between 11:00 AM and 3:00 PM to prevent thermal chemical evaporation and foliar scorch.",
+      "derived_impact": "Moderate disease risk; advisory recommends monitoring and timely sanitary cultural measures. SPRAY WINDOW OPEN: Tomorrow morning 6:30 AM - 9:00 AM (or late afternoon 4:30 PM - 6:30 PM). Avoid spraying between 11:00 AM and 3:00 PM to prevent thermal chemical evaporation and foliar scorch."
+    },
+    {
+      "fixture": "Heavy Rain Threat",
+      "crop": "Potato",
+      "disease": "Late Blight (Phytophthora infestans)",
+      "temp_c": 22.0,
+      "rh_pct": 92.0,
+      "rain_prob": 75.0,
+      "wind_kmh": 12.0,
+      "disease_favorable_score": 1.0,
+      "disease_level": "High",
+      "favorable_reasons": [
+        "Elevated relative humidity (95%) provides free moisture essential for zoospore germination.",
+        "Ambient temperature (22.0\u00b0C) is in the optimal range for rapid Late Blight lesion expansion."
+      ],
+      "is_safe_to_spray": false,
+      "spray_reason": "High precipitation risk (75% in next 24h). Foliar chemicals or bio-agents will wash off before systemic absorption, causing chemical wastage and soil/groundwater runoff.",
+      "recommended_window": "Postpone foliar spraying until rain threat subsides and foliage is dry.",
+      "derived_impact": "High disease favorable microclimate detected; recommended urgent prophylactic protection and heightened field scouting. SPRAY POSTPONED: High precipitation risk (75% in next 24h). Foliar chemicals or bio-agents will wash off before systemic absorption, causing chemical wastage and soil/groundwater runoff."
+    },
+    {
+      "fixture": "High Wind Drift Hazard",
+      "crop": "Cotton",
+      "disease": "Bacterial Blight (Xanthomonas)",
+      "temp_c": 29.0,
+      "rh_pct": 48.0,
+      "rain_prob": 10.0,
+      "wind_kmh": 24.0,
+      "disease_favorable_score": 0.65,
+      "disease_level": "Moderate",
+      "favorable_reasons": [],
+      "is_safe_to_spray": false,
+      "spray_reason": "Elevated wind velocity (24.0 km/h exceeds 15 km/h safety threshold). Causes severe chemical drift to neighboring non-target crops, pollinators, and operators.",
+      "recommended_window": "Spray during calm morning hours (6:30 AM - 9:00 AM) when wind is < 8 km/h.",
+      "derived_impact": "Moderate disease risk; advisory recommends monitoring and timely sanitary cultural measures. SPRAY POSTPONED: Elevated wind velocity (24.0 km/h exceeds 15 km/h safety threshold). Causes severe chemical drift to neighboring non-target crops, pollinators, and operators."
+    },
+    {
+      "fixture": "Extreme Heat & Arid",
+      "crop": "Sugarcane",
+      "disease": "Red Rot (Colletotrichum falcatum)",
+      "temp_c": 38.5,
+      "rh_pct": 32.0,
+      "rain_prob": 0.0,
+      "wind_kmh": 9.0,
+      "disease_favorable_score": 0.4,
+      "disease_level": "Low",
+      "favorable_reasons": [],
+      "is_safe_to_spray": true,
+      "spray_reason": "Favorable meteorological window: Rain probability is low (0%) and wind speed is gentle (9.0 km/h), allowing excellent droplet deposition without drift or wash-off.",
+      "recommended_window": "Tomorrow morning 6:30 AM - 9:00 AM (or late afternoon 4:30 PM - 6:30 PM). Avoid spraying between 11:00 AM and 3:00 PM to prevent thermal chemical evaporation and foliar scorch.",
+      "derived_impact": "Foliar infection pressure is currently low due to unfavorable microclimate. SPRAY WINDOW OPEN: Tomorrow morning 6:30 AM - 9:00 AM (or late afternoon 4:30 PM - 6:30 PM). Avoid spraying between 11:00 AM and 3:00 PM to prevent thermal chemical evaporation and foliar scorch."
+    },
+    {
+      "fixture": "High Humidity Disease Favorable",
+      "crop": "Potato",
+      "disease": "Late Blight (Phytophthora infestans)",
+      "temp_c": 18.0,
+      "rh_pct": 88.0,
+      "rain_prob": 60.0,
+      "wind_kmh": 8.0,
+      "disease_favorable_score": 1.0,
+      "disease_level": "High",
+      "favorable_reasons": [
+        "Elevated relative humidity (90%) provides free moisture essential for zoospore germination.",
+        "Ambient temperature (18.0\u00b0C) is in the optimal range for rapid Late Blight lesion expansion."
+      ],
+      "is_safe_to_spray": false,
+      "spray_reason": "High precipitation risk (60% in next 24h). Foliar chemicals or bio-agents will wash off before systemic absorption, causing chemical wastage and soil/groundwater runoff.",
+      "recommended_window": "Postpone foliar spraying until rain threat subsides and foliage is dry.",
+      "derived_impact": "High disease favorable microclimate detected; recommended urgent prophylactic protection and heightened field scouting. SPRAY POSTPONED: High precipitation risk (60% in next 24h). Foliar chemicals or bio-agents will wash off before systemic absorption, causing chemical wastage and soil/groundwater runoff."
+    },
+    {
+      "fixture": "Cold Night with Low Wind",
+      "crop": "Pepper",
+      "disease": "Bacterial Spot",
+      "temp_c": 11.0,
+      "rh_pct": 70.0,
+      "rain_prob": 10.0,
+      "wind_kmh": 4.0,
+      "disease_favorable_score": 0.35,
+      "disease_level": "Low",
+      "favorable_reasons": [],
+      "is_safe_to_spray": true,
+      "spray_reason": "Favorable meteorological window: Rain probability is low (10%) and wind speed is gentle (4.0 km/h), allowing excellent droplet deposition without drift or wash-off.",
+      "recommended_window": "Tomorrow morning 6:30 AM - 9:00 AM (or late afternoon 4:30 PM - 6:30 PM). Avoid spraying between 11:00 AM and 3:00 PM to prevent thermal chemical evaporation and foliar scorch.",
+      "derived_impact": "Foliar infection pressure is currently low due to unfavorable microclimate. SPRAY WINDOW OPEN: Tomorrow morning 6:30 AM - 9:00 AM (or late afternoon 4:30 PM - 6:30 PM). Avoid spraying between 11:00 AM and 3:00 PM to prevent thermal chemical evaporation and foliar scorch."
+    }
+  ],
+  "findings": {
+    "why_advice_is_identical": [
+      "1. If client does not send coordinates, WeatherService hardcodes DEFAULT_LAT=19.0948, DEFAULT_LON=74.7480 (backend/app/services/weather_service.py:26-27).",
+      "2. When spray conditions are safe (wind <= 15 km/h, rain_prob < 40%), lines 356-359 return the exact same static template: 'Tomorrow morning 6:30 AM - 9:00 AM (or late afternoon 4:30 PM - 6:30 PM)...' regardless of location, crop, or season.",
+      "3. In ai_treatment_service.py:297-316, _derive_weather_impact is a 4-branch if/else concatenator picking from 3 rigid pre-canned sentences.",
+      "4. No hour-by-hour timeline, dew-point gap, leaf wetness duration, or ET0 irrigation demand is computed or presented to the farmer."
+    ]
+  }
+}

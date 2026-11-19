@@ -1,0 +1,1933 @@
+{
+  "leaf_results": [
+    {
+      "id": 1,
+      "type": "leaf",
+      "ground_truth_crop": "Tomato",
+      "file": "00bce074-967b-4d50-967a-31fdaa35e688___RS_HL 0223_flipTB.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.5219,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Sugarcane",
+      "crop_id_confidence": 0.92,
+      "top3_crops": [
+        {
+          "label": "Sugarcane",
+          "confidence": 0.92
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.7513
+        },
+        {
+          "label": "Potato",
+          "confidence": 0.1859
+        }
+      ],
+      "disease_head_predicted": "Red Rust (Puccinia melanocephala)",
+      "disease_head_raw_label": "Sugarcane_RedRust",
+      "disease_head_confidence": 0.4092,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [
+        {
+          "label": "Sugarcane_RedRust",
+          "confidence": 0.4092
+        },
+        {
+          "label": "Sugarcane_Healthy",
+          "confidence": 0.3475
+        },
+        {
+          "label": "Sugarcane_RedRot",
+          "confidence": 0.2433
+        }
+      ],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Stage 2 Head falsely identified disease 'Red Rust (Puccinia melanocephala)' (0.41)"
+    },
+    {
+      "id": 2,
+      "type": "leaf",
+      "ground_truth_crop": "Tomato",
+      "file": "014b5e19-7917-4d76-b632-b5dd31d999ec___RS_HL 9640.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.2928,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Sugarcane",
+      "crop_id_confidence": 0.92,
+      "top3_crops": [
+        {
+          "label": "Sugarcane",
+          "confidence": 0.92
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.903
+        },
+        {
+          "label": "Rice",
+          "confidence": 0.0103
+        }
+      ],
+      "disease_head_predicted": "Red Rot (Colletotrichum falcatum)",
+      "disease_head_raw_label": "Red Rot",
+      "disease_head_confidence": 0.95,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [
+        {
+          "label": "Red Rot (Colletotrichum falcatum)",
+          "confidence": 0.95
+        },
+        {
+          "label": "Healthy Leaf",
+          "confidence": 0.05
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Stage 2 Head falsely identified disease 'Red Rot (Colletotrichum falcatum)' (0.95)"
+    },
+    {
+      "id": 3,
+      "type": "leaf",
+      "ground_truth_crop": "Tomato",
+      "file": "01f98912-9627-4ce0-8f0f-e451b7acbb6c___RS_HL 0509_flipTB.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.3859,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Sugarcane",
+      "crop_id_confidence": 0.92,
+      "top3_crops": [
+        {
+          "label": "Sugarcane",
+          "confidence": 0.92
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.9098
+        },
+        {
+          "label": "Corn",
+          "confidence": 0.0154
+        }
+      ],
+      "disease_head_predicted": "Red Rot (Colletotrichum falcatum)",
+      "disease_head_raw_label": "Red Rot",
+      "disease_head_confidence": 0.95,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [
+        {
+          "label": "Red Rot (Colletotrichum falcatum)",
+          "confidence": 0.95
+        },
+        {
+          "label": "Healthy Leaf",
+          "confidence": 0.05
+        }
+      ],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Stage 2 Head falsely identified disease 'Red Rot (Colletotrichum falcatum)' (0.95)"
+    },
+    {
+      "id": 4,
+      "type": "leaf",
+      "ground_truth_crop": "Potato",
+      "file": "00fc2ee5-729f-4757-8aeb-65c3355874f2___RS_HL 1864_180deg.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.5554,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Potato",
+      "crop_id_confidence": 0.9331,
+      "top3_crops": [
+        {
+          "label": "Potato",
+          "confidence": 0.9331
+        },
+        {
+          "label": "Orange",
+          "confidence": 0.0073
+        },
+        {
+          "label": "Banana",
+          "confidence": 0.0072
+        }
+      ],
+      "disease_head_predicted": "Healthy Leaf (No Pathogen Detected)",
+      "disease_head_raw_label": "Potato___healthy",
+      "disease_head_confidence": 0.9824,
+      "disease_head_is_healthy": true,
+      "top3_diseases": [
+        {
+          "label": "Potato___healthy",
+          "confidence": 0.9824
+        },
+        {
+          "label": "Potato___Early_blight",
+          "confidence": 0.0108
+        },
+        {
+          "label": "Potato___Late_blight",
+          "confidence": 0.0068
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "HEALTHY",
+      "where_it_goes_wrong": "None (Correct)"
+    },
+    {
+      "id": 5,
+      "type": "leaf",
+      "ground_truth_crop": "Potato",
+      "file": "00fc2ee5-729f-4757-8aeb-65c3355874f2___RS_HL 1864_flipLR.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.5554,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Potato",
+      "crop_id_confidence": 0.9434,
+      "top3_crops": [
+        {
+          "label": "Potato",
+          "confidence": 0.9434
+        },
+        {
+          "label": "Orange",
+          "confidence": 0.0063
+        },
+        {
+          "label": "Banana",
+          "confidence": 0.0063
+        }
+      ],
+      "disease_head_predicted": "Healthy Leaf (No Pathogen Detected)",
+      "disease_head_raw_label": "Potato___healthy",
+      "disease_head_confidence": 0.9857,
+      "disease_head_is_healthy": true,
+      "top3_diseases": [
+        {
+          "label": "Potato___healthy",
+          "confidence": 0.9857
+        },
+        {
+          "label": "Potato___Early_blight",
+          "confidence": 0.0093
+        },
+        {
+          "label": "Potato___Late_blight",
+          "confidence": 0.005
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "HEALTHY",
+      "where_it_goes_wrong": "None (Correct)"
+    },
+    {
+      "id": 6,
+      "type": "leaf",
+      "ground_truth_crop": "Potato",
+      "file": "00fc2ee5-729f-4757-8aeb-65c3355874f2___RS_HL 1864_new90degFlipTB.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.5544,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Potato",
+      "crop_id_confidence": 0.94,
+      "top3_crops": [
+        {
+          "label": "Potato",
+          "confidence": 0.94
+        },
+        {
+          "label": "Orange",
+          "confidence": 0.0068
+        },
+        {
+          "label": "non_plant_ood",
+          "confidence": 0.0066
+        }
+      ],
+      "disease_head_predicted": "Healthy Leaf (No Pathogen Detected)",
+      "disease_head_raw_label": "Potato___healthy",
+      "disease_head_confidence": 0.9752,
+      "disease_head_is_healthy": true,
+      "top3_diseases": [
+        {
+          "label": "Potato___healthy",
+          "confidence": 0.9752
+        },
+        {
+          "label": "Potato___Early_blight",
+          "confidence": 0.0128
+        },
+        {
+          "label": "Potato___Late_blight",
+          "confidence": 0.0119
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "HEALTHY",
+      "where_it_goes_wrong": "None (Correct)"
+    },
+    {
+      "id": 7,
+      "type": "leaf",
+      "ground_truth_crop": "Pepper",
+      "file": "00100ffa-095e-4881-aebf-61fe5af7226e___JR_HL 7886.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.5572,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Pepper",
+      "crop_id_confidence": 0.9228,
+      "top3_crops": [
+        {
+          "label": "Pepper",
+          "confidence": 0.9228
+        },
+        {
+          "label": "Orange",
+          "confidence": 0.0085
+        },
+        {
+          "label": "non_plant_ood",
+          "confidence": 0.0077
+        }
+      ],
+      "disease_head_predicted": "Healthy Leaf (No Pathogen Detected)",
+      "disease_head_raw_label": "Pepper__bell___healthy",
+      "disease_head_confidence": 0.9804,
+      "disease_head_is_healthy": true,
+      "top3_diseases": [
+        {
+          "label": "Pepper__bell___healthy",
+          "confidence": 0.9804
+        },
+        {
+          "label": "Pepper__bell___Bacterial_spot",
+          "confidence": 0.0196
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "HEALTHY",
+      "where_it_goes_wrong": "None (Correct)"
+    },
+    {
+      "id": 8,
+      "type": "leaf",
+      "ground_truth_crop": "Pepper",
+      "file": "002f87b7-e1a5-49e5-a422-bb423630ded5___JR_HL 8068.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.4933,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Pepper",
+      "crop_id_confidence": 0.9187,
+      "top3_crops": [
+        {
+          "label": "Pepper",
+          "confidence": 0.9187
+        },
+        {
+          "label": "non_plant_ood",
+          "confidence": 0.0081
+        },
+        {
+          "label": "Banana",
+          "confidence": 0.008
+        }
+      ],
+      "disease_head_predicted": "Healthy Leaf (No Pathogen Detected)",
+      "disease_head_raw_label": "Pepper__bell___healthy",
+      "disease_head_confidence": 0.9723,
+      "disease_head_is_healthy": true,
+      "top3_diseases": [
+        {
+          "label": "Pepper__bell___healthy",
+          "confidence": 0.9723
+        },
+        {
+          "label": "Pepper__bell___Bacterial_spot",
+          "confidence": 0.0277
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "HEALTHY",
+      "where_it_goes_wrong": "None (Correct)"
+    },
+    {
+      "id": 9,
+      "type": "leaf",
+      "ground_truth_crop": "Pepper",
+      "file": "002f87b7-e1a5-49e5-a422-bb423630ded5___JR_HL 8068_flipTB.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.4933,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Pepper",
+      "crop_id_confidence": 0.909,
+      "top3_crops": [
+        {
+          "label": "Pepper",
+          "confidence": 0.909
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.0102
+        },
+        {
+          "label": "non_plant_ood",
+          "confidence": 0.009
+        }
+      ],
+      "disease_head_predicted": "Healthy Leaf (No Pathogen Detected)",
+      "disease_head_raw_label": "Pepper__bell___healthy",
+      "disease_head_confidence": 0.9716,
+      "disease_head_is_healthy": true,
+      "top3_diseases": [
+        {
+          "label": "Pepper__bell___healthy",
+          "confidence": 0.9716
+        },
+        {
+          "label": "Pepper__bell___Bacterial_spot",
+          "confidence": 0.0284
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "HEALTHY",
+      "where_it_goes_wrong": "None (Correct)"
+    },
+    {
+      "id": 10,
+      "type": "leaf",
+      "ground_truth_crop": "Apple",
+      "file": "01b32971-5125-4982-98e2-22daa9ae864a___RS_HL 7977.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.3315,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Pepper",
+      "crop_id_confidence": 0.3828,
+      "top3_crops": [
+        {
+          "label": "Pepper",
+          "confidence": 0.3828
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.3132
+        },
+        {
+          "label": "non_plant_ood",
+          "confidence": 0.1635
+        }
+      ],
+      "disease_head_predicted": "Healthy Leaf (No Pathogen Detected)",
+      "disease_head_raw_label": "Pepper__bell___healthy",
+      "disease_head_confidence": 0.8298,
+      "disease_head_is_healthy": true,
+      "top3_diseases": [
+        {
+          "label": "Pepper__bell___healthy",
+          "confidence": 0.8298
+        },
+        {
+          "label": "Pepper__bell___Bacterial_spot",
+          "confidence": 0.1702
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "HEALTHY",
+      "where_it_goes_wrong": "None (Correct)"
+    },
+    {
+      "id": 11,
+      "type": "leaf",
+      "ground_truth_crop": "Apple",
+      "file": "022b515d-41fd-448e-abac-e8722c32d864___RS_HL 8131.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.3919,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Sugarcane",
+      "crop_id_confidence": 0.92,
+      "top3_crops": [
+        {
+          "label": "Sugarcane",
+          "confidence": 0.92
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.9182
+        },
+        {
+          "label": "non_plant_ood",
+          "confidence": 0.0348
+        }
+      ],
+      "disease_head_predicted": "Red Rot (Colletotrichum falcatum)",
+      "disease_head_raw_label": "Red Rot",
+      "disease_head_confidence": 0.95,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [
+        {
+          "label": "Red Rot (Colletotrichum falcatum)",
+          "confidence": 0.95
+        },
+        {
+          "label": "Healthy Leaf",
+          "confidence": 0.05
+        }
+      ],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Stage 2 Head falsely identified disease 'Red Rot (Colletotrichum falcatum)' (0.95)"
+    },
+    {
+      "id": 12,
+      "type": "leaf",
+      "ground_truth_crop": "Apple",
+      "file": "023810b0-18e6-4352-9dfa-c2f4c034cda5___RS_HL 7538.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.336,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Sugarcane",
+      "crop_id_confidence": 0.92,
+      "top3_crops": [
+        {
+          "label": "Sugarcane",
+          "confidence": 0.92
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.5583
+        },
+        {
+          "label": "non_plant_ood",
+          "confidence": 0.2499
+        }
+      ],
+      "disease_head_predicted": "Red Rot (Colletotrichum falcatum)",
+      "disease_head_raw_label": "Red Rot",
+      "disease_head_confidence": 0.95,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [
+        {
+          "label": "Red Rot (Colletotrichum falcatum)",
+          "confidence": 0.95
+        },
+        {
+          "label": "Healthy Leaf",
+          "confidence": 0.05
+        }
+      ],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Stage 2 Head falsely identified disease 'Red Rot (Colletotrichum falcatum)' (0.95)"
+    },
+    {
+      "id": 13,
+      "type": "leaf",
+      "ground_truth_crop": "Corn",
+      "file": "028ed539-32f5-4540-a6af-466179837de9___R.S_HL 8212 copy.jpg",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 1.0,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Sugarcane",
+      "crop_id_confidence": 0.92,
+      "top3_crops": [
+        {
+          "label": "Sugarcane",
+          "confidence": 0.92
+        },
+        {
+          "label": "Corn",
+          "confidence": 0.9134
+        },
+        {
+          "label": "Rice",
+          "confidence": 0.0098
+        }
+      ],
+      "disease_head_predicted": "Healthy Leaf (No Pathogen Detected)",
+      "disease_head_raw_label": "Sugarcane_Healthy",
+      "disease_head_confidence": 0.4889,
+      "disease_head_is_healthy": true,
+      "top3_diseases": [
+        {
+          "label": "Sugarcane_Healthy",
+          "confidence": 0.4889
+        },
+        {
+          "label": "Sugarcane_RedRot",
+          "confidence": 0.3081
+        },
+        {
+          "label": "Sugarcane_RedRust",
+          "confidence": 0.203
+        }
+      ],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "HEALTHY",
+      "where_it_goes_wrong": "None (Correct)"
+    },
+    {
+      "id": 14,
+      "type": "leaf",
+      "ground_truth_crop": "Corn",
+      "file": "0292a37f-07d0-401f-83d8-cde4c98547d8___R.S_HL 0630 copy 2_flipLR.jpg",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.9838,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Sugarcane",
+      "crop_id_confidence": 0.92,
+      "top3_crops": [
+        {
+          "label": "Sugarcane",
+          "confidence": 0.92
+        },
+        {
+          "label": "Corn",
+          "confidence": 0.9282
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.0083
+        }
+      ],
+      "disease_head_predicted": "Red Rot (Colletotrichum falcatum)",
+      "disease_head_raw_label": "Red Rot",
+      "disease_head_confidence": 0.95,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [
+        {
+          "label": "Red Rot (Colletotrichum falcatum)",
+          "confidence": 0.95
+        },
+        {
+          "label": "Healthy Leaf",
+          "confidence": 0.05
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Stage 2 Head falsely identified disease 'Red Rot (Colletotrichum falcatum)' (0.95)"
+    },
+    {
+      "id": 15,
+      "type": "leaf",
+      "ground_truth_crop": "Corn",
+      "file": "02ab8d66-0385-43db-855a-ea5f8811ebd5___R.S_HL 7954 copy.jpg",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 1.0,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Sugarcane",
+      "crop_id_confidence": 0.92,
+      "top3_crops": [
+        {
+          "label": "Sugarcane",
+          "confidence": 0.92
+        },
+        {
+          "label": "Corn",
+          "confidence": 0.9311
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.0086
+        }
+      ],
+      "disease_head_predicted": "Red Rot (Colletotrichum falcatum)",
+      "disease_head_raw_label": "Sugarcane_RedRot",
+      "disease_head_confidence": 0.4279,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [
+        {
+          "label": "Sugarcane_RedRot",
+          "confidence": 0.4279
+        },
+        {
+          "label": "Sugarcane_Healthy",
+          "confidence": 0.3092
+        },
+        {
+          "label": "Sugarcane_RedRust",
+          "confidence": 0.2629
+        }
+      ],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Stage 2 Head falsely identified disease 'Red Rot (Colletotrichum falcatum)' (0.43)"
+    },
+    {
+      "id": 16,
+      "type": "leaf",
+      "ground_truth_crop": "Grape",
+      "file": "00e00912-bf75-4cf8-8b7d-ad64b73bea5f___Mt.N.V_HL 6067_90deg.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.6706,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Grape",
+      "crop_id_confidence": 0.8864,
+      "top3_crops": [
+        {
+          "label": "Grape",
+          "confidence": 0.8864
+        },
+        {
+          "label": "Apple",
+          "confidence": 0.0151
+        },
+        {
+          "label": "Mango",
+          "confidence": 0.0117
+        }
+      ],
+      "disease_head_predicted": "No local head (fallback)",
+      "disease_head_raw_label": "",
+      "disease_head_confidence": 0.0,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Stage 2 Head falsely identified disease 'No local head (fallback)' (0.00)"
+    },
+    {
+      "id": 17,
+      "type": "leaf",
+      "ground_truth_crop": "Grape",
+      "file": "00e00912-bf75-4cf8-8b7d-ad64b73bea5f___Mt.N.V_HL 6067_new30degFlipLR.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.6684,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Grape",
+      "crop_id_confidence": 0.9116,
+      "top3_crops": [
+        {
+          "label": "Grape",
+          "confidence": 0.9116
+        },
+        {
+          "label": "Apple",
+          "confidence": 0.0123
+        },
+        {
+          "label": "Banana",
+          "confidence": 0.012
+        }
+      ],
+      "disease_head_predicted": "No local head (fallback)",
+      "disease_head_raw_label": "",
+      "disease_head_confidence": 0.0,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Stage 2 Head falsely identified disease 'No local head (fallback)' (0.00)"
+    },
+    {
+      "id": 18,
+      "type": "leaf",
+      "ground_truth_crop": "Grape",
+      "file": "02f95acb-5d92-4f2a-b7ec-3af8709ee7c9___Mt.N.V_HL 9078_90deg.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.553,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Grape",
+      "crop_id_confidence": 0.9547,
+      "top3_crops": [
+        {
+          "label": "Grape",
+          "confidence": 0.9547
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.0095
+        },
+        {
+          "label": "Potato",
+          "confidence": 0.0052
+        }
+      ],
+      "disease_head_predicted": "No local head (fallback)",
+      "disease_head_raw_label": "",
+      "disease_head_confidence": 0.0,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Stage 2 Head falsely identified disease 'No local head (fallback)' (0.00)"
+    },
+    {
+      "id": 19,
+      "type": "leaf",
+      "ground_truth_crop": "Soybean",
+      "file": "00457581-0077-442d-b19a-0dc6027e8cfc___RS_HL 5635.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.6359,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Potato",
+      "crop_id_confidence": 0.7632,
+      "top3_crops": [
+        {
+          "label": "Potato",
+          "confidence": 0.7632
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.0803
+        },
+        {
+          "label": "Mango",
+          "confidence": 0.0425
+        }
+      ],
+      "disease_head_predicted": "Healthy Leaf (No Pathogen Detected)",
+      "disease_head_raw_label": "Potato___healthy",
+      "disease_head_confidence": 0.9637,
+      "disease_head_is_healthy": true,
+      "top3_diseases": [
+        {
+          "label": "Potato___healthy",
+          "confidence": 0.9637
+        },
+        {
+          "label": "Potato___Early_blight",
+          "confidence": 0.0259
+        },
+        {
+          "label": "Potato___Late_blight",
+          "confidence": 0.0104
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "HEALTHY",
+      "where_it_goes_wrong": "None (Correct)"
+    },
+    {
+      "id": 20,
+      "type": "leaf",
+      "ground_truth_crop": "Soybean",
+      "file": "06749d1b-4105-4f44-be82-98e45dae13fe___RS_HL 3586.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.3621,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Pepper",
+      "crop_id_confidence": 0.4177,
+      "top3_crops": [
+        {
+          "label": "Pepper",
+          "confidence": 0.4177
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.3171
+        },
+        {
+          "label": "Grape",
+          "confidence": 0.0755
+        }
+      ],
+      "disease_head_predicted": "Healthy Leaf (No Pathogen Detected)",
+      "disease_head_raw_label": "Pepper__bell___healthy",
+      "disease_head_confidence": 0.9285,
+      "disease_head_is_healthy": true,
+      "top3_diseases": [
+        {
+          "label": "Pepper__bell___healthy",
+          "confidence": 0.9285
+        },
+        {
+          "label": "Pepper__bell___Bacterial_spot",
+          "confidence": 0.0715
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "HEALTHY",
+      "where_it_goes_wrong": "None (Correct)"
+    },
+    {
+      "id": 21,
+      "type": "leaf",
+      "ground_truth_crop": "Soybean",
+      "file": "07373075-51cb-494b-a79a-ff429f1a84f7___RS_HL 6799.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.5836,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Pepper",
+      "crop_id_confidence": 0.677,
+      "top3_crops": [
+        {
+          "label": "Pepper",
+          "confidence": 0.677
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.1275
+        },
+        {
+          "label": "Potato",
+          "confidence": 0.0473
+        }
+      ],
+      "disease_head_predicted": "Healthy Leaf (No Pathogen Detected)",
+      "disease_head_raw_label": "Pepper__bell___healthy",
+      "disease_head_confidence": 0.9579,
+      "disease_head_is_healthy": true,
+      "top3_diseases": [
+        {
+          "label": "Pepper__bell___healthy",
+          "confidence": 0.9579
+        },
+        {
+          "label": "Pepper__bell___Bacterial_spot",
+          "confidence": 0.0421
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "HEALTHY",
+      "where_it_goes_wrong": "None (Correct)"
+    },
+    {
+      "id": 22,
+      "type": "leaf",
+      "ground_truth_crop": "Peach",
+      "file": "017d3d86-12bf-4280-8929-10dcd504ac46___Rutg._HL 3671_new30degFlipLR.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.2455,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Pepper",
+      "crop_id_confidence": 0.8463,
+      "top3_crops": [
+        {
+          "label": "Pepper",
+          "confidence": 0.8463
+        },
+        {
+          "label": "Grape",
+          "confidence": 0.0365
+        },
+        {
+          "label": "Corn",
+          "confidence": 0.0261
+        }
+      ],
+      "disease_head_predicted": "Healthy Leaf (No Pathogen Detected)",
+      "disease_head_raw_label": "Pepper__bell___healthy",
+      "disease_head_confidence": 0.8384,
+      "disease_head_is_healthy": true,
+      "top3_diseases": [
+        {
+          "label": "Pepper__bell___healthy",
+          "confidence": 0.8384
+        },
+        {
+          "label": "Pepper__bell___Bacterial_spot",
+          "confidence": 0.1616
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "HEALTHY",
+      "where_it_goes_wrong": "None (Correct)"
+    },
+    {
+      "id": 23,
+      "type": "leaf",
+      "ground_truth_crop": "Peach",
+      "file": "02070622-2fd7-40d5-9470-27e513ea8a90___Rutg._HL 3636_270deg.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.2896,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Grape",
+      "crop_id_confidence": 0.8084,
+      "top3_crops": [
+        {
+          "label": "Grape",
+          "confidence": 0.8084
+        },
+        {
+          "label": "non_plant_ood",
+          "confidence": 0.0502
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.0477
+        }
+      ],
+      "disease_head_predicted": "No local head (fallback)",
+      "disease_head_raw_label": "",
+      "disease_head_confidence": 0.0,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Stage 2 Head falsely identified disease 'No local head (fallback)' (0.00)"
+    },
+    {
+      "id": 24,
+      "type": "leaf",
+      "ground_truth_crop": "Peach",
+      "file": "026aa11e-3f67-4951-9533-3c6ceb4c3d59___Rutg._HL 2494_newPixel25.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.3168,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Pepper",
+      "crop_id_confidence": 0.4006,
+      "top3_crops": [
+        {
+          "label": "Pepper",
+          "confidence": 0.4006
+        },
+        {
+          "label": "other_crop",
+          "confidence": 0.2978
+        },
+        {
+          "label": "Corn",
+          "confidence": 0.0999
+        }
+      ],
+      "disease_head_predicted": "Healthy Leaf (No Pathogen Detected)",
+      "disease_head_raw_label": "Pepper__bell___healthy",
+      "disease_head_confidence": 0.8534,
+      "disease_head_is_healthy": true,
+      "top3_diseases": [
+        {
+          "label": "Pepper__bell___healthy",
+          "confidence": 0.8534
+        },
+        {
+          "label": "Pepper__bell___Bacterial_spot",
+          "confidence": 0.1466
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "HEALTHY",
+      "where_it_goes_wrong": "None (Correct)"
+    },
+    {
+      "id": 25,
+      "type": "leaf",
+      "ground_truth_crop": "Cherry",
+      "file": "0048afb8-b950-4c57-9e72-7e26282327ee___JR_HL 9765_flipTB.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.3224,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Pepper",
+      "crop_id_confidence": 0.6536,
+      "top3_crops": [
+        {
+          "label": "Pepper",
+          "confidence": 0.6536
+        },
+        {
+          "label": "Rice",
+          "confidence": 0.0974
+        },
+        {
+          "label": "Potato",
+          "confidence": 0.0828
+        }
+      ],
+      "disease_head_predicted": "Healthy Leaf (No Pathogen Detected)",
+      "disease_head_raw_label": "Pepper__bell___healthy",
+      "disease_head_confidence": 0.8892,
+      "disease_head_is_healthy": true,
+      "top3_diseases": [
+        {
+          "label": "Pepper__bell___healthy",
+          "confidence": 0.8892
+        },
+        {
+          "label": "Pepper__bell___Bacterial_spot",
+          "confidence": 0.1108
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "HEALTHY",
+      "where_it_goes_wrong": "None (Correct)"
+    },
+    {
+      "id": 26,
+      "type": "leaf",
+      "ground_truth_crop": "Cherry",
+      "file": "00a8e886-d172-4261-85e2-780b3c50ad4d___JR_HL 4156.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.4268,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Pepper",
+      "crop_id_confidence": 0.7852,
+      "top3_crops": [
+        {
+          "label": "Pepper",
+          "confidence": 0.7852
+        },
+        {
+          "label": "Potato",
+          "confidence": 0.0566
+        },
+        {
+          "label": "Rice",
+          "confidence": 0.0321
+        }
+      ],
+      "disease_head_predicted": "Healthy Leaf (No Pathogen Detected)",
+      "disease_head_raw_label": "Pepper__bell___healthy",
+      "disease_head_confidence": 0.9469,
+      "disease_head_is_healthy": true,
+      "top3_diseases": [
+        {
+          "label": "Pepper__bell___healthy",
+          "confidence": 0.9469
+        },
+        {
+          "label": "Pepper__bell___Bacterial_spot",
+          "confidence": 0.0531
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "HEALTHY",
+      "where_it_goes_wrong": "None (Correct)"
+    },
+    {
+      "id": 27,
+      "type": "leaf",
+      "ground_truth_crop": "Cherry",
+      "file": "02a7466b-4847-4a18-bbd9-f0278e7b8d20___JR_HL 9582.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.3985,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Pepper",
+      "crop_id_confidence": 0.8239,
+      "top3_crops": [
+        {
+          "label": "Pepper",
+          "confidence": 0.8239
+        },
+        {
+          "label": "Potato",
+          "confidence": 0.0753
+        },
+        {
+          "label": "non_plant_ood",
+          "confidence": 0.0197
+        }
+      ],
+      "disease_head_predicted": "Healthy Leaf (No Pathogen Detected)",
+      "disease_head_raw_label": "Pepper__bell___healthy",
+      "disease_head_confidence": 0.9633,
+      "disease_head_is_healthy": true,
+      "top3_diseases": [
+        {
+          "label": "Pepper__bell___healthy",
+          "confidence": 0.9633
+        },
+        {
+          "label": "Pepper__bell___Bacterial_spot",
+          "confidence": 0.0367
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "HEALTHY",
+      "where_it_goes_wrong": "None (Correct)"
+    },
+    {
+      "id": 28,
+      "type": "leaf",
+      "ground_truth_crop": "Strawberry",
+      "file": "00166615-5e7b-4318-8957-5e50df335ee8___RS_HL 1785_180deg.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.4802,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Sugarcane",
+      "crop_id_confidence": 0.92,
+      "top3_crops": [
+        {
+          "label": "Sugarcane",
+          "confidence": 0.92
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.7642
+        },
+        {
+          "label": "Potato",
+          "confidence": 0.0899
+        }
+      ],
+      "disease_head_predicted": "Red Rot (Colletotrichum falcatum)",
+      "disease_head_raw_label": "Red Rot",
+      "disease_head_confidence": 0.95,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [
+        {
+          "label": "Red Rot (Colletotrichum falcatum)",
+          "confidence": 0.95
+        },
+        {
+          "label": "Healthy Leaf",
+          "confidence": 0.05
+        }
+      ],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Stage 2 Head falsely identified disease 'Red Rot (Colletotrichum falcatum)' (0.95)"
+    },
+    {
+      "id": 29,
+      "type": "leaf",
+      "ground_truth_crop": "Strawberry",
+      "file": "00166615-5e7b-4318-8957-5e50df335ee8___RS_HL 1785_270deg.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.48,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Grape",
+      "crop_id_confidence": 0.5381,
+      "top3_crops": [
+        {
+          "label": "Grape",
+          "confidence": 0.5381
+        },
+        {
+          "label": "Potato",
+          "confidence": 0.2236
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.073
+        }
+      ],
+      "disease_head_predicted": "No local head (fallback)",
+      "disease_head_raw_label": "",
+      "disease_head_confidence": 0.0,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Stage 2 Head falsely identified disease 'No local head (fallback)' (0.00)"
+    },
+    {
+      "id": 30,
+      "type": "leaf",
+      "ground_truth_crop": "Strawberry",
+      "file": "00166615-5e7b-4318-8957-5e50df335ee8___RS_HL 1785_90deg.JPG",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.4811,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Grape",
+      "crop_id_confidence": 0.7824,
+      "top3_crops": [
+        {
+          "label": "Grape",
+          "confidence": 0.7824
+        },
+        {
+          "label": "Potato",
+          "confidence": 0.0587
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.0421
+        }
+      ],
+      "disease_head_predicted": "No local head (fallback)",
+      "disease_head_raw_label": "",
+      "disease_head_confidence": 0.0,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Stage 2 Head falsely identified disease 'No local head (fallback)' (0.00)"
+    }
+  ],
+  "fruit_results": [
+    {
+      "id": 1,
+      "type": "fruit",
+      "ground_truth_crop": "Tomato Fruit",
+      "file": "freshTomato (1).jpeg",
+      "gate_acceptable": false,
+      "gate_decision": "reject",
+      "foliage_ratio": 0.3502,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Orange",
+      "crop_id_confidence": 0.6526,
+      "top3_crops": [
+        {
+          "label": "Orange",
+          "confidence": 0.6526
+        },
+        {
+          "label": "Apple",
+          "confidence": 0.1301
+        },
+        {
+          "label": "other_crop",
+          "confidence": 0.0837
+        }
+      ],
+      "disease_head_predicted": "No local head (fallback)",
+      "disease_head_raw_label": "",
+      "disease_head_confidence": 0.0,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "REJECTED_BY_GATE",
+      "where_it_goes_wrong": "Stage 0 Quality Gate rejected fruit as non-plant (decision=reject, foliage=0.350)"
+    },
+    {
+      "id": 2,
+      "type": "fruit",
+      "ground_truth_crop": "Tomato Fruit",
+      "file": "freshTomato (1).jpg",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.0195,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Orange",
+      "crop_id_confidence": 0.798,
+      "top3_crops": [
+        {
+          "label": "Orange",
+          "confidence": 0.798
+        },
+        {
+          "label": "Apple",
+          "confidence": 0.0925
+        },
+        {
+          "label": "Mango",
+          "confidence": 0.0262
+        }
+      ],
+      "disease_head_predicted": "No local head (fallback)",
+      "disease_head_raw_label": "",
+      "disease_head_confidence": 0.0,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Foliar disease head applied to fruit photo, hallucinating 'No local head (fallback)' (0.00)"
+    },
+    {
+      "id": 3,
+      "type": "fruit",
+      "ground_truth_crop": "Apple Fruit",
+      "file": "FreshApple (1).jpg",
+      "gate_acceptable": false,
+      "gate_decision": "reject",
+      "foliage_ratio": 0.221,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Apple",
+      "crop_id_confidence": 0.9365,
+      "top3_crops": [
+        {
+          "label": "Apple",
+          "confidence": 0.9365
+        },
+        {
+          "label": "non_plant_ood",
+          "confidence": 0.008
+        },
+        {
+          "label": "Pepper",
+          "confidence": 0.0068
+        }
+      ],
+      "disease_head_predicted": "No local head (fallback)",
+      "disease_head_raw_label": "",
+      "disease_head_confidence": 0.0,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "REJECTED_BY_GATE",
+      "where_it_goes_wrong": "Stage 0 Quality Gate rejected fruit as non-plant (decision=reject, foliage=0.221)"
+    },
+    {
+      "id": 4,
+      "type": "fruit",
+      "ground_truth_crop": "Apple Fruit",
+      "file": "freshApple (1).png",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.3929,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Apple",
+      "crop_id_confidence": 0.8919,
+      "top3_crops": [
+        {
+          "label": "Apple",
+          "confidence": 0.8919
+        },
+        {
+          "label": "Potato",
+          "confidence": 0.0158
+        },
+        {
+          "label": "Pepper",
+          "confidence": 0.0125
+        }
+      ],
+      "disease_head_predicted": "No local head (fallback)",
+      "disease_head_raw_label": "",
+      "disease_head_confidence": 0.0,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Foliar disease head applied to fruit photo, hallucinating 'No local head (fallback)' (0.00)"
+    },
+    {
+      "id": 5,
+      "type": "fruit",
+      "ground_truth_crop": "Banana Fruit",
+      "file": "Banana__Healthy_augmented_0.jpg",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.6367,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Banana",
+      "crop_id_confidence": 0.9003,
+      "top3_crops": [
+        {
+          "label": "Banana",
+          "confidence": 0.9003
+        },
+        {
+          "label": "Rice",
+          "confidence": 0.0143
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.014
+        }
+      ],
+      "disease_head_predicted": "No local head (fallback)",
+      "disease_head_raw_label": "",
+      "disease_head_confidence": 0.0,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Foliar disease head applied to fruit photo, hallucinating 'No local head (fallback)' (0.00)"
+    },
+    {
+      "id": 6,
+      "type": "fruit",
+      "ground_truth_crop": "Banana Fruit",
+      "file": "Banana__Healthy_augmented_1.jpg",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.5823,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Banana",
+      "crop_id_confidence": 0.9062,
+      "top3_crops": [
+        {
+          "label": "Banana",
+          "confidence": 0.9062
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.0129
+        },
+        {
+          "label": "Corn",
+          "confidence": 0.0105
+        }
+      ],
+      "disease_head_predicted": "No local head (fallback)",
+      "disease_head_raw_label": "",
+      "disease_head_confidence": 0.0,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Foliar disease head applied to fruit photo, hallucinating 'No local head (fallback)' (0.00)"
+    },
+    {
+      "id": 7,
+      "type": "fruit",
+      "ground_truth_crop": "Bellpepper Fruit",
+      "file": "freshPepper (1).jpeg",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.7143,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Sugarcane",
+      "crop_id_confidence": 0.92,
+      "top3_crops": [
+        {
+          "label": "Sugarcane",
+          "confidence": 0.92
+        },
+        {
+          "label": "other_crop",
+          "confidence": 0.6913
+        },
+        {
+          "label": "Apple",
+          "confidence": 0.0999
+        }
+      ],
+      "disease_head_predicted": "Red Rot (Colletotrichum falcatum)",
+      "disease_head_raw_label": "Sugarcane_RedRot",
+      "disease_head_confidence": 0.3538,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [
+        {
+          "label": "Sugarcane_RedRot",
+          "confidence": 0.3538
+        },
+        {
+          "label": "Sugarcane_Healthy",
+          "confidence": 0.3379
+        },
+        {
+          "label": "Sugarcane_RedRust",
+          "confidence": 0.3083
+        }
+      ],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Foliar disease head applied to fruit photo, hallucinating 'Red Rot (Colletotrichum falcatum)' (0.35)"
+    },
+    {
+      "id": 8,
+      "type": "fruit",
+      "ground_truth_crop": "Bellpepper Fruit",
+      "file": "freshPepper (1).jpg",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.2495,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Sugarcane",
+      "crop_id_confidence": 0.92,
+      "top3_crops": [
+        {
+          "label": "Sugarcane",
+          "confidence": 0.92
+        },
+        {
+          "label": "other_crop",
+          "confidence": 0.8453
+        },
+        {
+          "label": "Apple",
+          "confidence": 0.0528
+        }
+      ],
+      "disease_head_predicted": "Red Rot (Colletotrichum falcatum)",
+      "disease_head_raw_label": "Red Rot",
+      "disease_head_confidence": 0.95,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [
+        {
+          "label": "Red Rot (Colletotrichum falcatum)",
+          "confidence": 0.95
+        },
+        {
+          "label": "Healthy Leaf",
+          "confidence": 0.05
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Foliar disease head applied to fruit photo, hallucinating 'Red Rot (Colletotrichum falcatum)' (0.95)"
+    },
+    {
+      "id": 9,
+      "type": "fruit",
+      "ground_truth_crop": "Orange Fruit",
+      "file": "freshOrange (1).jpg",
+      "gate_acceptable": false,
+      "gate_decision": "ask_better_photo",
+      "foliage_ratio": 0.1578,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Orange",
+      "crop_id_confidence": 0.9078,
+      "top3_crops": [
+        {
+          "label": "Orange",
+          "confidence": 0.9078
+        },
+        {
+          "label": "Apple",
+          "confidence": 0.011
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.0099
+        }
+      ],
+      "disease_head_predicted": "No local head (fallback)",
+      "disease_head_raw_label": "",
+      "disease_head_confidence": 0.0,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "REJECTED_BY_GATE",
+      "where_it_goes_wrong": "Stage 0 Quality Gate rejected fruit as non-plant (decision=ask_better_photo, foliage=0.158)"
+    },
+    {
+      "id": 10,
+      "type": "fruit",
+      "ground_truth_crop": "Orange Fruit",
+      "file": "freshOrange (1).png",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.1439,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Soybean",
+      "crop_id_confidence": 0.88,
+      "top3_crops": [
+        {
+          "label": "Soybean",
+          "confidence": 0.88
+        },
+        {
+          "label": "Orange",
+          "confidence": 0.1778
+        },
+        {
+          "label": "Apple",
+          "confidence": 0.0746
+        }
+      ],
+      "disease_head_predicted": "Frogeye Leaf Spot (Cercospora sojina)",
+      "disease_head_raw_label": "Frogeye Leaf Spot",
+      "disease_head_confidence": 0.95,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [
+        {
+          "label": "Frogeye Leaf Spot (Cercospora sojina)",
+          "confidence": 0.95
+        },
+        {
+          "label": "Soybean Rust (Phakopsora pachyrhizi)",
+          "confidence": 0.03
+        },
+        {
+          "label": "Healthy Leaf",
+          "confidence": 0.02
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Foliar disease head applied to fruit photo, hallucinating 'Frogeye Leaf Spot (Cercospora sojina)' (0.95)"
+    },
+    {
+      "id": 11,
+      "type": "fruit",
+      "ground_truth_crop": "Mango Fruit",
+      "file": "1.jpg",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.136,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Mango",
+      "crop_id_confidence": 0.9071,
+      "top3_crops": [
+        {
+          "label": "Mango",
+          "confidence": 0.9071
+        },
+        {
+          "label": "Orange",
+          "confidence": 0.012
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.0095
+        }
+      ],
+      "disease_head_predicted": "Micronutrient Deficiency (Zinc & Boron Deficiency)",
+      "disease_head_raw_label": "Micronutrient Deficiency",
+      "disease_head_confidence": 0.92,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [
+        {
+          "label": "Micronutrient Deficiency (Zinc & Boron Deficiency)",
+          "confidence": 0.92
+        },
+        {
+          "label": "Mango Anthracnose (Colletotrichum gloeosporioides)",
+          "confidence": 0.06
+        },
+        {
+          "label": "Healthy Leaf",
+          "confidence": 0.02
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Foliar disease head applied to fruit photo, hallucinating 'Micronutrient Deficiency (Zinc & Boron Deficiency)' (0.92)"
+    },
+    {
+      "id": 12,
+      "type": "fruit",
+      "ground_truth_crop": "Mango Fruit",
+      "file": "10.jpg",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.1222,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Mango",
+      "crop_id_confidence": 0.8832,
+      "top3_crops": [
+        {
+          "label": "Mango",
+          "confidence": 0.8832
+        },
+        {
+          "label": "Orange",
+          "confidence": 0.0151
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.0119
+        }
+      ],
+      "disease_head_predicted": "Micronutrient Deficiency (Zinc & Boron Deficiency)",
+      "disease_head_raw_label": "Micronutrient Deficiency",
+      "disease_head_confidence": 0.92,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [
+        {
+          "label": "Micronutrient Deficiency (Zinc & Boron Deficiency)",
+          "confidence": 0.92
+        },
+        {
+          "label": "Mango Anthracnose (Colletotrichum gloeosporioides)",
+          "confidence": 0.06
+        },
+        {
+          "label": "Healthy Leaf",
+          "confidence": 0.02
+        }
+      ],
+      "pipeline_decision": "accept",
+      "needs_expert": false,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Foliar disease head applied to fruit photo, hallucinating 'Micronutrient Deficiency (Zinc & Boron Deficiency)' (0.92)"
+    },
+    {
+      "id": 13,
+      "type": "fruit",
+      "ground_truth_crop": "Grape Fruit",
+      "file": "FreshGrape (1).jpg",
+      "gate_acceptable": false,
+      "gate_decision": "ask_better_photo",
+      "foliage_ratio": 0.4254,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Sugarcane",
+      "crop_id_confidence": 0.92,
+      "top3_crops": [
+        {
+          "label": "Sugarcane",
+          "confidence": 0.92
+        },
+        {
+          "label": "other_crop",
+          "confidence": 0.9111
+        },
+        {
+          "label": "non_plant_ood",
+          "confidence": 0.0133
+        }
+      ],
+      "disease_head_predicted": "Red Rot (Colletotrichum falcatum)",
+      "disease_head_raw_label": "Red Rot",
+      "disease_head_confidence": 0.95,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [
+        {
+          "label": "Red Rot (Colletotrichum falcatum)",
+          "confidence": 0.95
+        },
+        {
+          "label": "Healthy Leaf",
+          "confidence": 0.05
+        }
+      ],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "REJECTED_BY_GATE",
+      "where_it_goes_wrong": "Stage 0 Quality Gate rejected fruit as non-plant (decision=ask_better_photo, foliage=0.425)"
+    },
+    {
+      "id": 14,
+      "type": "fruit",
+      "ground_truth_crop": "Grape Fruit",
+      "file": "FreshGrape (10).jpg",
+      "gate_acceptable": false,
+      "gate_decision": "ask_better_photo",
+      "foliage_ratio": 0.0669,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Sugarcane",
+      "crop_id_confidence": 0.92,
+      "top3_crops": [
+        {
+          "label": "Sugarcane",
+          "confidence": 0.92
+        },
+        {
+          "label": "other_crop",
+          "confidence": 0.8258
+        },
+        {
+          "label": "Tomato",
+          "confidence": 0.0323
+        }
+      ],
+      "disease_head_predicted": "Healthy Leaf (No Pathogen Detected)",
+      "disease_head_raw_label": "Sugarcane_Healthy",
+      "disease_head_confidence": 0.4964,
+      "disease_head_is_healthy": true,
+      "top3_diseases": [
+        {
+          "label": "Sugarcane_Healthy",
+          "confidence": 0.4964
+        },
+        {
+          "label": "Sugarcane_RedRot",
+          "confidence": 0.3875
+        },
+        {
+          "label": "Sugarcane_RedRust",
+          "confidence": 0.1161
+        }
+      ],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "REJECTED_BY_GATE",
+      "where_it_goes_wrong": "Stage 0 Quality Gate rejected fruit as non-plant (decision=ask_better_photo, foliage=0.067)"
+    },
+    {
+      "id": 15,
+      "type": "fruit",
+      "ground_truth_crop": "Cucumber Fruit",
+      "file": "freshCucumber (1).jpeg",
+      "gate_acceptable": true,
+      "gate_decision": "accept",
+      "foliage_ratio": 0.9567,
+      "plant_check_is_non_plant": false,
+      "crop_id_predicted": "Sugarcane",
+      "crop_id_confidence": 0.92,
+      "top3_crops": [
+        {
+          "label": "Sugarcane",
+          "confidence": 0.92
+        },
+        {
+          "label": "other_crop",
+          "confidence": 0.9943
+        },
+        {
+          "label": "Apple",
+          "confidence": 0.001
+        }
+      ],
+      "disease_head_predicted": "Red Rot (Colletotrichum falcatum)",
+      "disease_head_raw_label": "Sugarcane_RedRot",
+      "disease_head_confidence": 0.4374,
+      "disease_head_is_healthy": false,
+      "top3_diseases": [
+        {
+          "label": "Sugarcane_RedRot",
+          "confidence": 0.4374
+        },
+        {
+          "label": "Sugarcane_Healthy",
+          "confidence": 0.2824
+        },
+        {
+          "label": "Sugarcane_RedRust",
+          "confidence": 0.2802
+        }
+      ],
+      "pipeline_decision": "route_to_expert",
+      "needs_expert": true,
+      "outcome": "FALSE_DISEASE",
+      "where_it_goes_wrong": "Foliar disease head applied to fruit photo, hallucinating 'Red Rot (Colletotrichum falcatum)' (0.44)"
+    }
+  ],
+  "summary": {
+    "leaves_tested": 30,
+    "leaves_correct_healthy": 16,
+    "leaves_false_disease": 14,
+    "leaves_rejected_gate": 0,
+    "leaves_rejected_non_plant": 0,
+    "fruits_tested": 15,
+    "fruits_correct_healthy": 0,
+    "fruits_false_disease": 10,
+    "fruits_rejected_gate": 5,
+    "fruits_rejected_non_plant": 0
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "db_stats": {
+    "total_records": 526,
+    "states_count": 1,
+    "districts_count": 38,
+    "markets_count": 77,
+    "commodities_count": 48,
+    "min_date": "2026-10-19",
+    "max_date": "2026-11-18",
+    "latest_pairs_count": 131
+  },
+  "reproduced_cases": [
+    {
+      "id": 1,
+      "title": "Spelling Variant Mismatch ('Soybean' vs DB 'Soyabean')",
+      "commodity": "Soybean",
+      "market": "Latur",
+      "date": null,
+      "sql": "SELECT * FROM mandi_price WHERE commodity = 'Soybean' AND market LIKE '%Latur%'",
+      "rows_count": 0,
+      "cause": "Exact string equality without canonical spelling normalization. Agmarknet indexes 'Soyabean', but user inputs/selects 'Soybean'.",
+      "fix_sql": "SELECT * FROM mandi_price WHERE (lower(commodity) LIKE '%soya%' OR lower(commodity) LIKE '%soybean%') AND market LIKE '%Latur%'",
+      "fix_rows_count": 10
+    },
+    {
+      "id": 2,
+      "title": "Common Name vs Agmarknet Taxonomy ('Corn' vs DB 'Maize')",
+      "commodity": "Corn",
+      "market": "Jamner(Neri)",
+      "date": null,
+      "sql": "SELECT * FROM mandi_price WHERE commodity = 'Corn' AND market LIKE '%Jamner%'",
+      "rows_count": 0,
+      "cause": "Crop taxonomy alias missing in raw SQL queries. Agmarknet stores 'Maize', frontend/farmer searches 'Corn'.",
+      "fix_sql": "SELECT * FROM mandi_price WHERE (lower(commodity) LIKE '%corn%' OR lower(commodity) LIKE '%maize%') AND market LIKE '%Jamner%'",
+      "fix_rows_count": 2
+    },
+    {
+      "id": 3,
+      "title": "Non-Cascading Filter (Selecting Market that does not trade Commodity)",
+      "commodity": "Bengal Gram(Gram)(Whole)",
+      "market": "Mumbai- Fruit Market",
+      "date": null,
+      "sql": "SELECT * FROM mandi_price WHERE commodity = 'Bengal Gram(Gram)(Whole)' AND market = 'Mumbai- Fruit Market'",
+      "rows_count": 0,
+      "cause": "Filter dropdowns populate all commodities in Maharashtra instead of cascading to only those sold at the chosen APMC.",
+      "fix_sql": "SELECT * FROM mandi_price WHERE commodity = 'Bengal Gram(Gram)(Whole)' AND market = 'Mumbai- Fruit Market'",
+      "fix_rows_count": 0
+    },
+    {
+      "id": 4,
+      "title": "Rigid Date Filter Forcing 'Today' on Markets with Alternate Reporting Cycles",
+      "commodity": "Onion",
+      "market": "Lasalgaon",
+      "date": "2026-11-18",
+      "sql": "SELECT * FROM mandi_price WHERE commodity = 'Onion' AND market LIKE '%Lasalgaon%' AND arrival_date = '2026-11-18'",
+      "rows_count": 1,
+      "cause": "Filtering strictly on arrival_date = :today returns 0 rows whenever APMC publishes weekly/tri-weekly or hasn't filed today's bulletin yet.",
+      "fix_sql": "SELECT * FROM mandi_price WHERE lower(commodity) LIKE '%onion%' AND market LIKE '%Lasalgaon%' ORDER BY arrival_date DESC LIMIT 1",
+      "fix_rows_count": 1
+    },
+    {
+      "id": 5,
+      "title": "Trailing Whitespace & Exact Case Filtering",
+      "commodity": "Tomato ",
+      "market": "Pune(Pimpri)",
+      "date": null,
+      "sql": "SELECT * FROM mandi_price WHERE commodity = 'Tomato ' AND market = 'Pune(Pimpri)'",
+      "rows_count": 0,
+      "cause": "Whitespace in query parameter ('Tomato ') fails equality against trimmed DB column without strip() / trim() normalization.",
+      "fix_sql": "SELECT * FROM mandi_price WHERE trim(lower(commodity)) = 'tomato' AND market = 'Pune(Pimpri)'",
+      "fix_rows_count": 1
+    }
+  ],
+  "api_comparison": {
+    "api_status": 200,
+    "total_records_published_nationally": 18098,
+    "records_stored_in_local_db": 526,
+    "coverage_percentage": 2.91
+  }
+}

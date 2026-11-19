@@ -1,0 +1,6434 @@
+{
+  "360px": {
+    "home": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 658,
+          "bottom": 714,
+          "left": 83,
+          "right": 334,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 4,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Diagnose",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 82,
+              "right": 147
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Shop",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 165,
+              "right": 209
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 227,
+              "right": 273
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 291,
+              "right": 347
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 18,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "text": "English",
+          "width": 86,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "\u092e\u0930\u093e\u0920\u0940",
+          "width": 67,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "\u0939\u093f\u0902\u0926\u0940",
+          "width": 57,
+          "height": 32
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": []
+    },
+    "diagnosis": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 658,
+          "bottom": 714,
+          "left": 83,
+          "right": 334,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 5,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item active",
+            "text": "Diagnose",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 77,
+              "right": 148
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Shop",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 166,
+              "right": 210
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 227,
+              "right": 273
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 291,
+              "right": 347
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "btn-agri-primary",
+            "text": "UPLOAD IMAGE",
+            "rect": {
+              "top": 701,
+              "bottom": 745,
+              "left": 94,
+              "right": 266
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 17,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Upload Image",
+          "width": 131,
+          "height": 33
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Instructions",
+          "width": 120,
+          "height": 33
+        },
+        {
+          "tag": "BUTTON",
+          "text": "UPLOAD IMAGE",
+          "width": 171,
+          "height": 43
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\diagnosis_360px.png"
+    },
+    "mandi": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 658,
+          "bottom": 714,
+          "left": 83,
+          "right": 334,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 4,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Diagnose",
+            "rect": {
+              "top": 687,
+              "bottom": 728,
+              "left": 79,
+              "right": 144
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Shop",
+            "rect": {
+              "top": 687,
+              "bottom": 728,
+              "left": 163,
+              "right": 206
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 687,
+              "bottom": 728,
+              "left": 226,
+              "right": 271
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 687,
+              "bottom": 728,
+              "left": 290,
+              "right": 346
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 37,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 46,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 65,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Learn",
+          "width": 46,
+          "height": 41
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\mandi_360px.png"
+    },
+    "coverage": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 385,
+        "innerWidth": 385,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 708,
+          "bottom": 764,
+          "left": 108,
+          "right": 359,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 4,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Diagnose",
+            "rect": {
+              "top": 737,
+              "bottom": 778,
+              "left": 87,
+              "right": 152
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Shop",
+            "rect": {
+              "top": 737,
+              "bottom": 778,
+              "left": 176,
+              "right": 219
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 737,
+              "bottom": 778,
+              "left": 243,
+              "right": 289
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 737,
+              "bottom": 778,
+              "left": 313,
+              "right": 369
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 39,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 46,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 65,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Learn",
+          "width": 46,
+          "height": 41
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\coverage_360px.png"
+    },
+    "marketplace": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 658,
+          "bottom": 714,
+          "left": 83,
+          "right": 334,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 4,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Diagnose",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 78,
+              "right": 143
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item active",
+            "text": "Shop",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 162,
+              "right": 208
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 226,
+              "right": 272
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 291,
+              "right": 347
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 38,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "width": 193,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart (0)",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "All",
+          "width": 59,
+          "height": 33
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Fertilizers",
+          "width": 106,
+          "height": 33
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\marketplace_360px.png"
+    },
+    "knowledge": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 658,
+          "bottom": 714,
+          "left": 83,
+          "right": 334,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 4,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Diagnose",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 78,
+              "right": 143
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Shop",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 161,
+              "right": 204
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item active",
+            "text": "Learn",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 222,
+              "right": 273
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 291,
+              "right": 347
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 20,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 44
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "width": 312,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "text": "All",
+          "width": 59,
+          "height": 33
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Crop Diseases",
+          "width": 137,
+          "height": 33
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\knowledge_360px.png"
+    },
+    "experts": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 658,
+          "bottom": 714,
+          "left": 83,
+          "right": 334,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 5,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Diagnose",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 77,
+              "right": 142
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Shop",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 160,
+              "right": 203
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 221,
+              "right": 267
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item active",
+            "text": "Experts",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 285,
+              "right": 347
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "btn-agri-primary btn-agri-sm",
+            "text": "CHAT NOW",
+            "rect": {
+              "top": 655,
+              "bottom": 688,
+              "left": 227,
+              "right": 339
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 24,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 44
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "width": 312,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "text": "All",
+          "width": 59,
+          "height": 33
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Plant Pathologist",
+          "width": 153,
+          "height": 33
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\experts_360px.png"
+    },
+    "about": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 732,
+        "innerWidth": 732,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 1423,
+          "bottom": 1479,
+          "left": 455,
+          "right": 706,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 2,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 1452,
+              "bottom": 1493,
+              "left": 486,
+              "right": 532
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 1452,
+              "bottom": 1493,
+              "left": 625,
+              "right": 681
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 18,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 46,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 65,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Learn",
+          "width": 46,
+          "height": 41
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\about_360px.png"
+    },
+    "recommendations": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 684,
+        "innerWidth": 684,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 1324,
+          "bottom": 1380,
+          "left": 407,
+          "right": 658,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 2,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 1353,
+              "bottom": 1394,
+              "left": 452,
+              "right": 498
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 1353,
+              "bottom": 1394,
+              "left": 582,
+              "right": 638
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 35,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 46,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 65,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Learn",
+          "width": 46,
+          "height": 41
+        }
+      ],
+      "clippedTextCount": 3,
+      "clippedTextSample": [
+        {
+          "tag": "H4",
+          "text": "Carbendazim 50% WP Sett Dip",
+          "scrollWidth": 205,
+          "clientWidth": 126
+        },
+        {
+          "tag": "H4",
+          "text": "Trichoderma viride Soil Formulation",
+          "scrollWidth": 237,
+          "clientWidth": 126
+        },
+        {
+          "tag": "H4",
+          "text": "Copper Oxychloride 50% WP",
+          "scrollWidth": 194,
+          "clientWidth": 126
+        }
+      ],
+      "screenshot": "docs\\fix\\screenshots\\recommendations_360px.png"
+    },
+    "risk": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 658,
+          "bottom": 714,
+          "left": 83,
+          "right": 334,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 6,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Diagnose",
+            "rect": {
+              "top": 687,
+              "bottom": 728,
+              "left": 79,
+              "right": 144
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Shop",
+            "rect": {
+              "top": 687,
+              "bottom": 728,
+              "left": 163,
+              "right": 206
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 687,
+              "bottom": 728,
+              "left": 226,
+              "right": 271
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 687,
+              "bottom": 728,
+              "left": 290,
+              "right": 346
+            }
+          },
+          {
+            "tag": "SELECT",
+            "className": "agri-input",
+            "text": "Kharif 2026\nRabi 2025-26\nSummer 202",
+            "rect": {
+              "top": 620,
+              "bottom": 661,
+              "left": 57,
+              "right": 303
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "btn-agri-primary",
+            "text": "ANALYZE RISK",
+            "rect": {
+              "top": 685,
+              "bottom": 731,
+              "left": 57,
+              "right": 228
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 23,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 46,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 65,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Learn",
+          "width": 46,
+          "height": 41
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\risk_360px.png"
+    },
+    "diagnosis_results_active": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 658,
+          "bottom": 714,
+          "left": 83,
+          "right": 334,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 4,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item active",
+            "text": "Diagnose",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 77,
+              "right": 148
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Shop",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 166,
+              "right": 210
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 227,
+              "right": 273
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 684,
+              "bottom": 728,
+              "left": 291,
+              "right": 347
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 22,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "text": "DIAGNOSE ANOTHER LEAF",
+          "width": 231,
+          "height": 33
+        },
+        {
+          "tag": "BUTTON",
+          "text": "\u2713 Confirm Crop",
+          "width": 117,
+          "height": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Change Crop",
+          "width": 100,
+          "height": 24
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\diagnosis_result_active_360px.png"
+    }
+  },
+  "390px": {
+    "home": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 762,
+          "bottom": 818,
+          "left": 113,
+          "right": 364,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 4,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Diagnose",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 91,
+              "right": 156
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Shop",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 180,
+              "right": 224
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 248,
+              "right": 294
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 318,
+              "right": 374
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 18,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "text": "English",
+          "width": 86,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "\u092e\u0930\u093e\u0920\u0940",
+          "width": 67,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "\u0939\u093f\u0902\u0926\u0940",
+          "width": 57,
+          "height": 32
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\home_390px.png"
+    },
+    "diagnosis": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 762,
+          "bottom": 818,
+          "left": 113,
+          "right": 364,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 4,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item active",
+            "text": "Diagnose",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 86,
+              "right": 157
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Shop",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 181,
+              "right": 225
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 248,
+              "right": 294
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 318,
+              "right": 374
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 17,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Upload Image",
+          "width": 131,
+          "height": 33
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Instructions",
+          "width": 120,
+          "height": 33
+        },
+        {
+          "tag": "BUTTON",
+          "text": "UPLOAD IMAGE",
+          "width": 171,
+          "height": 43
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\diagnosis_390px.png"
+    },
+    "mandi": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 762,
+          "bottom": 818,
+          "left": 113,
+          "right": 364,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 4,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Diagnose",
+            "rect": {
+              "top": 791,
+              "bottom": 832,
+              "left": 88,
+              "right": 153
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Shop",
+            "rect": {
+              "top": 791,
+              "bottom": 832,
+              "left": 178,
+              "right": 221
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 791,
+              "bottom": 832,
+              "left": 247,
+              "right": 292
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 791,
+              "bottom": 832,
+              "left": 317,
+              "right": 373
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 37,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 46,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 65,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Learn",
+          "width": 46,
+          "height": 41
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\mandi_390px.png"
+    },
+    "coverage": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 762,
+          "bottom": 818,
+          "left": 113,
+          "right": 364,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 4,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Diagnose",
+            "rect": {
+              "top": 791,
+              "bottom": 832,
+              "left": 88,
+              "right": 153
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Shop",
+            "rect": {
+              "top": 791,
+              "bottom": 832,
+              "left": 178,
+              "right": 221
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 791,
+              "bottom": 832,
+              "left": 247,
+              "right": 292
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 791,
+              "bottom": 832,
+              "left": 317,
+              "right": 373
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 39,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 46,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 65,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Learn",
+          "width": 46,
+          "height": 41
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\coverage_390px.png"
+    },
+    "marketplace": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 762,
+          "bottom": 818,
+          "left": 113,
+          "right": 364,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 4,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Diagnose",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 87,
+              "right": 152
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item active",
+            "text": "Shop",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 177,
+              "right": 223
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 247,
+              "right": 293
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 318,
+              "right": 374
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 38,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "width": 223,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart (0)",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "All",
+          "width": 59,
+          "height": 33
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Fertilizers",
+          "width": 106,
+          "height": 33
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\marketplace_390px.png"
+    },
+    "knowledge": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 762,
+          "bottom": 818,
+          "left": 113,
+          "right": 364,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 4,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Diagnose",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 87,
+              "right": 152
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Shop",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 176,
+              "right": 219
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item active",
+            "text": "Learn",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 243,
+              "right": 294
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 318,
+              "right": 374
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 20,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 44
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "width": 342,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "text": "All",
+          "width": 59,
+          "height": 33
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Crop Diseases",
+          "width": 137,
+          "height": 33
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\knowledge_390px.png"
+    },
+    "experts": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 762,
+          "bottom": 818,
+          "left": 113,
+          "right": 364,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 4,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Diagnose",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 86,
+              "right": 151
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Shop",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 175,
+              "right": 218
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 242,
+              "right": 288
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item active",
+            "text": "Experts",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 312,
+              "right": 374
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 24,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 44
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "width": 342,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "text": "All",
+          "width": 59,
+          "height": 33
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Plant Pathologist",
+          "width": 153,
+          "height": 33
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\experts_390px.png"
+    },
+    "about": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 732,
+        "innerWidth": 732,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 1503,
+          "bottom": 1559,
+          "left": 455,
+          "right": 706,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 2,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 1532,
+              "bottom": 1573,
+              "left": 486,
+              "right": 532
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 1532,
+              "bottom": 1573,
+              "left": 625,
+              "right": 681
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 18,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 46,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 65,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Learn",
+          "width": 46,
+          "height": 41
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\about_390px.png"
+    },
+    "recommendations": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 685,
+        "innerWidth": 685,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 1399,
+          "bottom": 1455,
+          "left": 408,
+          "right": 659,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 2,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 1428,
+              "bottom": 1469,
+              "left": 453,
+              "right": 499
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 1428,
+              "bottom": 1469,
+              "left": 583,
+              "right": 639
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 35,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 46,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 65,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Learn",
+          "width": 46,
+          "height": 41
+        }
+      ],
+      "clippedTextCount": 3,
+      "clippedTextSample": [
+        {
+          "tag": "H4",
+          "text": "Carbendazim 50% WP Sett Dip",
+          "scrollWidth": 205,
+          "clientWidth": 126
+        },
+        {
+          "tag": "H4",
+          "text": "Trichoderma viride Soil Formulation",
+          "scrollWidth": 237,
+          "clientWidth": 126
+        },
+        {
+          "tag": "H4",
+          "text": "Copper Oxychloride 50% WP",
+          "scrollWidth": 194,
+          "clientWidth": 126
+        }
+      ],
+      "screenshot": "docs\\fix\\screenshots\\recommendations_390px.png"
+    },
+    "risk": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 762,
+          "bottom": 818,
+          "left": 113,
+          "right": 364,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 4,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Diagnose",
+            "rect": {
+              "top": 791,
+              "bottom": 832,
+              "left": 88,
+              "right": 153
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Shop",
+            "rect": {
+              "top": 791,
+              "bottom": 832,
+              "left": 178,
+              "right": 221
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 791,
+              "bottom": 832,
+              "left": 247,
+              "right": 292
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 791,
+              "bottom": 832,
+              "left": 317,
+              "right": 373
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 23,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 46,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 65,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Learn",
+          "width": 46,
+          "height": 41
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\risk_390px.png"
+    },
+    "diagnosis_results_active": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 762,
+          "bottom": 818,
+          "left": 113,
+          "right": 364,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 6,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item active",
+            "text": "Diagnose",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 86,
+              "right": 157
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Shop",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 181,
+              "right": 225
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 248,
+              "right": 294
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 788,
+              "bottom": 832,
+              "left": 318,
+              "right": 374
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "",
+            "text": "Organic",
+            "rect": {
+              "top": 798,
+              "bottom": 822,
+              "left": 101,
+              "right": 174
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "",
+            "text": "Biological",
+            "rect": {
+              "top": 798,
+              "bottom": 822,
+              "left": 180,
+              "right": 266
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 22,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "text": "DIAGNOSE ANOTHER LEAF",
+          "width": 231,
+          "height": 33
+        },
+        {
+          "tag": "BUTTON",
+          "text": "\u2713 Confirm Crop",
+          "width": 117,
+          "height": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Change Crop",
+          "width": 100,
+          "height": 24
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\diagnosis_result_active_390px.png"
+    }
+  },
+  "768px": {
+    "home": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 942,
+          "bottom": 998,
+          "left": 491,
+          "right": 742,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 4,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 968,
+              "bottom": 1012,
+              "left": 513,
+              "right": 558
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 968,
+              "bottom": 1012,
+              "left": 658,
+              "right": 714
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "",
+            "text": "Weather advice\n\nCheck spray window\n",
+            "rect": {
+              "top": 870,
+              "bottom": 1081,
+              "left": 271,
+              "right": 497
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "",
+            "text": "Mandi prices\n\nToday's market rates\n",
+            "rect": {
+              "top": 870,
+              "bottom": 1081,
+              "left": 517,
+              "right": 744
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 18,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "text": "English",
+          "width": 86,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "\u092e\u0930\u093e\u0920\u0940",
+          "width": 67,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "\u0939\u093f\u0902\u0926\u0940",
+          "width": 57,
+          "height": 32
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\home_768px.png"
+    },
+    "diagnosis": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 942,
+          "bottom": 998,
+          "left": 491,
+          "right": 742,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 2,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 968,
+              "bottom": 1012,
+              "left": 513,
+              "right": 559
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 968,
+              "bottom": 1012,
+              "left": 658,
+              "right": 714
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 17,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Upload Image",
+          "width": 131,
+          "height": 33
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Instructions",
+          "width": 120,
+          "height": 33
+        },
+        {
+          "tag": "BUTTON",
+          "text": "UPLOAD IMAGE",
+          "width": 171,
+          "height": 43
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\diagnosis_768px.png"
+    },
+    "mandi": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 942,
+          "bottom": 998,
+          "left": 491,
+          "right": 742,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 2,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 971,
+              "bottom": 1012,
+              "left": 511,
+              "right": 557
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 971,
+              "bottom": 1012,
+              "left": 658,
+              "right": 714
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 40,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 46,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 65,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Learn",
+          "width": 46,
+          "height": 41
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\mandi_768px.png"
+    },
+    "coverage": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 942,
+          "bottom": 998,
+          "left": 491,
+          "right": 742,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 2,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 971,
+              "bottom": 1012,
+              "left": 511,
+              "right": 557
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 971,
+              "bottom": 1012,
+              "left": 658,
+              "right": 714
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 39,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 46,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 65,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Learn",
+          "width": 46,
+          "height": 41
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\coverage_768px.png"
+    },
+    "marketplace": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 942,
+          "bottom": 998,
+          "left": 491,
+          "right": 742,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 3,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 968,
+              "bottom": 1012,
+              "left": 512,
+              "right": 558
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 968,
+              "bottom": 1012,
+              "left": 658,
+              "right": 714
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "",
+            "text": "",
+            "rect": {
+              "top": 924,
+              "bottom": 956,
+              "left": 687,
+              "right": 719
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 38,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "width": 480,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart (0)",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "All",
+          "width": 59,
+          "height": 33
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Fertilizers",
+          "width": 106,
+          "height": 33
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\marketplace_768px.png"
+    },
+    "knowledge": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 942,
+          "bottom": 998,
+          "left": 491,
+          "right": 742,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 2,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item active",
+            "text": "Learn",
+            "rect": {
+              "top": 968,
+              "bottom": 1012,
+              "left": 508,
+              "right": 558
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 968,
+              "bottom": 1012,
+              "left": 658,
+              "right": 714
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 20,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 44
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "width": 440,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "text": "All",
+          "width": 59,
+          "height": 33
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Crop Diseases",
+          "width": 137,
+          "height": 33
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\knowledge_768px.png"
+    },
+    "experts": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 942,
+          "bottom": 998,
+          "left": 491,
+          "right": 742,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 2,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 968,
+              "bottom": 1012,
+              "left": 507,
+              "right": 552
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item active",
+            "text": "Experts",
+            "rect": {
+              "top": 968,
+              "bottom": 1012,
+              "left": 652,
+              "right": 714
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 24,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 44
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "width": 440,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "text": "All",
+          "width": 59,
+          "height": 33
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Plant Pathologist",
+          "width": 153,
+          "height": 33
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\experts_768px.png"
+    },
+    "about": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 942,
+          "bottom": 998,
+          "left": 491,
+          "right": 742,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 2,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 971,
+              "bottom": 1012,
+              "left": 511,
+              "right": 557
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 971,
+              "bottom": 1012,
+              "left": 658,
+              "right": 714
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 18,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 46,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 65,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Learn",
+          "width": 46,
+          "height": 41
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\about_768px.png"
+    },
+    "recommendations": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 942,
+          "bottom": 998,
+          "left": 491,
+          "right": 742,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 2,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 971,
+              "bottom": 1012,
+              "left": 511,
+              "right": 557
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 971,
+              "bottom": 1012,
+              "left": 658,
+              "right": 714
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 35,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 46,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 65,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Learn",
+          "width": 46,
+          "height": 41
+        }
+      ],
+      "clippedTextCount": 3,
+      "clippedTextSample": [
+        {
+          "tag": "H4",
+          "text": "Carbendazim 50% WP Sett Dip",
+          "scrollWidth": 205,
+          "clientWidth": 126
+        },
+        {
+          "tag": "H4",
+          "text": "Trichoderma viride Soil Formulation",
+          "scrollWidth": 237,
+          "clientWidth": 126
+        },
+        {
+          "tag": "H4",
+          "text": "Copper Oxychloride 50% WP",
+          "scrollWidth": 194,
+          "clientWidth": 126
+        }
+      ],
+      "screenshot": "docs\\fix\\screenshots\\recommendations_768px.png"
+    },
+    "risk": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 942,
+          "bottom": 998,
+          "left": 491,
+          "right": 742,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 2,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 971,
+              "bottom": 1012,
+              "left": 511,
+              "right": 557
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 971,
+              "bottom": 1012,
+              "left": 658,
+              "right": 714
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 23,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 46,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 65,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 41
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Learn",
+          "width": 46,
+          "height": 41
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\risk_768px.png"
+    },
+    "diagnosis_results_active": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 942,
+          "bottom": 998,
+          "left": 491,
+          "right": 742,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 6,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Learn",
+            "rect": {
+              "top": 968,
+              "bottom": 1012,
+              "left": 513,
+              "right": 559
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "mobile-nav-item ",
+            "text": "Experts",
+            "rect": {
+              "top": 968,
+              "bottom": 1012,
+              "left": 658,
+              "right": 714
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "",
+            "text": "Organic",
+            "rect": {
+              "top": 921,
+              "bottom": 945,
+              "left": 481,
+              "right": 554
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "",
+            "text": "Biological",
+            "rect": {
+              "top": 921,
+              "bottom": 945,
+              "left": 560,
+              "right": 646
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "",
+            "text": "Chemical",
+            "rect": {
+              "top": 951,
+              "bottom": 975,
+              "left": 433,
+              "right": 515
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "className": "",
+            "text": "IPM",
+            "rect": {
+              "top": 951,
+              "bottom": 975,
+              "left": 521,
+              "right": 569
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 22,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Kisan AI Chatbot",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Search",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Cart",
+          "width": 84,
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Profile",
+          "width": 38,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Shop",
+          "width": 43,
+          "height": 44
+        },
+        {
+          "tag": "BUTTON",
+          "text": "DIAGNOSE ANOTHER LEAF",
+          "width": 231,
+          "height": 33
+        },
+        {
+          "tag": "BUTTON",
+          "text": "\u2713 Confirm Crop",
+          "width": 117,
+          "height": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Change Crop",
+          "width": 100,
+          "height": 24
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\diagnosis_result_active_768px.png"
+    }
+  },
+  "1024px": {
+    "home": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 747,
+          "right": 998,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 25,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\home_1024px.png"
+    },
+    "diagnosis": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 747,
+          "right": 998,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 24,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\diagnosis_1024px.png"
+    },
+    "mandi": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 747,
+          "right": 998,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 2,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "",
+            "text": "\u26a1 Sync Live",
+            "rect": {
+              "top": 660,
+              "bottom": 689,
+              "left": 878,
+              "right": 1008
+            }
+          },
+          {
+            "tag": "TABLE",
+            "className": "",
+            "text": "Market (APMC)\n\tDistrict & State\t\nCo",
+            "rect": {
+              "top": 715,
+              "bottom": 2988,
+              "left": 17,
+              "right": 1007
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 43,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\mandi_1024px.png"
+    },
+    "coverage": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 747,
+          "right": 998,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 1,
+        "overlaps": [
+          {
+            "tag": "INPUT",
+            "className": "",
+            "text": "",
+            "rect": {
+              "top": 692,
+              "bottom": 707,
+              "left": 716,
+              "right": 987
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 42,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\coverage_1024px.png"
+    },
+    "marketplace": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 747,
+          "right": 998,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 46,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\marketplace_1024px.png"
+    },
+    "knowledge": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 747,
+          "right": 998,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 27,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\knowledge_1024px.png"
+    },
+    "experts": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 747,
+          "right": 998,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 31,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\experts_1024px.png"
+    },
+    "about": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 747,
+          "right": 998,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 21,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\about_1024px.png"
+    },
+    "recommendations": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 747,
+          "right": 998,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 1,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "btn-agri-primary btn-agri-sm",
+            "text": "ADD TO CART",
+            "rect": {
+              "top": 720,
+              "bottom": 745,
+              "left": 737,
+              "right": 958
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 38,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 1,
+      "clippedTextSample": [
+        {
+          "tag": "H4",
+          "text": "Trichoderma viride Soil Formulation",
+          "scrollWidth": 237,
+          "clientWidth": 221
+        }
+      ],
+      "screenshot": "docs\\fix\\screenshots\\recommendations_1024px.png"
+    },
+    "risk": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 747,
+          "right": 998,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 26,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\risk_1024px.png"
+    },
+    "diagnosis_results_active": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 747,
+          "right": 998,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 29,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\diagnosis_result_active_1024px.png"
+    }
+  },
+  "1366px": {
+    "home": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1366,
+        "innerWidth": 1366,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 1089,
+          "right": 1340,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 25,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\home_1366px.png"
+    },
+    "diagnosis": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1366,
+        "innerWidth": 1366,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 1089,
+          "right": 1340,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 24,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\diagnosis_1366px.png"
+    },
+    "mandi": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1366,
+        "innerWidth": 1366,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 1089,
+          "right": 1340,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 1,
+        "overlaps": [
+          {
+            "tag": "TABLE",
+            "className": "",
+            "text": "Market (APMC)\n\tDistrict & State\t\nCo",
+            "rect": {
+              "top": 645,
+              "bottom": 2244,
+              "left": 80,
+              "right": 1286
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 43,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\mandi_1366px.png"
+    },
+    "coverage": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1366,
+        "innerWidth": 1366,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 1089,
+          "right": 1340,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 42,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\coverage_1366px.png"
+    },
+    "marketplace": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1366,
+        "innerWidth": 1366,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 1089,
+          "right": 1340,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 46,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 2,
+      "clippedTextSample": [
+        {
+          "tag": "H3",
+          "text": "Agricultural Battery Sprayer (16L)",
+          "scrollWidth": 248,
+          "clientWidth": 243
+        },
+        {
+          "tag": "H3",
+          "text": "Sticky Insect Trap Cards (Pack of 20)",
+          "scrollWidth": 275,
+          "clientWidth": 243
+        }
+      ],
+      "screenshot": "docs\\fix\\screenshots\\marketplace_1366px.png"
+    },
+    "knowledge": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1366,
+        "innerWidth": 1366,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 1089,
+          "right": 1340,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 27,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\knowledge_1366px.png"
+    },
+    "experts": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1366,
+        "innerWidth": 1366,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 1089,
+          "right": 1340,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 31,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\experts_1366px.png"
+    },
+    "about": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1366,
+        "innerWidth": 1366,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 1089,
+          "right": 1340,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 21,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\about_1366px.png"
+    },
+    "recommendations": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1366,
+        "innerWidth": 1366,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 1089,
+          "right": 1340,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 1,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "btn-agri-primary btn-agri-sm",
+            "text": "ADD TO CART",
+            "rect": {
+              "top": 737,
+              "bottom": 762,
+              "left": 924,
+              "right": 1207
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 38,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\recommendations_1366px.png"
+    },
+    "risk": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1366,
+        "innerWidth": 1366,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 1089,
+          "right": 1340,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 26,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\risk_1366px.png"
+    },
+    "diagnosis_results_active": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1366,
+        "innerWidth": 1366,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 686,
+          "bottom": 742,
+          "left": 1089,
+          "right": 1340,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 1,
+        "overlaps": [
+          {
+            "tag": "BUTTON",
+            "className": "btn-agri-primary",
+            "text": "VIEW TREATMENT RECOMMENDATIONS",
+            "rect": {
+              "top": 705,
+              "bottom": 753,
+              "left": 703,
+              "right": 1209
+            }
+          }
+        ]
+      },
+      "smallTapTargetsCount": 29,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\diagnosis_result_active_1366px.png"
+    }
+  },
+  "1920px": {
+    "home": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1920,
+        "innerWidth": 1920,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 998,
+          "bottom": 1054,
+          "left": 1643,
+          "right": 1894,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 25,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\home_1920px.png"
+    },
+    "diagnosis": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1920,
+        "innerWidth": 1920,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 998,
+          "bottom": 1054,
+          "left": 1643,
+          "right": 1894,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 24,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\diagnosis_1920px.png"
+    },
+    "mandi": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1920,
+        "innerWidth": 1920,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 998,
+          "bottom": 1054,
+          "left": 1643,
+          "right": 1894,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 43,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\mandi_1920px.png"
+    },
+    "coverage": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1920,
+        "innerWidth": 1920,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 998,
+          "bottom": 1054,
+          "left": 1643,
+          "right": 1894,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 42,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\coverage_1920px.png"
+    },
+    "marketplace": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1920,
+        "innerWidth": 1920,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 998,
+          "bottom": 1054,
+          "left": 1643,
+          "right": 1894,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 46,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 2,
+      "clippedTextSample": [
+        {
+          "tag": "H3",
+          "text": "Agricultural Battery Sprayer (16L)",
+          "scrollWidth": 248,
+          "clientWidth": 243
+        },
+        {
+          "tag": "H3",
+          "text": "Sticky Insect Trap Cards (Pack of 20)",
+          "scrollWidth": 275,
+          "clientWidth": 243
+        }
+      ],
+      "screenshot": "docs\\fix\\screenshots\\marketplace_1920px.png"
+    },
+    "knowledge": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1920,
+        "innerWidth": 1920,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 998,
+          "bottom": 1054,
+          "left": 1643,
+          "right": 1894,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 27,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\knowledge_1920px.png"
+    },
+    "experts": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1920,
+        "innerWidth": 1920,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 998,
+          "bottom": 1054,
+          "left": 1643,
+          "right": 1894,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 31,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\experts_1920px.png"
+    },
+    "about": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1920,
+        "innerWidth": 1920,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 998,
+          "bottom": 1054,
+          "left": 1643,
+          "right": 1894,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 21,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\about_1920px.png"
+    },
+    "recommendations": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1920,
+        "innerWidth": 1920,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 998,
+          "bottom": 1054,
+          "left": 1643,
+          "right": 1894,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 38,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\recommendations_1920px.png"
+    },
+    "risk": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1920,
+        "innerWidth": 1920,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 998,
+          "bottom": 1054,
+          "left": 1643,
+          "right": 1894,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 26,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\risk_1920px.png"
+    },
+    "diagnosis_results_active": {
+      "horizontalOverflow": {
+        "hasOverflow": false,
+        "scrollWidth": 1920,
+        "innerWidth": 1920,
+        "diff": 0
+      },
+      "kisanBtn": {
+        "found": true,
+        "rect": {
+          "top": 998,
+          "bottom": 1054,
+          "left": 1643,
+          "right": 1894,
+          "width": 251,
+          "height": 56
+        },
+        "overlapsCount": 0,
+        "overlaps": []
+      },
+      "smallTapTargetsCount": 29,
+      "smallTapTargetsSample": [
+        {
+          "tag": "BUTTON",
+          "text": "Home",
+          "width": 68,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Diagnose",
+          "width": 92,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Mandi Prices",
+          "width": 115,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coverage",
+          "width": 93,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Marketplace",
+          "width": 110,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Knowledge",
+          "width": 103,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Experts",
+          "width": 80,
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "About",
+          "width": 69,
+          "height": 30
+        }
+      ],
+      "clippedTextCount": 0,
+      "clippedTextSample": [],
+      "screenshot": "docs\\fix\\screenshots\\diagnosis_result_active_1920px.png"
+    }
+  }
+}
