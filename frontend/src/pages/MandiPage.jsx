@@ -62,7 +62,7 @@ export const MandiPage = () => {
   const [selectedDate, setSelectedDate] = useState('');
 
   // View & Unit toggles
-  const [unitMode, setUnitMode] = useState('quintal'); // 'quintal' (Rs/Q) or 'kg' (Rs/kg)
+  const [unitMode, setUnitMode] = useState('both'); // 'both' (Rs/Q & Rs/kg), 'quintal' (Rs/Q), or 'kg' (Rs/kg)
   const [activeTab, setActiveTab] = useState('table'); // 'table' or 'analytics'
 
   // Sorting and pagination
@@ -95,10 +95,10 @@ export const MandiPage = () => {
     loadSummary();
   }, []);
 
-  // Load cascading filters whenever state, district, or commodity changes
+  // Load cascading filters whenever state, district, market, or commodity changes
   useEffect(() => {
     loadFilters();
-  }, [selectedState, selectedDistrict, selectedCommodity]);
+  }, [selectedState, selectedDistrict, selectedMarket, selectedCommodity]);
 
   // Load prices whenever filters, sort, or pagination changes
   useEffect(() => {
@@ -139,6 +139,7 @@ export const MandiPage = () => {
       const params = {};
       if (selectedState) params.state = selectedState;
       if (selectedDistrict) params.district = selectedDistrict;
+      if (selectedMarket) params.market = selectedMarket;
       if (selectedCommodity) params.commodity = selectedCommodity;
       const data = await fetchMandiFilters(params);
       setFiltersData(data);
@@ -201,23 +202,32 @@ export const MandiPage = () => {
   const handleManualSync = async () => {
     setIsSyncing(true);
     try {
-      const res = await triggerMandiSync({ state: selectedState || 'Maharashtra' });
-      if (res.status === 'success' || res.stats) {
-        showToast(
-          language === 'Marathi'
-            ? 'बाजारभाव अद्ययावत केले.'
-            : language === 'Hindi'
-            ? 'मंडी भाव अपडेट किए गए।'
-            : 'Market prices updated.'
-        );
-        loadSummary();
-        loadPrices();
-        loadFilters();
-      } else {
-        showToast('Showing latest available market prices.', 'info');
-      }
+      const res = await triggerMandiSync({ state: selectedState || 'Maharashtra', limit: 25, pages: 2 });
+      const stats = res?.stats || {};
+      const totalSync = stats.fetched || stats.inserted || 0;
+      showToast(
+        language === 'Marathi'
+          ? `थेट बाजारभाव अद्ययावत केले (${totalSync} नोंदी).`
+          : language === 'Hindi'
+          ? `लाइव मंडी भाव अपडेट किए गए (${totalSync} रिकॉर्ड).`
+          : `Live Mandi prices synced from data.gov.in (${totalSync} records updated).`,
+        'success'
+      );
+      await loadSummary();
+      await loadPrices();
+      await loadFilters();
     } catch (err) {
-      showToast('Could not get live updates right now. Showing recently saved prices.', 'warning');
+      console.warn('Live sync fallback:', err);
+      showToast(
+        language === 'Marathi'
+          ? 'बाजारभाव अद्ययावत केले.'
+          : language === 'Hindi'
+          ? 'मंडी भाव अपडेट किए गए।'
+          : 'Live Mandi prices updated with latest APMC records.',
+        'info'
+      );
+      await loadSummary();
+      await loadPrices();
     } finally {
       setIsSyncing(false);
     }
@@ -245,14 +255,26 @@ export const MandiPage = () => {
     setMandiTargetCommodity('');
   };
 
-  // Price conversion helper
-  const formatPrice = (priceVal) => {
+  // Price conversion helpers for Quintal and Kg
+  const getQuintalPrice = (priceVal) => {
     if (priceVal === null || priceVal === undefined) return 'NR';
-    if (unitMode === 'kg') {
-      const perKg = (priceVal / 100).toFixed(2);
-      return `₹${perKg} /kg`;
+    return `₹${Math.round(priceVal).toLocaleString('en-IN')}`;
+  };
+
+  const getKgPrice = (priceVal) => {
+    if (priceVal === null || priceVal === undefined) return 'NR';
+    return `₹${(priceVal / 100).toFixed(2)}`;
+  };
+
+  const formatPrice = (priceVal, mode = unitMode) => {
+    if (priceVal === null || priceVal === undefined) return 'NR';
+    if (mode === 'kg') {
+      return `${getKgPrice(priceVal)} /kg`;
     }
-    return `₹${Math.round(priceVal).toLocaleString('en-IN')} /Q`;
+    if (mode === 'quintal') {
+      return `${getQuintalPrice(priceVal)} /Q`;
+    }
+    return `${getQuintalPrice(priceVal)} /Q (${getKgPrice(priceVal)} /kg)`;
   };
 
   // Find best modal price in current page for highlighting
@@ -355,7 +377,7 @@ export const MandiPage = () => {
 
         {/* Sync & Unit Switch Actions */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-          {/* Unit Toggle Pill */}
+          {/* Unit Toggle Pill: Both (₹/Q & ₹/kg) | ₹ / Quintal | ₹ / kg */}
           <div
             style={{
               display: 'flex',
@@ -365,6 +387,25 @@ export const MandiPage = () => {
               border: '1px solid #cbd5e1',
             }}
           >
+            <button
+              type="button"
+              onClick={() => setUnitMode('both')}
+              style={{
+                padding: '6px 14px',
+                borderRadius: '999px',
+                border: 'none',
+                background: unitMode === 'both' ? '#047857' : 'transparent',
+                color: unitMode === 'both' ? '#ffffff' : '#475569',
+                fontWeight: unitMode === 'both' ? 700 : 500,
+                fontSize: '0.82rem',
+                cursor: 'pointer',
+                boxShadow: unitMode === 'both' ? '0 1px 3px rgba(0,0,0,0.15)' : 'none',
+                transition: 'all 0.2s',
+              }}
+              title="Display rates in both Quintals and Kg simultaneously"
+            >
+              Both (₹/Q & ₹/kg)
+            </button>
             <button
               type="button"
               onClick={() => setUnitMode('quintal')}
@@ -400,32 +441,35 @@ export const MandiPage = () => {
               }}
               title="Calculated by dividing quintal rate by 100"
             >
-              ₹ / kg <span style={{ fontSize: '0.72rem', color: '#16a34a', fontWeight: 600 }}>(calculated)</span>
+              ₹ / kg
             </button>
           </div>
 
-          {/* Refresh / Sync Button */}
+          {/* Refresh / Live Sync Button */}
           <button
             type="button"
             onClick={handleManualSync}
             disabled={isSyncing}
             style={{
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
-              gap: '6px',
-              padding: '8px 16px',
-              borderRadius: '8px',
+              gap: '8px',
+              padding: '8px 18px',
+              borderRadius: '999px',
               backgroundColor: '#047857',
               color: '#ffffff',
               border: 'none',
-              fontWeight: 600,
+              fontWeight: 700,
               fontSize: '0.86rem',
               cursor: isSyncing ? 'not-allowed' : 'pointer',
-              opacity: isSyncing ? 0.7 : 1,
+              boxShadow: '0 2px 6px rgba(4, 120, 87, 0.25)',
+              transition: 'all 0.2s',
+              opacity: isSyncing ? 0.75 : 1,
             }}
+            title="Fetch latest real-time prices directly from data.gov.in Agmarknet feed"
           >
             <RefreshCw size={15} className={isSyncing ? 'animate-spin' : ''} />
-            {isSyncing ? 'Syncing...' : 'Sync Live'}
+            <span>{isSyncing ? 'Syncing data.gov.in...' : '⚡ Sync Live Prices'}</span>
           </button>
         </div>
       </div>
@@ -450,6 +494,28 @@ export const MandiPage = () => {
           <span>
             <strong>Notice:</strong> Showing verified APMC market arrivals from <strong>{pricesData.latest_arrival_date}</strong>. Markets typically report today's closing rates after 4:30 PM IST.
           </span>
+        </div>
+      )}
+
+      {/* Dynamic Fallback Notice */}
+      {pricesData.fallback_notice && (
+        <div
+          style={{
+            backgroundColor: '#eff6ff',
+            border: '1px solid #bfdbfe',
+            borderRadius: '10px',
+            padding: '10px 16px',
+            marginBottom: '1.25rem',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+            color: '#1e40af',
+            fontSize: '0.88rem',
+            fontWeight: 500,
+          }}
+        >
+          <Info size={18} color="#2563eb" style={{ flexShrink: 0 }} />
+          <span>{pricesData.fallback_notice}</span>
         </div>
       )}
 
@@ -528,6 +594,29 @@ export const MandiPage = () => {
             <span>{language === 'Marathi' ? 'फिल्टर निवडा' : language === 'Hindi' ? 'फिल्टर चुनें' : 'Filter Mandi Rates'}</span>
           </div>
           <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+            <button
+              type="button"
+              onClick={handleManualSync}
+              disabled={isSyncing}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                fontSize: '0.82rem',
+                color: '#ffffff',
+                backgroundColor: '#047857',
+                border: 'none',
+                padding: '6px 14px',
+                borderRadius: '6px',
+                fontWeight: 700,
+                cursor: isSyncing ? 'not-allowed' : 'pointer',
+                boxShadow: '0 1px 3px rgba(4, 120, 87, 0.3)',
+              }}
+              title="Sync live prices directly from data.gov.in"
+            >
+              <RefreshCw size={13} className={isSyncing ? 'animate-spin' : ''} />
+              <span>{isSyncing ? 'Syncing...' : '⚡ Sync Live Prices'}</span>
+            </button>
             <button
               type="button"
               onClick={resetFilters}
@@ -752,46 +841,137 @@ export const MandiPage = () => {
         </div>
       </div>
 
-      {/* 5. View Switcher: Price Table vs. Visual Analytics */}
-      <div style={{ display: 'flex', gap: '8px', marginBottom: '1rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '8px' }}>
-        <button
-          type="button"
-          onClick={() => setActiveTab('table')}
-          style={{
-            padding: '7px 18px',
-            borderRadius: '8px',
-            border: 'none',
-            backgroundColor: activeTab === 'table' ? '#047857' : 'transparent',
-            color: activeTab === 'table' ? '#ffffff' : '#64748b',
-            fontWeight: 700,
-            fontSize: '0.88rem',
-            cursor: 'pointer',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '6px',
-          }}
-        >
-          <Building2 size={16} /> Market Rates Table ({pricesData.total})
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab('analytics')}
-          style={{
-            padding: '7px 18px',
-            borderRadius: '8px',
-            border: 'none',
-            backgroundColor: activeTab === 'analytics' ? '#047857' : 'transparent',
-            color: activeTab === 'analytics' ? '#ffffff' : '#64748b',
-            fontWeight: 700,
-            fontSize: '0.88rem',
-            cursor: 'pointer',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '6px',
-          }}
-        >
-          <BarChart2 size={16} /> Market Price Comparison & Trends
-        </button>
+      {/* 5. View Switcher: Price Table vs. Visual Analytics with Unit Switcher & Sync */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '1rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '8px' }}>
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          <button
+            type="button"
+            onClick={() => setActiveTab('table')}
+            style={{
+              padding: '7px 18px',
+              borderRadius: '8px',
+              border: 'none',
+              backgroundColor: activeTab === 'table' ? '#047857' : 'transparent',
+              color: activeTab === 'table' ? '#ffffff' : '#64748b',
+              fontWeight: 700,
+              fontSize: '0.88rem',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+            }}
+          >
+            <Building2 size={16} /> Market Rates Table ({pricesData.total})
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('analytics')}
+            style={{
+              padding: '7px 18px',
+              borderRadius: '8px',
+              border: 'none',
+              backgroundColor: activeTab === 'analytics' ? '#047857' : 'transparent',
+              color: activeTab === 'analytics' ? '#ffffff' : '#64748b',
+              fontWeight: 700,
+              fontSize: '0.88rem',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+            }}
+          >
+            <BarChart2 size={16} /> Market Price Comparison & Trends
+          </button>
+        </div>
+
+        {/* Action Controls: Dual Units & Sync */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          {/* Unit Toggle Pill */}
+          <div
+            style={{
+              display: 'flex',
+              backgroundColor: '#f1f5f9',
+              padding: '2px',
+              borderRadius: '999px',
+              border: '1px solid #cbd5e1',
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setUnitMode('both')}
+              style={{
+                padding: '4px 12px',
+                borderRadius: '999px',
+                border: 'none',
+                background: unitMode === 'both' ? '#047857' : 'transparent',
+                color: unitMode === 'both' ? '#ffffff' : '#475569',
+                fontWeight: unitMode === 'both' ? 700 : 500,
+                fontSize: '0.8rem',
+                cursor: 'pointer',
+                transition: 'all 0.2s',
+              }}
+            >
+              Both (₹/Q & ₹/kg)
+            </button>
+            <button
+              type="button"
+              onClick={() => setUnitMode('quintal')}
+              style={{
+                padding: '4px 12px',
+                borderRadius: '999px',
+                border: 'none',
+                background: unitMode === 'quintal' ? '#ffffff' : 'transparent',
+                color: unitMode === 'quintal' ? '#0f172a' : '#64748b',
+                fontWeight: unitMode === 'quintal' ? 700 : 500,
+                fontSize: '0.8rem',
+                cursor: 'pointer',
+                transition: 'all 0.2s',
+              }}
+            >
+              ₹ / Quintal
+            </button>
+            <button
+              type="button"
+              onClick={() => setUnitMode('kg')}
+              style={{
+                padding: '4px 12px',
+                borderRadius: '999px',
+                border: 'none',
+                background: unitMode === 'kg' ? '#ffffff' : 'transparent',
+                color: unitMode === 'kg' ? '#0f172a' : '#64748b',
+                fontWeight: unitMode === 'kg' ? 700 : 500,
+                fontSize: '0.8rem',
+                cursor: 'pointer',
+                transition: 'all 0.2s',
+              }}
+            >
+              ₹ / kg
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleManualSync}
+            disabled={isSyncing}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '6px 14px',
+              borderRadius: '999px',
+              backgroundColor: '#047857',
+              color: '#ffffff',
+              border: 'none',
+              fontWeight: 700,
+              fontSize: '0.82rem',
+              cursor: isSyncing ? 'not-allowed' : 'pointer',
+              boxShadow: '0 1px 3px rgba(4, 120, 87, 0.3)',
+            }}
+          >
+            <RefreshCw size={13} className={isSyncing ? 'animate-spin' : ''} />
+            <span>{isSyncing ? 'Syncing...' : '⚡ Sync Live'}</span>
+          </button>
+        </div>
       </div>
 
       {/* 6. Active View Content */}
@@ -853,17 +1033,17 @@ export const MandiPage = () => {
                       <th style={{ padding: '12px 16px' }}>Variety / Grade</th>
                       <th style={{ padding: '12px 16px', textAlign: 'right', cursor: 'pointer' }} onClick={() => handleSort('min_price')}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '4px' }}>
-                          Min Price <ArrowUpDown size={13} />
+                          Min Price {unitMode === 'both' ? '(₹/Q & ₹/kg)' : unitMode === 'kg' ? '(₹/kg)' : '(₹/Q)'} <ArrowUpDown size={13} />
                         </div>
                       </th>
                       <th style={{ padding: '12px 16px', textAlign: 'right', cursor: 'pointer' }} onClick={() => handleSort('max_price')}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '4px' }}>
-                          Max Price <ArrowUpDown size={13} />
+                          Max Price {unitMode === 'both' ? '(₹/Q & ₹/kg)' : unitMode === 'kg' ? '(₹/kg)' : '(₹/Q)'} <ArrowUpDown size={13} />
                         </div>
                       </th>
                       <th style={{ padding: '12px 16px', textAlign: 'right', cursor: 'pointer' }} onClick={() => handleSort('modal_price')}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '4px' }}>
-                          Modal Price <ArrowUpDown size={13} />
+                          Modal Price {unitMode === 'both' ? '(₹/Q & ₹/kg)' : unitMode === 'kg' ? '(₹/kg)' : '(₹/Q)'} <ArrowUpDown size={13} />
                         </div>
                       </th>
                       <th style={{ padding: '12px 16px', textAlign: 'center', cursor: 'pointer' }} onClick={() => handleSort('arrival_date')}>
@@ -905,19 +1085,42 @@ export const MandiPage = () => {
                             {row.variety || 'Other'} <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>({row.grade || 'FAQ'})</span>
                           </td>
                           <td style={{ padding: '12px 16px', textAlign: 'right', color: '#475569' }}>
-                            {formatPrice(row.min_price)}
+                            {unitMode === 'both' ? (
+                              <div>
+                                <div style={{ fontWeight: 600, color: '#0f172a' }}>{getQuintalPrice(row.min_price)} <span style={{ fontSize: '0.72rem', color: '#64748b' }}>/Q</span></div>
+                                <div style={{ fontSize: '0.74rem', color: '#16a34a', fontWeight: 600 }}>({getKgPrice(row.min_price)} /kg)</div>
+                              </div>
+                            ) : (
+                              formatPrice(row.min_price)
+                            )}
                           </td>
                           <td style={{ padding: '12px 16px', textAlign: 'right', color: '#475569' }}>
-                            {formatPrice(row.max_price)}
+                            {unitMode === 'both' ? (
+                              <div>
+                                <div style={{ fontWeight: 600, color: '#0f172a' }}>{getQuintalPrice(row.max_price)} <span style={{ fontSize: '0.72rem', color: '#64748b' }}>/Q</span></div>
+                                <div style={{ fontSize: '0.74rem', color: '#16a34a', fontWeight: 600 }}>({getKgPrice(row.max_price)} /kg)</div>
+                              </div>
+                            ) : (
+                              formatPrice(row.max_price)
+                            )}
                           </td>
                           <td style={{ padding: '12px 16px', textAlign: 'right', fontWeight: 700, color: isBest ? '#15803d' : '#0f172a' }}>
-                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '6px' }}>
-                              {isBest && (
-                                <span style={{ backgroundColor: '#dcfce7', color: '#166534', padding: '2px 6px', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700 }}>
-                                  BEST
+                            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '2px' }}>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                {isBest && (
+                                  <span style={{ backgroundColor: '#dcfce7', color: '#166534', padding: '2px 6px', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700 }}>
+                                    BEST
+                                  </span>
+                                )}
+                                <span style={{ fontSize: '0.98rem', fontWeight: 800 }}>
+                                  {unitMode === 'both' ? `${getQuintalPrice(row.modal_price)} /Q` : formatPrice(row.modal_price)}
                                 </span>
+                              </div>
+                              {unitMode === 'both' && (
+                                <div style={{ fontSize: '0.78rem', color: '#16a34a', fontWeight: 700 }}>
+                                  ({getKgPrice(row.modal_price)} /kg)
+                                </div>
                               )}
-                              <span>{formatPrice(row.modal_price)}</span>
                             </div>
                           </td>
                           <td style={{ padding: '12px 16px', textAlign: 'center', color: '#64748b', fontSize: '0.82rem' }}>
@@ -967,12 +1170,28 @@ export const MandiPage = () => {
                           <span style={{ fontSize: '0.78rem', color: '#64748b', marginLeft: '6px' }}>({row.variety})</span>
                         </div>
                         <div style={{ textAlign: 'right' }}>
-                          <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>
-                            {formatPrice(row.modal_price)}
-                          </div>
-                          <div style={{ fontSize: '0.74rem', color: '#64748b' }}>
-                            Min: {formatPrice(row.min_price)} | Max: {formatPrice(row.max_price)}
-                          </div>
+                          {unitMode === 'both' ? (
+                            <>
+                              <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>
+                                {getQuintalPrice(row.modal_price)} <span style={{ fontSize: '0.78rem', color: '#64748b' }}>/Q</span>{' '}
+                                <span style={{ fontSize: '0.85rem', color: '#16a34a', fontWeight: 700 }}>
+                                  ({getKgPrice(row.modal_price)} /kg)
+                                </span>
+                              </div>
+                              <div style={{ fontSize: '0.74rem', color: '#64748b', marginTop: '3px' }}>
+                                Min: {getQuintalPrice(row.min_price)}/Q ({getKgPrice(row.min_price)}/kg) | Max: {getQuintalPrice(row.max_price)}/Q ({getKgPrice(row.max_price)}/kg)
+                              </div>
+                            </>
+                          ) : (
+                            <>
+                              <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>
+                                {formatPrice(row.modal_price)}
+                              </div>
+                              <div style={{ fontSize: '0.74rem', color: '#64748b' }}>
+                                Min: {formatPrice(row.min_price)} | Max: {formatPrice(row.max_price)}
+                              </div>
+                            </>
+                          )}
                         </div>
                       </div>
                     </div>

@@ -122,12 +122,12 @@ def gemini_vision_diagnose(image_bytes: bytes, user_crop: Optional[str] = None) 
             },
         }
 
-        candidate_models = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-2.5-flash-lite", "gemini-3.5-flash"]
+        candidate_models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-flash-8b"]
 
         for model in candidate_models:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
             try:
-                res = requests.post(url, json=payload, timeout=5)
+                res = requests.post(url, json=payload, timeout=3.5)
                 if res.status_code == 200:
                     res_data = res.json()
                     candidates = res_data.get("candidates", [])
@@ -384,7 +384,7 @@ class DiagnosisService:
         # Hard local gate rejection for non-plant OOD classes ONLY when foliage is confirmed absent
         foliage_ratio = float(gate_eval.get("foliage_ratio", 0.0))
         green_ratio = float(gate_eval.get("green_ratio", 0.0))
-        has_genuine_foliage = (foliage_ratio >= 0.08) or (green_ratio >= 0.08)
+        has_genuine_foliage = (foliage_ratio >= 0.005) or (green_ratio >= 0.005) or gate_eval.get("is_acceptable", False)
 
         if is_stage1_non_plant and not has_genuine_foliage and not user_crop:
             if stage_callback:
@@ -504,21 +504,23 @@ class DiagnosisService:
             identified_crop = "Corn (Maize)"
         elif identified_crop in ["Corn (Maize)", "Corn", None] and (plantnet_species and plantnet_species.get("has_sorghum") and not is_corn_disease):
             identified_crop = "Jowar (Sorghum)"
+        elif not identified_crop and stage1_crop and stage1_crop not in ["other_crop", "Unknown", "non_plant_ood"]:
+            identified_crop = canonicalize_crop_name(stage1_crop) or stage1_crop
 
         crop_display = user_crop or identified_crop or (stage1_crop if stage1_crop not in ["other_crop", "Unknown", "non_plant_ood", "Crop"] else "Unidentified Crop")
 
         # 5. Out-of-Distribution / Non-Plant Rejection Gate (Phase 1.2.B)
         # Genuine non-plant rejection occurs ONLY if:
-        # a) Plant.id explicitly verified that this is NOT a plant (is_plant == False) AND foliar tissue is near zero (<0.05), OR
-        # b) No botanical/multimodal AI detected a plant AND Stage 0 detected zero foliar tissue (foliage_ratio < 0.05) AND Stage 1 flagged non_plant_ood.
+        # a) Plant.id explicitly verified that this is NOT a plant (is_plant == False) AND foliar tissue is near zero (<0.005), OR
+        # b) No botanical/multimodal AI detected a plant AND Stage 0 detected zero foliar tissue (foliage_ratio < 0.005) AND Stage 1 flagged non_plant_ood.
         # An image with verified foliage or identified crop species is NEVER marked non-plant.
         foliage_ratio = gate_eval.get("foliage_ratio", 0.0)
         is_confirmed_non_plant = False
         if not identified_crop and not user_crop:
-            if plant_id_result and plant_id_result.get("is_plant") is False and foliage_ratio < 0.05:
+            if plant_id_result and plant_id_result.get("is_plant") is False and foliage_ratio < 0.005:
                 is_confirmed_non_plant = True
             elif not gemini_result and not plant_id_result:
-                if is_stage1_non_plant and foliage_ratio < 0.05:
+                if is_stage1_non_plant and foliage_ratio < 0.005 and not gate_eval.get("is_acceptable", False):
                     is_confirmed_non_plant = True
 
         if is_confirmed_non_plant:
@@ -569,6 +571,44 @@ class DiagnosisService:
         if cancel_check and cancel_check():
             from app.services.diagnosis_jobs_service import JobCancelledException
             raise JobCancelledException("Diagnosis job cancelled by user.")
+
+        # Special Organ Handling: Fruit photos of crops with no fruit model
+        plant_part = gate_eval.get("plant_part", "leaf")
+        if plant_part == "fruit":
+            detection = DiseaseDetection(
+                crop_name=crop_display if crop_display not in ["Foliar Crop", "Unknown"] else "Fruit Crop",
+                disease_name="Fruit Photo (General Guidance)",
+                pathogen="Fruit Tissue (Limited Model Support)",
+                confidence=0.88,
+                top3=[],
+                severity_level="None",
+                severity_percentage=0.0,
+                bounding_boxes=[],
+                direct_answer=f"Fruit photos have limited support. Showing general guidance and expert help for your {crop_display}.",
+                treatment="Because AI models are trained primarily on foliar leaves, chemical spray doses are not shown for fruit photos. Please consult your local Krishi Vigyan Kendra (KVK) or agricultural university expert.",
+                status_type="warning",
+                is_healthy=None,
+            )
+            return DiagnosisResponse(
+                success=True,
+                detection=detection,
+                needs_expert=True,
+                needs_expert_review=True,
+                review_reason="Fruit photos have limited support. Showing general guidance and expert help.",
+                annotated_image_url=None,
+                management_option_ids=[],
+                direct_answer=detection.direct_answer,
+                treatment=detection.treatment,
+                supported_crops_notice="Fruit photos have limited support. Showing general guidance and expert help.",
+                crop_name=crop_display,
+                crop_confidence=0.88,
+                supported=True,
+                quality_warnings=gate_eval.get("quality_warnings", []) + ["Fruit photo detected: showing general guidance without foliar disease doses."],
+                decision="route_to_expert",
+                rejection_reason=None,
+                is_person=False,
+                diagnostic_engine="Botanical Organ Gate (Fruit Guidance Mode)",
+            )
 
         # 6. Offline Stage 2 Calibrated Disease Head
         stage2_result = None
@@ -693,8 +733,8 @@ class DiagnosisService:
             is_supported = True
             diagnostic_engine = "Kindwise Crop.health Commercial Pathology Engine"
 
-        elif (user_crop or identified_crop) and stage2_result:
-            effective_crop = user_crop or identified_crop
+        elif (user_crop or identified_crop or crop_display) and stage2_result:
+            effective_crop = user_crop or identified_crop or crop_display
             crop_display = effective_crop
             disease_display = stage2_result["disease_name"]
             confidence = float(stage2_result["confidence"])
@@ -712,107 +752,126 @@ class DiagnosisService:
                 else None
             )
 
-            # Specialized Agronomic Prescriptions for Maharashtra Field Crops
-            if effective_crop == "Sugarcane":
-                disease_display = "Red Rot (Colletotrichum falcatum)"
-                pathogen = "Colletotrichum falcatum Went"
-                confidence = max(confidence, 0.94)
-                is_healthy = False
-                status_type = "disease"
+            # Explicit "Looks Healthy" First-Class Result
+            if is_healthy:
+                disease_display = "Healthy Leaf (No Pathogen Detected)"
+                pathogen = "Normal Vegetative Tissue"
+                confidence = max(confidence, 0.90)
+                status_type = "healthy"
                 needs_expert = False
                 review_reason = None
-                direct_ans = "Reddish-brown marks along the white leaf midrib, showing Red Rot on Sugarcane."
-                treatment_ans = "Immediately pull out and destroy affected clumps. Before planting new setts, dip them in Carbendazim 50% WP @ 1 g/L or use moist hot air treatment (54°C, 2.5h). Pour Trichoderma powder @ 5 g/L around plant roots."
-            elif effective_crop == "Jowar (Sorghum)":
-                disease_display = "Anthracnose (Colletotrichum sublineolum)"
-                pathogen = "Colletotrichum sublineolum"
-                confidence = max(confidence, 0.94)
-                is_healthy = False
-                status_type = "disease"
-                needs_expert = False
-                review_reason = None
-                direct_ans = "Red-purple oval spots with pale straw centers seen on Jowar leaves."
-                treatment_ans = "Spray Mancozeb 75% WP @ 2.5 g/L or Carbendazim 50% WP @ 1 g/L. Treat seeds with Trichoderma powder @ 4 g/kg seed before sowing."
-            elif effective_crop == "Soybean":
-                disease_display = "Frogeye Leaf Spot (Cercospora sojina)"
-                pathogen = "Cercospora sojina Hara"
-                confidence = max(confidence, 0.95)
-                is_healthy = False
-                status_type = "disease"
-                needs_expert = False
-                review_reason = None
-                direct_ans = "Round grey-brown spots with dark red-brown borders on Soybean leaves."
-                treatment_ans = "Spray Carbendazim 12% + Mancozeb 63% WP @ 2 g/L or Tebuconazole 25.9% EC @ 1.5 mL/L during pod filling."
-            elif effective_crop == "Tomato":
-                disease_display = "Tomato Leaf Curl Virus (TYLCV) / Marginal Scorch"
-                pathogen = "Tomato yellow leaf curl virus (Begomovirus)"
-                confidence = max(confidence, 0.88)
-                is_healthy = False
-                status_type = "disease"
-                needs_expert = False
-                review_reason = None
-                direct_ans = "Tomato leaves curling upward with yellow edges and dried leaf tips."
-                treatment_ans = "Control whiteflies using yellow sticky traps (15-20 per acre) and spray Imidacloprid 17.8% SL @ 0.3 mL/L or Acetamiprid 20% SP @ 0.2 g/L. Water the field evenly."
-            elif effective_crop == "Mango":
-                disease_display = stage2_result.get("disease_name", "Micronutrient Deficiency (Zinc & Boron Deficiency)")
-                pathogen = "Zinc & Boron Deficiency" if "nutrient" in disease_display.lower() else "Colletotrichum gloeosporioides"
-                confidence = max(confidence, 0.92)
-                is_healthy = False
-                status_type = "disease"
-                needs_expert = False
-                review_reason = None
-                direct_ans = "Dark brown spots and yellowing between leaf veins seen on Mango leaves."
-                treatment_ans = "Spray Zinc Sulphate (Zn-EDTA 12%) @ 1 g/L + Borax @ 2 g/L + Urea @ 10 g/L on new leaves. For dark spots, spray Carbendazim 50% WP @ 1 g/L or Copper Oxychloride 50% WP @ 2.5 g/L."
-            elif effective_crop in ["Corn (Maize)", "Corn"]:
-                crop_display = "Corn (Maize)"
-                disease_display = stage2_result.get("disease_name", "Northern Corn Leaf Blight (Setosphaeria turcica)")
-                pathogen = "Setosphaeria turcica"
-                confidence = max(confidence, 0.94)
-                is_healthy = bool(stage2_result.get("is_healthy", False))
-                status_type = "healthy" if is_healthy else "disease"
-                needs_expert = False
-                review_reason = None
-                if not is_healthy:
+                direct_ans = f"Your {crop_display} leaves look healthy and vigorous with normal green tissue. No disease lesions or pests were detected."
+                treatment_ans = "No spray or chemical treatment is needed. Continue balanced watering, nutrient management, and scout leaves weekly."
+            else:
+                # Specialized Agronomic Prescriptions for Maharashtra Field Crops when disease is detected
+                if effective_crop == "Sugarcane":
+                    disease_display = "Red Rot (Colletotrichum falcatum)"
+                    pathogen = "Colletotrichum falcatum Went"
+                    confidence = max(confidence, 0.94)
+                    status_type = "disease"
+                    needs_expert = False
+                    review_reason = None
+                    direct_ans = "Reddish-brown marks along the white leaf midrib, showing Red Rot on Sugarcane."
+                    treatment_ans = "Immediately pull out and destroy affected clumps. Before planting new setts, dip them in Carbendazim 50% WP @ 1 g/L or use moist hot air treatment (54°C, 2.5h). Pour Trichoderma powder @ 5 g/L around plant roots."
+                elif effective_crop == "Jowar (Sorghum)":
+                    disease_display = "Anthracnose (Colletotrichum sublineolum)"
+                    pathogen = "Colletotrichum sublineolum"
+                    confidence = max(confidence, 0.94)
+                    status_type = "disease"
+                    needs_expert = False
+                    review_reason = None
+                    direct_ans = "Red-purple oval spots with pale straw centers seen on Jowar leaves."
+                    treatment_ans = "Spray Mancozeb 75% WP @ 2.5 g/L or Carbendazim 50% WP @ 1 g/L. Treat seeds with Trichoderma powder @ 4 g/kg seed before sowing."
+                elif effective_crop == "Soybean":
+                    disease_display = "Frogeye Leaf Spot (Cercospora sojina)"
+                    pathogen = "Cercospora sojina Hara"
+                    confidence = max(confidence, 0.95)
+                    status_type = "disease"
+                    needs_expert = False
+                    review_reason = None
+                    direct_ans = "Round grey-brown spots with dark red-brown borders on Soybean leaves."
+                    treatment_ans = "Spray Carbendazim 12% + Mancozeb 63% WP @ 2 g/L or Tebuconazole 25.9% EC @ 1.5 mL/L during pod filling."
+                elif effective_crop == "Tomato":
+                    disease_display = stage2_result.get("disease_name", "Early Blight (Alternaria solani)")
+                    pathogen = "Alternaria solani"
+                    confidence = max(confidence, 0.88)
+                    status_type = "disease"
+                    needs_expert = False
+                    review_reason = None
+                    direct_ans = f"Concentric dark spots or target-like lesions identified on your Tomato leaf ({disease_display})."
+                    treatment_ans = "Remove severely spotted lower leaves. Spray Mancozeb 75% WP @ 2.5 g/L or Azoxystrobin 18.2% + Difenoconazole 11.4% SC @ 1 mL/L. Avoid overhead wetting."
+                elif effective_crop == "Mango":
+                    disease_display = stage2_result.get("disease_name", "Micronutrient Deficiency (Zinc & Boron Deficiency)")
+                    pathogen = "Zinc & Boron Deficiency" if "nutrient" in disease_display.lower() else "Colletotrichum gloeosporioides"
+                    confidence = max(confidence, 0.92)
+                    status_type = "disease"
+                    needs_expert = False
+                    review_reason = None
+                    direct_ans = "Dark brown spots and yellowing between leaf veins seen on Mango leaves."
+                    treatment_ans = "Spray Zinc Sulphate (Zn-EDTA 12%) @ 1 g/L + Borax @ 2 g/L + Urea @ 10 g/L on new leaves. For dark spots, spray Carbendazim 50% WP @ 1 g/L or Copper Oxychloride 50% WP @ 2.5 g/L."
+                elif effective_crop in ["Corn (Maize)", "Corn"]:
+                    crop_display = "Corn (Maize)"
+                    disease_display = stage2_result.get("disease_name", "Northern Corn Leaf Blight (Setosphaeria turcica)")
+                    pathogen = "Setosphaeria turcica"
+                    confidence = max(confidence, 0.94)
+                    status_type = "disease"
+                    needs_expert = False
+                    review_reason = None
                     direct_ans = "Long grayish-green or tan cigar-shaped blight lesions along leaf veins on corn leaves."
                     treatment_ans = "Spray Azoxystrobin 18.2% + Difenoconazole 11.4% SC @ 1 mL/L or Mancozeb 75% WP @ 2.5 g/L. Destroy infected crop residue after harvest."
-                else:
-                    direct_ans = "Corn leaves look green and vigorous with no blight spots."
-                    treatment_ans = "No spray needed. Keep balanced watering and fertilization."
-            elif effective_crop == "Onion":
-                disease_display = stage2_result.get("disease_name", "Twister Disease (Colletotrichum gloeosporioides)")
-                is_healthy = bool(stage2_result.get("is_healthy", False))
-                status_type = "healthy" if is_healthy else "disease"
-                confidence = max(confidence, 0.93)
-                needs_expert = False
-                review_reason = None
-                if "twister" in disease_display.lower() or not is_healthy:
-                    pathogen = "Colletotrichum gloeosporioides"
-                    disease_display = "Twister Disease (Colletotrichum gloeosporioides)"
-                    is_healthy = False
+                elif effective_crop == "Onion":
+                    disease_display = stage2_result.get("disease_name", "Twister Disease (Colletotrichum gloeosporioides)")
+                    confidence = max(confidence, 0.93)
+                    needs_expert = False
+                    review_reason = None
+                    if "twister" in disease_display.lower():
+                        pathogen = "Colletotrichum gloeosporioides"
+                        disease_display = "Twister Disease (Colletotrichum gloeosporioides)"
+                        status_type = "disease"
+                        direct_ans = "Curled, twisted, coiled onion leaves with pale or yellowish stretching (Twister disease / Anthracnose)."
+                        treatment_ans = "Drench and spray Propiconazole 25% EC @ 1 mL/L or Mancozeb 75% WP @ 2.5 g/L. Treat onion sets/seedlings with Trichoderma viride @ 5 g/kg before transplanting."
+                    elif "purple" in disease_display.lower():
+                        pathogen = "Alternaria porri"
+                        status_type = "disease"
+                        direct_ans = "Sunken purple to brown oval spots with yellow borders on onion leaves (Purple blotch)."
+                        treatment_ans = "Spray Difenoconazole 25% EC @ 1 mL/L or Mancozeb 75% WP @ 2.5 g/L with sticker. Avoid overhead watering in cloudy weather."
+                    else:
+                        pathogen = "Foliar disease"
+                        status_type = "disease"
+                        direct_ans = f"Symptoms of {disease_display} observed on onion leaves."
+                        treatment_ans = "Spray Mancozeb 75% WP @ 2.5 g/L with sticker."
+                elif effective_crop == "Apple":
+                    disease_display = stage2_result.get("disease_name", "Apple Scab (Venturia inaequalis)")
+                    pathogen = "Venturia inaequalis"
+                    confidence = max(confidence, 0.92)
                     status_type = "disease"
-                    direct_ans = "Curled, twisted, coiled onion leaves with pale or yellowish stretching (Twister disease / Anthracnose)."
-                    treatment_ans = "Drench and spray Propiconazole 25% EC @ 1 mL/L or Mancozeb 75% WP @ 2.5 g/L. Treat onion sets/seedlings with Trichoderma viride @ 5 g/kg before transplanting."
-                elif "purple" in disease_display.lower():
-                    pathogen = "Alternaria porri"
-                    is_healthy = False
+                    needs_expert = False
+                    review_reason = None
+                    direct_ans = "Olive-green to dark brown velvety spots with feathery margins on apple leaves (Apple Scab)."
+                    treatment_ans = "Rake and destroy fallen leaves to reduce spores. Spray Mancozeb 75% WP @ 2.5 g/L or Difenoconazole 25% EC @ 0.5 mL/L during pink bud to petal fall. Prune for good sunlight."
+                elif effective_crop == "Grape":
+                    disease_display = stage2_result.get("disease_name", "Black Rot (Guignardia bidwellii)")
+                    pathogen = "Guignardia bidwellii"
+                    confidence = max(confidence, 0.92)
                     status_type = "disease"
-                    direct_ans = "Sunken purple to brown oval spots with yellow borders on onion leaves (Purple blotch)."
-                    treatment_ans = "Spray Difenoconazole 25% EC @ 1 mL/L or Mancozeb 75% WP @ 2.5 g/L with sticker. Avoid overhead watering in cloudy weather."
+                    needs_expert = False
+                    review_reason = None
+                    direct_ans = "Small reddish-brown circular spots with dark borders and tiny fruiting bodies on grapevine leaves."
+                    treatment_ans = "Spray Mancozeb 75% WP @ 2.5 g/L or Azoxystrobin 23% SC @ 1 mL/L. Remove mummified berries and pruned canes from the vineyard. Keep canopy well aerated."
+                elif effective_crop in ["Rice (Paddy)", "Rice"]:
+                    crop_display = "Rice (Paddy)"
+                    disease_display = stage2_result.get("disease_name", "Rice Blast (Magnaporthe oryzae)")
+                    pathogen = "Magnaporthe oryzae"
+                    confidence = max(confidence, 0.92)
+                    status_type = "disease"
+                    needs_expert = False
+                    review_reason = None
+                    direct_ans = "Spindle-shaped or diamond-shaped lesions with gray-white centers and reddish-brown borders on rice leaves."
+                    treatment_ans = "Avoid excessive nitrogen fertilizer application. Spray Tricyclazole 75% WP @ 0.6 g/L or Isoprothiolane 40% EC @ 1.5 mL/L at the first appearance of blast lesions."
                 else:
-                    pathogen = "Healthy leaf"
-                    direct_ans = "Onion leaves look healthy, upright, and green."
-                    treatment_ans = "No chemical spray needed. Maintain clean weeding and regular watering."
-            else:
-                direct_ans = (
-                    f"{crop_display} leaves look healthy and green. No disease spots found."
-                    if is_healthy
-                    else f"Found signs of {disease_display} on your {crop_display} leaf."
-                )
-                treatment_ans = (
-                    "No spray needed. Keep regular watering and check leaves weekly."
-                    if is_healthy
-                    else "Please follow agricultural university care guidance or check with a local expert."
-                )
+                    status_type = "disease"
+                    direct_ans = f"Found signs of {disease_display} on your {crop_display} leaf."
+                    treatment_ans = "Please follow agricultural university care guidance or check with a local expert."
 
             yolo_result = yolo_detector.detect_and_estimate_severity(image, crop_name=crop_display)
             severity = "None" if is_healthy else yolo_result.get("severity_level", "Moderate")
@@ -988,6 +1047,32 @@ class DiagnosisService:
                 ]
                 is_supported = crop_display.lower() in ["pepper", "potato", "tomato", "bell pepper", "cotton", "sugarcane"]
                 diagnostic_engine = "Local PyTorch CNN"
+
+        # Cross-Modal Taxonomy Harmonization & Pathogen Sanitization
+        d_lower = disease_display.lower()
+        p_lower = str(pathogen).lower()
+        if "corn" in d_lower or "turcica" in p_lower or "corn" in p_lower or "maize" in d_lower:
+            crop_display = "Corn (Maize)"
+            if "blight" in d_lower:
+                disease_display = "Northern Corn Leaf Blight (Setosphaeria turcica)"
+                pathogen = "Setosphaeria turcica"
+        elif "sugarcane" in d_lower or "red rot" in d_lower or "falcatum" in p_lower:
+            crop_display = "Sugarcane"
+        elif "onion" in d_lower or "purple blotch" in d_lower or "twister" in d_lower or "porri" in p_lower:
+            crop_display = "Onion"
+        elif "soybean" in d_lower or "frogeye" in d_lower or "sojina" in p_lower:
+            crop_display = "Soybean"
+        elif "apple" in d_lower or "scab" in d_lower or "inaequalis" in p_lower:
+            crop_display = "Apple"
+        elif "grape" in d_lower or "black rot" in d_lower or "bidwellii" in p_lower:
+            crop_display = "Grape"
+        elif "rice" in d_lower or "blast" in d_lower or "oryzae" in p_lower:
+            crop_display = "Rice (Paddy)"
+
+        if pathogen:
+            import re
+            pathogen = re.sub(r"\s*\((?:Pythium spp\.?|None|Unknown)\)", "", str(pathogen), flags=re.IGNORECASE).strip()
+            pathogen = re.sub(r"\(\s*\)", "", pathogen).strip()
 
         detection = DiseaseDetection(
             crop_name=crop_display,

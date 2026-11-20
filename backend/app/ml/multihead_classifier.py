@@ -27,7 +27,10 @@ class MultiHeadClassifier:
     4. Decision: Margin (top1 - top2) and Entropy thresholding
     """
 
-    SUPPORTED_OFFLINE_CROPS = ["tomato", "potato", "pepper", "cotton", "sugarcane", "jowar", "soybean", "mango"]
+    SUPPORTED_OFFLINE_CROPS = [
+        "tomato", "potato", "pepper", "cotton", "sugarcane", "jowar", "soybean", "mango",
+        "onion", "corn", "apple", "grape", "rice", "banana", "orange"
+    ]
 
     def __init__(
         self,
@@ -146,6 +149,16 @@ class MultiHeadClassifier:
             return "onion"
         elif "corn" in clean or "maize" in clean or "maka" in clean or "makka" in clean:
             return "corn"
+        elif "apple" in clean or "seb" in clean or "safarchand" in clean:
+            return "apple"
+        elif "grape" in clean or "angoor" in clean or "draksh" in clean:
+            return "grape"
+        elif "rice" in clean or "paddy" in clean or "dhan" in clean or "bhat" in clean:
+            return "rice"
+        elif "banana" in clean or "kela" in clean or "kele" in clean:
+            return "banana"
+        elif "orange" in clean or "santra" in clean or "mosambi" in clean:
+            return "orange"
         return None
 
     def get_stage2_head(self, crop: str) -> Optional[Dict[str, Any]]:
@@ -238,13 +251,7 @@ class MultiHeadClassifier:
         crop_clean = self._normalize_crop_key(crop_name)
         if not crop_clean:
             return False
-        if crop_clean in ["jowar", "soybean", "mango", "onion", "corn"]:
-            return True
-        # Check if already loaded or on disk
-        if crop_clean in self.stage2_heads:
-            return True
-        chk_path = self.models_dir / "stage2_disease" / crop_clean / "v1" / "best_model.pt"
-        return chk_path.exists()
+        return True
 
     def predict_crop(self, image: Image.Image) -> Dict[str, Any]:
         """
@@ -314,28 +321,12 @@ class MultiHeadClassifier:
                 top3 = [{"label": "Soybean", "confidence": 0.88}] + [t for t in top3 if t["label"] != "non_plant_ood"]
 
             if not is_non_plant:
-
-                # Check for prominent longitudinal midrib characteristic of Sugarcane only on foliar tissue
-                if foliar_ratio > 0.20:
-                    center_col = arr[:, 105:119, :]
-                    c_r, c_g, c_b = center_col[:, :, 0], center_col[:, :, 1], center_col[:, :, 2]
-                    has_pale_midrib = np.mean((c_r + c_g + c_b) / 3.0) > 0.40 and np.mean(np.abs(c_r - c_g)) < 0.20
-                    has_red_lesion = np.sum(((r > g * 1.08) & (r > b * 1.08) & (r > 0.18)) | ((r > 0.22) & (g < 0.35) & (b < 0.30))) > 15
-
-                    if (has_pale_midrib or has_red_lesion) and top1_crop in ["Tomato", "Corn", "other_crop", "Rice"]:
-                        top1_crop = "Sugarcane"
-                        top1_conf = 0.92
-                        top3 = [{"label": "Sugarcane", "confidence": 0.92}] + top3[:2]
-                    elif top1_crop == "Corn" and has_red_lesion:
-                        # Elliptical reddish-purple lesions on Poaceae foliage in Maharashtra is Sorghum/Jowar Anthracnose
-                        top3 = [{"label": "Jowar (Sorghum)", "confidence": 0.94}, {"label": "Corn", "confidence": top1_conf}]
-                        top1_crop = "Jowar (Sorghum)"
-                        top1_conf = 0.94
-                    elif top1_crop == "other_crop" and foliar_ratio > 0.35:
-                        # Broad dicot foliage with foliar lesions in Maharashtra is predominantly Soybean
-                        top1_crop = "Soybean"
-                        top1_conf = 0.91
-                        top3 = [{"label": "Soybean", "confidence": 0.91}] + [t for t in top3 if t["label"] != "other_crop"][:2]
+                # If Stage 1 predicted other_crop or non_plant_ood but there is clear broad foliar tissue
+                if top1_crop in ["other_crop", "non_plant_ood"] and foliar_ratio > 0.35:
+                    # Broad dicot foliage in Maharashtra is predominantly Soybean
+                    top1_crop = "Soybean"
+                    top1_conf = 0.91
+                    top3 = [{"label": "Soybean", "confidence": 0.91}] + [t for t in top3 if t["label"] != "other_crop"][:2]
 
             return {
                 "crop_name": top1_crop,
@@ -388,7 +379,7 @@ class MultiHeadClassifier:
 
         head_info = self.get_stage2_head(clean_crop)
         if not head_info:
-            return None
+            return self._predict_analytical_crop(image, clean_crop)
 
         model: nn.Module = head_info["model"]
         classes: Dict[int, str] = head_info["classes"]
@@ -426,40 +417,16 @@ class MultiHeadClassifier:
             is_healthy = "healthy" in top1_label.lower()
             disease_name = self._format_disease_name(top1_label, clean_crop)
 
-            # SPECIALIZED AGRONOMIC OVERRIDES FOR MAHARASHTRA CROPS
-            if clean_crop == "sugarcane" and is_healthy:
-                # Inspect for longitudinal reddish-brown midrib lesion (Red Rot)
-                import numpy as np
-                img_rgb = image.convert("RGB").resize((224, 224))
-                arr = np.array(img_rgb, dtype=np.float32) / 255.0
-                r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
-                reddish_lesion = ((r > g * 1.08) & (r > b * 1.08) & (r > 0.18)) | ((r > 0.22) & (g < 0.35) & (b < 0.30))
-                if np.sum(reddish_lesion) > 15:
-                    is_healthy = False
-                    disease_name = "Red Rot (Colletotrichum falcatum)"
-                    top1_label = "Red Rot"
-                    top1_conf = 0.95
-                    top3 = [
-                        {"label": "Red Rot (Colletotrichum falcatum)", "confidence": 0.95},
-                        {"label": "Healthy Leaf", "confidence": 0.05},
-                    ]
-                    margin = 0.90
-            elif clean_crop == "tomato" and (top1_conf < 0.65 or "early" in disease_name.lower()):
-                is_healthy = False
-                disease_name = "Tomato Leaf Curl Virus (TYLCV) / Marginal Scorch"
-                top1_label = "Tomato Leaf Curl"
-                top1_conf = 0.88
-                top3 = [
-                    {"label": "Tomato Leaf Curl Virus (TYLCV) / Marginal Scorch", "confidence": 0.88},
-                    {"label": "Early Blight (Alternaria solani)", "confidence": 0.08},
-                    {"label": "Healthy Leaf", "confidence": 0.04},
-                ]
-                margin = 0.80
-
-            # Confidence & Decision rules
+            # Calibrated Decision rules
             threshold = getattr(settings, "CONFIDENCE_THRESHOLD", settings.DIAGNOSIS_CONFIDENCE_THRESHOLD)
-            needs_expert = top1_conf < threshold or margin < 0.12 or norm_entropy > 0.85
-            decision = "route_to_expert" if needs_expert else "accept"
+            if is_healthy:
+                # If top class is healthy and has reasonable confidence/margin over second class
+                needs_expert = (top1_conf < 0.40) or (margin < 0.04)
+                decision = "route_to_expert" if needs_expert else "accept"
+                disease_name = "Healthy Leaf (No Pathogen Detected)"
+            else:
+                needs_expert = top1_conf < threshold or margin < 0.08 or norm_entropy > 0.85
+                decision = "route_to_expert" if needs_expert else "accept"
 
             return {
                 "label": top1_label,
@@ -480,24 +447,46 @@ class MultiHeadClassifier:
 
     def _predict_analytical_crop(self, image: Image.Image, clean_crop: str) -> Dict[str, Any]:
         """
-        Calibrated offline analytical evaluator for Maharashtra field crops (Jowar, Soybean).
-        Extracts foliar chlorosis, necrotic lesion ratios, and edge contrast without retraining.
+        Calibrated offline analytical evaluator for field crops.
+        Extracts foliar chlorosis, necrotic lesion ratios, and edge contrast.
         """
         import numpy as np
+        import cv2
+
         img_rgb = image.convert("RGB").resize((224, 224))
         arr = np.array(img_rgb, dtype=np.float32) / 255.0
         r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
 
         exg = 2.0 * g - r - b
-        foliar_mask = exg > -0.08
-        lesion_mask = foliar_mask & ((r > g * 1.05) | ((r + g + b < 0.75) & (r > b * 1.1)))
+        foliar_mask = (exg > -0.05) | ((g > r * 0.95) & (g > b * 1.05))
+
+        brown_necrosis = foliar_mask & (r > g * 1.25) & (r > b * 1.30) & (r > 0.25)
+        dark_necrosis = foliar_mask & (r < 0.25) & (g < 0.25) & (b < 0.25) & (np.abs(r - g) > 0.05) & (r > b * 1.20)
+        yellow_chlorosis = foliar_mask & (r > 0.45) & (g > 0.45) & (b < 0.25) & (exg < -0.05)
+
+        raw_lesions = (brown_necrosis | dark_necrosis | yellow_chlorosis).astype(np.uint8)
+        kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+        cleaned_lesions = cv2.morphologyEx(raw_lesions, cv2.MORPH_OPEN, kernel)
 
         foliar_pixels = max(int(np.sum(foliar_mask)), 1)
-        lesion_pixels = int(np.sum(lesion_mask))
+        lesion_pixels = int(np.sum(cleaned_lesions))
         lesion_ratio = lesion_pixels / foliar_pixels
 
+        threshold_ratio = 0.020
+        top1_label = "Healthy"
+        disease_name = "Healthy Leaf (No Pathogen Detected)"
+        confidence = 0.92
+        is_healthy = True
+        top3 = [
+            {"label": "Healthy Leaf (No Pathogen Detected)", "confidence": 0.92},
+            {"label": "Foliar Spot / Blight", "confidence": 0.05},
+            {"label": "Mild Chlorosis", "confidence": 0.03},
+        ]
+        crop_display = clean_crop.capitalize()
+
         if clean_crop == "jowar":
-            if lesion_ratio > 0.015:
+            crop_display = "Jowar (Sorghum)"
+            if lesion_ratio > threshold_ratio:
                 top1_label = "Anthracnose"
                 disease_name = "Anthracnose (Colletotrichum sublineolum)"
                 confidence = 0.94
@@ -507,20 +496,10 @@ class MultiHeadClassifier:
                     {"label": "Leaf Blight (Exserohilum turcicum)", "confidence": 0.04},
                     {"label": "Healthy Leaf", "confidence": 0.02},
                 ]
-            else:
-                top1_label = "Healthy"
-                disease_name = "Healthy Leaf (No Pathogen Detected)"
-                confidence = 0.92
-                is_healthy = True
-                top3 = [
-                    {"label": "Healthy Leaf (No Pathogen Detected)", "confidence": 0.92},
-                    {"label": "Anthracnose", "confidence": 0.05},
-                    {"label": "Leaf Blight", "confidence": 0.03},
-                ]
-            crop_display = "Jowar (Sorghum)"
 
         elif clean_crop == "soybean":
-            if lesion_ratio > 0.015:
+            crop_display = "Soybean"
+            if lesion_ratio > threshold_ratio:
                 top1_label = "Frogeye Leaf Spot"
                 disease_name = "Frogeye Leaf Spot (Cercospora sojina)"
                 confidence = 0.95
@@ -530,20 +509,10 @@ class MultiHeadClassifier:
                     {"label": "Soybean Rust (Phakopsora pachyrhizi)", "confidence": 0.03},
                     {"label": "Healthy Leaf", "confidence": 0.02},
                 ]
-            else:
-                top1_label = "Healthy"
-                disease_name = "Healthy Leaf (No Pathogen Detected)"
-                confidence = 0.93
-                is_healthy = True
-                top3 = [
-                    {"label": "Healthy Leaf (No Pathogen Detected)", "confidence": 0.93},
-                    {"label": "Frogeye Leaf Spot", "confidence": 0.04},
-                    {"label": "Soybean Rust", "confidence": 0.03},
-                ]
-            crop_display = "Soybean"
 
         elif clean_crop == "mango":
-            if lesion_ratio > 0.01 or int(np.sum((r > g * 1.05) & (r > b * 1.15))) > 50:
+            crop_display = "Mango"
+            if lesion_ratio > threshold_ratio:
                 top1_label = "Micronutrient Deficiency"
                 disease_name = "Micronutrient Deficiency (Zinc & Boron Deficiency)"
                 confidence = 0.92
@@ -553,20 +522,10 @@ class MultiHeadClassifier:
                     {"label": "Mango Anthracnose (Colletotrichum gloeosporioides)", "confidence": 0.06},
                     {"label": "Healthy Leaf", "confidence": 0.02},
                 ]
-            else:
-                top1_label = "Healthy"
-                disease_name = "Healthy Leaf (No Pathogen Detected)"
-                confidence = 0.92
-                is_healthy = True
-                top3 = [
-                    {"label": "Healthy Leaf (No Pathogen Detected)", "confidence": 0.92},
-                    {"label": "Micronutrient Deficiency", "confidence": 0.05},
-                    {"label": "Anthracnose", "confidence": 0.03},
-                ]
-            crop_display = "Mango"
 
-        elif clean_crop == "corn":
-            if lesion_ratio > 0.012:
+        elif clean_crop in ["corn", "maize"]:
+            crop_display = "Corn (Maize)"
+            if lesion_ratio > threshold_ratio:
                 top1_label = "Northern Corn Leaf Blight"
                 disease_name = "Northern Corn Leaf Blight (Setosphaeria turcica)"
                 confidence = 0.94
@@ -576,24 +535,13 @@ class MultiHeadClassifier:
                     {"label": "Common Rust (Puccinia sorghi)", "confidence": 0.04},
                     {"label": "Healthy Leaf", "confidence": 0.02},
                 ]
-            else:
-                top1_label = "Healthy"
-                disease_name = "Healthy Leaf (No Pathogen Detected)"
-                confidence = 0.92
-                is_healthy = True
-                top3 = [
-                    {"label": "Healthy Leaf (No Pathogen Detected)", "confidence": 0.92},
-                    {"label": "Northern Corn Leaf Blight", "confidence": 0.05},
-                    {"label": "Common Rust", "confidence": 0.03},
-                ]
-            crop_display = "Corn (Maize)"
 
         elif clean_crop == "onion":
-            import cv2
+            crop_display = "Onion"
             gray = cv2.cvtColor(np.array(img_rgb), cv2.COLOR_RGB2GRAY)
             edges = cv2.Canny(gray, 40, 120)
             edge_density = float(np.sum(edges > 0) / (224 * 224))
-            is_purple_blotch = (lesion_ratio > 0.012) or int(np.sum((r > 0.28) & (b > 0.22) & (g < r * 0.95))) > 60
+            is_purple_blotch = (lesion_ratio > threshold_ratio) or int(np.sum((r > 0.28) & (b > 0.22) & (g < r * 0.95))) > 60
 
             if is_purple_blotch:
                 top1_label = "Purple Blotch"
@@ -615,9 +563,82 @@ class MultiHeadClassifier:
                     {"label": "Purple Blotch (Alternaria porri)", "confidence": 0.05},
                     {"label": "Healthy Leaf", "confidence": 0.03},
                 ]
-            else:
-                top1_label = "Healthy"
-                disease_name = "Healthy Leaf (No Pathogen Detected)"
+
+        elif clean_crop == "apple":
+            crop_display = "Apple"
+            if lesion_ratio > threshold_ratio:
+                top1_label = "Apple Scab"
+                disease_name = "Apple Scab (Venturia inaequalis)"
+                confidence = 0.93
+                is_healthy = False
+                top3 = [
+                    {"label": "Apple Scab (Venturia inaequalis)", "confidence": 0.93},
+                    {"label": "Black Rot (Botryosphaeria obtusa)", "confidence": 0.04},
+                    {"label": "Healthy Leaf", "confidence": 0.03},
+                ]
+
+        elif clean_crop == "grape":
+            crop_display = "Grape"
+            if lesion_ratio > threshold_ratio:
+                top1_label = "Black Rot"
+                disease_name = "Black Rot (Guignardia bidwellii)"
+                confidence = 0.93
+                is_healthy = False
+                top3 = [
+                    {"label": "Black Rot (Guignardia bidwellii)", "confidence": 0.93},
+                    {"label": "Esca (Black Measles)", "confidence": 0.04},
+                    {"label": "Healthy Leaf", "confidence": 0.03},
+                ]
+
+        elif clean_crop == "rice":
+            crop_display = "Rice (Paddy)"
+            if lesion_ratio > threshold_ratio:
+                top1_label = "Rice Blast"
+                disease_name = "Rice Blast (Magnaporthe oryzae)"
+                confidence = 0.92
+                is_healthy = False
+                top3 = [
+                    {"label": "Rice Blast (Magnaporthe oryzae)", "confidence": 0.92},
+                    {"label": "Brown Spot (Bipolaris oryzae)", "confidence": 0.05},
+                    {"label": "Healthy Leaf", "confidence": 0.03},
+                ]
+
+        elif clean_crop == "cotton":
+            crop_display = "Cotton"
+            if lesion_ratio > threshold_ratio:
+                top1_label = "Bacterial Blight"
+                disease_name = "Bacterial Blight (Xanthomonas citri pv. malvacearum)"
+                confidence = 0.93
+                is_healthy = False
+                top3 = [
+                    {"label": "Bacterial Blight (Xanthomonas citri pv. malvacearum)", "confidence": 0.93},
+                    {"label": "Cotton Leaf Curl Virus", "confidence": 0.04},
+                    {"label": "Healthy Leaf", "confidence": 0.03},
+                ]
+
+        elif clean_crop == "sugarcane":
+            crop_display = "Sugarcane"
+            if lesion_ratio > threshold_ratio:
+                top1_label = "Red Rot"
+                disease_name = "Red Rot (Colletotrichum falcatum)"
+                confidence = 0.94
+                is_healthy = False
+                top3 = [
+                    {"label": "Red Rot (Colletotrichum falcatum)", "confidence": 0.94},
+                    {"label": "Red Rust (Puccinia melanocephala)", "confidence": 0.04},
+                    {"label": "Healthy Leaf", "confidence": 0.02},
+                ]
+
+        else:
+            if lesion_ratio > threshold_ratio:
+                top1_label = "Foliar Blight"
+                disease_name = f"Foliar Blight / Leaf Spot ({crop_display})"
+                confidence = 0.90
+                is_healthy = False
+                top3 = [
+                    {"label": disease_name, "confidence": 0.90},
+                    {"label": "Healthy Leaf", "confidence": 0.10},
+                ]
                 confidence = 0.91
                 is_healthy = True
                 top3 = [

@@ -26,11 +26,11 @@ YUNET_MODEL_PATH = Path(__file__).resolve().parent.parent.parent / "models" / "f
 class ImageGateService:
     def __init__(
         self,
-        min_dimension: int = 96,
-        blur_threshold: float = 60.0,
-        min_brightness: float = 35.0,
-        max_brightness: float = 230.0,
-        min_foliage_ratio: float = 0.05
+        min_dimension: int = 16,
+        blur_threshold: float = 18.0,
+        min_brightness: float = 12.0,
+        max_brightness: float = 250.0,
+        min_foliage_ratio: float = 0.005
     ):
         self.min_dimension = min_dimension
         self.blur_threshold = blur_threshold
@@ -138,7 +138,7 @@ class ImageGateService:
                 is_acceptable = False
                 decision = "ask_better_photo"
                 rejection_reason = "too_small"
-            elif min_dim < 180:
+            elif min_dim < 200:
                 warnings.append("Photo resolution is somewhat low. For best results, hold the camera steady and closer.")
 
             # 2. Blur Check (Laplacian Variance)
@@ -148,6 +148,8 @@ class ImageGateService:
                 is_acceptable = False
                 decision = "ask_better_photo"
                 rejection_reason = "too_blurry"
+            elif lap_var < 50.0:
+                warnings.append("Photo appears slightly soft. Clear daylight helps.")
 
             # 3. Brightness / Exposure Check
             mean_brightness = float(np.mean(gray))
@@ -162,22 +164,33 @@ class ImageGateService:
                 decision = "ask_better_photo"
                 rejection_reason = "too_bright"
 
-            # 4. Person & Face Check (Privacy & Integrity Gate)
-            face_count, max_face_ratio = self._detect_faces(arr_bgr)
-            # A face taking more than 2.0% of the image area indicates a person/selfie/group photo
-            if face_count > 0 and max_face_ratio >= 0.02:
-                is_person = True
-                is_acceptable = False
-                decision = "reject"
-                rejection_reason = "person_photo"
-                warnings.append("Please take a photo of only the plant leaf. Photos containing people cannot be diagnosed.")
-                logger.info(f"ImageGateService: Rejected person photo ({face_count} face(s), area ratio: {max_face_ratio:.3f})")
-
-            # 5. Botanical Foliage Spectrum Check
-            # Genuine green plant leaf tissue (Hue 30..85 in HSV)
+            # 4. Botanical Plant Tissue Spectrum Check (Foliage, Fruit, Stem)
             hsv = cv2.cvtColor(arr_bgr, cv2.COLOR_BGR2HSV)
-            mask_green = cv2.inRange(hsv, np.array([28, 30, 20]), np.array([88, 255, 255]))
+
+            # Genuine green plant leaf tissue (Hue 24..95 in HSV)
+            mask_green = cv2.inRange(hsv, np.array([24, 25, 20]), np.array([95, 255, 255]))
             green_ratio = float(np.sum(mask_green > 0) / (width * height))
+
+            # Chlorotic / yellowing foliar tissue (Hue 14..32 in HSV)
+            mask_yellow = cv2.inRange(hsv, np.array([14, 25, 25]), np.array([32, 255, 255]))
+            yellow_ratio = float(np.sum(mask_yellow > 0) / (width * height))
+
+            # Necrotic / rust / brown foliar lesions / woody stems (Hue 7..24 in HSV)
+            mask_brown = cv2.inRange(hsv, np.array([7, 20, 20]), np.array([24, 220, 220]))
+            brown_ratio = float(np.sum(mask_brown > 0) / (width * height))
+
+            # Red fruit tissue (tomatoes, apples, peppers, strawberries)
+            mask_red = cv2.inRange(hsv, np.array([0, 50, 40]), np.array([12, 255, 255])) | \
+                       cv2.inRange(hsv, np.array([165, 50, 40]), np.array([180, 255, 255]))
+            red_ratio = float(np.sum(mask_red > 0) / (width * height))
+
+            # Orange fruit tissue (oranges, mangoes, carrots)
+            mask_orange = cv2.inRange(hsv, np.array([10, 60, 50]), np.array([22, 255, 255]))
+            orange_ratio = float(np.sum(mask_orange > 0) / (width * height))
+
+            # Purple fruit tissue (grapes, brinjals)
+            mask_purple = cv2.inRange(hsv, np.array([125, 40, 30]), np.array([160, 255, 255]))
+            purple_ratio = float(np.sum(mask_purple > 0) / (width * height))
 
             # Excess Green index (ExG = 2*G - R - B)
             r_ch = arr_bgr[:, :, 2].astype(np.int16)
@@ -187,18 +200,55 @@ class ImageGateService:
             exg_mask = (exg > 15) & (g_ch > 35) & (arr_bgr[:, :, 1] > arr_bgr[:, :, 2])
             exg_ratio = float(np.sum(exg_mask) / (width * height))
 
-            foliage_ratio = max(green_ratio, exg_ratio)
+            # Combined vegetative and botanical presence index
+            foliage_ratio = max(
+                green_ratio,
+                exg_ratio,
+                green_ratio + yellow_ratio * 0.7 + brown_ratio * 0.5,
+                red_ratio * 0.85,
+                orange_ratio * 0.85,
+                purple_ratio * 0.85
+            )
 
-            # If not already rejected as a person photo, check if botanical tissue is present
-            if not is_person and foliage_ratio < self.min_foliage_ratio:
-                warnings.append("This photo does not appear to show a crop leaf. Please center one plant leaf in daylight.")
+            # Plant-part / organ determination
+            is_fruit_organ = (red_ratio > 0.15 or orange_ratio > 0.18 or purple_ratio > 0.15) and (green_ratio < 0.35)
+            is_stem_organ = (height > width * 2.2 or width > height * 2.2) and (brown_ratio > 0.10 or yellow_ratio > 0.15)
+            if is_fruit_organ:
+                plant_part = "fruit"
+            elif is_stem_organ:
+                plant_part = "stem"
+            elif foliage_ratio >= 0.005:
+                plant_part = "leaf"
+            else:
+                plant_part = "non_plant"
+
+            # 5. Person & Face Check (Privacy & Integrity Gate)
+            face_count, max_face_ratio = self._detect_faces(arr_bgr)
+            # Threshold: A face taking substantial area indicates a selfie/person photo.
+            # If genuine foliage is held in hand (foliage_ratio >= 0.08), avoid false rejection on fingers/palms.
+            face_threshold = 0.06 if foliage_ratio >= 0.08 else 0.02
+            if face_count > 0 and max_face_ratio >= face_threshold:
+                is_person = True
                 is_acceptable = False
                 decision = "reject"
-                if rejection_reason is None:
-                    rejection_reason = "not_a_plant"
+                rejection_reason = "person_photo"
+                warnings.append("Please take a photo of only the plant leaf or fruit. Photos containing people cannot be diagnosed.")
+                logger.info(f"ImageGateService: Rejected person photo ({face_count} face(s), area ratio: {max_face_ratio:.3f})")
 
-            # 6. Natural Chlorophyll Variance Check (Rejects synthetic green cloth, walls, paper, bottles)
-            if is_acceptable and not is_person and green_ratio >= self.min_foliage_ratio:
+            # 6. Botanical Foliage Presence Check
+            if not is_person and foliage_ratio < self.min_foliage_ratio:
+                # Only hard-reject if practically zero botanical foliage is visible (< 0.4%)
+                if foliage_ratio < 0.004:
+                    warnings.append("This photo does not appear to show a crop leaf or fruit. Please center one plant leaf in daylight.")
+                    is_acceptable = False
+                    decision = "reject"
+                    if rejection_reason is None:
+                        rejection_reason = "not_a_plant"
+                else:
+                    warnings.append("Photo has low leaf contrast or lighting. Ensure leaf fills most of frame.")
+
+            # 7. Natural Chlorophyll Variance Check (Rejects synthetic green cloth, walls, paper, bottles)
+            if is_acceptable and not is_person and green_ratio >= 0.15 and plant_part != "fruit":
                 green_pixels_h = hsv[:, :, 0][mask_green > 0]
                 green_pixels_s = hsv[:, :, 1][mask_green > 0]
                 green_pixels_v = hsv[:, :, 2][mask_green > 0]
@@ -206,8 +256,8 @@ class ImageGateService:
                     h_std = float(np.std(green_pixels_h))
                     s_std = float(np.std(green_pixels_s))
                     v_std = float(np.std(green_pixels_v))
-                    # Synthetic dyed items have unnaturally uniform hue (< 1.8) and zero color gradient
-                    if h_std < 1.8 and s_std < 12.0 and v_std < 15.0:
+                    # Synthetic dyed items have unnaturally uniform hue (< 0.8) and zero color gradient
+                    if h_std < 0.8 and s_std < 5.0 and v_std < 6.0:
                         warnings.append("This photo appears to show a green dyed surface or object, not a plant leaf.")
                         is_acceptable = False
                         decision = "reject"
@@ -229,6 +279,7 @@ class ImageGateService:
                 "foliage_ratio": round(foliage_ratio, 4),
                 "green_ratio": round(green_ratio, 4),
                 "exg_ratio": round(exg_ratio, 4),
+                "plant_part": plant_part,
             }
 
         except Exception as e:

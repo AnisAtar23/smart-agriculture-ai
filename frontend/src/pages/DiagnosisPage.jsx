@@ -1039,11 +1039,13 @@ export const DiagnosisPage = () => {
                     lineHeight: 1.2,
                   }}
                 >
-                  {result.predicted_class || 'Healthy Leaf'}
+                  {(result.predicted_class || 'Healthy Leaf').replace(/\s*\([A-Za-z\s\.\,\;]+\)$/, '').trim()}
                 </h2>
-                <div style={{ fontSize: '0.9rem', fontStyle: 'italic', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
-                  ({result.pathogen || 'Normal Plant Tissue'})
-                </div>
+                {result.pathogen && result.pathogen !== 'None' && result.pathogen !== 'Unknown' && (
+                  <div style={{ fontSize: '0.85rem', fontStyle: 'italic', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
+                    {result.pathogen.startsWith('(') ? result.pathogen : `(${result.pathogen})`}
+                  </div>
+                )}
 
                 {/* Plain-Language Certainty Rating */}
                 {(() => {

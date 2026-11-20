@@ -79,27 +79,36 @@ def get_mandi_prices(
     """
     Returns filtered and paginated APMC Mandi daily prices from the local database.
     """
+    # Safely extract string values whether called via FastAPI router or directly
+    s_val = state if isinstance(state, str) and state.strip() else None
+    d_val = district if isinstance(district, str) and district.strip() else None
+    m_val = market if isinstance(market, str) and market.strip() else None
+    c_val = commodity if isinstance(commodity, str) and commodity.strip() else None
+    v_val = variety if isinstance(variety, str) and variety.strip() else None
+    dt_val = date if isinstance(date, str) and date.strip() else None
+    search_val = search if isinstance(search, str) and search.strip() else None
+
     query = db.query(MandiPrice)
 
-    if state:
-        query = query.filter(func.lower(MandiPrice.state) == state.strip().lower())
-    if district:
-        query = query.filter(func.lower(MandiPrice.district) == district.strip().lower())
-    if market:
-        query = query.filter(func.lower(MandiPrice.market).contains(market.strip().lower()))
-    if commodity:
-        comm_clean = commodity.strip().lower()
+    if s_val:
+        query = query.filter(func.lower(MandiPrice.state) == s_val.lower())
+    if d_val:
+        query = query.filter(func.lower(MandiPrice.district) == d_val.lower())
+    if m_val:
+        query = query.filter(func.lower(MandiPrice.market).contains(m_val.lower()))
+    if c_val:
+        comm_clean = c_val.lower()
         aliases = COMMODITY_ALIASES.get(comm_clean, [comm_clean])
         query = query.filter(or_(*[func.lower(MandiPrice.commodity).contains(a) for a in aliases]))
-    if variety:
-        query = query.filter(func.lower(MandiPrice.variety).contains(variety.strip().lower()))
-    if date:
+    if v_val:
+        query = query.filter(func.lower(MandiPrice.variety).contains(v_val.lower()))
+    if dt_val:
         from app.services.mandi_sync_service import _parse_arrival_date
-        parsed_d = _parse_arrival_date(date) or date.strip()
+        parsed_d = _parse_arrival_date(dt_val) or dt_val
         query = query.filter(MandiPrice.arrival_date == parsed_d)
 
-    if search:
-        s_clean = search.strip().lower()
+    if search_val:
+        s_clean = search_val.lower()
         aliases = COMMODITY_ALIASES.get(s_clean, [s_clean])
         search_conditions = []
         for a in aliases:
@@ -114,26 +123,62 @@ def get_mandi_prices(
         query = query.filter(or_(*search_conditions))
 
     total = query.count()
+    fallback_notice = None
+
+    # Intelligent Fallback: if exact combination yielded 0 rows, check historical dates for that market/commodity
+    if total == 0 and m_val and c_val:
+        fb_query = db.query(MandiPrice)
+        if s_val:
+            fb_query = fb_query.filter(func.lower(MandiPrice.state) == s_val.lower())
+        fb_query = fb_query.filter(func.lower(MandiPrice.market).contains(m_val.lower()))
+        comm_clean = c_val.lower()
+        aliases = COMMODITY_ALIASES.get(comm_clean, [comm_clean])
+        fb_query = fb_query.filter(or_(*[func.lower(MandiPrice.commodity).contains(a) for a in aliases]))
+        fb_total = fb_query.count()
+        if fb_total > 0:
+            query = fb_query
+            total = fb_total
+            latest_fb_date = db.query(func.max(MandiPrice.arrival_date)).filter(
+                func.lower(MandiPrice.market).contains(m_val.lower()),
+                or_(*[func.lower(MandiPrice.commodity).contains(a) for a in aliases])
+            ).scalar()
+            fallback_notice = f"Showing most recent recorded trade ({latest_fb_date}) for {c_val} at {m_val}."
+    elif total == 0 and c_val and d_val:
+        # Check other markets in same district trading this commodity
+        fb_query = db.query(MandiPrice).filter(func.lower(MandiPrice.district) == d_val.lower())
+        comm_clean = c_val.lower()
+        aliases = COMMODITY_ALIASES.get(comm_clean, [comm_clean])
+        fb_query = fb_query.filter(or_(*[func.lower(MandiPrice.commodity).contains(a) for a in aliases]))
+        fb_total = fb_query.count()
+        if fb_total > 0:
+            query = fb_query
+            total = fb_total
+            fallback_notice = f"Showing {fb_total} prices from other APMC markets in {d_val} trading {c_val}."
+
+    sort_str = sort_by if isinstance(sort_by, str) else "arrival_date"
+    order_str = order if isinstance(order, str) else "desc"
+    limit_int = limit if isinstance(limit, int) else 20
+    offset_int = offset if isinstance(offset, int) else 0
 
     # Sorting
     sort_field = MandiPrice.arrival_date
-    if sort_by == "modal_price":
+    if sort_str == "modal_price":
         sort_field = MandiPrice.modal_price
-    elif sort_by == "min_price":
+    elif sort_str == "min_price":
         sort_field = MandiPrice.min_price
-    elif sort_by == "max_price":
+    elif sort_str == "max_price":
         sort_field = MandiPrice.max_price
-    elif sort_by == "commodity":
+    elif sort_str == "commodity":
         sort_field = MandiPrice.commodity
-    elif sort_by == "market":
+    elif sort_str == "market":
         sort_field = MandiPrice.market
 
-    if order.lower() == "asc":
+    if order_str.lower() == "asc":
         query = query.order_by(asc(sort_field).nulls_last())
     else:
         query = query.order_by(desc(sort_field).nulls_last())
 
-    records = query.offset(offset).limit(limit).all()
+    records = query.offset(offset_int).limit(limit_int).all()
 
     # Metadata queries
     latest_date_row = db.query(func.max(MandiPrice.arrival_date)).scalar()
@@ -142,10 +187,11 @@ def get_mandi_prices(
     dict_items = [r.to_dict() for r in records]
     return {
         "total": total,
-        "limit": limit,
-        "offset": offset,
+        "limit": limit_int,
+        "offset": offset_int,
         "latest_arrival_date": latest_date_row,
         "last_synced_at": last_synced_row.isoformat() if last_synced_row else None,
+        "fallback_notice": fallback_notice,
         "items": dict_items,
         "records": dict_items,
     }
@@ -155,40 +201,59 @@ def get_mandi_prices(
 def get_mandi_filters(
     state: Optional[str] = Query(None, description="Selected state to cascade districts"),
     district: Optional[str] = Query(None, description="Selected district to cascade markets"),
-    commodity: Optional[str] = Query(None, description="Selected commodity to cascade varieties"),
+    market: Optional[str] = Query(None, description="Selected market to cascade commodities"),
+    commodity: Optional[str] = Query(None, description="Selected commodity to cascade markets and varieties"),
     db: Session = Depends(get_db),
 ) -> Dict[str, Any]:
     """
     Returns cascading lists of states, districts, markets, commodities, and varieties
     that actually exist in the local database.
     """
+    # Extract string values safely whether invoked via FastAPI dependency injection or direct Python call
+    s_val = state if isinstance(state, str) and state.strip() else None
+    d_val = district if isinstance(district, str) and district.strip() else None
+    m_val = market if isinstance(market, str) and market.strip() else None
+    c_val = commodity if isinstance(commodity, str) and commodity.strip() else None
+
     # States
     states = [s[0] for s in db.query(MandiPrice.state).distinct().order_by(MandiPrice.state).all() if s[0]]
 
-    # Districts (cascaded by state if provided)
+    # Districts (cascaded by state and/or commodity if provided)
     dist_q = db.query(MandiPrice.district).distinct()
-    if state:
-        dist_q = dist_q.filter(func.lower(MandiPrice.state) == state.strip().lower())
+    if s_val:
+        dist_q = dist_q.filter(func.lower(MandiPrice.state) == s_val.lower())
+    if c_val:
+        comm_clean = c_val.lower()
+        aliases = COMMODITY_ALIASES.get(comm_clean, [comm_clean])
+        dist_q = dist_q.filter(or_(*[func.lower(MandiPrice.commodity).contains(a) for a in aliases]))
     districts = [d[0] for d in dist_q.order_by(MandiPrice.district).all() if d[0]]
 
-    # Markets (cascaded by state and/or district if provided)
+    # Markets (cascaded by state, district, and commodity if provided)
     market_q = db.query(MandiPrice.market).distinct()
-    if state:
-        market_q = market_q.filter(func.lower(MandiPrice.state) == state.strip().lower())
-    if district:
-        market_q = market_q.filter(func.lower(MandiPrice.district) == district.strip().lower())
+    if s_val:
+        market_q = market_q.filter(func.lower(MandiPrice.state) == s_val.lower())
+    if d_val:
+        market_q = market_q.filter(func.lower(MandiPrice.district) == d_val.lower())
+    if c_val:
+        comm_clean = c_val.lower()
+        aliases = COMMODITY_ALIASES.get(comm_clean, [comm_clean])
+        market_q = market_q.filter(or_(*[func.lower(MandiPrice.commodity).contains(a) for a in aliases]))
     markets = [m[0] for m in market_q.order_by(MandiPrice.market).all() if m[0]]
 
-    # Commodities
+    # Commodities (cascaded by state, district, and market if provided)
     comm_q = db.query(MandiPrice.commodity).distinct()
-    if state:
-        comm_q = comm_q.filter(func.lower(MandiPrice.state) == state.strip().lower())
+    if s_val:
+        comm_q = comm_q.filter(func.lower(MandiPrice.state) == s_val.lower())
+    if d_val:
+        comm_q = comm_q.filter(func.lower(MandiPrice.district) == d_val.lower())
+    if m_val:
+        comm_q = comm_q.filter(func.lower(MandiPrice.market) == m_val.lower())
     commodities = [c[0] for c in comm_q.order_by(MandiPrice.commodity).all() if c[0]]
 
     # Varieties
     var_q = db.query(MandiPrice.variety).distinct()
-    if commodity:
-        comm_clean = commodity.strip().lower()
+    if c_val:
+        comm_clean = c_val.lower()
         aliases = COMMODITY_ALIASES.get(comm_clean, [comm_clean])
         var_q = var_q.filter(or_(*[func.lower(MandiPrice.commodity).contains(a) for a in aliases]))
     varieties = [v[0] for v in var_q.order_by(MandiPrice.variety).all() if v[0] and v[0] != "Other"]
@@ -342,7 +407,7 @@ def trigger_mandi_sync(
         state=state,
         limit_per_page=limit,
         max_pages=pages,
-        timeout_sec=4.0,
+        timeout_sec=8.0,
     )
 
     if stats.get("fetched", 0) == 0:

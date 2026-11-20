@@ -91,12 +91,9 @@ const MainLayout = () => {
       {/* Floating Kisan AI Chatbot & Voice Assistant Launcher */}
       <button
         type="button"
+        className="floating-kisan-btn"
         onClick={() => setIsChatbotOpen(true)}
         style={{
-          position: 'fixed',
-          bottom: '26px',
-          right: '26px',
-          zIndex: 998,
           backgroundColor: '#15803d',
           color: '#ffffff',
           borderRadius: '999px',

@@ -1,4 +1,5 @@
 import os
+import math
 import logging
 from typing import Dict, Any, List, Optional
 from datetime import datetime, timedelta
@@ -6,6 +7,28 @@ import httpx
 from app.services.nasa_service import nasa_power_service
 
 logger = logging.getLogger("smart_agriculture.services.weather")
+
+
+def compute_delta_t(temp_c: float, rh_pct: float) -> float:
+    """
+    Computes Delta-T (Wet Bulb Depression) in Celsius using Stull's empirical approximation.
+    Delta-T between 2°C and 8°C is optimal for agricultural foliar spraying.
+    < 2°C: excessive droplet survival / drift hazard.
+    > 8°C: rapid evaporative loss / droplet shrinkage.
+    """
+    try:
+        t = float(temp_c)
+        rh = max(1.0, min(100.0, float(rh_pct)))
+        tw = (
+            t * math.atan(0.151977 * math.sqrt(rh + 8.313659))
+            + math.atan(t + rh)
+            - math.atan(rh - 1.676331)
+            + 0.00391838 * (rh ** 1.5) * math.atan(0.023101 * rh)
+            - 4.686035
+        )
+        return round(max(0.0, t - tw), 1)
+    except Exception:
+        return 4.5
 
 
 class WeatherService:
@@ -26,10 +49,51 @@ class WeatherService:
     DEFAULT_LAT = 19.0948
     DEFAULT_LON = 74.7480
 
+    MAHARASHTRA_DISTRICT_COORDS = {
+        "pune": (18.5204, 73.8567),
+        "nashik": (19.9975, 73.7898),
+        "nagpur": (21.1458, 79.0882),
+        "chhatrapati sambhajinagar": (19.8762, 75.3433),
+        "aurangabad": (19.8762, 75.3433),
+        "solapur": (17.6599, 75.9064),
+        "kolhapur": (16.7050, 74.2433),
+        "amravati": (20.9374, 77.7796),
+        "latur": (18.4088, 76.5604),
+        "jalgaon": (21.0077, 75.5626),
+        "akola": (20.7002, 77.0082),
+        "ahmednagar": (19.0948, 74.7480),
+        "ahilyanagar": (19.0948, 74.7480),
+        "nanded": (19.1383, 77.3210),
+        "satara": (17.6805, 74.0183),
+        "sangli": (16.8524, 74.5815),
+        "buldhana": (20.5293, 76.1843),
+        "beed": (18.9891, 75.7601),
+        "yavatmal": (20.3888, 78.1204),
+        "wardha": (20.7453, 78.6022),
+        "chandrapur": (19.9615, 79.2961),
+        "parbhani": (19.2644, 76.7767),
+        "dharashiv": (18.1861, 76.0419),
+        "osmanabad": (18.1861, 76.0419),
+        "ratnagiri": (16.9902, 73.3120),
+        "sindhudurg": (16.1197, 73.6934),
+        "raigad": (18.5158, 73.1822),
+        "thane": (19.2183, 72.9781),
+        "palghar": (19.6936, 72.7655),
+        "dhule": (20.9042, 74.7749),
+        "nandurbar": (21.3667, 74.2333),
+        "jalna": (19.8410, 75.8864),
+        "hingoli": (19.7198, 77.1472),
+        "washim": (20.1110, 77.1352),
+        "gondia": (21.4554, 80.1961),
+        "bhandara": (21.1685, 79.6543),
+        "gadchiroli": (20.1809, 80.0022),
+    }
+
     async def get_comprehensive_weather(
         self,
         latitude: Optional[float] = None,
         longitude: Optional[float] = None,
+        district: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
         Fetches current, recent, and 7-day forecast data.
@@ -37,8 +101,14 @@ class WeatherService:
         Secondary: WeatherAPI.com (live key-backed telemetry).
         Fallback: NASA POWER API.
         """
-        lat = latitude if latitude is not None and -90 <= latitude <= 90 else self.DEFAULT_LAT
-        lon = longitude if longitude is not None and -180 <= longitude <= 180 else self.DEFAULT_LON
+        lat, lon = self.DEFAULT_LAT, self.DEFAULT_LON
+        if district:
+            d_clean = district.lower().strip()
+            if d_clean in self.MAHARASHTRA_DISTRICT_COORDS:
+                lat, lon = self.MAHARASHTRA_DISTRICT_COORDS[d_clean]
+
+        if latitude is not None and -90 <= latitude <= 90 and longitude is not None and -180 <= longitude <= 180:
+            lat, lon = latitude, longitude
 
         open_meteo_res = await self._fetch_open_meteo(lat, lon)
         if open_meteo_res:
@@ -319,11 +389,14 @@ class WeatherService:
         rain_prob = float(weather.get("max_rain_probability_24h_pct", 10.0))
         wind_kmh = float(weather.get("max_wind_speed_24h_kmh", 8.0))
         temp = float(weather.get("current_temp_c", 28.0))
+        rh = float(weather.get("current_humidity_pct", 70.0))
+        delta_t = compute_delta_t(temp, rh)
 
         # 1. Rain Wash-Off Check
         if rain_prob >= 40.0:
             return {
                 "is_safe_to_spray": False,
+                "delta_t_c": delta_t,
                 "reason": (
                     f"High precipitation risk ({rain_prob:.0f}% in next 24h). Foliar chemicals or bio-agents "
                     f"will wash off before systemic absorption, causing chemical wastage and soil/groundwater runoff."
@@ -337,6 +410,7 @@ class WeatherService:
         if wind_kmh > 15.0:
             return {
                 "is_safe_to_spray": False,
+                "delta_t_c": delta_t,
                 "reason": (
                     f"Elevated wind velocity ({wind_kmh:.1f} km/h exceeds 15 km/h safety threshold). "
                     f"Causes severe chemical drift to neighboring non-target crops, pollinators, and operators."
@@ -346,16 +420,26 @@ class WeatherService:
                 "wind_speed_kmh": wind_kmh,
             }
 
-        # 3. Optimal Spraying Conditions
+        # 3. Delta-T check & dynamic recommendation
+        delta_t_status = "Optimal"
+        if delta_t < 2.0:
+            delta_t_status = "Low (Drift Risk)"
+        elif delta_t > 8.0:
+            delta_t_status = "High (Rapid Evaporation)"
+
         return {
             "is_safe_to_spray": True,
+            "delta_t_c": delta_t,
+            "delta_t_status": delta_t_status,
+            "current_temp_c": temp,
+            "current_humidity_pct": rh,
             "reason": (
-                f"Favorable meteorological window: Rain probability is low ({rain_prob:.0f}%) and wind speed "
-                f"is gentle ({wind_kmh:.1f} km/h), allowing excellent droplet deposition without drift or wash-off."
+                f"Favorable microclimate window: Rain risk is low ({rain_prob:.0f}%), wind velocity is gentle ({wind_kmh:.1f} km/h), "
+                f"and Delta-T ({delta_t}°C) is {delta_t_status.lower()} for droplet retention."
             ),
             "recommended_window": (
-                "Tomorrow morning 6:30 AM - 9:00 AM (or late afternoon 4:30 PM - 6:30 PM). "
-                "Avoid spraying between 11:00 AM and 3:00 PM to prevent thermal chemical evaporation and foliar scorch."
+                f"Best window: Tomorrow morning 6:30 AM - 9:30 AM (temp ~{max(18, round(temp-4, 1))}°C, RH ~{min(85, round(rh+10, 1))}%) or "
+                f"late afternoon 4:30 PM - 6:30 PM. Avoid mid-day 11:30 AM - 3:30 PM when higher temperatures accelerate chemical evaporation."
             ),
             "rain_risk_next_24h_pct": rain_prob,
             "wind_speed_kmh": wind_kmh,

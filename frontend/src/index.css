@@ -673,3 +673,20 @@ select:focus-visible {
   }
 }
 
+/* Floating Kisan AI Launcher Responsive Positioning */
+.floating-kisan-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 998;
+}
+
+@media (max-width: 768px) {
+  .floating-kisan-btn {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 14px !important;
+    padding: 10px 16px !important;
+    font-size: 0.84rem !important;
+  }
+}
+
