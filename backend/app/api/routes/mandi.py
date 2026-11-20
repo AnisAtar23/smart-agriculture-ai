@@ -79,14 +79,14 @@ def get_mandi_prices(
     """
     Returns filtered and paginated APMC Mandi daily prices from the local database.
     """
-    # Safely extract string values whether called via FastAPI router or directly
-    s_val = state if isinstance(state, str) and state.strip() else None
-    d_val = district if isinstance(district, str) and district.strip() else None
-    m_val = market if isinstance(market, str) and market.strip() else None
-    c_val = commodity if isinstance(commodity, str) and commodity.strip() else None
-    v_val = variety if isinstance(variety, str) and variety.strip() else None
-    dt_val = date if isinstance(date, str) and date.strip() else None
-    search_val = search if isinstance(search, str) and search.strip() else None
+    # Safely extract and strip string values whether called via FastAPI router or directly
+    s_val = state.strip() if isinstance(state, str) and state.strip() else None
+    d_val = district.strip() if isinstance(district, str) and district.strip() else None
+    m_val = market.strip() if isinstance(market, str) and market.strip() else None
+    c_val = commodity.strip() if isinstance(commodity, str) and commodity.strip() else None
+    v_val = variety.strip() if isinstance(variety, str) and variety.strip() else None
+    dt_val = date.strip() if isinstance(date, str) and date.strip() else None
+    search_val = search.strip() if isinstance(search, str) and search.strip() else None
 
     query = db.query(MandiPrice)
 
@@ -210,10 +210,10 @@ def get_mandi_filters(
     that actually exist in the local database.
     """
     # Extract string values safely whether invoked via FastAPI dependency injection or direct Python call
-    s_val = state if isinstance(state, str) and state.strip() else None
-    d_val = district if isinstance(district, str) and district.strip() else None
-    m_val = market if isinstance(market, str) and market.strip() else None
-    c_val = commodity if isinstance(commodity, str) and commodity.strip() else None
+    s_val = state.strip() if isinstance(state, str) and state.strip() else None
+    d_val = district.strip() if isinstance(district, str) and district.strip() else None
+    m_val = market.strip() if isinstance(market, str) and market.strip() else None
+    c_val = commodity.strip() if isinstance(commodity, str) and commodity.strip() else None
 
     # States
     states = [s[0] for s in db.query(MandiPrice.state).distinct().order_by(MandiPrice.state).all() if s[0]]
@@ -247,7 +247,7 @@ def get_mandi_filters(
     if d_val:
         comm_q = comm_q.filter(func.lower(MandiPrice.district) == d_val.lower())
     if m_val:
-        comm_q = comm_q.filter(func.lower(MandiPrice.market) == m_val.lower())
+        comm_q = comm_q.filter(func.lower(MandiPrice.market).contains(m_val.lower()))
     commodities = [c[0] for c in comm_q.order_by(MandiPrice.commodity).all() if c[0]]
 
     # Varieties
