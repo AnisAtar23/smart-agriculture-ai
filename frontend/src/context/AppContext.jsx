@@ -44,7 +44,7 @@ export const AppProvider = ({ children }) => {
     if (path === 'design-system') return 'design-system';
     if (path === 'technical') return 'technical';
     if (path === 'credits') return 'credits';
-    if (['diagnosis', 'risk', 'recommendations', 'marketplace', 'orders', 'experts', 'about', 'knowledge', 'contact', 'insights', 'home', 'mandi', 'coverage'].includes(path)) {
+    if (['diagnosis', 'risk', 'recommendations', 'marketplace', 'orders', 'experts', 'about', 'knowledge', 'contact', 'insights', 'home', 'mandi', 'coverage', 'weather'].includes(path)) {
       return path;
     }
     return 'home';
@@ -95,6 +95,19 @@ export const AppProvider = ({ children }) => {
     setActiveTab('mandi');
     if (typeof window !== 'undefined') {
       window.history.pushState(null, '', `/mandi?commodity=${encodeURIComponent(commodity)}`);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const [weatherTargetCrop, setWeatherTargetCrop] = useState('');
+
+  const navigateToWeather = (cropName, district = '') => {
+    if (cropName) setWeatherTargetCrop(cropName);
+    if (district) setFarmerDistrict(district);
+    setActiveTab('weather');
+    if (typeof window !== 'undefined') {
+      const q = cropName ? `?crop=${encodeURIComponent(cropName)}` : '';
+      window.history.pushState(null, '', `/weather${q}`);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -230,6 +243,9 @@ export const AppProvider = ({ children }) => {
         mandiTargetCommodity,
         setMandiTargetCommodity,
         navigateToMandi,
+        weatherTargetCrop,
+        setWeatherTargetCrop,
+        navigateToWeather,
         showTechnicalDetails,
         setShowTechnicalDetails,
         isCreditsOpen,

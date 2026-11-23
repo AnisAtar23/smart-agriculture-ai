@@ -39,6 +39,7 @@ export const Navbar = () => {
   const navLinks = [
     { id: 'home', label: 'Home' },
     { id: 'diagnosis', label: 'Diagnose' },
+    { id: 'weather', label: 'Weather & Spray' },
     { id: 'mandi', label: 'Mandi Prices' },
     { id: 'coverage', label: 'Coverage' },
     { id: 'marketplace', label: 'Marketplace' },

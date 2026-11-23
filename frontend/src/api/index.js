@@ -293,6 +293,18 @@ export const triggerMandiSync = async (params = {}) => {
   return response.data;
 };
 
+// 10. Agrometeorological Weather & Advisory (Open-Meteo & NASA POWER)
+export const fetchWeatherForecast = async (params = {}) => {
+  const response = await apiClient.get('/weather/forecast', { params });
+  return response.data;
+};
+
+export const fetchWeatherDistricts = async () => {
+  const response = await apiClient.get('/weather/districts');
+  return response.data;
+};
+
+
 
 
 

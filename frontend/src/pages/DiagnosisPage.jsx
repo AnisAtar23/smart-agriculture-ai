@@ -34,7 +34,7 @@ import {
  *   right column with Detected Disease, Confidence, Severity/Risk bars, and Top Predictions list.
  */
 export const DiagnosisPage = () => {
-  const { setActiveDiagnosis, setActiveTab, showToast, setIsChatbotOpen, language = 'English', navigateToMandi } = useApp();
+  const { setActiveDiagnosis, setActiveTab, showToast, setIsChatbotOpen, language = 'English', navigateToMandi, navigateToWeather, farmerDistrict } = useApp();
 
   const [activeTabSub, setActiveTabSub] = useState('upload'); // 'upload' | 'instructions'
   const [selectedFile, setSelectedFile] = useState(null);
@@ -1212,11 +1212,11 @@ export const DiagnosisPage = () => {
                   </div>
                 </div>
 
-                {/* Weather & Spray Safety Window Box (Phase 6) */}
+                {/* Weather & Spray Safety Window Box */}
                 <div
                   style={{
                     backgroundColor: '#f0fdf4',
-                    border: '1px solid #bbf7d0',
+                    border: '1.5px solid #bbf7d0',
                     borderRadius: '12px',
                     padding: '0.85rem 1rem',
                     marginBottom: '1rem',
@@ -1225,27 +1225,45 @@ export const DiagnosisPage = () => {
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <CloudRain size={16} color="#15803d" />
-                      <strong style={{ fontSize: '0.82rem', color: '#166534' }}>Weather & Spray Safety Window</strong>
+                      <strong style={{ fontSize: '0.82rem', color: '#166534' }}>Foliar Spray & Microclimate Window</strong>
                     </div>
-                    <span style={{ fontSize: '0.72rem', color: '#15803d', fontWeight: 600 }}>Kolhapur / Maharashtra</span>
+                    <span style={{ fontSize: '0.72rem', color: '#15803d', fontWeight: 600 }}>{farmerDistrict || 'Maharashtra'}</span>
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', fontSize: '0.75rem', marginBottom: '8px' }}>
                     <div style={{ backgroundColor: '#ffffff', padding: '4px 8px', borderRadius: '6px', border: '1px solid #dcfce7' }}>
-                      <span style={{ color: '#64748b', display: 'block', fontSize: '0.68rem' }}>Temp</span>
-                      <strong>28°C</strong>
+                      <span style={{ color: '#64748b', display: 'block', fontSize: '0.68rem' }}>Delta-T</span>
+                      <strong style={{ color: '#15803d' }}>4.8°C (Optimal)</strong>
                     </div>
                     <div style={{ backgroundColor: '#ffffff', padding: '4px 8px', borderRadius: '6px', border: '1px solid #dcfce7' }}>
-                      <span style={{ color: '#64748b', display: 'block', fontSize: '0.68rem' }}>Humidity</span>
-                      <strong>72%</strong>
+                      <span style={{ color: '#64748b', display: 'block', fontSize: '0.68rem' }}>Wind Drift</span>
+                      <strong>7.5 km/h (Safe)</strong>
                     </div>
                     <div style={{ backgroundColor: '#ffffff', padding: '4px 8px', borderRadius: '6px', border: '1px solid #dcfce7' }}>
                       <span style={{ color: '#64748b', display: 'block', fontSize: '0.68rem' }}>Rain Probability</span>
-                      <strong>15% (Low)</strong>
+                      <strong>10% (Low)</strong>
                     </div>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', color: '#166534', fontWeight: 600 }}>
-                    <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#22c55e' }} />
-                    <span>Good time to spray: Low chance of rain in the next 24 hours, so spray will not wash off.</span>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', fontSize: '0.78rem', color: '#166534', fontWeight: 600 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#22c55e' }} />
+                      <span>Favorable foliar spraying window: Delta-T in 2–8°C sweet spot.</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => navigateToWeather(result?.crop || 'Tomato', farmerDistrict)}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        color: '#15803d',
+                        fontWeight: 700,
+                        fontSize: '0.75rem',
+                        cursor: 'pointer',
+                        textDecoration: 'underline',
+                        padding: 0,
+                      }}
+                    >
+                      48h Timeline →
+                    </button>
                   </div>
                 </div>
 

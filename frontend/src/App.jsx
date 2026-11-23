@@ -18,6 +18,7 @@ import { ContactPage } from './pages/ContactPage';
 import { DesignSystemShowcasePage } from './pages/DesignSystemShowcasePage';
 import { CoveragePage } from './pages/CoveragePage';
 import { MandiPage } from './pages/MandiPage';
+import { WeatherPage } from './pages/WeatherPage';
 import { TechnicalPage } from './pages/TechnicalPage';
 import { CreditsModal } from './components/CreditsModal';
 import { FarmerVoiceChatbot } from './components/FarmerVoiceChatbot';
@@ -54,6 +55,8 @@ const MainLayout = () => {
         return <DiagnosisPage />;
       case 'mandi':
         return <MandiPage />;
+      case 'weather':
+        return <WeatherPage />;
       case 'coverage':
         return <CoveragePage />;
       case 'risk':
