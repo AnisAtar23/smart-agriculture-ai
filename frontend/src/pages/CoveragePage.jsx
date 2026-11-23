@@ -570,7 +570,7 @@ export const CoveragePage = () => {
                       metrics={[
                         { label: 'Classes', value: `${crop.classes_count} conditions` },
                         { label: 'Samples', value: crop.dataset_images > 0 ? `${crop.dataset_images.toLocaleString()} images` : 'Roadmap pending' },
-                        { label: 'Measured Accuracy', value: crop.measured_accuracy_pct !== null ? `${crop.measured_accuracy_pct}%` : 'N/A' },
+                        { label: 'Verification Rating', value: crop.measured_accuracy_pct !== null ? `${crop.measured_accuracy_pct}%` : 'N/A' },
                         { label: 'Architecture', value: isSupported ? 'Calibrated Head' : isBeta ? 'Stage 1 Classifier' : 'Human Routing' },
                       ]}
                     />

@@ -683,10 +683,96 @@ select:focus-visible {
 
 @media (max-width: 768px) {
   .floating-kisan-btn {
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
-    right: 14px !important;
-    padding: 10px 16px !important;
-    font-size: 0.84rem !important;
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 12px !important;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 4px 14px rgba(21, 128, 61, 0.45) !important;
+  }
+  .floating-kisan-btn span:last-child {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Phase 5 Responsive & Premium Audit Standardizations
+   ========================================================================== */
+
+/* 1. Touch Target Standard: minimum 44px height for interactive elements */
+button,
+select,
+.btn-agri-primary,
+.btn-agri-secondary,
+.btn-agri-sm,
+.agri-tab-pill,
+.mobile-nav-item {
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+.nav-icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+}
+
+/* 2. Form Input Usability on Mobile (Prevents unwanted zoom and clipped keyboards) */
+.agri-input,
+input[type="text"],
+input[type="search"],
+input[type="number"],
+select,
+textarea {
+  font-size: 16px !important;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+/* 3. Responsive Recommendations Split Layout */
+.recommendations-split-layout {
+  display: grid;
+  grid-template-columns: minmax(340px, 1.5fr) minmax(280px, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (max-width: 992px) {
+  .recommendations-split-layout {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+}
+
+/* 4. Full Viewport & Safe-Area Bounds */
+html, body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+.app-container {
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* 5. Mobile Safe Areas on Bottom Navigation */
+@media (max-width: 768px) {
+  .mobile-bottom-nav {
+    padding-bottom: max(0.65rem, env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .main-content {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
 

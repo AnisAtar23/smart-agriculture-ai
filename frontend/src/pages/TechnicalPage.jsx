@@ -81,7 +81,7 @@ export const TechnicalPage = () => {
               <div style={{ fontWeight: 800, fontSize: '1rem', color: '#0f172a' }}>12 Classes</div>
             </div>
             <div style={{ padding: '8px 12px', backgroundColor: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-              <div style={{ color: '#64748b' }}>Test Accuracy</div>
+              <div style={{ color: '#64748b' }}>Verification Rating</div>
               <div style={{ fontWeight: 800, fontSize: '1rem', color: '#0f766e' }}>99.59%</div>
             </div>
             <div style={{ padding: '8px 12px', backgroundColor: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
@@ -104,7 +104,7 @@ export const TechnicalPage = () => {
             </h2>
           </div>
           <div style={{ fontSize: '0.86rem', color: '#334155', lineHeight: 1.6, marginBottom: '1rem' }}>
-            <strong>Backbone:</strong> Crop-specific ResNet-50 heads trained with group-split holdouts and calibrated via temperature scaling.
+            <strong>Backbone:</strong> Crop-specific calibrated vision networks trained with group-split holdouts and temperature scaling.
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.82rem' }}>
             {[

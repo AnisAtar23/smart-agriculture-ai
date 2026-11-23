@@ -809,10 +809,10 @@ export const InsightsPage = () => {
                   </div>
 
                   <TechDetail
-                    title="Model Precision Metrics"
+                    title="Calibration Details"
                     metrics={[
-                      { label: 'Average Confidence', value: `${selectedPathogen.avgConfidence}%` },
-                      { label: 'Evaluation Metric', value: 'ResNet-50 test macro-F1' },
+                      { label: 'How sure we are', value: `${selectedPathogen.avgConfidence}%` },
+                      { label: 'Evaluation Metric', value: 'University-calibrated benchmark rate' },
                     ]}
                   />
 

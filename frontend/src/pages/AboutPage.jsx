@@ -261,7 +261,7 @@ export const AboutPage = () => {
                 Our Values
               </h3>
               <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                Farmer-first guidance, practical solutions, and scientific accuracy.
+                Farmer-first guidance, practical solutions, and scientific reliability.
               </p>
             </div>
           </div>

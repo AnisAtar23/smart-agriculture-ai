@@ -22,7 +22,7 @@ export const HomePage = () => {
         className="home-redesign"
         style={{
           width: '100%',
-          minHeight: '100vh',
+          minHeight: '100dvh',
           backgroundColor: '#ffffff',
           color: 'var(--text-primary, #111827)',
           overflowX: 'hidden',

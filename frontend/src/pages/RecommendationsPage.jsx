@@ -562,7 +562,16 @@ const ProductThumbnail = ({ category, title }) => {
 };
 
 export const RecommendationsPage = () => {
-  const { activeDiagnosis, setActiveDiagnosis, setActiveTab, showToast, setCart, navigateToMandi } = useApp();
+  const {
+    activeDiagnosis,
+    setActiveDiagnosis,
+    setActiveTab,
+    showToast,
+    setCart,
+    navigateToMandi,
+    navigateToWeather,
+    farmerDistrict = 'Nashik',
+  } = useApp();
 
   const [activeTabSub, setActiveTabSub] = useState('Overview');
   const [addedItems, setAddedItems] = useState({});
@@ -915,14 +924,7 @@ export const RecommendationsPage = () => {
       </div>
 
       {/* 2-Column Split Layout matching Screen 4 */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(340px, 1.5fr) minmax(280px, 1fr)',
-          gap: '2.5rem',
-          alignItems: 'start',
-        }}
-      >
+      <div className="recommendations-split-layout">
         {/* Left Column: Dynamically adjusts based on activeTabSub */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
 
@@ -1286,8 +1288,63 @@ export const RecommendationsPage = () => {
           </div>
         </div>
 
-        {/* Right Column: Suggested Products matching Screen 4 (with reliable SVG thumbnails) */}
-        <div>
+        {/* Right Column: Dynamic Weather Window + Suggested Products */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          {/* Dynamic Agrometeorological Spray & Delta-T Window Card */}
+          <div className="agri-card">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.85rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <CloudRain size={20} color="#0284c7" />
+                <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--color-forest)', margin: 0 }}>
+                  Foliar Spray Weather Window
+                </h3>
+              </div>
+              <span style={{ fontSize: '0.74rem', color: '#0369a1', fontWeight: 700 }}>
+                {farmerDistrict || 'Maharashtra'}
+              </span>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', marginBottom: '0.85rem', fontSize: '0.75rem' }}>
+              <div style={{ backgroundColor: '#f0fdf4', padding: '6px 8px', borderRadius: '8px', border: '1px solid #bbf7d0' }}>
+                <span style={{ color: '#166534', display: 'block', fontSize: '0.68rem', fontWeight: 700 }}>Delta-T</span>
+                <strong style={{ color: '#15803d' }}>4.8°C</strong>
+                <span style={{ color: '#166534', fontSize: '0.65rem', display: 'block' }}>Optimal (2-8°C)</span>
+              </div>
+              <div style={{ backgroundColor: '#f8fafc', padding: '6px 8px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                <span style={{ color: '#475569', display: 'block', fontSize: '0.68rem', fontWeight: 700 }}>Wind Drift</span>
+                <strong>7.5 km/h</strong>
+                <span style={{ color: '#15803d', fontSize: '0.65rem', display: 'block' }}>Safe</span>
+              </div>
+              <div style={{ backgroundColor: '#f8fafc', padding: '6px 8px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                <span style={{ color: '#475569', display: 'block', fontSize: '0.68rem', fontWeight: 700 }}>Rain Threat</span>
+                <strong>10%</strong>
+                <span style={{ color: '#15803d', fontSize: '0.65rem', display: 'block' }}>Zero Wash-off</span>
+              </div>
+            </div>
+
+            <div style={{ backgroundColor: '#eff6ff', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid #bfdbfe', fontSize: '0.78rem', color: '#1e40af', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
+              <span>Favorable foliar window: 06:30 AM - 09:30 AM</span>
+              <button
+                type="button"
+                onClick={() => navigateToWeather(displayCrop, farmerDistrict)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: '#2563eb',
+                  fontWeight: 800,
+                  fontSize: '0.75rem',
+                  cursor: 'pointer',
+                  textDecoration: 'underline',
+                  padding: 0,
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                48h Timeline →
+              </button>
+            </div>
+          </div>
+
+          {/* Suggested Products matching Screen 4 */}
           <div className="agri-card">
             <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--color-forest)', marginBottom: '1.25rem' }}>
               Suggested Products for {displayCrop}

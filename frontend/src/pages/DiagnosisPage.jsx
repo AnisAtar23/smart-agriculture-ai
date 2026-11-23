@@ -103,7 +103,7 @@ const TRANSLATIONS = {
     askVoiceChat: 'Ask Kisan AI Voice & Chat Assistant',
     shareWhatsapp: 'Share via WhatsApp',
     printReport: 'Print / Save PDF Report',
-    thankFeedback: 'Thank you for your feedback! It helps improve farmer accuracy.',
+    thankFeedback: 'Thank you for your feedback! It helps improve farmer guidance.',
     quickFeedbackAccurate: 'Accurate Diagnosis',
     quickFeedbackWrongCrop: 'Wrong Crop Name',
     quickFeedbackWrongDisease: 'Wrong Disease Name',
@@ -464,7 +464,7 @@ export const DiagnosisPage = () => {
       needs_expert: needsExpert,
       direct_answer: d.direct_answer || data.direct_answer || (isRejected
         ? (isPerson
-            ? 'This photo contains a person or face. For diagnostic accuracy, Agri AI only examines photos of crop leaves in clear daylight.'
+            ? 'This photo contains a person or face. For reliable diagnosis, Agri AI only examines photos of crop leaves in clear daylight.'
             : 'This photo does not appear to show a crop leaf. Agri AI only diagnoses leaves of agricultural crops.')
         : (isHealthy
             ? 'Crop foliage is completely healthy. No foliar pathogens or pest damage found.'
