@@ -690,3 +690,66 @@ select:focus-visible {
   }
 }
 
+/* ==========================================================================
+   Diagnosis Result Page Redesign (Phase 4 Layout, Animation & Responsive)
+   ========================================================================== */
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-card-animate {
+  animation: cardReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (min-width: 1024px) {
+  .diagnosis-grid-layout {
+    grid-template-columns: 360px 1fr !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .diagnosis-sticky-sidebar {
+    position: static !important;
+  }
+  .mobile-sticky-bottom-bar {
+    display: flex !important;
+  }
+}
+
+@media print {
+  .no-print,
+  .navbar-fixed,
+  .mobile-sticky-bottom-bar,
+  .floating-kisan-btn {
+    display: none !important;
+  }
+  .diagnosis-page-wrapper {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .diagnosis-grid-layout {
+    display: block !important;
+  }
+  .diagnosis-sticky-sidebar {
+    position: static !important;
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    page-break-after: avoid;
+    margin-bottom: 2rem !important;
+  }
+  .agri-card {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+    page-break-inside: avoid;
+    margin-bottom: 1.5rem !important;
+  }
+}
+
+
