@@ -53,8 +53,24 @@ MOCK_WEATHER = {
     }
 }
 
+MOCK_MANDI_FILTERS = {
+    "states": ["Maharashtra"],
+    "districts": ["Nashik", "Pune", "Ahmednagar", "Nagpur", "Kolhapur"],
+    "markets": ["Pimpalgaon Baswant APMC", "Lasalgaon APMC", "Nashik APMC", "Pune APMC"],
+    "commodities": ["Tomato", "Onion", "Soybean", "Cotton", "Grapes", "Wheat"],
+    "varieties": ["Hybrid", "Local", "Red", "FAQ"]
+}
+
+MOCK_MANDI_SUMMARY = {
+    "markets_reporting_count": 28,
+    "commodities_count": 14,
+    "latest_arrival_date": "2026-11-20",
+    "last_synced_at": "2026-11-20T10:00:00Z"
+}
+
 MOCK_MANDI = {
     "total": 14,
+    "latest_arrival_date": "2026-11-20",
     "items": [
         {
             "id": 1,
@@ -111,7 +127,25 @@ class UnifiedAppHandler(SimpleHTTPRequestHandler):
             self.wfile.write(json.dumps(MOCK_WEATHER).encode("utf-8"))
             return
 
-        elif url_path == "/api/v1/mandi/prices" or url_path == "/api/v1/mandi/summary":
+        elif url_path == "/api/v1/mandi/filters":
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            for k, v in CORS_HEADERS.items():
+                self.send_header(k, v)
+            self.end_headers()
+            self.wfile.write(json.dumps(MOCK_MANDI_FILTERS).encode("utf-8"))
+            return
+
+        elif url_path == "/api/v1/mandi/summary":
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            for k, v in CORS_HEADERS.items():
+                self.send_header(k, v)
+            self.end_headers()
+            self.wfile.write(json.dumps(MOCK_MANDI_SUMMARY).encode("utf-8"))
+            return
+
+        elif url_path == "/api/v1/mandi/prices":
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             for k, v in CORS_HEADERS.items():
@@ -200,6 +234,10 @@ def run_responsive_audit():
                 url = route.request.url
                 if "weather" in url:
                     route.fulfill(status=200, headers=CORS_HEADERS, body=json.dumps(MOCK_WEATHER))
+                elif "mandi/filters" in url:
+                    route.fulfill(status=200, headers=CORS_HEADERS, body=json.dumps(MOCK_MANDI_FILTERS))
+                elif "mandi/summary" in url:
+                    route.fulfill(status=200, headers=CORS_HEADERS, body=json.dumps(MOCK_MANDI_SUMMARY))
                 elif "mandi" in url:
                     route.fulfill(status=200, headers=CORS_HEADERS, body=json.dumps(MOCK_MANDI))
                 elif "/api/" in url:

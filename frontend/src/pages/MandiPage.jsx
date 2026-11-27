@@ -119,11 +119,11 @@ export const MandiPage = () => {
 
   // Load trend data if analytics view is open and a commodity is selected
   useEffect(() => {
-    const targetComm = selectedCommodity || (pricesData.items[0]?.commodity) || 'Tomato';
+    const targetComm = selectedCommodity || (pricesData?.items?.[0]?.commodity) || 'Tomato';
     if (targetComm) {
       loadTrend(targetComm);
     }
-  }, [selectedCommodity, selectedState, selectedMarket, pricesData.items]);
+  }, [selectedCommodity, selectedState, selectedMarket, pricesData?.items]);
 
   const loadSummary = async () => {
     try {
@@ -142,7 +142,15 @@ export const MandiPage = () => {
       if (selectedMarket) params.market = selectedMarket;
       if (selectedCommodity) params.commodity = selectedCommodity;
       const data = await fetchMandiFilters(params);
-      setFiltersData(data);
+      if (data && typeof data === 'object') {
+        setFiltersData({
+          states: Array.isArray(data.states) ? data.states : [],
+          districts: Array.isArray(data.districts) ? data.districts : [],
+          markets: Array.isArray(data.markets) ? data.markets : [],
+          commodities: Array.isArray(data.commodities) ? data.commodities : [],
+          varieties: Array.isArray(data.varieties) ? data.varieties : [],
+        });
+      }
     } catch (err) {
       console.warn('Could not fetch Mandi filters:', err);
     }
@@ -167,7 +175,7 @@ export const MandiPage = () => {
       if (searchQuery.trim()) params.search = searchQuery.trim();
 
       const data = await fetchMandiPrices(params);
-      const items = data?.items || data?.records || [];
+      const items = Array.isArray(data?.items) ? data.items : Array.isArray(data?.records) ? data.records : [];
       setPricesData({
         ...data,
         items,
@@ -533,7 +541,7 @@ export const MandiPage = () => {
             Markets Reporting
           </div>
           <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a', marginTop: '0.3rem' }}>
-            {summaryData?.markets_reporting_count ?? (filtersData.markets.length || 0)}
+            {summaryData?.markets_reporting_count ?? (filtersData?.markets?.length || 0)}
           </div>
           <div style={{ fontSize: '0.78rem', color: '#16a34a', marginTop: '0.2rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
             <Building2 size={13} /> Active Mandis
@@ -545,7 +553,7 @@ export const MandiPage = () => {
             Commodities Tracked
           </div>
           <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a', marginTop: '0.3rem' }}>
-            {summaryData?.commodities_count ?? (filtersData.commodities.length || 0)}
+            {summaryData?.commodities_count ?? (filtersData?.commodities?.length || 0)}
           </div>
           <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.2rem' }}>
             Crops & Horticulture
@@ -678,7 +686,7 @@ export const MandiPage = () => {
               }}
             >
               <option value="">All States</option>
-              {filtersData.states.map((st) => (
+              {(filtersData?.states || []).map((st) => (
                 <option key={st} value={st}>
                   {st}
                 </option>
@@ -709,7 +717,7 @@ export const MandiPage = () => {
               }}
             >
               <option value="">All Districts</option>
-              {filtersData.districts.map((dist) => (
+              {(filtersData?.districts || []).map((dist) => (
                 <option key={dist} value={dist}>
                   {dist}
                 </option>
@@ -739,7 +747,7 @@ export const MandiPage = () => {
               }}
             >
               <option value="">All Markets</option>
-              {filtersData.markets.map((m) => (
+              {(filtersData?.markets || []).map((m) => (
                 <option key={m} value={m}>
                   {m}
                 </option>
@@ -770,7 +778,7 @@ export const MandiPage = () => {
               }}
             >
               <option value="">All Commodities</option>
-              {filtersData.commodities.map((c) => (
+              {(filtersData?.commodities || []).map((c) => (
                 <option key={c} value={c}>
                   {c} {language !== 'English' && getLocalizedCropName(c, language) ? `(${getLocalizedCropName(c, language)})` : ''}
                 </option>
@@ -800,7 +808,7 @@ export const MandiPage = () => {
               }}
             >
               <option value="">All Varieties</option>
-              {filtersData.varieties.map((v) => (
+              {(filtersData?.varieties || []).map((v) => (
                 <option key={v} value={v}>
                   {v}
                 </option>
@@ -995,7 +1003,7 @@ export const MandiPage = () => {
                 Retry
               </button>
             </div>
-          ) : pricesData.items.length === 0 ? (
+          ) : (pricesData?.items || []).length === 0 ? (
             <div style={{ padding: '3rem 1.5rem', textAlign: 'center' }}>
               <Building2 size={36} color="#94a3b8" style={{ margin: '0 auto 12px' }} />
               <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#334155', margin: '0 0 6px' }}>
@@ -1054,7 +1062,7 @@ export const MandiPage = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {pricesData.items.map((row, idx) => {
+                    {(pricesData?.items || []).map((row, idx) => {
                       const isBest = bestModalPrice && row.modal_price === bestModalPrice;
                       return (
                         <tr
@@ -1135,7 +1143,7 @@ export const MandiPage = () => {
 
               {/* Mobile Cards View (Visible on screens < 768px, perfect for 360px sheet view) */}
               <div className="mobile-mandi-cards" style={{ display: 'none', padding: '12px', gap: '10px', flexDirection: 'column' }}>
-                {pricesData.items.map((row, idx) => {
+                {(pricesData?.items || []).map((row, idx) => {
                   const isBest = bestModalPrice && row.modal_price === bestModalPrice;
                   return (
                     <div
@@ -1213,8 +1221,8 @@ export const MandiPage = () => {
                 }}
               >
                 <div style={{ fontSize: '0.82rem', color: '#64748b' }}>
-                  Showing {pricesData.items.length > 0 ? pageOffset + 1 : 0} to{' '}
-                  {Math.min(pageOffset + pricesData.items.length, pricesData.total)} of {pricesData.total} records
+                  Showing {(pricesData?.items?.length || 0) > 0 ? pageOffset + 1 : 0} to{' '}
+                  {Math.min(pageOffset + (pricesData?.items?.length || 0), pricesData?.total || 0)} of {pricesData?.total || 0} records
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1256,17 +1264,17 @@ export const MandiPage = () => {
 
                   <button
                     type="button"
-                    disabled={pageOffset + pageLimit >= pricesData.total}
+                    disabled={pageOffset + pageLimit >= (pricesData?.total || 0)}
                     onClick={() => setPageOffset(pageOffset + pageLimit)}
                     style={{
                       padding: '5px 12px',
                       borderRadius: '6px',
                       border: '1px solid #cbd5e1',
                       backgroundColor: '#ffffff',
-                      color: pageOffset + pageLimit >= pricesData.total ? '#94a3b8' : '#0f172a',
+                      color: pageOffset + pageLimit >= (pricesData?.total || 0) ? '#94a3b8' : '#0f172a',
                       fontSize: '0.82rem',
                       fontWeight: 600,
-                      cursor: pageOffset + pageLimit >= pricesData.total ? 'not-allowed' : 'pointer',
+                      cursor: pageOffset + pageLimit >= (pricesData?.total || 0) ? 'not-allowed' : 'pointer',
                     }}
                   >
                     Next
@@ -1295,11 +1303,11 @@ export const MandiPage = () => {
               </span>
             </div>
 
-            {pricesData.items.length === 0 ? (
+            {(pricesData?.items || []).length === 0 ? (
               <p style={{ color: '#64748b', textAlign: 'center', padding: '2rem' }}>No data to compare</p>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {pricesData.items.slice(0, 8).map((item, idx) => {
+                {(pricesData?.items || []).slice(0, 8).map((item, idx) => {
                   const maxRate = bestModalPrice || 5000;
                   const pct = Math.min(100, Math.round(((item.modal_price || 0) / maxRate) * 100));
                   const isTop = item.modal_price === bestModalPrice;
