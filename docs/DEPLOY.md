@@ -26,31 +26,49 @@ This repository is pre-configured for split cloud deployment:
 
 ---
 
-## 2. Deploy Backend + Models (Hugging Face Gradio/ZeroGPU Space)
-Because Hugging Face Spaces marks custom Docker as Paid on new free accounts, this repository includes [deploy/hf/](../deploy/hf/) (`app.py`, `packages.txt`, `requirements.txt`) to run the full FastAPI backend inside a free **Gradio** Space:
+## 2. Upload Model Weights to a Free Hugging Face Model Repo
+Hugging Face **Spaces** enforce a **1 GB Git repository cap**, whereas the ML model weights (`backend/models/` + `models/`) total ~**1.58 GB**. Upload the weights once to a free **Model** repository (`https://huggingface.co/new`) and let `deploy/hf/app.py` download them onto the Space's 50 GB runtime disk at startup (`HF_MODEL_REPO_ID`):
+
+1. Create a public (or private + `HF_TOKEN`) **Model** repository at [https://huggingface.co/new](https://huggingface.co/new), e.g. `<YOUR_HF_USERNAME>/smart-agriculture-models`.
+2. Push **only** `backend/models/` and `models/` with Git LFS:
+   ```powershell
+   cd C:\Users\anisa\.gemini\antigravity-ide\scratch
+   git clone https://huggingface.co/<YOUR_HF_USERNAME>/smart-agriculture-models hf-models
+   cd hf-models
+   git lfs install
+   git lfs track "*.pt" "*.pth" "*.joblib" "*.onnx"
+   New-Item -ItemType Directory -Force -Path backend\models, models | Out-Null
+   robocopy ..\smart-agriculture\backend\models .\backend\models /E /XF *.pyc
+   robocopy ..\smart-agriculture\models .\models /E /XF *.pyc
+   git add -A
+   git commit -m "upload: PyTorch, YOLO, XGBoost, and joblib model weights"
+   git push
+   ```
+
+---
+
+## 3. Deploy Backend Code (Hugging Face Gradio/ZeroGPU Space)
+Because Hugging Face Spaces marks custom Docker as Paid on new free accounts, this repository includes [deploy/hf/](../deploy/hf/) (`app.py`, `packages.txt`, `requirements.txt`) to run the full FastAPI backend inside a free **Gradio** Space while keeping the Space repo well under 1 GB (code only):
 
 1. Create a **Gradio** Space (`Blank` template) at [https://huggingface.co/new-space](https://huggingface.co/new-space).
-2. Clone the Space into a sibling folder (`hf-smart-agriculture`), track weights with Git LFS, copy backend runtime files + `deploy/hf/*` into the Space root, and push:
+2. Clone the Space into a sibling folder (`hf-smart-agriculture`), copy **only code/data** (excluding heavy `backend\models` and `models` weights, which come from Step 2), add `deploy/hf/*`, and push:
    ```powershell
    cd C:\Users\anisa\.gemini\antigravity-ide\scratch
    git clone https://huggingface.co/spaces/<YOUR_HF_USERNAME>/<SPACE_NAME> hf-smart-agriculture
    cd hf-smart-agriculture
-   git lfs install
-   git lfs track "*.pt" "*.pth" "*.joblib" "*.onnx"
-   robocopy ..\smart-agriculture . /E /XD .git .venv venv frontend node_modules checkpoints ml deploy docs tests references data\manuals data\tabular data\splits .vscode __pycache__ /XF .env *.env *.db *.sqlite* *.log
+   robocopy ..\smart-agriculture . /E /XD .git .venv venv frontend node_modules checkpoints ml deploy docs tests references data\manuals data\tabular data\splits .vscode __pycache__ /XF .env *.env *.db *.sqlite* *.log *.pt *.pth *.joblib *.onnx
    Copy-Item ..\smart-agriculture\deploy\hf\* . -Force
    git add -A
-   git add -f backend/models/ models/
-   git commit -m "deploy: upload backend API and ML model weights"
+   git commit -m "deploy: upload FastAPI Gradio Space code"
    git push
    ```
 3. Add these under **Space Settings -> Variables and secrets**:
-   - **Secrets:** `DATABASE_URL`, `JWT_SECRET_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `DATA_GOV_IN_API_KEY`, `WEATHER_API_KEY`, `PLANT_ID_API_KEY`, `PLANTNET_API_KEY`, `PERENUAL_API_KEY`, `CROP_HEALTH_API_KEY`
-   - **Variables:** `ENVIRONMENT=production`, `DEBUG=false`, `BACKEND_CORS_ORIGINS=["https://<YOUR_VERCEL_APP>.vercel.app","http://localhost:5173"]`
+   - **Secrets:** `DATABASE_URL`, `JWT_SECRET_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `DATA_GOV_IN_API_KEY`, `WEATHER_API_KEY`, `PLANT_ID_API_KEY`, `PLANTNET_API_KEY`, `PERENUAL_API_KEY`, `CROP_HEALTH_API_KEY` *(plus `HF_TOKEN` only if your Model repo is private)*
+   - **Variables:** `ENVIRONMENT=production`, `DEBUG=false`, `HF_MODEL_REPO_ID=<YOUR_HF_USERNAME>/smart-agriculture-models`, `BACKEND_CORS_ORIGINS=["https://<YOUR_VERCEL_APP>.vercel.app","http://localhost:5173"]`
 
 ---
 
-## 3. Deploy Frontend (Vercel)
+## 4. Deploy Frontend (Vercel)
 1. Import `AnisAtar23/smart-agriculture-ai` at [https://vercel.com/new](https://vercel.com/new).
 2. Configure:
    - **Framework Preset:** `Vite`

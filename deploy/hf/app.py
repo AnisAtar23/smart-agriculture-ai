@@ -22,8 +22,47 @@ ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 BACKEND_DIR = os.path.join(ROOT_DIR, "backend")
 if not os.path.isdir(BACKEND_DIR):
     BACKEND_DIR = os.path.abspath(os.path.join(ROOT_DIR, "..", "..", "backend"))
+PROJECT_ROOT = os.path.dirname(BACKEND_DIR)
 if BACKEND_DIR not in sys.path:
     sys.path.insert(0, BACKEND_DIR)
+
+
+def _ensure_models(project_root: str) -> None:
+    """Fetch ML weights from a Hugging Face Model repository when absent locally."""
+    repo_id = os.environ.get("HF_MODEL_REPO_ID", "").strip()
+    if not repo_id:
+        return
+
+    sentinels = (
+        os.path.join(project_root, "backend", "models", "cnn", "best_model.pt"),
+        os.path.join(project_root, "backend", "models", "stage1_crop_id", "mobilenetv3", "v1", "best_model.pt"),
+        os.path.join(project_root, "backend", "models", "stage2_disease", "tomato", "v1", "best_model.pt"),
+        os.path.join(project_root, "models", "yolo", "yolo_severity_detector.pt"),
+        os.path.join(project_root, "models", "risk", "xgboost_risk_model.json"),
+        os.path.join(project_root, "models", "tabular", "crop_recommender.joblib"),
+    )
+    if all(os.path.exists(path) for path in sentinels):
+        return
+
+    try:
+        from huggingface_hub import snapshot_download
+    except ImportError as exc:
+        print(f"[HF Space] huggingface_hub unavailable; skipping model download: {exc}")
+        return
+
+    token = os.environ.get("HF_TOKEN") or None
+    print(f"[HF Space] Downloading model weights from {repo_id} into {project_root}...")
+    snapshot_download(
+        repo_id=repo_id,
+        repo_type="model",
+        local_dir=project_root,
+        allow_patterns=["backend/models/**", "models/**"],
+        token=token,
+    )
+    print("[HF Space] Model weights ready.")
+
+
+_ensure_models(PROJECT_ROOT)
 
 import torch
 import uvicorn
