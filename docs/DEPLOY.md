@@ -20,6 +20,7 @@ This repository is pre-configured for split cloud deployment:
    python -c "import sys; sys.path.insert(0, 'backend'); from app.db.init_db import init_db; init_db()"
    python scripts/seed_sources.py
    python scripts/load_treatment_kb_data.py
+   python scripts/migrate_sqlite_to_postgres.py
    python scripts/sync_mandi.py --state Maharashtra
    ```
 
