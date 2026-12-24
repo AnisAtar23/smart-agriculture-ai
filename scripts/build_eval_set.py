@@ -61,10 +61,9 @@ def build_pack():
                 add_sample(f, "healthy_leaves_clear", crop, True, "Healthy", "leaf", "clear")
 
     # Cotton & Sugarcane healthy leaves
-    cotton_healthy = COTTON_DIR / "Cotton leaves" / "Healthy"
+    cotton_healthy = COTTON_DIR / "Cotton plant disease" / "Cotton plant disease" / "Healthy leaf edited"
     if not cotton_healthy.exists():
-        # try find healthy in cotton
-        for d in COTTON_DIR.rglob("*healthy*"):
+        for d in COTTON_DIR.rglob("*Healthy leaf*"):
             if d.is_dir():
                 cotton_healthy = d
                 break

@@ -1,0 +1,40 @@
+# Smart Agriculture AI Assistant - Backend Dependencies
+# Production FastAPI stack with PyTorch, OpenCV, XGBoost, and SQLAlchemy
+
+# FastAPI & Web Server
+fastapi>=0.110.0,<1.0.0
+uvicorn[standard]>=0.28.0
+python-multipart>=0.0.9
+pydantic>=2.6.0,<3.0.0
+pydantic-settings>=2.2.0
+
+# Database & ORM (MySQL + SQLAlchemy 2.0 + Alembic)
+SQLAlchemy>=2.0.28
+pymysql>=1.1.0
+cryptography>=42.0.0
+alembic>=1.13.1
+
+# Authentication & Security (JWT & Password Hashing)
+PyJWT>=2.8.0
+passlib[bcrypt]>=1.7.4
+bcrypt>=4.0.0
+
+# HTTP Clients (for NASA POWER API & external services)
+httpx>=0.27.0
+requests>=2.31.0
+
+# Image Processing & Utilities
+numpy>=1.24.0,<2.0.0
+Pillow>=10.2.0
+opencv-python-headless>=4.9.0.80
+
+# Machine Learning & Deep Learning
+# Note: On Windows with CUDA, install PyTorch with matching CUDA build if GPU is available
+torch>=2.2.0
+torchvision>=0.17.0
+ultralytics>=8.1.0
+scikit-learn>=1.4.0
+xgboost>=2.0.3
+
+# Environment & Utilities
+python-dotenv>=1.0.1

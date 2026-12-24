@@ -23,3 +23,5 @@ scripts/.cache_images/
 data/splits/plantvillage_group_split.json
 .pytest_cache/
 
+
+.vscode/

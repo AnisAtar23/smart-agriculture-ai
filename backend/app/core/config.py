@@ -69,6 +69,7 @@ class Settings(BaseSettings):
 
     # Open Government Data & Mandi API Settings
     DATA_GOV_IN_API_KEY: str = ""
+    MANDI_API_KEY: str = ""
     RAPIDAPI_KEY: str = ""
     RAPIDAPI_HOST: str = ""
 

@@ -1,0 +1,9 @@
+*.pt
+*.pth
+*.joblib
+*.onnx
+__pycache__/
+*.pyc
+.env
+smart_agriculture_dev.db
+*.log

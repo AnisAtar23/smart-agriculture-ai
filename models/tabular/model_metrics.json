@@ -1,0 +1,72 @@
+{
+  "crop_recommender": {
+    "model_name": "Maharashtra Crop Recommender",
+    "algorithm": "RandomForestClassifier",
+    "train_accuracy": 1.0,
+    "test_accuracy": 0.9989,
+    "districts": [
+      "Kolhapur",
+      "Pune",
+      "Sangli",
+      "Satara",
+      "Solapur"
+    ],
+    "soil_types": [
+      "Black",
+      "Dark Brown",
+      "Light Brown",
+      "Medium Brown",
+      "Red",
+      "Reddish Brown"
+    ],
+    "crops": [
+      "Cotton",
+      "Ginger",
+      "Gram",
+      "Grapes",
+      "Groundnut",
+      "Jowar",
+      "Maize",
+      "Masoor",
+      "Moong",
+      "Rice",
+      "Soybean",
+      "Sugarcane",
+      "Tur",
+      "Turmeric",
+      "Urad",
+      "Wheat"
+    ],
+    "total_samples": 4513
+  },
+  "fertilizer_recommender": {
+    "model_name": "Precision Fertilizer Recommender",
+    "algorithm": "RandomForestClassifier",
+    "train_accuracy": 0.9983,
+    "test_accuracy": 0.7508,
+    "fertilizers": [
+      "10:10:10 NPK",
+      "10:26:26 NPK",
+      "12:32:16 NPK",
+      "13:32:26 NPK",
+      "18:46:00 NPK",
+      "19:19:19 NPK",
+      "20:20:20 NPK",
+      "50:26:26 NPK",
+      "Ammonium Sulphate",
+      "Chilated Micronutrient",
+      "DAP",
+      "Ferrous Sulphate",
+      "Hydrated Lime",
+      "MOP",
+      "Magnesium Sulphate",
+      "SSP",
+      "Sulphur",
+      "Urea",
+      "White Potash"
+    ],
+    "total_samples": 4513
+  },
+  "dataset_source": "Maharashtra Agro-Climatic Soil and Fertilizer Dataset (Kolhapur, Solapur, Satara, Sangli, Pune)",
+  "status": "TRAINED_AND_DEPLOYED"
+}
