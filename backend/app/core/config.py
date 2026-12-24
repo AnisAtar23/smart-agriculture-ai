@@ -32,7 +32,7 @@ class Settings(BaseSettings):
             return v
         raise ValueError(v)
 
-    # MySQL Database Connection Settings
+    # Database Connection Settings (PostgreSQL via DATABASE_URL recommended; MySQL fallback fields)
     DB_HOST: str = "localhost"
     DB_PORT: int = 3306
     DB_USER: str = "root"
@@ -43,7 +43,13 @@ class Settings(BaseSettings):
     @property
     def sqlalchemy_database_uri(self) -> str:
         if self.DATABASE_URL:
-            return self.DATABASE_URL
+            uri = self.DATABASE_URL.strip()
+            # Normalize standard PostgreSQL schemes for SQLAlchemy 2.0 + psycopg2
+            if uri.startswith("postgres://"):
+                return "postgresql+psycopg2://" + uri[len("postgres://"):]
+            if uri.startswith("postgresql://"):
+                return "postgresql+psycopg2://" + uri[len("postgresql://"):]
+            return uri
         return f"mysql+pymysql://{self.DB_USER}:{self.DB_PASSWORD}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}?charset=utf8mb4"
 
     # NASA POWER API Settings

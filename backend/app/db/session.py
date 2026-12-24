@@ -11,8 +11,8 @@ logger = logging.getLogger("smart_agriculture.db.session")
 
 def create_hybrid_engine():
     """
-    Creates SQLAlchemy engine targeting MySQL as primary.
-    Falls back gracefully to SQLite dev database if MySQL server is offline.
+    Creates SQLAlchemy engine targeting configured primary database (PostgreSQL / MySQL).
+    Falls back gracefully to local SQLite dev database if primary server is offline.
     """
     import sys, os
     if "pytest" in sys.modules or os.getenv("TESTING") == "true":
@@ -30,7 +30,7 @@ def create_hybrid_engine():
         )
 
     try:
-        mysql_engine = create_engine(
+        primary_engine = create_engine(
             uri,
             connect_args={"connect_timeout": 3},
             pool_pre_ping=True,
@@ -40,12 +40,12 @@ def create_hybrid_engine():
             echo=settings.DEBUG,
         )
         # Verify connection with quick probe
-        with mysql_engine.connect() as conn:
-            logger.info("Successfully connected to MySQL database.")
-        return mysql_engine
+        with primary_engine.connect() as conn:
+            logger.info(f"Successfully connected to primary database ({primary_engine.dialect.name}).")
+        return primary_engine
     except Exception as e:
         logger.warning(
-            f"MySQL connection failed ({e}). "
+            f"Primary database connection failed ({e}). "
             "Falling back to local SQLite dev database (smart_agriculture_dev.db) for frictionless scaffolding."
         )
         return create_engine(

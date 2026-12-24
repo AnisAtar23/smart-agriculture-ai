@@ -2,6 +2,7 @@ import logging
 from sqlalchemy.orm import Session
 from app.db.base import Base
 from app.db.session import engine, SessionLocal
+import app.db.models  # noqa: F401  # Register all 21 ORM models before create_all
 from app.db.models.knowledge import Crop, Disease, ManagementOption, EvidenceMetadata
 from app.db.models.seller import Seller
 from app.db.models.product import Product

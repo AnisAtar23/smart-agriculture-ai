@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: smart-agriculture-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DEVICE
+        value: cpu
+      # Set USE_MOCK_MODELS=true if deploying on 512MB free tier without uploaded .pt/.joblib weights
+      - key: USE_MOCK_MODELS
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: BACKEND_CORS_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DATA_GOV_IN_API_KEY
+        sync: false
+      - key: WEATHER_API_KEY
+        sync: false
+      - key: PLANT_ID_API_KEY
+        sync: false
+      - key: PLANTNET_API_KEY
+        sync: false
+      - key: PERENUAL_API_KEY
+        sync: false
+      - key: CROP_HEALTH_API_KEY
+        sync: false

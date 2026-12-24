@@ -1,0 +1,39 @@
+.git/
+.gitignore
+.venv/
+venv/
+.vscode/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Environment & Secrets (NEVER bake into Docker images)
+.env
+*.env
+backend/.env
+ml/.env
+
+# Local databases & logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Frontend (deployed separately on Vercel; excluded from backend Docker context)
+frontend/
+node_modules/
+
+# Training artifacts, docs, tests & raw manuals not needed in API container
+checkpoints/
+ml/
+docs/
+tests/
+references/
+.cache_images/
+scripts/.cache_images/
+/data/manuals/
+/data/tabular/
+/data/dataset_split/
+data/splits/
