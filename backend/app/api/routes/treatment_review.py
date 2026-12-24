@@ -7,7 +7,7 @@ Provides administrative and specialist endpoints to:
 4. Detect expired CIB&RC registers and produce 're-check due' reports.
 """
 
-from typing import List, Optional
+from typing import List, Literal, Optional
 from datetime import datetime, timedelta
 import csv
 import io
@@ -38,7 +38,7 @@ class EditManagementItemRequest(BaseModel):
 
 @router.get("/queue", summary="List management items in review queue")
 def list_review_queue(
-    status_filter: str = Query("needs_review", enum=["needs_review", "approved", "rejected", "all"]),
+    status_filter: Literal["needs_review", "approved", "rejected", "all"] = Query("needs_review"),
     crop_name: Optional[str] = None,
     item_type: Optional[str] = None,
     limit: int = Query(50, ge=1, le=200),
@@ -184,7 +184,7 @@ def edit_item(
 
 @router.get("/export-csv", summary="Export review queue to CSV")
 def export_review_queue_csv(
-    status_filter: str = Query("needs_review", enum=["needs_review", "approved", "rejected", "all"]),
+    status_filter: Literal["needs_review", "approved", "rejected", "all"] = Query("needs_review"),
     db: Session = Depends(get_db),
 ):
     query = db.query(ManagementItem).join(Problem).join(Crop)
