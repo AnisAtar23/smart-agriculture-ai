@@ -51,12 +51,15 @@ Hugging Face **Spaces** enforce a **1 GB Git repository cap**, whereas the ML mo
 Because Hugging Face Spaces marks custom Docker as Paid on new free accounts, this repository includes [deploy/hf/](../deploy/hf/) (`app.py`, `packages.txt`, `requirements.txt`) to run the full FastAPI backend inside a free **Gradio** Space while keeping the Space repo well under 1 GB (code only):
 
 1. Create a **Gradio** Space (`Blank` template) at [https://huggingface.co/new-space](https://huggingface.co/new-space).
-2. Clone the Space into a sibling folder (`hf-smart-agriculture`), copy **only code/data** (excluding heavy `backend\models` and `models` weights, which come from Step 2), add `deploy/hf/*`, and push:
+2. Clone the Space into a sibling folder (`hf-smart-agriculture`), copy **only** runtime directories (`backend`, `data`, `config`, excluding heavy weight extensions so `backend\app\ml` and `backend\app\db\models` are preserved cleanly), add `deploy/hf/*`, and push:
    ```powershell
    cd C:\Users\anisa\.gemini\antigravity-ide\scratch
    git clone https://huggingface.co/spaces/<YOUR_HF_USERNAME>/<SPACE_NAME> hf-smart-agriculture
    cd hf-smart-agriculture
-   robocopy ..\smart-agriculture . /E /XD .git .venv venv frontend node_modules checkpoints ml deploy docs tests references data\manuals data\tabular data\splits .vscode __pycache__ /XF .env *.env *.db *.sqlite* *.log *.pt *.pth *.joblib *.onnx
+   robocopy ..\smart-agriculture\backend .\backend /E /XD __pycache__ tests .pytest_cache /XF .env *.env *.db *.sqlite* *.log *.pt *.pth *.joblib *.onnx *.pyc
+   robocopy ..\smart-agriculture\data .\data /E /XD manuals splits tabular /XF *.pyc
+   robocopy ..\smart-agriculture\config .\config /E /XF *.pyc
+   Copy-Item ..\smart-agriculture\model_capabilities.yaml, ..\smart-agriculture\VERSION . -Force
    Copy-Item ..\smart-agriculture\deploy\hf\* . -Force
    git add -A
    git commit -m "deploy: upload FastAPI Gradio Space code"
