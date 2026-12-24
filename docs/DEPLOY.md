@@ -26,17 +26,27 @@ This repository is pre-configured for split cloud deployment:
 
 ---
 
-## 2. Deploy Backend + Models (Hugging Face Spaces — Recommended Free Tier)
-1. Create a new **Docker** Space at [https://huggingface.co/new-space](https://huggingface.co/new-space) with **CPU basic (2 vCPU · 16 GB RAM · Free)**.
-2. Track large model files via Git LFS and push to your Space (requires a Hugging Face Write token):
+## 2. Deploy Backend + Models (Hugging Face Gradio/ZeroGPU Space)
+Because Hugging Face Spaces marks custom Docker as Paid on new free accounts, this repository includes [deploy/hf/](../deploy/hf/) (`app.py`, `packages.txt`, `requirements.txt`) to run the full FastAPI backend inside a free **Gradio** Space:
+
+1. Create a **Gradio** Space (`Blank` template) at [https://huggingface.co/new-space](https://huggingface.co/new-space).
+2. Clone the Space into a sibling folder (`hf-smart-agriculture`), track weights with Git LFS, copy backend runtime files + `deploy/hf/*` into the Space root, and push:
    ```powershell
+   cd C:\Users\anisa\.gemini\antigravity-ide\scratch
+   git clone https://huggingface.co/spaces/<YOUR_HF_USERNAME>/<SPACE_NAME> hf-smart-agriculture
+   cd hf-smart-agriculture
    git lfs install
-   git lfs track "*.pt" "*.joblib" "*.onnx"
-   git remote add hf https://huggingface.co/spaces/<YOUR_HF_USERNAME>/<SPACE_NAME>
+   git lfs track "*.pt" "*.pth" "*.joblib" "*.onnx"
+   robocopy ..\smart-agriculture . /E /XD .git .venv venv frontend node_modules checkpoints ml deploy docs tests references data\manuals data\tabular data\splits .vscode __pycache__ /XF .env *.env *.db *.sqlite* *.log
+   Copy-Item ..\smart-agriculture\deploy\hf\* . -Force
+   git add -A
+   git add -f backend/models/ models/
+   git commit -m "deploy: upload backend API and ML model weights"
+   git push
    ```
 3. Add these under **Space Settings -> Variables and secrets**:
    - **Secrets:** `DATABASE_URL`, `JWT_SECRET_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `DATA_GOV_IN_API_KEY`, `WEATHER_API_KEY`, `PLANT_ID_API_KEY`, `PLANTNET_API_KEY`, `PERENUAL_API_KEY`, `CROP_HEALTH_API_KEY`
-   - **Variables:** `ENVIRONMENT=production`, `DEBUG=false`, `DEVICE=cpu`, `USE_MOCK_MODELS=false`, `BACKEND_CORS_ORIGINS=["https://<YOUR_VERCEL_APP>.vercel.app","http://localhost:5173"]`
+   - **Variables:** `ENVIRONMENT=production`, `DEBUG=false`, `BACKEND_CORS_ORIGINS=["https://<YOUR_VERCEL_APP>.vercel.app","http://localhost:5173"]`
 
 ---
 

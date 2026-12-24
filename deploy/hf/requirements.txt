@@ -1,0 +1,43 @@
+# Hugging Face Gradio / ZeroGPU Space Dependencies
+# Leave torch, torchvision, gradio, and spaces unpinned so HF runtime keeps its hardware-matched builds.
+
+# FastAPI & Web Server
+fastapi>=0.110.0,<1.0.0
+uvicorn[standard]>=0.28.0
+python-multipart>=0.0.9
+pydantic>=2.6.0,<3.0.0
+pydantic-settings>=2.2.0
+
+# Database & ORM (PostgreSQL + SQLAlchemy 2.0 + Alembic)
+SQLAlchemy>=2.0.28
+psycopg2-binary>=2.9.9
+pymysql>=1.1.0
+cryptography>=42.0.0
+alembic>=1.13.1
+
+# Data, YAML Config & Serialization
+pandas>=2.2.0
+joblib>=1.3.0
+pyyaml>=6.0.1
+
+# Authentication & Security
+PyJWT>=2.8.0
+passlib[bcrypt]>=1.7.4
+bcrypt>=4.0.0
+
+# HTTP Clients
+httpx>=0.27.0
+requests>=2.31.0
+
+# Image Processing
+numpy>=1.24.0,<2.0.0
+Pillow>=10.2.0
+opencv-python-headless>=4.9.0.80
+
+# Machine Learning & Inference
+ultralytics>=8.1.0
+scikit-learn>=1.4.0
+xgboost>=2.0.3
+
+# Environment & Utilities
+python-dotenv>=1.0.1
