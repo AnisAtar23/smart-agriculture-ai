@@ -2,6 +2,8 @@ Smart Agriculture AI Assistant
 
 An end-to-end, multilingual (English, Marathi / मराठी, Hindi / हिंदी) precision agriculture web platform built with React + Vite, FastAPI, PostgreSQL (Neon + pg_trgm), and PyTorch / YOLOv8 / XGBoost / Scikit-learn.
 
+WEBSITE: https://smart-agriculture-ai-yx9h.vercel.app/diagnosis
+
 Live Architecture
 text
 [Vercel (React 19 + Vite UI)]
@@ -120,7 +122,7 @@ npm run dev
 
 Open http://localhost:5173. Set VITE_API_URL=http://localhost:8000/api/v1 (or point it to your deployed API).
 
-WEBSITE: https://smart-agriculture-ai-yx9h.vercel.app/diagnosis
+
 Cloud Deployment Summary
 
 Full step-by-step instructions are maintained in docs/DEPLOY.md:
