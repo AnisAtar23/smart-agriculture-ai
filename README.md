@@ -120,6 +120,7 @@ npm run dev
 
 Open http://localhost:5173. Set VITE_API_URL=http://localhost:8000/api/v1 (or point it to your deployed API).
 
+WEBSITE: https://smart-agriculture-ai-yx9h.vercel.app/diagnosis
 Cloud Deployment Summary
 
 Full step-by-step instructions are maintained in docs/DEPLOY.md:
